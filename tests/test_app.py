@@ -137,6 +137,8 @@ def test():
     for bad in ({}, [], {"request": 7}, {"request": "a"}, {"request": "x" * 301}, {**name, "answers": [{"args": 1, "out": 2}]}, {**name, "answers": 3}):
         status, e = ask(p, bad)
         assert status == 400 and e[-1]["type"] == "error", bad
+    for _ in range(20):  # an answer sent before the whole request is read gets lost, most of the time
+        assert ask(p, {"request": "x" * 60_000})[1][-1]["message"] == "That's too long."
     assert ask(p, name, "/api/prove")[1][-1]["type"] == "error"
     assert not Fake.calls, "a refused request still cost money"
 

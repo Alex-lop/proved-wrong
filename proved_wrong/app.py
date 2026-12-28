@@ -232,13 +232,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.refused() or super().do_HEAD()
 
     def do_POST(self):
+        size = self.headers.get("Content-Length") or ""
+        body = self.rfile.read(min(int(size), 1_000_000)) if size.isdecimal() else b""  # before we refuse: an answer sent while data is still unread can get lost
         if self.refused():
             return
         try:
-            size = int(self.headers.get("Content-Length") or 0)
-            if not 0 < size <= 50_000:
+            if len(body) > 50_000:
                 raise Plain("That's too long.")
-            request, answers = read_body(self.rfile.read(size))
+            request, answers = read_body(body)
             if self.path != "/api/meant":
                 raise Plain("That isn't available here.")
             if not has_key():
