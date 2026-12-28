@@ -1,0 +1,17 @@
+Write a small verified program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).
+
+Task: Split an amount of cents into n shares.
+
+These types are fixed and already defined above your code:
+abbrev In := Nat × Nat
+abbrev Out := Option (List Nat)
+x = (cents, n). The answer is `none` when n is 0, otherwise `some` list with the n shares.
+
+Write, in this order:
+1. `def impl (x : In) : Out`, the program.
+2. `def Spec (x : In) (y : Out) : Prop`, what it means for y to be a right result for x, written naturally, the way you would explain it to a colleague.
+3. `instance decSpec (x : In) (y : Out) : Decidable (Spec x y)`, computable.
+4. `theorem meets : ∀ x : In, Spec x (impl x)`, fully proved.
+
+Helper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.
+Reply with one ```lean code block and nothing else.

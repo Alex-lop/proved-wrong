@@ -1,0 +1,17 @@
+# The work closest to ours
+
+None of the parts are new. We didn't find them together, on a page you can play with. For most of the papers we read the abstract, not the whole text.
+
+- **[IronSpec](https://www.usenix.org/conference/osdi24/presentation/goldweber)** tests the specs of verified systems with sanity checks and mutations, and found ten spec bugs in six real systems.
+- **[LeetProof](https://arxiv.org/abs/2604.16584)** tests Lean specs with random values before writing any code, to catch ones that are too weak or too strong.
+- **[DafnyCert](https://arxiv.org/abs/2611.15548)** gives checkable certificates that a Dafny spec is weak or strong.
+- **[MutDafny](https://arxiv.org/abs/2511.15403)** mutates verified Dafny programs. If the mutant still verifies, the spec may be weak.
+- **[Djinnlang](https://arxiv.org/abs/2609.23954)** makes the model prove that a spec allows only one output for each input.
+- **[Verina](https://arxiv.org/abs/2505.23135)** and **[CLEVER](https://arxiv.org/abs/2505.13938)** measure how well models write specs in Lean.
+- **[nl2postcond](https://arxiv.org/abs/2310.01831)** measures how good AI-written postconditions are at telling right from wrong.
+- **[Verified but Vacuous](https://arxiv.org/abs/2611.05590)** shows verified AI code that still fails hidden tests.
+- **[TiCoder](https://arxiv.org/abs/2208.05950)** and **[ClarifyGPT](https://arxiv.org/abs/2310.10996)** turn unclear requests into questions, by comparing programs or tests.
+- **[specbreak](https://github.com/david-engelmann/specbreak)** pairs wrong Rust programs with Lean-checked proofs of the same spec.
+- **PICK** (Prasad et al., ECOOP 2026) shows people examples where AI-written regexes and policies differ, and asks them which are right.
+- **ProgramVerificationGame** is a game in Lean with a level called "A Specification That Is Too Weak".
+- That a proof only covers what you wrote down is much older than all of this: verification is not validation.

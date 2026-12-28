@@ -76,16 +76,17 @@ function end(box, r, n, total, marks) {
     if (off) { const j = off[0], c = {}; fresh.forEach(o => c[o[j]] = (c[o[j]] || 0) + 1);
       gap = el('details', '', el('summary', '', 'What the sentence still doesn’t settle'), el('p', '', `${flat(K.input(d.tests[j]))}. You were never asked about this one, and the programs don’t agree:`),
         el('div', 'row', answer(r.out[j], d.tests[j]), el('small', '', n === 1 ? 'the program that agreed with you' : `the ${n} that agreed with you`)), ...Object.entries(c).map(([o, k]) => el('div', 'row', answer(o, d.tests[j]), el('small', '', `${k} of ${fresh.length} new ones`)))); gap.open = true; }
-  } else if (!d.kind) box.append(el('p', 'note', r.say?.tried ? `We tried ${r.say.tried} sentences and none of them said this, so here are your own answers.` : 'We don’t have one sentence that says this, so here are your own answers.'));
-  else if (r.say) box.append(el('p', 'note', fresh.length ? `The model’s sentence was “${r.say.s}”, but ${good.length ? `only ${good.length} of ${fresh.length}` : `none of the ${fresh.length}`} new programs did what you meant. So these are your own answers.` : `The model’s sentence was “${r.say.s}”, but no new program came back to test it.`));
+    if (r.say.but) box.append(el('p', '', r.say.but));
+  } else if (!d.kind) box.append(el('p', 'note', r.say?.tried ? `None of the ${r.say.tried} sentences we tried worked for more than half of the new programs, so here are your own answers.` : 'We don’t have one sentence that says this, so here are your own answers.'));
+  else if (r.say) box.append(el('p', 'note', `The model’s sentence was “${r.say.s}”, but ${good.length ? `only ${good.length} of ${fresh.length}` : `none of the ${fresh.length}`} new programs did what you meant. So these are your own answers.`));
   else { const say = btn('btn btn-go', 'Turn that into one sentence', () => sentence(r)); box.append(el('p', 'note', 'These are your own answers. A model can turn them into one sentence, and new programs will test it.'), el('p', 'actions', say)); }
   const bf = d.kind ? null : BACKFIRE[d.req]?.(r);
-  if (bf) box.append(el('div', 'backfire', el('p', 'label', 'A program that agrees with you, on this one'), el('p', 'asked', bf[0]), el('p', 'result', bf[1]), el('p', 'note', 'Is that what you meant? There’s always one more thing you forgot to say.')));
+  if (bf) box.append(el('div', 'backfire', el('p', 'label', 'A program that agrees with you, on this one'), el('p', 'asked', bf[0]), el('p', 'result', bf[1]), el('p', 'note', 'If you didn’t mean that, there’s one more thing to say.')));
   box.append(marks, el('p', 'note', `${n} of ${total} programs did it your way from the start.`));
   if (gap) box.append(gap);
   const code = el('details', '', el('summary', '', n === 1 ? 'The program that agrees with you' : `The ${n} programs that agree with you`)); d.programs.filter(p => d.readings[p.c] === r).forEach((p, i) => code.append(el('p', 'note', `${i + 1}. ${p.m}`), el('pre', '', p.code))); box.append(code);
   const nx = DATA[(DATA.indexOf(d) + 1) % DATA.length]; box.append(el('p', 'actions', btn('btn btn-go', 'Next: ' + nx.req, () => { start(nx, true); root.scrollIntoView(); }), btn('btn', 'Start again', () => start(d, true))));
-  const ends = [s && ['Copy the sentence', s], ['Copy your answers as tests', testsOf()]].filter(Boolean);
+  const ends = [s && ['Copy the sentence', s], ['Copy your answers as JavaScript tests', testsOf()]].filter(Boolean);
   code.before(el('p', 'actions', ...ends.map(([label, text]) => { const b = btn('btn', label, () => navigator.clipboard.writeText(text).then(() => b.textContent = 'Copied', () => b.textContent = 'The browser said no')); return b; })));
 }
 // the visitor's own input: the saved programs run in runner.html, a sandboxed frame with no network
@@ -113,7 +114,7 @@ async function* events(path, body, signal) {
 }
 // asks the server, shows the programs as they arrive, and returns what came back, or null if it was stopped or failed
 async function gather(body, title) {
-  const mine = ctl = new AbortController(), got = { programs: [], tests: [], asked: 0 }, marks = el('div', 'marks'), note = el('p', 'note', 'Asking…'), box = el('div', '', el('p', 'label', title), marks, note, el('p', 'actions', btn('btn', 'Stop', () => start(d)))); let back = 0, money = '', bad = null;
+  const mine = ctl = new AbortController(), got = { programs: [], tests: [], asked: 0 }, marks = el('div', 'marks'), note = el('p', 'note', 'Asking…'), box = el('div', '', el('p', 'label', title), marks, note, el('p', 'actions', btn('btn', 'Stop', () => start(d)))); let back = 0, money = '', bad = null, ended = false;
   box.tabIndex = -1; box.style.outline = 'none'; note.setAttribute('role', 'status'); right.replaceChildren(box); box.focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   try {
     for await (const e of events('/api/meant', body, mine.signal)) {
@@ -123,11 +124,12 @@ async function gather(body, title) {
       else if (e.type === 'program' || e.type === 'failed') { back++; if (e.code) got.programs.push(e); marks.append(el('i', e.code ? '' : 'off')); }
       else if (e.type === 'cost') money = ` $${e.spent.toFixed(3)} of your $${e.limit.toFixed(2)} limit spent.`;
       else if (e.type === 'error') bad = e.message;
+      else if (e.type === 'done') ended = true; // the app always ends with one of these two
       if (got.asked) note.textContent = `${back} of ${got.asked} answers back.${money}`;
     }
   } catch (x) { bad = mine.signal.aborted ? null : 'The connection to the local app broke.'; }
   if (mine !== ctl) return null; // stopped, or something else was opened meanwhile
-  if (!bad && !got.programs.length) bad = 'No program came back.';
+  if (!bad && !ended) bad = 'The connection to the local app broke.';
   if (bad) { box.replaceChildren(el('p', 'label', 'That didn’t work'), el('p', 'say', bad), el('p', 'actions', btn('btn', 'Back', () => start(d)))); return null; }
   note.textContent = 'Running them…'; return got;
 }
@@ -155,14 +157,15 @@ async function sentence(r) {
   const mine = ctl, fresh = await window.runPrograms(got.programs.map(p => p.code), d.tests); if (mine !== ctl) return;
   r.say = { s: got.sentence, fresh }; draw(true);
 }
-const hint = (...t) => left.append(el('p', 'note own', ...t)), away = () => { const a = el('a', '', 'run it on your computer'); a.href = 'https://github.com/Alex-lop/proved-wrong#try-your-own-request'; hint('Type your own request: ', a, '.'); };
+const hint = (...t) => left.append(el('p', 'note own', ...t)), away = () => { const a = el('a', '', 'run it on your computer'); a.href = 'https://github.com/Alex-lop/proved-wrong#what-did-you-forget-to-say'; hint('Type your own request: ', a, '.'); };
 if (!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) away();
 else fetch('/api/status').then(r => r.ok ? r.json() : null).catch(() => null).then(st => {
   if (!st || !('key' in st)) return away(); // a plain web server, not the local app
   if (!st.key) return hint('Set NEBIUS_API_KEY and start it again to type your own request.');
   const f = el('input'); f.type = 'text'; f.required = true; f.minLength = 3; f.maxLength = 300; f.placeholder = 'round a price'; const go = el('button', 'btn btn-go', 'Ask the models'); go.type = 'submit';
+  const top = el('a', '', 'Your own request'); top.href = '#own'; document.querySelector('.top').lastElementChild.before(top);
   const form = el('form', 'own', el('label', '', 'Your own request', f), go, el('p', 'note', `About 20 programs from 5 models, on your key. It stops at $${st.limit.toFixed(2)}.`));
-  form.onsubmit = e => { e.preventDefault(); own(f.value.trim()); }; left.append(form);
+  form.id = 'own'; form.onsubmit = e => { e.preventDefault(); own(f.value.trim()); }; left.append(form);
 }).catch(() => {});
 const url = new URLSearchParams(location.search); start(DATA[+(url.get('r') ?? 2)] || DATA[0]); // the date first: the visitor has seen enough bills
 for (const c of url.get('pick') || '') root.querySelectorAll('.answer')[c - 1]?.click();

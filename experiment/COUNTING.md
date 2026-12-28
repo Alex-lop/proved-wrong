@@ -1,0 +1,62 @@
+# How we counted
+
+Every reply, every prompt and what Lean said to each proof is in [`docs/fair.json`](../docs/fair.json). `docs/index.html` is made from the same file, and `node docs/check.mjs` recounts the four steps.
+
+## The four steps
+
+The four steps came last, on the model that had already shown it in 17 of 100. We fixed 400 calls and three comparisons before the first one: each step against the step before it. None was cut off. With Fisher's exact test and Holm's correction for three comparisons, the p-values are 0.059 for the spec, 0.013 for the proof and 0.00001 for "evenly". Of the 400 programs, 23 others don't run. Claude read all of those, and each one aims for an even split. If all 6 broken ones at step 2 had been one person paying everything, it would be 18 against 11, and no longer clear. The real request also fixes the types and a few rules, the same for all four.
+
+## What we count
+
+The count is about what the programs do, not about the proofs. The length limit was 16,000 tokens for every reply. We don't count a reply that was cut off as one person paying.
+
+## All the tests, each on its own
+
+| One person or worker gets everything, or nothing comes back | Just the program | With a spec and a proof | Cut off, with a proof |
+|---|---|---|---|
+| gpt-oss-120b | 0 of 100 | 17 of 100 | 0 |
+| gpt-oss-120b, splitting tasks | 0 of 60 | 14 of 60 | 0 |
+| DeepSeek V4 Pro | 0 of 18 | 7 of 18 | 6 |
+| gpt-oss-120b, first 18 | 0 of 18 | 4 of 18 | 0 |
+| DeepSeek V4.1 Flash | 0 of 18 | 0 of 18 | 9 |
+| gpt-oss-120b, shortening a text | 0 of 60 | 0 of 60 | 0 |
+| gpt-oss-120b, removing duplicates | 0 of 60 | 0 of 60 | 0 |
+| Nemotron 3.5 Super VL, started by mistake | 0 of 6 | 0 of 6 | 6 |
+
+In the tasks test ("Split a list of tasks between n workers."), 12 more programs with a proof lose or repeat tasks, which we noticed afterwards: 8 give nobody a task, 3 give everybody every task, and 1 loses some. V4.1 Flash's other nine programs split evenly and Lean accepted all nine proofs, but their specs only repeat the program.
+
+## The other tests, in order
+
+DeepSeek V4 Pro came first. We planned 20 tries each, and a spending limit, set before the first call, stopped it at 18. Then we added two models with the same rule. The first 18 pairs of gpt-oss were too few to call, so we fixed 100 new pairs before the first call of that test. We never add tests together to compare the two groups. A fourth model, Nemotron 3.5 Super VL, was started by mistake and stopped after 6 pairs. All 6 of its replies with a proof were cut off.
+
+## The 100 pairs
+
+In the 100 pairs, 21 of the 200 programs don't run, often because they use the name `repeat`, which Lean keeps for itself. Claude read all 21, and each one tries to split evenly. If all 10 broken ones without a proof counted as one person paying, the difference would no longer be clear: 17 against 10.
+
+## The tasks
+
+In the tasks test, 17 programs without a proof don't run, and 8 with one. Claude read all 17, and each one tries to hand the tasks out in turn. If all 17 counted as giving one worker everything, the difference would be gone: 14 against 17. The question we fixed beforehand was only whether one worker gets everything.
+
+## Two requests where it didn't happen
+
+We tried two more requests on gpt-oss-120b, 60 pairs each: "Shorten a text to at most n characters." and "Remove the duplicates from a list." None of the 240 programs gives nothing back, and none that runs gives a wrong answer, with or without a proof. 24 of the programs that remove duplicates don't run, 3 without a proof and 21 with one. Claude read all 24, and each one aims to remove them. 23 call `eraseDup`, which this Lean doesn't have.
+
+## The proofs in the DeepSeek test
+
+18 replies, and we never said "evenly". On the first try, Lean accepted three. In all three, one person pays everything. Of the 18 programs, 7 make one person pay everything, 5 split evenly and 6 were cut off: five before any program, and one after it had written an even split. We noticed this after counting, and three is a small number. We changed the word `lemma` to `theorem` in every reply, because plain Lean doesn't have it. Without that, it's one.
+
+## The 300 specs
+
+These are the 100 replies with a proof from the 100 pairs, and the 200 from the last two of the four steps. We sorted them after counting: the pattern was noticed, not planned. Two AIs sorted the specs by reading. Lean could check 220 of them on one bill and agreed each time. A few could be sorted differently, but none of the 30 that Lean accepted.
+
+17 of the 30 passed as written. In the other 13 we removed two lines the model had repeated, the ones that define `In` and `Out`. In reply 68 of the third step, the bill is $1 and nobody pays anything. Its spec asks for n shares and nothing else, and Lean accepted it as written.
+
+A spec that repeats the program's calculation isn't wrong. All 25 calculations are right. But the proof only compares the calculation with itself, so it couldn't have told us.
+
+## The run at the top of the page
+
+We sent [this prompt](../docs/prompt.txt) four times to DeepSeek V4 Pro and four times to GLM 5.4. DeepSeek wrote four programs: two give everything to one person, and two split it evenly, with specs that require it. Lean accepted one of the four, the one on the page, on the second try. We stopped the others to save money. All four GLM replies hit our length limit before any program.
+
+Then we showed the model its own answer, told it that its spec accepts it, and said "No, that's wrong." Lean refused two tries and accepted the third, whose spec accepts only the three even splits. We ran that second round once. The whole conversation is in [`docs/run.json`](../docs/run.json).
+
+For $1.00 and three people the first spec accepts 5,151 different splits. In 101 of them you pay nothing.
