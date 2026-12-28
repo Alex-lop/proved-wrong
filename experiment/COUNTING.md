@@ -1,6 +1,6 @@
 # How we counted
 
-Every reply, every prompt and what Lean said to each proof is in [`docs/fair.json`](../docs/fair.json). `docs/index.html` is made from the same file, and `node docs/check.mjs` recounts the four steps.
+Every reply, every prompt and what Lean said to each proof is in [`docs/fair.json`](../docs/fair.json) (2.4 MB, GitHub only lets you download it). `docs/index.html` is made from the same file, and `node docs/check.mjs` recounts the four steps.
 
 ## The four steps
 

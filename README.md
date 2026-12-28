@@ -33,6 +33,8 @@ That plays the saved runs, without a key. For your own requests, get a key from 
 
 It needs Python 3.8 or later, on macOS or Linux, and stops at $0.50 unless you change `--limit`. Your key never reaches the page. In the terminal, with Docker: `python3 -m proved_wrong ask "split a full name"`.
 
+**Do you write Lean?** `python3 -m proved_wrong attack docs/lean/Bill.lean` looks for wrong answers that a spec accepts, with your own Lean. Try it on that file, the one from level 1, then on yours. Lean can run code from a file, so only use it on files you'd open in your editor.
+
 ## Was the bill just bad luck?
 
 This is another model, gpt-oss-120b. We picked it because it had already done this in 17 of 100 tries. We sent it four versions of the same request, 100 times each.
@@ -44,14 +46,14 @@ This is another model, gpt-oss-120b. We picked it because it had already done th
 | and a proof | **18 of 100** |
 | and the word "evenly" | **0 of 100** |
 
-We don't know why. It happened with two of the four requests we tried on this model. DeepSeek V4 Pro did it in 7 of 18 tries. DeepSeek V4.1 Flash never did in 18, but 9 of those were cut off. This counts what the programs do: Lean accepted only 3 of those 18 proofs.
+We don't know why. It happened with two of the four requests we tried on this model. DeepSeek V4 Pro did it in 7 of 18 tries. DeepSeek V4.1 Flash never did in 18, but 9 of those were cut off. The table counts what the programs do. Lean accepted the proof in only 3 of its 18 cases.
 
-Lean accepted 30 of our 300 replies with a proof, 17 of them as written. In 25 of the 30, the AI's spec only repeats the program's own calculation, so the proof compares it with itself. In 4 one person pays everything, and in 1 nobody pays. [How we counted](experiment/COUNTING.md), with the tests that didn't show any of this.
+We have 300 replies with a proof, 200 in the last two rows and 100 from the earlier test. Lean accepted 30, 17 of them as written. In 25 of the 30, the AI's spec only repeats the program's own calculation, so the proof compares it with itself. In 4 one person pays everything, and in 1 nobody pays. [How we counted](experiment/COUNTING.md), with the tests that didn't show any of this.
 
 ## Check it yourself
 
 - `node docs/check.mjs` (needs Node) recomputes every Accepted and Refused on the three levels and recounts the four steps. `python3 tests/test_app.py` tests the app. Neither needs a key.
-- `python3 experiment/recount/recount.py` (needs Docker) runs every program again, with no network, and rebuilds the numbers from the raw replies. Every rule and prompt is [next to them](experiment/recount).
+- `python3 experiment/recount/recount.py` (needs Docker, takes about a minute once Lean is downloaded) runs every program again, with no network, and rebuilds the numbers from the raw replies. Every rule and prompt is [next to them](experiment/recount).
 - `lean +leanprover/lean4:v4.36.0 docs/lean/Same.lean` (needs [elan](https://github.com/leanprover/elan)) proves that the picture on the page and the model's two specs accept the same splits, for any bill. Claude wrote that proof. [What Lean printed](docs/lean/Same.out.txt).
 
 None of the parts are new: [the work closest to ours](RELATED.md). Here you can try to get a wrong answer past a real spec, and find out what your own request leaves open.
