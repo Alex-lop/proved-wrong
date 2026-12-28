@@ -18,7 +18,7 @@ const { Worker } = require('worker_threads'), { codes, tests } = JSON.parse(requ
 const SRC = `const { parentPort, workerData: d } = require('worker_threads'); let f; const out = [];
   try { f = (0, eval)('(function(){' + d.code + '\\n;return f})')() } catch {}
   d.tests.forEach(a => { let r; try { r = JSON.stringify(f(...a)) } catch { r = '!' } out.push(String(r).slice(0, 5000)) }); parentPort.postMessage(out)`;
-const one = code => new Promise(ok => { const none = tests.map(() => '!'), w = new Worker(SRC, { eval: true, workerData: { code, tests }, stdout: true, stderr: true });
+const one = code => new Promise(ok => { const none = tests.map(() => '!'), w = new Worker(SRC, { eval: true, workerData: { code, tests }, stdout: true, stderr: true, resourceLimits: { maxOldGenerationSizeMb: 48 } });
   const end = r => { clearTimeout(t); w.terminate(); ok(Array.isArray(r) && r.length === tests.length ? r.map(String) : none) }, t = setTimeout(end, 1500); w.on('message', end).on('error', end).on('exit', end) });
 (async () => { const out = []; for (let i = 0; i < codes.length; i += 6) out.push(...await Promise.all(codes.slice(i, i + 6).map(one)));
   process.stdout.write('\n' + JSON.stringify(out) + '\n', () => process.exit(0)) })();
@@ -55,9 +55,10 @@ def docker_or_exit():
 def checked(out):
     """A program can replace JSON.stringify and answer with any text, which would end up as code in your tests. So: JSON, `undefined`, or it counts as a crash."""
     try:
-        if out != "undefined":
-            json.loads(out, parse_constant=int)  # int() refuses NaN and Infinity, which aren't JSON
-        return out
+        if out == "undefined":
+            return out
+        value = json.loads(out, parse_constant=int)  # int() refuses NaN and Infinity, which aren't JSON
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True) if "{" in out else out  # {"a":1,"b":2} and {"b":2,"a":1} are one answer
     except (ValueError, TypeError, RecursionError):
         return "!"
 
@@ -86,15 +87,17 @@ def run(codes, tests):
         sys.exit("Docker couldn't run the programs: " + clean(text[-300:]))
 
 
-def gather(request, answers=()):
-    got = {"programs": [], "tests": [], "sentence": None, "asked": 0, "sig": "", "params": [], "returns": ""}
-    for e in app.guarded(app.meant(request, list(answers))):
+def gather(request, answers=(), examples=False):
+    got = {"programs": [], "tests": [], "order": None, "sentence": None, "asked": 0, "sig": "", "params": [], "returns": ""}
+    for e in app.guarded(app.meant(request, list(answers), examples)):
         if e["type"] == "start":
             got.update(sig=e["sig"], asked=e["asked"], params=e["params"], returns=clean(e["returns"]))
         elif e["type"] == "sentence":
             got["sentence"] = clean(e["text"])
         elif e["type"] == "tests":
             got["tests"] = e["tests"]
+        elif e["type"] == "order":
+            got["order"] = e["order"]
         elif e["type"] == "program":
             got["programs"].append(e["code"])
         elif e["type"] == "error":
@@ -102,13 +105,17 @@ def gather(request, answers=()):
     return got
 
 
-def question(outs, tests, skipped):
-    """The input that leaves the fewest programs on average. Short inputs win near-ties. The same rule as next() in docs/meant.js."""
+def question(outs, tests, skipped, order=None):
+    """The next input to ask about, and the answers to it. The same rule as next() in docs/meant.js.
+    With an order, that's the first input in it where at least a quarter of the programs differ from the most common answer.
+    Otherwise, and without an order: the one that leaves the fewest programs on average. Short inputs win near-ties."""
     best = None
-    for j, args in enumerate(tests):
+    for j in range(len(tests)) if order is None else order:
         groups = collections.Counter(o[j] for o in outs)
         if len(groups) > 1 and j not in skipped:
-            score = sum(n * n for n in groups.values()) / len(outs) ** 2 + .004 * len(json.dumps(args)) + (.5 if len(groups) > 5 else 0)
+            if order is not None and len(groups) <= 5 and max(groups.values()) <= .75 * len(outs):
+                return j, groups.most_common()
+            score = sum(n * n for n in groups.values()) / len(outs) ** 2 + .004 * len(json.dumps(tests[j])) + (.5 if len(groups) > 5 else 0)
             if best is None or score < best[0]:
                 best = score, j, groups.most_common()
     return best and best[1:]
@@ -154,17 +161,17 @@ def cut(answers, most=80):
     return [a + "  [differs further on]" * (out.count(a) > 1) for a in out]
 
 
-def listed(outs, tests, most=3):
+def listed(outs, tests, order=None, most=3):
     """The first three questions you'd get if you always picked the most common answer, with the counts of all programs."""
     picked, left = [], outs
-    while len(picked) < most and (q := question(left, tests, ())):
+    while len(picked) < most and (q := question(left, tests, (), order)):
         picked.append((q[0], collections.Counter(o[q[0]] for o in outs).most_common()))
         left = [o for o in left if o[q[0]] == q[1][0][0]]
     return picked
 
 
-def print_list(params, outs, tests):
-    questions = listed(outs, tests)
+def print_list(params, outs, tests, order=None):
+    questions = listed(outs, tests, order)
     if questions:
         print("You didn't say:")
     else:
@@ -204,7 +211,7 @@ def main(argv):
     if not app.has_key():
         sys.exit("Set NEBIUS_API_KEY to a Token Factory key first. Without one, `python3 -m proved_wrong` still plays the saved runs.")
     try:
-        request, _ = app.read_body(json.dumps({"request": a.request}))
+        request, *_ = app.read_body(json.dumps({"request": a.request}))
     except app.Plain as e:
         sys.exit(str(e))
     docker_or_exit()
@@ -216,10 +223,11 @@ def main(argv):
     outs = [o for o in run(got["programs"], tests) if any(x != "!" for x in o)]
     if not outs:
         sys.exit("None of the programs ran.")
+    order = got["order"] if got["order"] and question(outs, tests, (), got["order"]) else None  # if only unusual inputs split them, ask about those
     gives = f"It gives back: {json.dumps(got['returns'][:60], ensure_ascii=False)}. Not what you want? Say it in your request."  # the first model decided this for you
     if a.list:  # often read by a coding agent, so nothing a model wrote may look like our own words
         print(MODELS_WROTE + "\n" + gives)
-        print_list(got["params"], outs, tests)
+        print_list(got["params"], outs, tests, order)
         try:
             twist = twisted(request, outs, tests)
         except SystemExit as e:
@@ -233,7 +241,7 @@ def main(argv):
     agreed = [j for j in range(len(tests)) if len({o[j] for o in outs}) == 1 and outs[0][j] != "!"][:2]  # so the sentence doesn't break what was fine
     say(f"{total} of {got['asked']} programs run. {clean(got['sig'].split('//')[0].strip())}\n{gives}")
     try:
-        while q := question(outs, tests, skipped):
+        while q := question(outs, tests, skipped, order):
             j, groups = q
             say("\nYou didn't say. " + given(got["params"], tests[j]))
             for k, (out, n) in enumerate(groups, 1):
@@ -270,19 +278,34 @@ def main(argv):
             return out
     real = {j: o for j, o in answers.items() if o != "!"}
     if real:
-        new = gather(request, [{"args": tests[j], "out": value(o), **({"not": value(wrong[j])} if j in wrong else {})}
-                               for j, o in [*real.items(), *((j, outs[0][j]) for j in agreed if j not in real)]])
-        fresh = run(new["programs"], tests)
-        good = sum(all(o[j] == want for j, want in answers.items()) for o in fresh)
-        still = [v["words"] for v in app.guarded(app.fits(request, [{"args": tests[j], "out": x} for j, x in wrong.items()], new["sentence"])) if v["type"] == "vote"] if wrong else []
-        if wrong and (len(still) < len(wrong) or max(still) * 2 > app.VOTES):
-            say(f"The model wrote \"{new['sentence']}\", but {show(next(iter(wrong.values())))} still fits those words. So here are your own answers.\n")
-        elif good * 2 > len(fresh):
-            say(f"{good} of {len(fresh)} new programs, given only this sentence, answered the way you did.\n")
-            print(new["sentence"] + "\n")
-        else:
-            say(f"The model wrote \"{new['sentence']}\", but only {good} of {len(fresh)} new programs did what you meant. So here are your own answers.\n")
+        mine = [{"args": tests[j], "out": value(o), **({"not": value(wrong[j])} if j in wrong else {})} for j, o in real.items()]
+
+        def follow(given, examples=False):
+            """The new text, and how many of the new programs that saw only this text give every answer you picked."""
+            new = gather(request, given, examples)
+            fresh = run(new["programs"], tests)
+            return new["sentence"], sum(all(o[j] == want for j, want in answers.items()) for o in fresh), len(fresh)
+        try:
+            text, good, of = follow(mine + [{"args": tests[j], "out": value(outs[0][j])} for j in agreed if j not in real])
+            still = [v["words"] for v in app.guarded(app.fits(request, [{"args": tests[j], "out": x} for j, x in wrong.items()], text)) if v["type"] == "vote"] if wrong else []
+            loose = wrong and (len(still) < len(wrong) or max(still) * 2 > app.VOTES)
+            if good * 2 > of and not loose:
+                say(f"{good} of {of} new programs, given only this sentence, answered the way you did.\n")
+                print(text + "\n")
+            else:
+                say(f'The model wrote "{text}", but ' + (f"{show(next(iter(wrong.values())))} still fits those words." if loose else f"only {good} of {of} new programs did what you meant.")
+                    + "\nSo we try your own request, with your answers as examples…")
+                text, good, of = follow(mine, True)
+                if good * 2 > of:
+                    say(f"No single sentence did it. Your request with examples did: {good} of {of} new programs follow it.\n")
+                    print(text + "\n")
+                else:
+                    say(f"That didn't work either: {good} of {of} new programs follow it. So here are your own answers.\n")
+        except SystemExit as e:
+            say(f"{e}\nSo here are your own answers.\n")  # you answered the questions, so you get them in any case
     print(f"// {clean(request)}: what I meant\nimport assert from 'node:assert/strict';\n// {got['sig'].split('//')[0].strip()}")
     for j, o in real.items():
         print(f"assert.deepEqual(f({', '.join(literal(v) for v in tests[j])}), {o if o == 'undefined' else literal(json.loads(o))});")
+    if order and (left := [j for j in range(len(tests)) if j not in order and len({o[j] for o in outs}) > 1]):
+        say(f"\nYour programs still differ on {len(left)} unusual input{'s' * (len(left) > 1)} we didn't ask about, such as {short(given(got['params'], tests[left[0]]))}.")
     say(f"\nThis cost ${app.nebius.spent():.4f}.")

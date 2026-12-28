@@ -21,7 +21,7 @@ Design the JavaScript function they need. Reply with only JSON, like this answer
 {"params": [{"name": "date", "type": "string"}], "returns": "true or false", "tests": [["2026-12-25"], ["2026-12-26"]]}
 
 "params": the plain values the function works on, never the request itself or a sentence to be understood. Types: string, number, boolean or json (a list or an object).
-"returns": only the kind of value, such as a number, a string, a list of strings, or an object with its field names. Don't settle anything the request leaves open.
+"returns": in plain words, only the kind of value, such as a number, a string, a list of strings, or an object with its field names. Don't settle anything the request leaves open.
 "tests": 25 different inputs. Each is a list with one value per parameter. First think of what the request leaves open, then pick inputs where two sensible programmers would give different answers because of it. Only inputs that really turn up in ordinary people's lives, as short as possible. No emoji, no nonsense, nothing empty or broken.'''
 PROGRAM = '''Someone asked for this: "%s"
 
@@ -35,7 +35,16 @@ Function: %s
 That request left something out. What they really wanted behaves like this:
 %s
 
-Write the request again the way a person would say it to a colleague: keep their words, then add the missing rule in everyday words. ONE sentence, at most 22 words. State the rule itself, not the examples. No programming terms. Reply with only the sentence.'''
+Write the request again the way a person would say it to a colleague: keep their words, then add the missing rule in everyday words. ONE sentence, at most 22 words. State the rule itself, not the examples. Leave out any rule that the lines above don't show. No programming terms. Reply with only the sentence.'''
+ORDER = '''Someone asked for this: "%s"
+It takes: %s
+
+Inputs to try it on:
+%s
+
+Which of these inputs would a real person most likely use for this request? Answer in JSON, nothing else:
+{"likely": [the numbers, most likely first], "unrealistic": [the numbers of inputs that make no sense for this request, or that hardly anyone would ever use for it]}
+Every number belongs in exactly one of the two lists.'''
 # Programs that keep to the words and still get it wrong, on purpose. The person sees at most one of their answers, and only if every vote agrees.
 TWIST = ('''Someone asked for this: "%s"
 
@@ -128,6 +137,7 @@ def shape(request):
     """The function's parameters and some inputs, chosen by a model and checked here."""
     try:
         text = re.search(r"\{.*\}", ask(WRITER, SIGNATURE % request, 5000), re.S)[0]
+        text = re.sub(r"(?m)(\],?)[ \t]*//.*$", r"\1", text)  # models like to explain an input behind it
         lines = [l for l in text.split("\n") if not re.fullmatch(r"\s*\[.*\],?\s*", l) or is_json(l.strip().rstrip(","))]
         d = json.loads(re.sub(r",(\s*\])", r"\1", "\n".join(lines)), parse_constant=int)
         params = [{"name": p["name"], "type": p["type"]} for p in d["params"]]
@@ -137,7 +147,10 @@ def shape(request):
             tests = [v for v, in tests]  # one list, wrapped once too often in every input
         if 0 < len(params) < 6 and tests and all(re.fullmatch(r"[A-Za-z_]\w{0,30}", p["name"]) and p["type"] in TYPES for p in params):
             names, types = ", ".join(p["name"] for p in params), "; ".join(f'{p["name"]}: {p["type"]}' for p in params)
-            returns = re.sub(r"\s+", " ", str(d["returns"]))[:200]
+            returns = d["returns"]
+            if isinstance(returns, dict):
+                returns = "an object with " + ", ".join(f"{k} ({v})" for k, v in returns.items())
+            returns = re.sub(r"\s+", " ", str(returns))[:200]
             return {"sig": f"function f({names})  // {types}; returns {returns}", "params": params, "returns": returns, "tests": tests}
     except (TypeError, ValueError, KeyError):
         pass
@@ -155,24 +168,50 @@ def program(model, request, sig, prompt=PROGRAM, **more):
     return {"type": "failed", "model": model, "why": "No program in the reply."}
 
 
-def meant(request, answers):
-    """~20 programs for one request. With answers: first the sentence that was missing, then programs written from it."""
+def ordered(request, s):
+    """The numbers of the inputs a real person would use, the most likely first. The model never sees an answer. None: no usable reply."""
+    try:
+        lines = "\n".join(f"{i}. {json.dumps(t, ensure_ascii=False)}" for i, t in enumerate(s["tests"]))
+        d = json.loads(re.search(r"\{.*\}", ask(WRITER, ORDER % (request, ", ".join(p["name"] for p in s["params"]), lines), 3000), re.S)[0])
+        every, likely, odd = range(len(s["tests"])), list(dict.fromkeys(d["likely"])), d["unrealistic"]
+        return [i for i in likely if type(i) is int and i in every] + [i for i in every if i not in likely and i not in odd]
+    except (Plain, TypeError, ValueError, KeyError):
+        return None
+
+
+def shown(answers):
+    return "\n".join(f"input {json.dumps(a['args'], ensure_ascii=False)} gives {json.dumps(a['out'], ensure_ascii=False)}"
+                     + (f" (not {json.dumps(a['not'], ensure_ascii=False)})" if "not" in a else "") for a in answers)
+
+
+def with_examples(request, params, answers):
+    """The person's own request with their answers as examples. No model has a hand in this."""
+    js = lambda v: json.dumps(v, ensure_ascii=False)
+    each = [(js(a["args"][0]) if len(params) == 1 else ", ".join(f"{p['name']} = {js(v)}" for p, v in zip(params, a["args"])))
+            + f" gives {js(a['out'])}" + (f", not {js(a['not'])}" if "not" in a else "") for a in answers]
+    return request + ("" if request[-1] in ".?!" else ".") + f" For example, {'; '.join(each)}."
+
+
+def meant(request, answers, examples=False):
+    """~20 programs for one request. With answers: first the sentence that was missing, then programs written from it.
+    With examples as well: the person's own request plus their answers takes the place of that sentence."""
     s, models = shapes.get(request), MODELS
     if answers:
         if not s:
             raise Plain("Ask for the programs first.")
-        lines = "\n".join(f"input {json.dumps(a['args'], ensure_ascii=False)} gives {json.dumps(a['out'], ensure_ascii=False)}"
-                          + (f" (not {json.dumps(a['not'], ensure_ascii=False)})" if "not" in a else "") for a in answers)
-        prompt = SENTENCE % (request, s["sig"], lines)
-        request, models = re.sub(r"\s+", " ", first(lambda: ask(WRITER, prompt))).strip(' "')[:400], AGAIN
+        if examples:
+            request, models = with_examples(request, s["params"], answers), AGAIN
+        else:
+            request, models = re.sub(r"\s+", " ", first(lambda: ask(WRITER, SENTENCE % (request, s["sig"], shown(answers))))).strip(' "')[:400], AGAIN
         yield {"type": "sentence", "text": request}
     elif not s:
         s = shapes[request] = first(lambda: shape(request))
     jobs = [m for m, n in models.items() for _ in range(n)]
     yield {"type": "start", "sig": s["sig"], "params": s["params"], "returns": s["returns"], "asked": len(jobs), "models": list(models)}
     yield {"type": "tests", "tests": s["tests"]}
-    pool, got, why = ThreadPoolExecutor(len(jobs)), 0, "Every model was too slow."
+    pool, got, why = ThreadPoolExecutor(len(jobs) + 1), 0, "Every model was too slow."
     try:
+        order = None if answers else pool.submit(ordered, request, s)
         waiting, end = {pool.submit(program, m, request, s["sig"]): m for m in jobs}, time.monotonic() + PATIENCE
         while waiting and (ready := wait(waiting, max(0, end - time.monotonic()), FIRST_COMPLETED).done):
             for f in ready:
@@ -185,6 +224,8 @@ def meant(request, answers):
                 end = min(end, time.monotonic() + LAST_CALL)
         for m in waiting.values():
             yield {"type": "failed", "model": m, "why": "Too slow."}
+        if order and wait([order], 1).done and order.result():
+            yield {"type": "order", "order": order.result()}
     finally:  # also when the visitor closes the page: nothing that hasn't started will start
         pool.shutdown(wait=False, cancel_futures=True)
     if not got:
@@ -261,7 +302,7 @@ def read_body(raw):
         d = json.loads(raw)
         request, answers = re.sub(r"\s+", " ", d["request"]).strip(), d.get("answers") or []
         if 2 < len(request) <= 300 and len(answers) <= 40 and all(isinstance(a["args"], list) and "out" in a for a in answers):
-            return request, answers
+            return request, answers, d.get("examples") is True
     except (TypeError, ValueError, KeyError, AttributeError):
         pass
     raise Plain("Say what you want in 3 to 300 characters.")
@@ -325,9 +366,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         try:
             if len(body) > 50_000:
                 raise Plain("That's too long.")
-            request, answers = read_body(body)
+            request, answers, examples = read_body(body)
             if self.path == "/api/meant":
-                lock, events = running, meant(request, answers)
+                lock, events = running, meant(request, answers, examples)
             elif self.path == "/api/twist":
                 lock, events = aside, twists(request)
             elif self.path == "/api/fits":
