@@ -40,6 +40,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node docs/check.mjs
+      - run: python3 experiment/notes/count.py | diff - experiment/notes/count.out.txt
       - run: python3 tests/test_app.py
   install:
     name: one command, no clone

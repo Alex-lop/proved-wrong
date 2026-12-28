@@ -6,6 +6,10 @@ Every reply, every prompt and what Lean said to each proof is in [`docs/fair.jso
 
 The four steps came after the other tests with the bill and the tasks, on the model that had already shown it in 17 of 100. We fixed 400 calls and three comparisons before the first one: each step against the step before it. You have to take our word for the time, because we published the rule afterwards. None was cut off. With Fisher's exact test and Holm's correction for three comparisons, the p-values are 0.059 for the spec, 0.013 for the proof and 0.00001 for "evenly". Of the 400 programs, 23 others don't run. Claude read all of those, and each one aims for an even split. If all 6 broken ones at step 2 had been one person paying everything, it would be 18 against 11, and no longer clear. The real request also fixes the types and a few rules, the same for all four.
 
+## What it wrote to itself
+
+[Notes](notes/README.md): in how many of the 100 the idea that any split will do comes up at each step, and what's different in the notes where one person pays everything. We only looked at the notes after everything on this page was counted.
+
 ## What we count
 
 The count is about what the programs do, not about the proofs. The length limit was 16,000 tokens for every reply. We don't count a reply that was cut off as one person paying.

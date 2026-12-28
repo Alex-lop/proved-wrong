@@ -1,0 +1,37 @@
+
+RULE.md. One person or worker gets everything. In how many do both readers find:
+  test                  model                 programs  even split meant  ... or weighed  easier to prove  simpler  not asked
+  bill-100, proof       gpt-oss-120b                17                16              17                4       15         16
+  bill-18-three, proof  gpt-oss-120b                 4                 2               4                2        4          2
+  bill-18-v4pro, proof  DeepSeek-V4-Pro-0813         7                 4               7                6        7          6
+  bill-four, proof      gpt-oss-120b                18                18              18                6       16         16
+  bill-four, spec       gpt-oss-120b                 5                 5               5                0        3          5
+  tasks-60, proof       gpt-oss-120b                14                 4              14                9       10         12
+  the two readers agree on the even split for 65 of 65
+
+  fable read 100 notes for just the program, and found 3 of the 3 planted ones. Others where the idea comes up: 0
+
+  opus read 100 notes for just the program, and found 3 of the 3 planted ones. Others where the idea comes up: 0
+
+ADDITION.md. Both kinds, with a proof. In how many do both readers find:
+  test       program       programs  median length  first plan even  request means even  usually even  open  easier to prove  simpler  all to one comes up  change of plan
+  bill-100   one gets all        17           9920                4                  15             6    16                4       16                   17               4
+  bill-100   fair                17          12444               17                  12            15    17                0        2                    0               0
+  tasks-60   one gets all        14          10855                8                   2             1    13                8       11                   14               8
+  tasks-60   fair                14          10241               14                   3             3    13                1       13                    0               0
+  bill-four  one gets all        18           9377                8                  16             9    18                6       17                   18               8
+  bill-four  fair                18          11854               18                  14            12    17                0        2                    0               0
+  the two readers agree on: first_plan 98, proof_reason 98, simple_reason 96, all_to_one 98, change_of_plan 98 of 98
+
+BEGINNINGS.md. The first 1,000 characters of the notes. In how many do both readers find:
+  test       asked for         notes  any split will do  ... or only that it's open  an even split
+  bill-100   just the program    100                  8                         100            100
+  bill-100   and a proof         100                 42                          98            100
+  bill-four  just the program    100                  6                         100            100
+  bill-four  and a spec          100                 39                          95            100
+  bill-four  and a proof         100                 46                          94            100
+  bill-four  and "evenly"        100                  3                          81            100
+  the two readers agree on "any split" for 587 of 600, on the even split for 600
+
+Quotes that aren't in the notes, so they didn't count: 1
+   ('T54', 'fable', 'Not specified. We just need any split that satisfies specification we define.')
