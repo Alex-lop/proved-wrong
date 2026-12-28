@@ -149,7 +149,9 @@ async function own(req) {
   if (DATA[0].kind) DATA.shift(); DATA.unshift(x); start(x); right.firstChild.focus({ preventScroll: true });
 }
 async function sentence(r) {
-  const got = await gather({ request: d.req, answers: asked.filter(([, o]) => o !== '!').map(([j, o]) => ({ args: d.tests[j], out: answerOf(o) })) }, 'Writing the sentence, then testing it'); if (!got) return;
+  // two inputs where every program already agrees, so the model also sees what shouldn't change
+  const same = d.tests.map((_, j) => [j, r.out[j]]).filter(([j, o]) => d.readings.every(x => x.out[j] === o)).slice(0, 2);
+  const got = await gather({ request: d.req, answers: [...asked, ...same].filter(([, o]) => o !== '!').map(([j, o]) => ({ args: d.tests[j], out: answerOf(o) })) }, 'Writing the sentence, then testing it'); if (!got) return;
   const mine = ctl, fresh = await window.runPrograms(got.programs.map(p => p.code), d.tests); if (mine !== ctl) return;
   r.say = { s: got.sentence, fresh }; draw(true);
 }
