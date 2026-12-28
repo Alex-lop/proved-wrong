@@ -19,7 +19,7 @@ One new session for each task and line, 40 in all. A wish is something the perso
 - **The AI playing the person made mistakes the other way, too:** four times it told a wish that nobody had asked about (t02 twice, t05 and t26). Without all these mistakes, we estimate 27 for plain, 27 for "once" and 25 for our tool, which is still a tie. The table keeps the numbers by the rule.
 - **Some questions are so broad that they match two or more wishes.** Without the wishes that only such a question brought up, it's 25 for plain, 21 for "once" and 23 for our tool.
 - **For `numberList`, our tool used only 6 programs,** most likely because the money we had set aside for the test was nearly used up. For `reverseNumberList` it was 9, for the other eight 16 to 20.
-- **The tool's answers were saved beforehand,** one real run for each task, $0.0751 together.
+- **The tool's answers were saved beforehand,** one real run for each task, for $0.0751 together. Four calls were still open when the tool ended and may have cost up to $0.0134 more.
 - **The agent, the person and the authors of the tasks are all Claude,** and there's only one session for each task and line.
 
 **No difference shown between the three lines.** Over the ten tasks, our tool met more wishes than "once" in one, fewer in one, and the same in eight. "Once" against plain is 0 more, 1 fewer, 9 the same. All three lines met more than no line in the same five tasks. The rule has no test for that comparison, so we only give the numbers.

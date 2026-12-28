@@ -1,0 +1,88 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.15,
+  "cached": 0.09999999999999999,
+  "out": 0.6,
+  "context": 131072,
+  "modality": "text->text"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\n\nWrite it as one self-contained JavaScript function with this signature:\nfunction f(name)  // name: string; returns a string\n\nPlain JavaScript, no imports. Reply with only the code, in one ```js block."
+   }
+  ],
+  "max_tokens": 2500,
+  "temperature": 1,
+  "reasoning_effort": "low"
+ },
+ "result": {
+  "id": "2f54116f1755",
+  "model": "openai/gpt-oss-120b",
+  "text": "```js\nfunction f(name) {\n    if (typeof name !== 'string') return '';\n    // Trim whitespace and split by spaces (handles multiple spaces)\n    return name\n        .trim()\n        .split(/\\s+/)\n        .map(word => \n            word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()\n        )\n        .join(' ');\n}\n```",
+  "reasoning": "We need to output js function that capitalizes a name. Probably first letter of each word? We'll just capitalize first character and lower rest. Provide code.",
+  "finish": "stop",
+  "cost": 8.965e-05,
+  "in_tokens": 123,
+  "out_tokens": 124,
+  "reasoning_tokens": 0,
+  "seconds": 0.92,
+  "usage": {
+   "completion_tokens": 124,
+   "prompt_tokens": 123,
+   "total_tokens": 247,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  }
+ },
+ "raw": {
+  "id": "chatcmpl-1439a347-6426-49a3-b875-89d497b3d63a",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```js\nfunction f(name) {\n    if (typeof name !== 'string') return '';\n    // Trim whitespace and split by spaces (handles multiple spaces)\n    return name\n        .trim()\n        .split(/\\s+/)\n        .map(word => \n            word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()\n        )\n        .join(' ');\n}\n```",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": [],
+     "reasoning": "We need to output js function that capitalizes a name. Probably first letter of each word? We'll just capitalize first character and lower rest. Provide code."
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "created": 1798457210,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-v0.22.0-tp4-ca9bdc48",
+  "usage": {
+   "completion_tokens": 124,
+   "prompt_tokens": 123,
+   "total_tokens": 247,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+ }
+}

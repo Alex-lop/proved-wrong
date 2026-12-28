@@ -1,0 +1,88 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.15,
+  "cached": 0.09999999999999999,
+  "out": 0.6,
+  "context": 131072,
+  "modality": "text->text"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\n\nWrite it as one self-contained JavaScript function with this signature:\nfunction f(name)  // name: string; returns a string\n\nPlain JavaScript, no imports. Reply with only the code, in one ```js block."
+   }
+  ],
+  "max_tokens": 2500,
+  "temperature": 1,
+  "reasoning_effort": "low"
+ },
+ "result": {
+  "id": "243535e79631",
+  "model": "openai/gpt-oss-120b",
+  "text": "```js\nfunction f(name) {\n  if (typeof name !== 'string' || name.length === 0) return '';\n  return name\n    .split(' ')\n    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())\n    .join(' ');\n}\n```",
+  "reasoning": "Need to output function that capitalizes a name (first letter each word?). Probably capitalize first character. Provide code.",
+  "finish": "stop",
+  "cost": 7.525e-05,
+  "in_tokens": 123,
+  "out_tokens": 100,
+  "reasoning_tokens": 0,
+  "seconds": 1.35,
+  "usage": {
+   "completion_tokens": 100,
+   "prompt_tokens": 123,
+   "total_tokens": 223,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  }
+ },
+ "raw": {
+  "id": "chatcmpl-761cf9a8-c80b-438e-ab0c-4a987d3ba9e7",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```js\nfunction f(name) {\n  if (typeof name !== 'string' || name.length === 0) return '';\n  return name\n    .split(' ')\n    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())\n    .join(' ');\n}\n```",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": [],
+     "reasoning": "Need to output function that capitalizes a name (first letter each word?). Probably capitalize first character. Provide code."
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "created": 1798457210,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-v0.22.0-tp4-caa87454",
+  "usage": {
+   "completion_tokens": 100,
+   "prompt_tokens": 123,
+   "total_tokens": 223,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+ }
+}

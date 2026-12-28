@@ -1,0 +1,79 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.09999999999999999,
+  "cached": 0.09999999999999999,
+  "out": 0.3,
+  "context": 262144,
+  "modality": "text->text"
+ },
+ "request": {
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\n\nWrite it as one self-contained JavaScript function with this signature:\nfunction f(name)  // name: string; returns a string\n\nPlain JavaScript, no imports. Reply with only the code, in one ```js block."
+   }
+  ],
+  "max_tokens": 2500,
+  "temperature": 1
+ },
+ "result": {
+  "id": "fd851a2ec9a7",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "text": "```js\nfunction f(name) {\n    return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();\n}\n```",
+  "reasoning": "",
+  "finish": "stop",
+  "cost": 1.4599999999999999e-05,
+  "in_tokens": 62,
+  "out_tokens": 28,
+  "reasoning_tokens": 0,
+  "seconds": 1.58,
+  "usage": {
+   "completion_tokens": 28,
+   "prompt_tokens": 62,
+   "total_tokens": 90,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": null
+  }
+ },
+ "raw": {
+  "id": "chatcmpl-0770a348-d85a-4fd4-8134-125db81a4df3",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```js\nfunction f(name) {\n    return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();\n}\n```",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": [],
+     "reasoning": null
+    },
+    "stop_reason": null,
+    "token_ids": null
+   }
+  ],
+  "created": 1798457211,
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+   "completion_tokens": 28,
+   "prompt_tokens": 62,
+   "total_tokens": 90,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "kv_transfer_params": null
+ }
+}

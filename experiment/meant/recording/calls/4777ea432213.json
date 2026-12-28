@@ -1,0 +1,108 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.15,
+  "cached": 0.03,
+  "out": 0.5,
+  "context": 1048576,
+  "modality": "text+image->text"
+ },
+ "request": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\n\nWrite it as one self-contained JavaScript function with this signature:\nfunction f(name)  // name: string; returns a string\n\nPlain JavaScript, no imports. Reply with only the code, in one ```js block."
+   }
+  ],
+  "max_tokens": 2500,
+  "temperature": 1,
+  "reasoning_effort": "low"
+ },
+ "result": {
+  "id": "4777ea432213",
+  "model": "zai-org/GLM-5.3-Flash",
+  "text": "```js\nfunction f(name) {\n  if (typeof name !== \"string\" || name.length === 0) return name;\n  const parts = name.trim().split(/\\s+/);\n  return parts\n    .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())\n    .join(\" \");\n}\n```",
+  "reasoning": "Simple capitalize.",
+  "finish": "stop",
+  "cost": 4.74e-05,
+  "in_tokens": 66,
+  "out_tokens": 75,
+  "reasoning_tokens": 4,
+  "seconds": 5.66,
+  "usage": {
+   "completion_tokens": 75,
+   "prompt_tokens": 66,
+   "total_tokens": 141,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": null,
+    "audio_tokens": null,
+    "reasoning_tokens": 4,
+    "rejected_prediction_tokens": null
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 0
+   },
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 66,
+   "reasoning_tokens": 4
+  }
+ },
+ "raw": {
+  "id": "7017c38e391a4439b2aff70d42cfbd2d",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```js\nfunction f(name) {\n  if (typeof name !== \"string\" || name.length === 0) return name;\n  const parts = name.trim().split(/\\s+/);\n  return parts\n    .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())\n    .join(\" \");\n}\n```",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": null,
+     "reasoning_content": "Simple capitalize."
+    },
+    "matched_stop": 154827
+   }
+  ],
+  "created": 1798457215,
+  "model": "zai-org/GLM-5.3-Flash",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+   "completion_tokens": 75,
+   "prompt_tokens": 66,
+   "total_tokens": 141,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": null,
+    "audio_tokens": null,
+    "reasoning_tokens": 4,
+    "rejected_prediction_tokens": null
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 0
+   },
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 66,
+   "reasoning_tokens": 4
+  },
+  "metadata": {
+   "weight_version": "default",
+   "weight_versions": [
+    {
+     "version": "default",
+     "start": 0,
+     "end": 75
+    }
+   ]
+  }
+ }
+}

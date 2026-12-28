@@ -1,0 +1,88 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.15,
+  "cached": 0.09999999999999999,
+  "out": 0.6,
+  "context": 131072,
+  "modality": "text->text"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\nFunction: function f(name)  // name: string; returns a string\n\nThe person left something out, because it seemed too obvious to say. Find it, and write the function that does everything they SAID and misses what they didn't say.\n\nFirst list, for yourself: (1) what the words really promise, one by one; (2) what everybody would expect that the words don't promise. Then break one thing from list 2, as badly as you can, and keep everything in list 1. The person has to look at the result and say: \"That does fit my words, but it's obviously not what I meant.\"\n\nNot allowed: breaking a promise from list 1, a crash, an empty answer, ignoring the input, adding things nobody asked for.\nFor example, for \"pick a password with 8 characters\": the words promise 8 characters, and don't promise that it's hard to guess. So: \"aaaaaaaa\".\n\nPlain JavaScript, no imports, no comments. Reply with only the code, in one ```js block."
+   }
+  ],
+  "max_tokens": 6000,
+  "temperature": 1,
+  "reasoning_effort": "low"
+ },
+ "result": {
+  "id": "69017fdebf86",
+  "model": "openai/gpt-oss-120b",
+  "text": "```js\nfunction f(name) {\n    return name.toUpperCase();\n}\n```",
+  "reasoning": "We need to write function f(name) that capitalizes a name, but we must misinterpret something not promised. The promise: it returns a string, capitalizes a name. Implied: maybe capitalize first letter of each word? Not promised: preserve spaces? Probably they want to capitalize whole string (first letter uppercase, rest lower). Not promised: preserve original case of other letters. So we can return name.toUpperCase() (capitalizes all) which fits \"capitalize a name\"? Could be considered. Better: return name.toUpperCase() which makes all letters uppercase, which is \"capitalized\" in sense of making capital letters. It fulfills returning string, using input. It doesn't preserve only first letter. That's acceptable. Provide function f(name){return name.toUpperCase();}.",
+  "finish": "stop",
+  "cost": 0.0001528,
+  "in_tokens": 292,
+  "out_tokens": 187,
+  "reasoning_tokens": 0,
+  "seconds": 4.28,
+  "usage": {
+   "completion_tokens": 187,
+   "prompt_tokens": 292,
+   "total_tokens": 479,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  }
+ },
+ "raw": {
+  "id": "chatcmpl-36749ea7-5cbf-4788-95bb-470f9898eaa7",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```js\nfunction f(name) {\n    return name.toUpperCase();\n}\n```",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": [],
+     "reasoning": "We need to write function f(name) that capitalizes a name, but we must misinterpret something not promised. The promise: it returns a string, capitalizes a name. Implied: maybe capitalize first letter of each word? Not promised: preserve spaces? Probably they want to capitalize whole string (first letter uppercase, rest lower). Not promised: preserve original case of other letters. So we can return name.toUpperCase() (capitalizes all) which fits \"capitalize a name\"? Could be considered. Better: return name.toUpperCase() which makes all letters uppercase, which is \"capitalized\" in sense of making capital letters. It fulfills returning string, using input. It doesn't preserve only first letter. That's acceptable. Provide function f(name){return name.toUpperCase();}."
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "created": 1798457213,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-v0.22.0-tp4-ca9bdc48",
+  "usage": {
+   "completion_tokens": 187,
+   "prompt_tokens": 292,
+   "total_tokens": 479,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+ }
+}

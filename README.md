@@ -41,9 +41,9 @@ To see what changes it, we took gpt-oss-120b, because it had done this in an ear
 
 In 8 of the 18, the reasoning starts with an even split and then switches, and 6 of those say that the other one is easier to prove. In 18 fair programs drawn at random, giving everything to one person never comes up. That's what it wrote, not necessarily why it did it. [How we read it](experiment/notes)
 
-**We looked at 300 of this model's answers with a proof, and 78 passed Lean. Not one of those specs says both that the shares add up and that they're even.** In 64, the split is fair, but the spec just builds the program's list a second time. In 13, the split isn't fair. In one, the leftover cents are lost. (200 of the 300 are in the table, 100 are from the earlier test.)
+**We looked at 300 of this model's answers with a proof, and 78 passed Lean. Not one of those specs says both that the shares add up and that they're even.** In 64, the split is fair, but the spec just builds the program's list a second time. In 12, one person pays everything. In one, nobody pays anything, and in one, the leftover cents are lost. (200 of the 300 are in the table, 100 are from the earlier test.)
 
-It doesn't always happen. We tried three other requests, and it was one of them: 14 of 60 programs with a proof gave one worker all the tasks, and none without. [All the tests, and how we counted](experiment/COUNTING.md)
+It doesn't always happen. We tried three other requests, and it happened with one: 14 of 60 programs with a proof gave one worker all the tasks, and none without. [All the tests, and how we counted](experiment/COUNTING.md)
 
 ## What helps
 
@@ -76,13 +76,15 @@ Five models write your program in plain JavaScript, up to 20 times, and all of t
 uvx --from git+https://github.com/Alex-lop/proved-wrong proved-wrong
 ```
 
-That opens a page with saved examples. Your own requests cost about a cent each and need a key from [Nebius Token Factory](https://tokenfactory.nebius.com): `export NEBIUS_API_KEY=...`. Without [uv](https://docs.astral.sh/uv/), clone this repo and run `python3 -m proved_wrong`. It needs Python 3.9 or later on macOS or Linux, and no packages. To stay in the terminal, put `ask "split a full name"` at the end of the same command. That also asks what a model finds open, even where all programs agree. The programs run in a sandboxed browser frame, or in Docker from the terminal, without network or your files.
+![Someone types "capitalize a name". Seven seconds later there are 19 programs: for "mary jane", 14 give "Mary jane" and 5 give "Mary Jane". Which one did you mean?](docs/ask.gif)
+
+That's a real run in real time, with [version 82e14b0](experiment/meant/recording). The command opens a page with saved examples. Your own requests cost about a cent each and need a key from [Nebius Token Factory](https://tokenfactory.nebius.com): `export NEBIUS_API_KEY=...`. Without [uv](https://docs.astral.sh/uv/), clone this repo and run `python3 -m proved_wrong`. It needs Python 3.9 or later on macOS or Linux, and no packages. To stay in the terminal, put `ask "split a full name"` at the end of the same command. That also asks what a model finds open, even where all programs agree. The programs run in a sandboxed browser frame, or in Docker from the terminal, without network or your files.
 
 **Easier to show than to say?** With a key, you can also give it a picture of an input and the result you want, such as a receipt. Nemotron 3.5 Super VL and GLM-5.3-Flash [read it separately](experiment/pictures/RESULTS.md), and if they differ, nothing is filled in.
 
 **We couldn't show that it leads to better code.** On [100 small tasks](experiment/mbpp), the most common program was right 87 times, and 88 times after one question. An older version had a good first question for only 5 of [50 popular Stack Overflow titles](experiment/popular-titles), by our test. And if all models make the same guess, the page can miss it.
 
-**Do you write Lean?** `python3 -m proved_wrong attack YourSpec.lean` takes the function in your file as the right answer and looks for others that your spec accepts. Only use files you trust, because Lean can run their code. [On 20 specs](experiment/nebius/attack-command) that two models wrote, it found one loophole. Random testing found the same one.
+**Do you write Lean?** Put `attack YourSpec.lean` at the end of the same command. It takes the function in your file as the right answer and looks for others that your spec accepts. You need Lean, and a file that defines `In`, `Out`, `impl`, `Spec` and a `Decidable` instance, like [this one](docs/lean/Bill.lean). Only use files you trust, because Lean can run their code. [On 20 specs](experiment/nebius/attack-command) that two models wrote, it found one loophole. Random testing found the same one.
 
 ## Check it yourself
 

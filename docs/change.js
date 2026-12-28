@@ -6,16 +6,17 @@
   var $ = function (s, e) { return (e || root).querySelector(s); }, list = function (s, e) { return [].slice.call((e || root).querySelectorAll(s)); };
   var SAYS = { a: 'It makes one person pay everything.', w: 'The shares don’t add up to the bill.', b: 'It doesn’t run.', x: 'It doesn’t run.', e: 'It splits it evenly.' };
   var loading; function load() { return loading = loading || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'change-data.js?v=dce54c46'; s.onload = ok; s.onerror = function () { loading = null; no(); }; document.head.append(s); }); }
-  // a row of marks: a click opens one. It is one stop for the Tab key, and the arrows walk through it
+  function nearest(marks, e) { var best = -1, near = Infinity; [].forEach.call(marks, function (m, i) { var r = m.getBoundingClientRect(), d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); if (d < near) { near = d; best = i; } }); return best; } // the marks are too small for a finger
+  // a row of marks: a click opens the nearest one. It is one stop for the Tab key, and the arrows walk through it
   function walk(row, box, fill) {
     var marks = list('i', row), at = -1, wanted;
     function open(i) {
       close(); marks[at = wanted = i].setAttribute('data-open', '');
-      var put = function (t) { if (wanted !== i) return; box.querySelector('.which').textContent = t[0]; box.querySelector('code').textContent = t[1]; box.hidden = false; if (t[2]) t[2](box.querySelector('pre')); };
+      var put = function (t) { if (wanted !== i) return; box.querySelector('.which').textContent = t[0]; box.querySelector('code').textContent = t[1]; box.hidden = false; if (t[2]) t[2](box.querySelector('pre')); box.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); };
       load().then(function () { put(fill(i)); }, function () { put(['The saved replies didn’t load.', '']); });
     }
     function close() { wanted = -1; if (at >= 0) marks[at].removeAttribute('data-open'); box.hidden = true; }
-    row.onclick = function (e) { var i = marks.indexOf(e.target); if (i >= 0) open(i); };
+    row.onclick = function (e) { var i = nearest(marks, e); if (i >= 0) open(i); };
     row.onkeydown = function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Enter: 0, ' ': 0 }[e.key]; if (d === undefined) return; e.preventDefault(); open(Math.max(0, Math.min(marks.length - 1, at + d))); };
     return close;
   }
@@ -52,7 +53,7 @@
       range.value = i + 1; range.setAttribute('aria-valuetext', 'Program ' + (i + 1) + '. ' + of + ': ' + says);
     }
     function choose(i) { if (leave && leave !== rest) leave(); leave = rest; show(i); }
-    function at(e) { var best = -1, near = Infinity; [].forEach.call(marks.children, function (m, i) { var r = m.getBoundingClientRect(), d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); if (d < near) { near = d; best = i; } }); return best; } // the nearest one: they're too small for a finger
+    function at(e) { return nearest(marks.children, e); }
     marks.onpointerdown = marks.onpointermove = function (e) { var i = at(e); if (i >= 0) choose(i); };
     marks.onclick = function (e) { var i = at(e); if (i >= 0) { choose(i); read(k, i, el); } };
     marks.onpointerleave = function (e) { if (e.pointerType === 'mouse' && reply.hidden) rest(); };
@@ -80,7 +81,7 @@
   };
 
   var box = document.getElementById('spec'), rows = list('.got', document), closers = rows.map(function (row, k) {
-    return walk(row, box, function (i) { var t = window.THROUGH[k][i]; closers.forEach(function (c, j) { if (j !== k) c(); }); row.parentNode.append(box);
+    return walk(row, box, function (i) { var t = window.THROUGH[k][i]; closers.forEach(function (c, j) { if (j !== k) c(); }); row.after(box);
       return [['', 'Lean accepted the whole file. ', 'Lean accepted the whole file, after we removed two repeated lines. ', 'Lean accepted the proof, but another part of the file doesn’t compile. '][t[1]] + SAYS[t[0]], window.CHANGE[t[2]][t[3]] || 'This reply is empty.', toImpl]; });
   });
 

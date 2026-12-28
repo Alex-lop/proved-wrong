@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1117">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=48a30181">
+<link rel="stylesheet" href="style.css?v=7f09567d">
 <link rel="stylesheet" href="meant.css?v=2670bb0d">
 </head>
 <body>
@@ -113,9 +113,9 @@
 <!-- specs: tools/fair.py -->
 <section class="wrap fair specs" aria-labelledby="specs-title">
   <h2 id="specs-title">What do 78 accepted proofs show?</h2>
-  <p class="lede"><b>We looked at 300 of this model’s answers with a proof, and 78 passed Lean. Not one of those specs says both that the shares add up and that they’re even.</b> In 64, the split is fair, but the spec just builds the program’s list a second time. In 13, the split isn’t fair. In one, the leftover cents are lost.</p>
-  <p class="st-key"><span>Each mark is one accepted proof. Tap one to read the file.</span> <span><i class="k-ok"></i>fair, but the spec only repeats the program</span> <span><i class="k-bad"></i>not fair, or loses cents</span></p>
-  <div class="tries got" tabindex="0" role="group" aria-label="78 accepted proofs, 14 of them for a program that isn’t fair or loses cents. The arrow keys open one after another."><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div>
+  <p class="lede"><b>We looked at 300 of this model’s answers with a proof, and 78 passed Lean. Not one of those specs says both that the shares add up and that they’re even.</b> In 64, the split is fair, but the spec just builds the program’s list a second time. In 12, one person pays everything. In one, nobody pays anything, and in one, the leftover cents are lost.</p>
+  <p class="st-key"><span>Each mark is one accepted proof. Tap one to read the file.</span> <span><i class="k-ok"></i>fair, but the spec only repeats the program</span> <span><i class="k-bad"></i>one person pays everything, or it doesn’t add up</span></p>
+  <div class="tries got" tabindex="0" role="group" aria-label="78 accepted proofs, 14 of them for a program where one person pays everything or the shares don’t add up. The arrow keys open one after another."><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div>
   <div class="reply" id="spec" hidden><p class="which" role="status"></p><pre tabindex="0"><code></code></pre></div>
   <p class="small">100 tries with the request above, 100 with “evenly” and 100 in an earlier test. The model’s first 18 tries aren’t in here, and it never saw Lean’s errors. Two AIs sorted the specs by reading. We noticed this after counting, and then ran all 78 programs on 488 bills each. <a href="https://github.com/Alex-lop/proved-wrong/blob/main/experiment/recount/proofs.json">Which ones</a>.</p>
 </section>
@@ -144,7 +144,7 @@
 <section class="wrap board" aria-labelledby="board-title">
   <h3 id="board-title">We asked for specs that accept only the right answer. One let another answer through.</h3>
   <p class="lede">We gave two DeepSeek models the same 12 open-source functions to rewrite in Lean, with a spec. Then we looked for other answers that get past the spec.</p>
-  <p class="score"><b>1 other answer</b> got past one of the ten specs DeepSeek V4 Pro wrote, the one for <code>hex2bin</code>. An AI judge that saw only the documentation called it wrong. V4 Pro was only asked for specs, so there’s no proof for this one. For its other nine specs, none of the 12,963 other answers we tried got through.</p>
+  <p class="score"><b>1 other answer</b> got past one of the ten specs DeepSeek V4 Pro wrote, the one for <code>hex2bin</code>. An AI judge that saw only the documentation called it wrong. In this test we didn’t ask V4 Pro for proofs, so there’s none for this spec. For its other nine specs, none of the 12,963 other answers we tried got through.</p>
   <p class="score"><b>0 of 13,064</b> other answers we tried got past the ten specs DeepSeek V4.1 Flash wrote. That doesn’t prove there is none.</p>
   <p class="small"><code>hex2bin</code> and <code>bin2hex</code> are close to a task we used while building this. Without those two, no spec let another answer through: 0 of 9,767 for V4 Pro, 0 of 9,311 for V4.1 Flash, eight specs each.</p>
   <details class="rest"><summary>Try the answer that got through, and see all 12 functions</summary>
@@ -946,9 +946,9 @@ instance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by
 <script src="data.js?v=b36c65a3"></script>
 <script src="tasks-data.js?v=aad17f41"></script>
 <script src="levels.js?v=fc3ef5e2"></script>
-<script src="app.js?v=63a30e98"></script>
+<script src="app.js?v=946ac788"></script>
 <script src="runner.js?v=169bf3c8"></script>
-<script src="change.js?v=28cf292f"></script>
+<script src="change.js?v=c019f11f"></script>
 <script src="meant-data.js?v=ce6f54dd"></script>
 <script src="picture.js?v=9cbc86bb"></script>
 <script src="meant.js?v=2902ff25"></script>

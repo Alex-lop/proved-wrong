@@ -71,7 +71,7 @@ h1:focus { outline: none; }
 .promises b { font: 650 .75rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--ink); padding: 3px 6px; margin-right: 8px; vertical-align: 2px; }
 details { border-top: 1px solid var(--hair); } details:last-of-type { border-bottom: 1px solid var(--hair); }
 .ask { min-height: 44px; display: flex; align-items: center; color: var(--muted); font-size: .88rem; border-bottom: 1px solid var(--hair); text-decoration: none; }@media (hover: hover) { .ask:hover { color: var(--ink); } }
-summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--muted); font-size: .88rem; list-style: none; }
+summary { min-height: 44px; padding-block: 8px; display: flex; align-items: center; cursor: pointer; color: var(--muted); font-size: .88rem; list-style: none; }
 summary::before { content: '+' / ''; width: 1.2em; font-family: var(--mono); } details[open] summary::before { content: '–' / ''; }@media (hover: hover) { summary:hover { color: var(--ink); } }
 pre { margin: 0 0 14px; padding: 14px; max-height: 320px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #0a0e14; border: 1px solid var(--hair-strong); font-size: .8rem; line-height: 1.55; tab-size: 2; }
 

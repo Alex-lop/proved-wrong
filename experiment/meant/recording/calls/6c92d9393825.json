@@ -1,0 +1,88 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.15,
+  "cached": 0.09999999999999999,
+  "out": 0.6,
+  "context": 131072,
+  "modality": "text->text"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\nFunction: function f(name)  // name: string; returns a string\n\nThe person left something out, because it seemed too obvious to say. Find it, and write the function that does everything they SAID and misses what they didn't say.\n\nFirst list, for yourself: (1) what the words really promise, one by one; (2) what everybody would expect that the words don't promise. Then break one thing from list 2, as badly as you can, and keep everything in list 1. The person has to look at the result and say: \"That does fit my words, but it's obviously not what I meant.\"\n\nNot allowed: breaking a promise from list 1, a crash, an empty answer, ignoring the input, adding things nobody asked for.\nFor example, for \"pick a password with 8 characters\": the words promise 8 characters, and don't promise that it's hard to guess. So: \"aaaaaaaa\".\n\nPlain JavaScript, no imports, no comments. Reply with only the code, in one ```js block."
+   }
+  ],
+  "max_tokens": 6000,
+  "temperature": 1,
+  "reasoning_effort": "medium"
+ },
+ "result": {
+  "id": "6c92d9393825",
+  "model": "openai/gpt-oss-120b",
+  "text": "```js\nfunction f(name) {\n    return String(name).toUpperCase();\n}\n```",
+  "reasoning": "We need to understand the prompt: There's a function \"capitalize a name\". The person left something out because it seemed too obvious. Find it, and write the function that does everything they SAID and misses what they didn't say.\n\nWe need to list (1) what the words really promise, one by one; (2) what everybody would expect that the words don't promise. Then break one thing from list 2, as badly as possible, and keep everything in list 1. The result should fit the words but be obviously not what user meant.\n\nWe must output only a code block in plain JavaScript, no imports, no comments. Only the code.\n\nSo we need to implement function f(name) that capitalizes a name according to the literal interpretation of the words \"capitalize a name\" but missing an implied expectation.\n\nFirst, list promises:\n\nThe phrase \"capitalize a name\" likely promises: (a) Input is a string representing a name. (b) Output is a string. (c) The name is capitalized.\n\nBut what does \"capitalize\" promise? Could be ambiguous: either make the first letter uppercase and the rest lowercase (title case), or maybe convert the entire string to uppercase.\n\nWhat do people expect? Usually they expect to capitalize each word's first letter, i.e., \"john doe\" => \"John Doe\". Also perhaps they expect to preserve the rest of the letters (maybe lowercasing others) and handle multiple words.\n\nMissing expectation: Might be that they expect to handle hyphenated names, middle names, etc. Or they may expect to trim whitespace. Or they might expect to leave unchanged if already capitalized. Or they might expect to only change first character of the entire string, not each word.\n\nWe need to break one expectation from list 2 as badly as possible, while fulfilling all promises from list 1.\n\nSo promises list 1: (1) Input: string; (2) returns string; (3) capitalized. \"Capitalize\" could be interpreted as making the first character uppercase and the rest unchanged (?) Or making the entire string uppercase? Let's think: The phrase \"capitalize a name\" could promise to \"make the first letter of the name uppercase\". It might also promise \"return a name with the first letter capitalized\". It doesn't promise to handle multi-word names (like \"john smith\").\n\nTypical expectation: The function will capitalize each word (first letter of each word). Missing expectation: They likely expect to preserve inner letters case (lowercase). But we can break expectation badly, e.g., convert entire string to uppercase, thus \"john smith\" -> \"JOHN SMITH\". That satisfies \"capitalize a name\"? The phrase \"capitalize\" could be interpreted as making the entire string uppercase (i.e., \"capitalize\" as a verb meaning \"make all letters uppercase\"). That technically satisfies the literal meaning maybe. But the expectation is to title-case only. So we break that expectation.\n\nThus, implement f that just returns name.toUpperCase(). That's plain, returns string, does something about capitalization. It does not handle trim or multi-word etc. But it overshoots: It transforms whole string to uppercase, which is not expected.\n\nBut does that break any promised? It returns a string; it's given a string; it capitalizes (makes uppercase). So it fits promises.\n\nThus code:\n\nfunction f(name) {\n    return String(name).toUpperCase();\n}\n\nBut need to ensure input is string; we can coerce. That's fine.\n\nNo comments.\n\nProvide only code block.\n\nLet's output.\n\n",
+  "finish": "stop",
+  "cost": 0.000493,
+  "in_tokens": 292,
+  "out_tokens": 754,
+  "reasoning_tokens": 0,
+  "seconds": 7.42,
+  "usage": {
+   "completion_tokens": 754,
+   "prompt_tokens": 292,
+   "total_tokens": 1046,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  }
+ },
+ "raw": {
+  "id": "chatcmpl-f47d93ef-4eb2-4f0c-a391-665e932fb585",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```js\nfunction f(name) {\n    return String(name).toUpperCase();\n}\n```",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": [],
+     "reasoning": "We need to understand the prompt: There's a function \"capitalize a name\". The person left something out because it seemed too obvious. Find it, and write the function that does everything they SAID and misses what they didn't say.\n\nWe need to list (1) what the words really promise, one by one; (2) what everybody would expect that the words don't promise. Then break one thing from list 2, as badly as possible, and keep everything in list 1. The result should fit the words but be obviously not what user meant.\n\nWe must output only a code block in plain JavaScript, no imports, no comments. Only the code.\n\nSo we need to implement function f(name) that capitalizes a name according to the literal interpretation of the words \"capitalize a name\" but missing an implied expectation.\n\nFirst, list promises:\n\nThe phrase \"capitalize a name\" likely promises: (a) Input is a string representing a name. (b) Output is a string. (c) The name is capitalized.\n\nBut what does \"capitalize\" promise? Could be ambiguous: either make the first letter uppercase and the rest lowercase (title case), or maybe convert the entire string to uppercase.\n\nWhat do people expect? Usually they expect to capitalize each word's first letter, i.e., \"john doe\" => \"John Doe\". Also perhaps they expect to preserve the rest of the letters (maybe lowercasing others) and handle multiple words.\n\nMissing expectation: Might be that they expect to handle hyphenated names, middle names, etc. Or they may expect to trim whitespace. Or they might expect to leave unchanged if already capitalized. Or they might expect to only change first character of the entire string, not each word.\n\nWe need to break one expectation from list 2 as badly as possible, while fulfilling all promises from list 1.\n\nSo promises list 1: (1) Input: string; (2) returns string; (3) capitalized. \"Capitalize\" could be interpreted as making the first character uppercase and the rest unchanged (?) Or making the entire string uppercase? Let's think: The phrase \"capitalize a name\" could promise to \"make the first letter of the name uppercase\". It might also promise \"return a name with the first letter capitalized\". It doesn't promise to handle multi-word names (like \"john smith\").\n\nTypical expectation: The function will capitalize each word (first letter of each word). Missing expectation: They likely expect to preserve inner letters case (lowercase). But we can break expectation badly, e.g., convert entire string to uppercase, thus \"john smith\" -> \"JOHN SMITH\". That satisfies \"capitalize a name\"? The phrase \"capitalize\" could be interpreted as making the entire string uppercase (i.e., \"capitalize\" as a verb meaning \"make all letters uppercase\"). That technically satisfies the literal meaning maybe. But the expectation is to title-case only. So we break that expectation.\n\nThus, implement f that just returns name.toUpperCase(). That's plain, returns string, does something about capitalization. It does not handle trim or multi-word etc. But it overshoots: It transforms whole string to uppercase, which is not expected.\n\nBut does that break any promised? It returns a string; it's given a string; it capitalizes (makes uppercase). So it fits promises.\n\nThus code:\n\nfunction f(name) {\n    return String(name).toUpperCase();\n}\n\nBut need to ensure input is string; we can coerce. That's fine.\n\nNo comments.\n\nProvide only code block.\n\nLet's output.\n\n"
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "created": 1798457214,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-v0.22.0-tp4-ca9bdc48",
+  "usage": {
+   "completion_tokens": 754,
+   "prompt_tokens": 292,
+   "total_tokens": 1046,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+ }
+}

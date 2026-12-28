@@ -1,0 +1,44 @@
+{"t": 0.0, "type": "asked", "request": "capitalize a name", "answers": [], "at": "2026-12-28 06:26:48"}
+{"t": 1.27, "type": "start", "sig": "function f(name)  // name: string; returns a string", "params": [{"name": "name", "type": "string"}], "returns": "a string", "asked": 20, "models": ["openai/gpt-oss-120b", "Qwen/Qwen3-30B-A3B-Instruct-2507", "nvidia/Nemotron-3_5-Lightning", "nvidia/Nemotron-3.5-Super-VL", "zai-org/GLM-5.3-Flash"]}
+{"t": 1.27, "type": "tests", "tests": [["john"], ["JOHN"], ["John"], ["jOhN"], ["mary jane"], ["MARY JANE"], ["Mary Jane"], ["mARY jANE"], ["anne-marie"], ["ANNE-MARIE"], ["Anne-Marie"], ["aNNe-mArIe"], ["o'connor"], ["O'CONNOR"], ["O'Connor"], ["o'CoNnOr"], ["éloïse"], ["ÉLOÏSE"], ["élOïSe"], ["李"]]}
+{"t": 1.88, "type": "program", "model": "openai/gpt-oss-120b", "code": "function f(name) {\n  if (typeof name !== 'string' || name.length === 0) return '';\n  return name[0].toUpperCase() + name.slice(1).toLowerCase();\n}\n"}
+{"t": 1.88, "type": "cost", "spent": 0.0004, "limit": 0.01}
+{"t": 2.2, "type": "program", "model": "openai/gpt-oss-120b", "code": "function f(name) {\n    if (typeof name !== 'string') return '';\n    // Trim whitespace and split by spaces (handles multiple spaces)\n    return name\n        .trim()\n        .split(/\\s+/)\n        .map(word => \n            word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()\n        )\n        .join(' ');\n}\n"}
+{"t": 2.2, "type": "cost", "spent": 0.0005, "limit": 0.01}
+{"t": 2.44, "type": "program", "model": "openai/gpt-oss-120b", "code": "function f(name) {\n  if (typeof name !== 'string') return '';\n  // Trim whitespace and split by spaces (preserving internal apostrophes/hyphens)\n  return name\n    .trim()\n    .split(/\\s+/)\n    .map(word => {\n      // Handle hyphenated or apostrophed sub‑words (e.g., \"anna-marie o'connor\")\n      return word\n        .split(/([-']/))\n        .map(part => {\n          // Only transform alphabetic parts\n          if (/^[a-zA-Z]/.test(part)) {\n            return part[0].toUpperCase() + part.slice(1).toLowerCase();\n          }\n          return part;\n        })\n        .join('');\n    })\n    .join(' ');\n}\n"}
+{"t": 2.44, "type": "cost", "spent": 0.0008, "limit": 0.01}
+{"t": 2.57, "type": "program", "model": "nvidia/Nemotron-3.5-Super-VL", "code": "function f(name) {\n  return name\n    .trim()\n    .toLowerCase()\n    .split(/\\s+/)\n    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))\n    .join(' ');\n}\n"}
+{"t": 2.57, "type": "cost", "spent": 0.0009, "limit": 0.01}
+{"t": 2.62, "type": "program", "model": "openai/gpt-oss-120b", "code": "function f(name) {\n  if (typeof name !== 'string' || name.length === 0) return '';\n  return name\n    .split(' ')\n    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())\n    .join(' ');\n}\n"}
+{"t": 2.62, "type": "cost", "spent": 0.001, "limit": 0.01}
+{"t": 2.86, "type": "program", "model": "nvidia/Nemotron-3_5-Lightning", "code": "function f(name) {\n  return name.charAt(0).toUpperCase() + name.slice(1);\n}\n"}
+{"t": 2.86, "type": "cost", "spent": 0.001, "limit": 0.01}
+{"t": 2.87, "type": "program", "model": "Qwen/Qwen3-30B-A3B-Instruct-2507", "code": "function f(name) {\n    return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();\n}\n"}
+{"t": 2.87, "type": "cost", "spent": 0.001, "limit": 0.01}
+{"t": 3.1, "type": "program", "model": "Qwen/Qwen3-30B-A3B-Instruct-2507", "code": "function f(name) {\n    return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();\n}\n"}
+{"t": 3.1, "type": "cost", "spent": 0.001, "limit": 0.01}
+{"t": 3.1, "type": "program", "model": "Qwen/Qwen3-30B-A3B-Instruct-2507", "code": "function f(name) {\n    return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();\n}\n"}
+{"t": 3.1, "type": "cost", "spent": 0.001, "limit": 0.01}
+{"t": 3.31, "type": "program", "model": "nvidia/Nemotron-3_5-Lightning", "code": "function f(name) {\n  return name.charAt(0).toUpperCase() + name.slice(1);\n}\n"}
+{"t": 3.31, "type": "cost", "spent": 0.001, "limit": 0.01}
+{"t": 3.42, "type": "program", "model": "nvidia/Nemotron-3_5-Lightning", "code": "function f(name) {\n  return name ? name.charAt(0).toUpperCase() + name.slice(1) : '';\n}\n"}
+{"t": 3.42, "type": "cost", "spent": 0.0011, "limit": 0.01}
+{"t": 3.5, "type": "program", "model": "openai/gpt-oss-120b", "code": "function f(name) {\n  if (typeof name !== 'string' || !name.length) return '';\n  return name[0].toUpperCase() + name.slice(1).toLowerCase();\n}\n"}
+{"t": 3.5, "type": "cost", "spent": 0.0011, "limit": 0.01}
+{"t": 3.51, "type": "program", "model": "Qwen/Qwen3-30B-A3B-Instruct-2507", "code": "function f(name) {\n    return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();\n}\n"}
+{"t": 3.51, "type": "cost", "spent": 0.0011, "limit": 0.01}
+{"t": 3.77, "type": "program", "model": "Qwen/Qwen3-30B-A3B-Instruct-2507", "code": "function f(name) {\n    return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();\n}\n"}
+{"t": 3.77, "type": "cost", "spent": 0.0011, "limit": 0.01}
+{"t": 3.96, "type": "program", "model": "nvidia/Nemotron-3_5-Lightning", "code": "function f(name) {\n  return name ? name.charAt(0).toUpperCase() + name.slice(1).toLowerCase() : name;\n}\n"}
+{"t": 3.96, "type": "cost", "spent": 0.0012, "limit": 0.01}
+{"t": 5.3, "type": "program", "model": "zai-org/GLM-5.3-Flash", "code": "function f(name) {\n  if (typeof name !== 'string' || name.length === 0) return name || '';\n  return name\n    .split(/\\s+/)\n    .map(word => word ? word[0].toUpperCase() + word.slice(1).toLowerCase() : word)\n    .join(' ');\n}\n"}
+{"t": 5.3, "type": "cost", "spent": 0.0015, "limit": 0.01}
+{"t": 5.83, "type": "program", "model": "nvidia/Nemotron-3.5-Super-VL", "code": "function f(name) {\n  if (typeof name !== \"string\" || name.length === 0) return name;\n  return name.charAt(0).toUpperCase() + name.slice(1);\n}\n"}
+{"t": 5.83, "type": "cost", "spent": 0.0018, "limit": 0.01}
+{"t": 6.24, "type": "program", "model": "zai-org/GLM-5.3-Flash", "code": "function f(name) {\n  if (typeof name !== \"string\" || name.length === 0) return name ?? \"\";\n  return name[0].toUpperCase() + name.slice(1);\n}\n"}
+{"t": 6.24, "type": "cost", "spent": 0.0018, "limit": 0.01}
+{"t": 6.95, "type": "program", "model": "zai-org/GLM-5.3-Flash", "code": "function f(name) {\n  if (typeof name !== \"string\" || name.length === 0) return name;\n  const parts = name.trim().split(/\\s+/);\n  return parts\n    .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())\n    .join(\" \");\n}\n"}
+{"t": 6.95, "type": "cost", "spent": 0.0018, "limit": 0.01}
+{"t": 7.11, "type": "program", "model": "nvidia/Nemotron-3.5-Super-VL", "code": "function f(name) {\n  return name.charAt(0).toUpperCase() + name.slice(1);\n}\n"}
+{"t": 7.11, "type": "cost", "spent": 0.0019, "limit": 0.01}
+{"t": 7.11, "type": "order", "order": [0, 2, 4, 6, 8, 10, 12, 16, 18, 19, 14]}

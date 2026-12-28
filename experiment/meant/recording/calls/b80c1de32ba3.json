@@ -1,0 +1,88 @@
+{
+ "t": "2026-12-28T06:26:48",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.15,
+  "cached": 0.09999999999999999,
+  "out": 0.6,
+  "context": 131072,
+  "modality": "text->text"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked a programmer for this: \"capitalize a name\"\nDesign the JavaScript function they need. Reply with only JSON, like this answer to \"is it the weekend\":\n{\"params\": [{\"name\": \"date\", \"type\": \"string\"}], \"returns\": \"true or false\", \"tests\": [[\"2026-12-25\"], [\"2026-12-26\"]]}\n\n\"params\": the plain values the function works on, never the request itself or a sentence to be understood. Types: string, number, boolean or json (a list or an object).\n\"returns\": in plain words, only the kind of value, such as a number, a string, a list of strings, or an object with its field names. Don't settle anything the request leaves open.\n\"tests\": 25 different inputs. Each is a list with one value per parameter. First think of what the request leaves open, then pick inputs where two sensible programmers would give different answers because of it. Only inputs that really turn up in ordinary people's lives, as short as possible. No emoji, no nonsense, nothing empty or broken."
+   }
+  ],
+  "max_tokens": 5000,
+  "temperature": 1,
+  "reasoning_effort": "low"
+ },
+ "result": {
+  "id": "b80c1de32ba3",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\n  \"params\": [\n    {\n      \"name\": \"name\",\n      \"type\": \"string\"\n    }\n  ],\n  \"returns\": \"a string\",\n  \"tests\": [\n    [\"john\"],\n    [\"JOHN\"],\n    [\"John\"],\n    [\"jOhN\"],\n    [\"mary jane\"],\n    [\"MARY JANE\"],\n    [\"Mary Jane\"],\n    [\"mARY jANE\"],\n    [\"anne-marie\"],\n    [\"ANNE-MARIE\"],\n    [\"Anne-Marie\"],\n    [\"aNNe-mArIe\"],\n    [\"o'connor\"],\n    [\"O'CONNOR\"],\n    [\"O'Connor\"],\n    [\"o'CoNnOr\"],\n    [\"  leading space\"],\n    [\"trailing space  \"],\n    [\"  both sides  \"],\n    [\"multiple   spaces\"],\n    [\"\u00e9lo\u00efse\"],\n    [\"\u00c9LO\u00cfSE\"],\n    [\"\u00e9lO\u00efSe\"],\n    [\"\u674e\"],\n    [\"\"]\n  ]\n}",
+  "reasoning": "We need JSON with params, returns, tests 25 inputs. Params: name string. Returns: a string (capitalized name). Tests: 25 variations: different cases, single word, multiple words, hyphenated, etc. Provide list of lists.",
+  "finish": "stop",
+  "cost": 0.00019764999999999998,
+  "in_tokens": 295,
+  "out_tokens": 261,
+  "reasoning_tokens": 0,
+  "seconds": 1.27,
+  "usage": {
+   "completion_tokens": 261,
+   "prompt_tokens": 295,
+   "total_tokens": 556,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  }
+ },
+ "raw": {
+  "id": "chatcmpl-f74a94ec-abc4-42e6-b528-ab48c2f1f392",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "{\n  \"params\": [\n    {\n      \"name\": \"name\",\n      \"type\": \"string\"\n    }\n  ],\n  \"returns\": \"a string\",\n  \"tests\": [\n    [\"john\"],\n    [\"JOHN\"],\n    [\"John\"],\n    [\"jOhN\"],\n    [\"mary jane\"],\n    [\"MARY JANE\"],\n    [\"Mary Jane\"],\n    [\"mARY jANE\"],\n    [\"anne-marie\"],\n    [\"ANNE-MARIE\"],\n    [\"Anne-Marie\"],\n    [\"aNNe-mArIe\"],\n    [\"o'connor\"],\n    [\"O'CONNOR\"],\n    [\"O'Connor\"],\n    [\"o'CoNnOr\"],\n    [\"  leading space\"],\n    [\"trailing space  \"],\n    [\"  both sides  \"],\n    [\"multiple   spaces\"],\n    [\"\u00e9lo\u00efse\"],\n    [\"\u00c9LO\u00cfSE\"],\n    [\"\u00e9lO\u00efSe\"],\n    [\"\u674e\"],\n    [\"\"]\n  ]\n}",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": [],
+     "reasoning": "We need JSON with params, returns, tests 25 inputs. Params: name string. Returns: a string (capitalized name). Tests: 25 variations: different cases, single word, multiple words, hyphenated, etc. Provide list of lists."
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "created": 1798457208,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-v0.22.0-tp4-ca9bdc48",
+  "usage": {
+   "completion_tokens": 261,
+   "prompt_tokens": 295,
+   "total_tokens": 556,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+ }
+}

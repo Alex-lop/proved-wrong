@@ -1,0 +1,106 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.3,
+  "cached": 0.06,
+  "out": 0.8999999999999999,
+  "context": 1048576,
+  "modality": "text+image->text"
+ },
+ "request": {
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\n\nWrite it as one self-contained JavaScript function with this signature:\nfunction f(name)  // name: string; returns a string\n\nPlain JavaScript, no imports. Reply with only the code, in one ```js block."
+   }
+  ],
+  "max_tokens": 2500,
+  "temperature": 1,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "result": {
+  "id": "892104d05780",
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "text": "```js\nfunction f(name) {\n  if (typeof name !== \"string\" || name.length === 0) return name;\n  return name.charAt(0).toUpperCase() + name.slice(1);\n}\n```",
+  "reasoning": "",
+  "finish": "stop",
+  "cost": 6.539999999999999e-05,
+  "in_tokens": 74,
+  "out_tokens": 48,
+  "reasoning_tokens": 0,
+  "seconds": 4.53,
+  "usage": {
+   "completion_tokens": 48,
+   "prompt_tokens": 74,
+   "total_tokens": 122,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": null,
+    "audio_tokens": null,
+    "reasoning_tokens": 0,
+    "rejected_prediction_tokens": null
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 0,
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null
+   }
+  }
+ },
+ "raw": {
+  "id": "chatcmpl-b94354380756c6b7",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```js\nfunction f(name) {\n  if (typeof name !== \"string\" || name.length === 0) return name;\n  return name.charAt(0).toUpperCase() + name.slice(1);\n}\n```",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": null,
+     "reasoning_content": null
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "created": 1798457214,
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.1.dev1+g1bed5fc81-d851c33f",
+  "usage": {
+   "completion_tokens": 48,
+   "prompt_tokens": 74,
+   "total_tokens": 122,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": null,
+    "audio_tokens": null,
+    "reasoning_tokens": 0,
+    "rejected_prediction_tokens": null
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 0,
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "ec_transfer_params": null,
+  "metrics": null
+ }
+}

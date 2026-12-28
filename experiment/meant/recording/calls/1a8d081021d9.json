@@ -1,0 +1,98 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.06,
+  "cached": 0.03,
+  "out": 0.24,
+  "context": 1048576,
+  "modality": "text->text"
+ },
+ "request": {
+  "model": "nvidia/Nemotron-3_5-Lightning",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\n\nWrite it as one self-contained JavaScript function with this signature:\nfunction f(name)  // name: string; returns a string\n\nPlain JavaScript, no imports. Reply with only the code, in one ```js block."
+   }
+  ],
+  "max_tokens": 2500,
+  "temperature": 1,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "result": {
+  "id": "1a8d081021d9",
+  "model": "nvidia/Nemotron-3_5-Lightning",
+  "text": "```js\nfunction f(name) {\n  return name ? name.charAt(0).toUpperCase() + name.slice(1) : '';\n}\n```",
+  "reasoning": "",
+  "finish": "stop",
+  "cost": 1.236e-05,
+  "in_tokens": 74,
+  "out_tokens": 33,
+  "reasoning_tokens": 0,
+  "seconds": 2.13,
+  "usage": {
+   "completion_tokens": 33,
+   "prompt_tokens": 74,
+   "total_tokens": 107,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": null,
+    "audio_tokens": null,
+    "reasoning_tokens": 0,
+    "rejected_prediction_tokens": null
+   },
+   "prompt_tokens_details": null,
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 74
+  }
+ },
+ "raw": {
+  "id": "chatcmpl-11ea278d",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```js\nfunction f(name) {\n  return name ? name.charAt(0).toUpperCase() + name.slice(1) : '';\n}\n```",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": null,
+     "reasoning": null,
+     "reasoning_content": null
+    },
+    "stop_reason": null,
+    "token_ids": null
+   }
+  ],
+  "created": 1798457211,
+  "model": "nvidia/Nemotron-3_5-Lightning",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+   "completion_tokens": 33,
+   "prompt_tokens": 74,
+   "total_tokens": 107,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": null,
+    "audio_tokens": null,
+    "reasoning_tokens": 0,
+    "rejected_prediction_tokens": null
+   },
+   "prompt_tokens_details": null,
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 74
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "kv_transfer_params": null,
+  "ec_transfer_params": null
+ }
+}

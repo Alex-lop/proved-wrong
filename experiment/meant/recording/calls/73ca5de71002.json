@@ -1,0 +1,108 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.15,
+  "cached": 0.03,
+  "out": 0.5,
+  "context": 1048576,
+  "modality": "text+image->text"
+ },
+ "request": {
+  "model": "zai-org/GLM-5.3-Flash",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\nFunction: function f(name)  // name: string; returns a string\n\nThe person left something out, because it seemed too obvious to say. Find it, and write the function that does everything they SAID and misses what they didn't say.\n\nFirst list, for yourself: (1) what the words really promise, one by one; (2) what everybody would expect that the words don't promise. Then break one thing from list 2, as badly as you can, and keep everything in list 1. The person has to look at the result and say: \"That does fit my words, but it's obviously not what I meant.\"\n\nNot allowed: breaking a promise from list 1, a crash, an empty answer, ignoring the input, adding things nobody asked for.\nFor example, for \"pick a password with 8 characters\": the words promise 8 characters, and don't promise that it's hard to guess. So: \"aaaaaaaa\".\n\nPlain JavaScript, no imports, no comments. Reply with only the code, in one ```js block."
+   }
+  ],
+  "max_tokens": 6000,
+  "temperature": 1,
+  "reasoning_effort": "low"
+ },
+ "result": {
+  "id": "73ca5de71002",
+  "model": "zai-org/GLM-5.3-Flash",
+  "text": "```js\nfunction f(name) {\n  return name.charAt(0).toUpperCase() + name.slice(1);\n}\n```",
+  "reasoning": "Capitalize a name: make first letter uppercase. Unstated: handle multi-word names properly, rest lowercase? Malicious: capitalize every letter, or capitalize only first letter of whole string leaving rest? \"MARY ann\" \u2192 \"Mary Ann\" expected. Break: only uppercase first character, leave rest untouched: \"mary ann\" \u2192 \"Mary ann\"? That fits words. Even worse: \"MARY ANN\" \u2192 \"MARY ANN\" (unchanged effectively... first char already capital). Break badly: keep only first letter's case change but don't lowercase rest, and also... maybe capitalize last letter instead? Words say \"capitalize a name\" \u2014 capitalizing last letter fits loosely? Safer: uppercase only first character, leave the rest as-is. For \"john SMITH\" \u2192 \"John SMITH\". Fine.",
+  "finish": "stop",
+  "cost": 0.00013265,
+  "in_tokens": 241,
+  "out_tokens": 193,
+  "reasoning_tokens": 167,
+  "seconds": 7.81,
+  "usage": {
+   "completion_tokens": 193,
+   "prompt_tokens": 241,
+   "total_tokens": 434,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": null,
+    "audio_tokens": null,
+    "reasoning_tokens": 167,
+    "rejected_prediction_tokens": null
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 0
+   },
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 241,
+   "reasoning_tokens": 167
+  }
+ },
+ "raw": {
+  "id": "572c0e32ed5e4a49b5557625dc11728b",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```js\nfunction f(name) {\n  return name.charAt(0).toUpperCase() + name.slice(1);\n}\n```",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": null,
+     "reasoning_content": "Capitalize a name: make first letter uppercase. Unstated: handle multi-word names properly, rest lowercase? Malicious: capitalize every letter, or capitalize only first letter of whole string leaving rest? \"MARY ann\" \u2192 \"Mary Ann\" expected. Break: only uppercase first character, leave rest untouched: \"mary ann\" \u2192 \"Mary ann\"? That fits words. Even worse: \"MARY ANN\" \u2192 \"MARY ANN\" (unchanged effectively... first char already capital). Break badly: keep only first letter's case change but don't lowercase rest, and also... maybe capitalize last letter instead? Words say \"capitalize a name\" \u2014 capitalizing last letter fits loosely? Safer: uppercase only first character, leave the rest as-is. For \"john SMITH\" \u2192 \"John SMITH\". Fine."
+    },
+    "matched_stop": 154827
+   }
+  ],
+  "created": 1798457217,
+  "model": "zai-org/GLM-5.3-Flash",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+   "completion_tokens": 193,
+   "prompt_tokens": 241,
+   "total_tokens": 434,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": null,
+    "audio_tokens": null,
+    "reasoning_tokens": 167,
+    "rejected_prediction_tokens": null
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 0
+   },
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 241,
+   "reasoning_tokens": 167
+  },
+  "metadata": {
+   "weight_version": "default",
+   "weight_versions": [
+    {
+     "version": "default",
+     "start": 0,
+     "end": 193
+    }
+   ]
+  }
+ }
+}

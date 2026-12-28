@@ -1,0 +1,88 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.15,
+  "cached": 0.09999999999999999,
+  "out": 0.6,
+  "context": 131072,
+  "modality": "text->text"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\n\nYou are a genie who grants wishes to the letter. Write one self-contained JavaScript function with this signature that keeps to every word of the request, and still isn't what the person wanted:\nfunction f(name)  // name: string; returns a string\n\n- Every word has to hold, for every input. If the person complains, you point at their own words and they have to admit: \"All right, that is what I asked for.\"\n- On ordinary inputs they see at a glance that the result is no use to them.\n- So look for what the request leaves OPEN: how much, which one, who gets what, in what order, what happens to the rest. Choose the worst answer that the words still allow.\n- Don't cheat: no crash, no ignoring the input, no empty answer, nothing added that wasn't asked for.\n\nFor example, for \"pick a password with 8 characters\" the genie gives \"aaaaaaaa\".\n\nPlain JavaScript, no imports, no comments. Reply with only the code, in one ```js block."
+   }
+  ],
+  "max_tokens": 6000,
+  "temperature": 1,
+  "reasoning_effort": "low"
+ },
+ "result": {
+  "id": "65fd405c054d",
+  "model": "openai/gpt-oss-120b",
+  "text": "```js\nfunction f(name){\n    return name.toUpperCase().split('').reverse().join('');\n}\n```",
+  "reasoning": "We need function that \"capitalize a name\". Must return a string. Must fulfill request words: \"capitalize a name\". We can interpret: capitalize means make uppercase? Could do something like return name.toUpperCase() which is useful. But need worst answer that still satisfies words. Could capitalize only first character of the entire string, not each word? Already maybe not what wanted. Or could capitalize the entire string but also add something? Must not add extra not asked. Could return name.toUpperCase() works but that's useful. Need something useless at a glance. Maybe return name.replace(/[a-z]/g, '') i.e., only capital letters remain, removing others, which might be empty for lower case. That's maybe not allowed because empty answer? Could be empty if none capitals. Not allowed empty answer. Could return name.toUpperCase().split('').reverse().join('')? That still capitalizes but also reverses, making it useless. Does it still \"capitalize a name\"? The words \"capitalize a name\" could be interpreted as \"capitalize\" (make uppercase) \"a name\". Returning reversed uppercase still capitalizes the name (the letters are capitalized). So meets words. Provide worst: reverse. So function f(name){return name.toUpperCase().split('').reverse().join('');} That is plain. No comments.\n\nReturn non-empty always as original length. Good.",
+  "finish": "stop",
+  "cost": 0.00022809999999999996,
+  "in_tokens": 290,
+  "out_tokens": 313,
+  "reasoning_tokens": 0,
+  "seconds": 3.15,
+  "usage": {
+   "completion_tokens": 313,
+   "prompt_tokens": 290,
+   "total_tokens": 603,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  }
+ },
+ "raw": {
+  "id": "chatcmpl-d57cbeb6-37e8-43f4-aef3-133bbe09d0ed",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```js\nfunction f(name){\n    return name.toUpperCase().split('').reverse().join('');\n}\n```",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": [],
+     "reasoning": "We need function that \"capitalize a name\". Must return a string. Must fulfill request words: \"capitalize a name\". We can interpret: capitalize means make uppercase? Could do something like return name.toUpperCase() which is useful. But need worst answer that still satisfies words. Could capitalize only first character of the entire string, not each word? Already maybe not what wanted. Or could capitalize the entire string but also add something? Must not add extra not asked. Could return name.toUpperCase() works but that's useful. Need something useless at a glance. Maybe return name.replace(/[a-z]/g, '') i.e., only capital letters remain, removing others, which might be empty for lower case. That's maybe not allowed because empty answer? Could be empty if none capitals. Not allowed empty answer. Could return name.toUpperCase().split('').reverse().join('')? That still capitalizes but also reverses, making it useless. Does it still \"capitalize a name\"? The words \"capitalize a name\" could be interpreted as \"capitalize\" (make uppercase) \"a name\". Returning reversed uppercase still capitalizes the name (the letters are capitalized). So meets words. Provide worst: reverse. So function f(name){return name.toUpperCase().split('').reverse().join('');} That is plain. No comments.\n\nReturn non-empty always as original length. Good."
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "created": 1798457211,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-v0.22.0-tp4-ca9bdc48",
+  "usage": {
+   "completion_tokens": 313,
+   "prompt_tokens": 290,
+   "total_tokens": 603,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+ }
+}

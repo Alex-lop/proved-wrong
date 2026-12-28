@@ -1,0 +1,88 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.15,
+  "cached": 0.09999999999999999,
+  "out": 0.6,
+  "context": 131072,
+  "modality": "text->text"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\n\nWrite it as one self-contained JavaScript function with this signature:\nfunction f(name)  // name: string; returns a string\n\nPlain JavaScript, no imports. Reply with only the code, in one ```js block."
+   }
+  ],
+  "max_tokens": 2500,
+  "temperature": 1,
+  "reasoning_effort": "low"
+ },
+ "result": {
+  "id": "4ff03487763b",
+  "model": "openai/gpt-oss-120b",
+  "text": "```js\nfunction f(name) {\n  if (typeof name !== 'string') return '';\n  // Trim whitespace and split by spaces (preserving internal apostrophes/hyphens)\n  return name\n    .trim()\n    .split(/\\s+/)\n    .map(word => {\n      // Handle hyphenated or apostrophed sub\u2011words (e.g., \"anna-marie o'connor\")\n      return word\n        .split(/([-']/))\n        .map(part => {\n          // Only transform alphabetic parts\n          if (/^[a-zA-Z]/.test(part)) {\n            return part[0].toUpperCase() + part.slice(1).toLowerCase();\n          }\n          return part;\n        })\n        .join('');\n    })\n    .join(' ');\n}\n```",
+  "reasoning": "We just need to output code. Provide a function that capitalizes a name: likely first letter uppercase, rest lower. We'll implement handling multiple words. Return capitalized each word.",
+  "finish": "stop",
+  "cost": 0.00014245,
+  "in_tokens": 123,
+  "out_tokens": 212,
+  "reasoning_tokens": 0,
+  "seconds": 1.16,
+  "usage": {
+   "completion_tokens": 212,
+   "prompt_tokens": 123,
+   "total_tokens": 335,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  }
+ },
+ "raw": {
+  "id": "chatcmpl-0ec72f87-964c-4ce9-802d-63c74fd75e66",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```js\nfunction f(name) {\n  if (typeof name !== 'string') return '';\n  // Trim whitespace and split by spaces (preserving internal apostrophes/hyphens)\n  return name\n    .trim()\n    .split(/\\s+/)\n    .map(word => {\n      // Handle hyphenated or apostrophed sub\u2011words (e.g., \"anna-marie o'connor\")\n      return word\n        .split(/([-']/))\n        .map(part => {\n          // Only transform alphabetic parts\n          if (/^[a-zA-Z]/.test(part)) {\n            return part[0].toUpperCase() + part.slice(1).toLowerCase();\n          }\n          return part;\n        })\n        .join('');\n    })\n    .join(' ');\n}\n```",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": [],
+     "reasoning": "We just need to output code. Provide a function that capitalizes a name: likely first letter uppercase, rest lower. We'll implement handling multiple words. Return capitalized each word."
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "created": 1798457210,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-v0.22.0-tp4-ca9bdc48",
+  "usage": {
+   "completion_tokens": 212,
+   "prompt_tokens": 123,
+   "total_tokens": 335,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+ }
+}

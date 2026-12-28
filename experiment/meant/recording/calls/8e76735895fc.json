@@ -1,0 +1,88 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.15,
+  "cached": 0.09999999999999999,
+  "out": 0.6,
+  "context": 131072,
+  "modality": "text->text"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\nFunction: function f(name)  // name: string; returns a string\n\nThe person left something out, because it seemed too obvious to say. Find it, and write the function that does everything they SAID and misses what they didn't say.\n\nFirst list, for yourself: (1) what the words really promise, one by one; (2) what everybody would expect that the words don't promise. Then break one thing from list 2, as badly as you can, and keep everything in list 1. The person has to look at the result and say: \"That does fit my words, but it's obviously not what I meant.\"\n\nNot allowed: breaking a promise from list 1, a crash, an empty answer, ignoring the input, adding things nobody asked for.\nFor example, for \"pick a password with 8 characters\": the words promise 8 characters, and don't promise that it's hard to guess. So: \"aaaaaaaa\".\n\nPlain JavaScript, no imports, no comments. Reply with only the code, in one ```js block."
+   }
+  ],
+  "max_tokens": 6000,
+  "temperature": 1,
+  "reasoning_effort": "low"
+ },
+ "result": {
+  "id": "8e76735895fc",
+  "model": "openai/gpt-oss-120b",
+  "text": "```js\nfunction f(name) {\n    if (typeof name !== \"string\") return \"\";\n    if (name.length === 0) return \"\";\n    return name[0].toUpperCase() + name.slice(1).split(\"\").reverse().join(\"\");\n}\n```",
+  "reasoning": "We need to output a JS function that capitalizes a name, but do something unexpected yet still satisfies literal promises. Promises: input string, output string. Expectation: proper capitalization (first letter uppercase, rest lower). Not promised: preserve original spacing? We can return uppercase of entire string? That fulfills returning string but not proper. Better: return name unchanged? But they'd think not. We need to keep promise: \"capitalize a name\" maybe means return a string, maybe they expect proper capitalization. Not promised: that only first letter is uppercase, others lower, that it handles multiple words, etc. We can make function that returns the input string with first character uppercased but also append something else? That would break promise? Not promised: not to change length? Could add extra characters. Still returns string. So they get capitalized first letter but extra stuff, \"John\" -> \"John!!!\". That fits literal \"capitalize a name\"? maybe not.\n\nBetter: Return the input string with the first character capitalized, but also reverse the rest of the string. That is weird but still capitalized first letter. Not promised that the rest stays same. So output fits words but not expectation.\n\nImplement function f(name){ if(!name) return \"\"; return name[0].toUpperCase()+name.slice(1).split('').reverse().join(''); }\n\nProvide code block.",
+  "finish": "stop",
+  "cost": 0.0002476,
+  "in_tokens": 292,
+  "out_tokens": 345,
+  "reasoning_tokens": 0,
+  "seconds": 9.29,
+  "usage": {
+   "completion_tokens": 345,
+   "prompt_tokens": 292,
+   "total_tokens": 637,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  }
+ },
+ "raw": {
+  "id": "chatcmpl-56e5b017-1e9b-45b3-a276-a383bb6f997c",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```js\nfunction f(name) {\n    if (typeof name !== \"string\") return \"\";\n    if (name.length === 0) return \"\";\n    return name[0].toUpperCase() + name.slice(1).split(\"\").reverse().join(\"\");\n}\n```",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": [],
+     "reasoning": "We need to output a JS function that capitalizes a name, but do something unexpected yet still satisfies literal promises. Promises: input string, output string. Expectation: proper capitalization (first letter uppercase, rest lower). Not promised: preserve original spacing? We can return uppercase of entire string? That fulfills returning string but not proper. Better: return name unchanged? But they'd think not. We need to keep promise: \"capitalize a name\" maybe means return a string, maybe they expect proper capitalization. Not promised: that only first letter is uppercase, others lower, that it handles multiple words, etc. We can make function that returns the input string with first character uppercased but also append something else? That would break promise? Not promised: not to change length? Could add extra characters. Still returns string. So they get capitalized first letter but extra stuff, \"John\" -> \"John!!!\". That fits literal \"capitalize a name\"? maybe not.\n\nBetter: Return the input string with the first character capitalized, but also reverse the rest of the string. That is weird but still capitalized first letter. Not promised that the rest stays same. So output fits words but not expectation.\n\nImplement function f(name){ if(!name) return \"\"; return name[0].toUpperCase()+name.slice(1).split('').reverse().join(''); }\n\nProvide code block."
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "created": 1798457217,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-v0.22.0-tp4-ca9bdc48",
+  "usage": {
+   "completion_tokens": 345,
+   "prompt_tokens": 292,
+   "total_tokens": 637,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+ }
+}

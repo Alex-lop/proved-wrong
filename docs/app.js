@@ -47,7 +47,7 @@
     var p = game.place(y, W, H); if (goal !== 3 || !game.accepts(y)) return p;
     var c = game.place([100 / 3, 100 / 3, 100 / 3], W, H), k = 15 / p[2]; return [c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k, p[2]];
   }
-  function text(s, x, y, align) { ctx.textAlign = align; ctx.fillText(s, x, y); }
+  function text(s, x, y, align) { var half = ctx.measureText(s).width / 2; ctx.textAlign = align; ctx.fillText(s, align === 'center' ? Math.max(half, Math.min(W - half, x)) : x, y); } // keeps the corner labels on a narrow screen
   function draw(t) {
     var dt = Math.min(50, t - last || 16), busy = false, still = calm.matches; last = t;
     var up = new Path2D(), down = new Path2D(), kept = new Path2D(), few = goal <= 6, o = from ? game.place(from, W, H) : [W / 2, H / 2];

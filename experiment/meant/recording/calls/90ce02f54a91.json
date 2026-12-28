@@ -1,0 +1,88 @@
+{
+ "t": "2026-12-28T06:26:49",
+ "who": "app",
+ "price_per_million": {
+  "in": 0.15,
+  "cached": 0.09999999999999999,
+  "out": 0.6,
+  "context": 131072,
+  "modality": "text->text"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Someone asked for this: \"capitalize a name\"\nIt takes: name\n\nInputs to try it on:\n0. [\"john\"]\n1. [\"JOHN\"]\n2. [\"John\"]\n3. [\"jOhN\"]\n4. [\"mary jane\"]\n5. [\"MARY JANE\"]\n6. [\"Mary Jane\"]\n7. [\"mARY jANE\"]\n8. [\"anne-marie\"]\n9. [\"ANNE-MARIE\"]\n10. [\"Anne-Marie\"]\n11. [\"aNNe-mArIe\"]\n12. [\"o'connor\"]\n13. [\"O'CONNOR\"]\n14. [\"O'Connor\"]\n15. [\"o'CoNnOr\"]\n16. [\"\u00e9lo\u00efse\"]\n17. [\"\u00c9LO\u00cfSE\"]\n18. [\"\u00e9lO\u00efSe\"]\n19. [\"\u674e\"]\n\nWhich of these inputs would a real person most likely use for this request? Answer in JSON, nothing else:\n{\"likely\": [the numbers, most likely first], \"unrealistic\": [the numbers of inputs that make no sense for this request, or that hardly anyone would ever use for it]}\nEvery number belongs in exactly one of the two lists."
+   }
+  ],
+  "max_tokens": 3000,
+  "temperature": 1,
+  "reasoning_effort": "low"
+ },
+ "result": {
+  "id": "90ce02f54a91",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\n  \"likely\": [0, 2, 4, 6, 8, 10, 12, 16, 18, 19],\n  \"unrealistic\": [1, 3, 5, 7, 9, 11, 13, 15, 17]\n}",
+  "reasoning": "We need to decide likely vs unrealistic. Likely are proper name variations people might ask to capitalize. Real person would use proper casing or all lowercase maybe. Unlikely: all caps, weird casing? Probably they'd still be from user though. I'd put realistic: 0,2,4,6,8,10,12,16,18,19 maybe also 1? All caps maybe they want to normalize. Might be realistic. I'll categorize: unrealistic: 1,3,5,7,9,11,13,15,17. That's 9 each. Include 19 likely. JSON.",
+  "finish": "stop",
+  "cost": 0.0001648,
+  "in_tokens": 304,
+  "out_tokens": 204,
+  "reasoning_tokens": 0,
+  "seconds": 1.16,
+  "usage": {
+   "completion_tokens": 204,
+   "prompt_tokens": 304,
+   "total_tokens": 508,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  }
+ },
+ "raw": {
+  "id": "chatcmpl-e30962cc-47ec-43e0-a72e-3ad489303e9c",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "{\n  \"likely\": [0, 2, 4, 6, 8, 10, 12, 16, 18, 19],\n  \"unrealistic\": [1, 3, 5, 7, 9, 11, 13, 15, 17]\n}",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": [],
+     "reasoning": "We need to decide likely vs unrealistic. Likely are proper name variations people might ask to capitalize. Real person would use proper casing or all lowercase maybe. Unlikely: all caps, weird casing? Probably they'd still be from user though. I'd put realistic: 0,2,4,6,8,10,12,16,18,19 maybe also 1? All caps maybe they want to normalize. Might be realistic. I'll categorize: unrealistic: 1,3,5,7,9,11,13,15,17. That's 9 each. Include 19 likely. JSON."
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "created": 1798457210,
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-v0.22.0-tp4-ca9bdc48",
+  "usage": {
+   "completion_tokens": 204,
+   "prompt_tokens": 304,
+   "total_tokens": 508,
+   "completion_tokens_details": null,
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cached_tokens": 64
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+ }
+}
