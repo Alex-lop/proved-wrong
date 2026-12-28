@@ -1,6 +1,6 @@
 # The work closest to ours
 
-None of the parts are new. We didn't find them together, on a page you can play with. For most of the papers we read the abstract, not the whole text.
+None of the parts are new. For most of the papers we read the abstract, not the whole text.
 
 - **[IronSpec](https://www.usenix.org/conference/osdi24/presentation/goldweber)** tests the specs of verified systems with sanity checks and mutations, and found ten spec bugs in six real systems.
 - **[LeetProof](https://arxiv.org/abs/2604.16584)** tests Lean specs with random values before writing any code, to catch ones that are too weak or too strong.
