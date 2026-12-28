@@ -1,5 +1,5 @@
 /* "What did you forget to say?" Saved programs and answers come from meant-data.js (window.MEANT).
-   Needs <section id="meant">. ?r=1&pick=21 replays clicks. */
+   Needs <section id="meant"> and runner.js. In the local app you can also type your own request (the last part of this file). ?r=1&pick=21 replays clicks. */
 (() => {
 const DATA = window.MEANT;
 const el = (t, c, ...kids) => { const e = document.createElement(t); if (c) e.className = c; e.append(...kids.filter(k => k != null)); return e; };
@@ -33,22 +33,22 @@ const root = document.getElementById('meant'), left = el('div'), right = el('div
 const h1 = el('h2', '', 'What did you forget to say?'), lede = el('p', 'lede'), nav = el('nav', 'pick'); nav.setAttribute('aria-label', 'Requests'); h1.tabIndex = -1;
 left.append(h1, lede, nav);
 right.onpointermove = () => right.firstChild?.classList.remove('still'); // a new answer under a resting mouse shouldn't look picked
-let d, K, live, asked;
+let d, K, live, asked, ctl;
 
 // the input that leaves the fewest programs on average; short ones and the hand-written ones win near-ties
 function next(rs = live) {
   const N = rs.reduce((s, r) => s + r.n, 0); let best = null;
   d.tests.forEach((a, j) => { const c = {}; rs.forEach(r => c[r.out[j]] = (c[r.out[j]] || 0) + r.n); const v = Object.values(c); if (v.length < 2) return;
-    const s = v.reduce((t, n) => t + n * n, 0) / N / N + .004 * JSON.stringify(a).length - (j < d.hand ? .1 : 0) + (K.penalty?.(a) || 0); if (!best || s < best.s) best = { s, j, c }; });
+    const s = v.reduce((t, n) => t + n * n, 0) / N / N + .004 * JSON.stringify(a).length - (j < d.hand ? .1 : 0) + (K.penalty?.(a) || 0) + (d.kind && v.length > 5 ? .5 : 0); if (!best || s < best.s) best = { s, j, c }; });
   return best;
 }
 const answer = (o, a) => { const v = parse(o), odd = K.odd?.(v, a); return el('span', '', K.out(v), odd && el('em', '', '\n' + odd)); };
 const flat = s => s.replace(/\n/g, ', ');
-function start(x, focus) { d = x; K = KIND[d.req]; live = d.readings.slice(); asked = []; tried = null; draw(); if (focus) h1.focus({ preventScroll: true }); }
+function start(x, focus) { ctl?.abort(); ctl = null; d = x; K = d.kind || KIND[d.req]; live = d.readings.slice(); asked = []; tried = null; draw(); if (focus) h1.focus({ preventScroll: true }); }
 function draw(moved) {
   const total = d.programs.length, models = new Set(d.programs.map(p => p.m)).size, n = live.reduce((s, r) => s + r.n, 0);
-  lede.replaceChildren('You ask AI to ', el('b', '', d.req), `. We asked ${models} AI models, ${d.asked} tries in all, and got ${total} programs that run. They don’t all do the same thing.`);
-  nav.replaceChildren(...DATA.map(x => { const b = btn('', x.req, () => start(x)); b.setAttribute('aria-current', x === d); return b; }));
+  lede.replaceChildren(...(d.kind ? ['You asked: “', el('b', '', d.req), '”. '] : ['You ask AI to ', el('b', '', d.req), '. ']), `We asked ${models} AI models, ${d.asked} tries in all, and got ${plural(total, 'program')} that run${total === 1 ? 's' : ''}. ${d.readings.length > 1 ? 'They don’t all do the same thing.' : ''}`);
+  nav.replaceChildren(...DATA.map(x => { const b = btn('', x.req.length > 40 ? x.req.slice(0, 38) + '…' : x.req, () => start(x)); b.setAttribute('aria-current', x === d); return b; }));
   { const c = nav.querySelector('[aria-current=true]'); nav.scrollLeft = c.offsetLeft - nav.offsetLeft - 18; }
   const marks = el('div', 'marks', ...d.programs.map(p => el('i', live.includes(d.readings[p.c]) ? '' : 'off'))); marks.setAttribute('aria-hidden', true);
   const q = next(), box = el('div'); box.tabIndex = -1; box.style.outline = 'none';
@@ -62,6 +62,7 @@ function draw(moved) {
   if (moved) box.focus({ preventScroll: true });
 }
 function end(box, r, n, total, marks) {
+  if (!asked.length) { box.append(el('p', 'label', 'Nothing to ask you'), el('p', 'say', `All ${total} programs gave the same answers.`), el('p', 'note', `We compared them on ${d.tests.length} inputs. Another input could still split them.`), marks); return; }
   const mine = o => asked.every(([j, a]) => o[j] === a), fresh = r.say ? r.say.fresh : [], good = fresh.filter(mine), s = good.length * 2 > fresh.length ? r.say.s : null;
   box.append(el('p', 'label', 'What you forgot to say'), el('p', 'say', s || asked.map(([j, o]) => `${flat(K.input(d.tests[j]))} should give ${flat(K.out(parse(o)))}`).join('. ') + '.'));
   let gap = null;
@@ -73,8 +74,10 @@ function end(box, r, n, total, marks) {
     if (off) { const j = off[0], c = {}; fresh.forEach(o => c[o[j]] = (c[o[j]] || 0) + 1);
       gap = el('details', '', el('summary', '', 'What the sentence still doesn’t settle'), el('p', '', `${flat(K.input(d.tests[j]))}. You were never asked about this one, and the programs don’t agree:`),
         el('div', 'row', answer(r.out[j], d.tests[j]), el('small', '', n === 1 ? 'the program that agreed with you' : `the ${n} that agreed with you`)), ...Object.entries(c).map(([o, k]) => el('div', 'row', answer(o, d.tests[j]), el('small', '', `${k} of ${fresh.length} new ones`)))); }
-  } else box.append(el('p', 'note', 'We have no sentence that passed our test here, so these are your own answers.'));
-  const bf = BACKFIRE[d.req]?.(r);
+  } else if (!d.kind) box.append(el('p', 'note', 'We have no sentence that passed our test here, so these are your own answers.'));
+  else if (r.say) box.append(el('p', 'note', fresh.length ? `The model’s sentence was “${r.say.s}”, but ${good.length ? `only ${good.length} of ${fresh.length}` : `none of the ${fresh.length}`} new programs did what you meant. So these are your own answers.` : `The model’s sentence was “${r.say.s}”, but no new program came back to test it.`));
+  else { const say = btn('btn btn-go', 'Turn that into one sentence', () => sentence(r)); box.append(el('p', 'note', 'These are your own answers. A model can turn them into one sentence, and new programs will test it.'), el('p', 'actions', say)); }
+  const bf = d.kind ? null : BACKFIRE[d.req]?.(r);
   if (bf) box.append(el('div', 'backfire', el('p', 'label', 'Now watch your rule on this one'), el('p', 'asked', bf[0]), el('p', 'result', bf[1]), el('p', 'note', 'Is that what you meant? There’s always one more thing you forgot to say.')));
   box.append(marks, el('p', 'note', `${n} of ${total} programs did it your way from the start.`));
   if (gap) box.append(gap);
@@ -85,7 +88,7 @@ function end(box, r, n, total, marks) {
 let tried = null, turn = 0;
 function tryBox() {
   const out = el('div'); out.setAttribute('role', 'status');
-  const form = el('form', '', ...K.fields.map(([l, type, ph], i) => { const f = el('input'); f.type = type; f.required = true; if (type === 'number') f.step = i ? '1' : 'any'; if (type === 'date') f.value = ph; else f.placeholder = ph; if (tried) f.value = tried.raw[i]; return el('label', '', l, f); }));
+  const form = el('form', '', ...K.fields.map(([l, type, ph], i) => { const f = el('input'); f.type = type; f.required = true; if (type === 'number') f.step = i && !d.kind ? '1' : 'any'; if (type === 'date') f.value = ph; else f.placeholder = ph; if (tried) f.value = tried.raw[i]; return el('label', '', l, f); }));
   const go = el('button', 'btn', 'Run them'); go.type = 'submit'; form.append(go);
   const show = () => { if (!tried) return; const c = {}; tried.res.forEach((r, i) => (c[r] ||= []).push(i));
     out.replaceChildren(...Object.entries(c).sort((a, b) => b[1].length - a[1].length).map(([r, who]) => { const y = asked.length && who.some(i => live.includes(d.readings[d.programs[i].c]));
@@ -96,6 +99,62 @@ function tryBox() {
   show();
   return el('section', 'try', el('p', 'label', 'Try your own'), form, out);
 }
+// Your own request. Only the local app (python3 -m proved_wrong) has a server to ask the models; it sends their programs here as text,
+// and they run in runner.html like the saved ones. Everything a model wrote is added as text, never as HTML.
+const plain = v => v === '!' ? '(crashed)' : typeof v === 'string' ? spaces(v) : v && typeof v === 'object' && !Array.isArray(v) ? Object.entries(v).map(([k, x]) => `${k}: ${typeof x === 'string' ? spaces(x) : JSON.stringify(x)}`).join('\n') : JSON.stringify(v);
+const answerOf = o => o === '!' ? '!' : parse(o);
+async function* events(path, body, signal) {
+  const res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal }), rd = res.body.pipeThrough(new TextDecoderStream()).getReader(); let s = '';
+  for (;;) { const { value, done } = await rd.read(); if (done) return; s += value; const ls = s.split('\n'); s = ls.pop(); for (const l of ls) if (l) yield JSON.parse(l); }
+}
+// asks the server, shows the programs as they arrive, and returns what came back, or null if it was stopped or failed
+async function gather(body, title) {
+  const mine = ctl = new AbortController(), got = { programs: [], tests: [], asked: 0 }, marks = el('div', 'marks'), note = el('p', 'note', 'Asking…'), box = el('div', '', el('p', 'label', title), marks, note, el('p', 'actions', btn('btn', 'Stop', () => start(d)))); let back = 0, money = '', bad = null;
+  box.tabIndex = -1; box.style.outline = 'none'; note.setAttribute('role', 'status'); right.replaceChildren(box); box.focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  try {
+    for await (const e of events('/api/meant', body, mine.signal)) {
+      if (e.type === 'start') Object.assign(got, { sig: e.sig, params: e.params, asked: e.asked });
+      else if (e.type === 'tests') got.tests = e.tests;
+      else if (e.type === 'sentence') got.sentence = e.text;
+      else if (e.type === 'program' || e.type === 'failed') { back++; if (e.code) got.programs.push(e); marks.append(el('i', e.code ? '' : 'off')); }
+      else if (e.type === 'cost') money = ` $${e.spent.toFixed(3)} of your $${e.limit.toFixed(2)} limit spent.`;
+      else if (e.type === 'error') bad = e.message;
+      if (got.asked) note.textContent = `${back} of ${got.asked} answers back.${money}`;
+    }
+  } catch (x) { bad = mine.signal.aborted ? null : 'The connection to the local app broke.'; }
+  if (mine !== ctl) return null; // stopped, or something else was opened meanwhile
+  if (!bad && !got.programs.length) bad = 'No program came back.';
+  if (bad) { box.replaceChildren(el('p', 'label', 'That didn’t work'), el('p', 'say', bad), el('p', 'actions', btn('btn', 'Back', () => start(d)))); return null; }
+  note.textContent = 'Running them…'; return got;
+}
+function kindOf(params) {
+  const field = p => [p.name, p.type === 'number' ? 'number' : 'text', p.type === 'boolean' ? 'true or false' : p.type === 'json' ? '["a", 1]' : ''];
+  const read = (p, v) => p.type === 'number' ? +v : p.type === 'string' ? v : JSON.parse(v);
+  return { things: 'inputs', input: a => a.length === 1 ? plain(a[0]) : a.map((v, i) => `${params[i].name}: ${plain(v)}`).join('\n'), out: plain, fields: params.map(field),
+    args: raw => { try { return raw.map((v, i) => read(params[i], v)); } catch { return null; } }, ok: a => a !== null };
+}
+async function own(req) {
+  const got = await gather({ request: req }, 'Asking the models'); if (!got) return;
+  const mine = ctl, outs = await window.runPrograms(got.programs.map(p => p.code), got.tests); if (mine !== ctl) return;
+  const readings = [], programs = [], seen = new Map();
+  got.programs.forEach((p, i) => { const out = outs[i], k = JSON.stringify(out); if (out.every(o => o === '!')) return; // it never ran
+    if (!seen.has(k)) { seen.set(k, readings.length); readings.push({ out, n: 0, say: null }); }
+    readings[seen.get(k)].n++; programs.push({ m: p.model, code: p.code, c: seen.get(k) }); });
+  if (!programs.length) return right.replaceChildren(el('div', '', el('p', 'label', 'That didn’t work'), el('p', 'say', 'None of the programs ran.'), el('p', 'actions', btn('btn', 'Back', () => start(d)))));
+  const x = { req, sig: got.sig, asked: got.asked, tests: got.tests, hand: 0, readings, programs, kind: kindOf(got.params) };
+  if (DATA[0].kind) DATA.shift(); DATA.unshift(x); start(x); right.firstChild.focus({ preventScroll: true });
+}
+async function sentence(r) {
+  const got = await gather({ request: d.req, answers: asked.filter(([, o]) => o !== '!').map(([j, o]) => ({ args: d.tests[j], out: answerOf(o) })) }, 'Writing the sentence, then testing it'); if (!got) return;
+  const mine = ctl, fresh = await window.runPrograms(got.programs.map(p => p.code), d.tests); if (mine !== ctl) return;
+  r.say = { s: got.sentence, fresh }; draw(true);
+}
+if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) fetch('/api/status').then(r => r.ok ? r.json() : {}).then(st => {
+  if (!st.key) return;
+  const f = el('input'); f.type = 'text'; f.required = true; f.minLength = 3; f.maxLength = 300; f.placeholder = 'round a price'; const go = el('button', 'btn btn-go', 'Ask the models'); go.type = 'submit';
+  const form = el('form', 'own', el('label', '', 'Your own request', f), go, el('p', 'note', `About 20 programs from 5 models, on your key. It stops at $${st.limit.toFixed(2)}.`));
+  form.onsubmit = e => { e.preventDefault(); own(f.value.trim()); }; left.append(form);
+}).catch(() => {});
 const url = new URLSearchParams(location.search); start(DATA[+url.get('r') || 0] || DATA[0]);
 for (const c of url.get('pick') || '') root.querySelectorAll('.answer')[c - 1]?.click();
 })();
