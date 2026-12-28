@@ -7,7 +7,7 @@ Needs Docker and Python 3. The first run builds an image with Lean 4.36.0 (a dow
 Every program a model wrote is compiled and run in a container with no network. Its answers decide its group.
 A wrong count, a wrong p-value or a single reply in the wrong group makes this fail. The counts and p-values are in expected.json,
 and the group of each reply is the one the page shows, from docs/fair.json. No model is asked anything."""
-import collections, hashlib, io, json, math, os, re, subprocess, sys, tarfile, time
+import collections, hashlib, io, json, math, os, re, shutil, subprocess, sys, tarfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 IMAGE = os.environ.get("LEAN_IMAGE", "proved-wrong-recount:lean-4.36.0")
@@ -73,6 +73,7 @@ CONTROLS = {  # hand-written programs whose group is known; they run with every 
 
 def lean(files):
     """Compile and run every file in one container: no network, nothing of yours mounted, read-only, no privileges."""
+    if not shutil.which("docker"): sys.exit("This needs Docker, because it runs programs that models wrote.")
     if subprocess.run(["docker", "image", "inspect", IMAGE], capture_output=True).returncode:
         subprocess.run(["docker", "build", "-t", IMAGE, HERE], check=True)
     pack = io.BytesIO()

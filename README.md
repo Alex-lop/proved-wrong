@@ -16,7 +16,7 @@ A proof tells you the code keeps its promises. It can't tell you that you asked 
 
 We typed "turn a duration like 1h30m into seconds" and got 19 programs from five models. For "1 hour 30 minutes", 10 of them say 0 and only 5 say 5,400. Here you see that, and you pick.
 
-Normal programs agree on the bill: without a proof, 39 of 40 split every ordinary bill we tried evenly, and the other one lost a cent. There was nothing to ask about fairness. So the tool also asks for one answer that fits your words and is [wrong on purpose](experiment/wrong-on-purpose/README.md). For 2 cents and 2 people, it showed `[2, 0]`. It doesn't find one every time.
+For "split an amount of cents into n shares", normal programs agree: without a proof, 39 of 40 split every ordinary bill we tried evenly. The other one has a bug and gives the last person nothing. So the tool also asks for one answer that fits your words and is [wrong on purpose](experiment/wrong-on-purpose/README.md). For 2 cents and 2 people, it showed `[2, 0]`. It doesn't find one every time.
 
 ```
 git clone https://github.com/Alex-lop/proved-wrong
@@ -31,11 +31,11 @@ That plays the saved runs, without a key. For your own requests, get a key from 
 3. Where they disagree, you pick the answer you meant.
 4. You get your answers as tests and, if more than half of four new programs follow it, one sentence to add to your request.
 
-It needs Python 3.8 or later, on macOS or Linux, and stops at $0.50 unless you change `--limit`. Your key never reaches the page. In the terminal, with Docker: `python3 -m proved_wrong ask "split a full name"`.
+It needs Python 3.9 or later, on macOS or Linux, and stops at $0.50 unless you change `--limit`. Your key never reaches the page. In the terminal, with Docker: `python3 -m proved_wrong ask "split a full name"`.
 
 **Does the question help? We couldn't tell.** On 100 small programming tasks (MBPP), the most common program was right 87 times before our question and 88 times after one answer. In only 3 tasks could an answer have helped: in 87 the most common program was right already, and in 10 no program was. [Rule, code and every result](experiment/mbpp).
 
-**Do you write Lean?** `python3 -m proved_wrong attack docs/lean/Bill.lean` looks for wrong answers that a spec accepts, with your own Lean. Try it on that file, the split from the page, then on yours. Lean can run code from a file, so only use it on files you'd open in your editor.
+**Do you write Lean?** `python3 -m proved_wrong attack` looks for other answers that a spec accepts, with your own Lean. Without a file it takes the split from the page. Then give it yours. Lean can run code from a file, so only use it on files you'd open in your editor.
 
 ## Was the bill just bad luck?
 
@@ -50,9 +50,9 @@ This is another model, gpt-oss-120b. We picked it because it had already done th
 
 We don't know why. It happened with two of the four requests we tried on this model. With a proof, DeepSeek V4 Pro did it in 7 of 18 tries. DeepSeek V4.1 Flash never did in 18, but 9 of those were cut off.
 
-The table counts what the programs do. Of the 18 with a proof, Lean accepted only 3.
+The table counts what the programs do. Of the 18 with a proof, Lean accepted the proof in 7. In 4 of the 7, another part we'd asked for doesn't compile: the one that lets a program check the spec.
 
-gpt-oss-120b gave us 300 replies with a proof, 200 in the last two rows and 100 in the earlier test. Lean accepted 30, 17 of them as written. In 25 of the 30, the AI's spec only repeats the program's own calculation, so the proof compares it with itself. In 4 one person pays everything, and in 1 nobody pays. [How we counted](experiment/COUNTING.md), with the tests that didn't show any of this.
+gpt-oss-120b gave us 300 replies with a proof, 200 in the last two rows and 100 in the earlier test. Lean accepted 78 of the proofs. In 64 of those, the AI's spec only repeats the program's own calculation. Those programs do split the bill fairly, but the proof isn't what shows it. None of the other 14 splits it fairly: in 12 one person pays everything, in one nobody pays, and in one the leftover cents are lost. [How we counted](experiment/COUNTING.md), with the tests that didn't show any of this.
 
 ## Check it yourself
 

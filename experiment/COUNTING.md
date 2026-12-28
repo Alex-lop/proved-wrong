@@ -4,7 +4,7 @@ Every reply, every prompt and what Lean said to each proof is in [`docs/fair.jso
 
 ## The four steps
 
-The four steps came last, on the model that had already shown it in 17 of 100. We fixed 400 calls and three comparisons before the first one: each step against the step before it. None was cut off. With Fisher's exact test and Holm's correction for three comparisons, the p-values are 0.059 for the spec, 0.013 for the proof and 0.00001 for "evenly". Of the 400 programs, 23 others don't run. Claude read all of those, and each one aims for an even split. If all 6 broken ones at step 2 had been one person paying everything, it would be 18 against 11, and no longer clear. The real request also fixes the types and a few rules, the same for all four.
+The four steps came after the other tests with the bill and the tasks, on the model that had already shown it in 17 of 100. We fixed 400 calls and three comparisons before the first one: each step against the step before it. You have to take our word for the time, because we published the rule afterwards. None was cut off. With Fisher's exact test and Holm's correction for three comparisons, the p-values are 0.059 for the spec, 0.013 for the proof and 0.00001 for "evenly". Of the 400 programs, 23 others don't run. Claude read all of those, and each one aims for an even split. If all 6 broken ones at step 2 had been one person paying everything, it would be 18 against 11, and no longer clear. The real request also fixes the types and a few rules, the same for all four.
 
 ## What we count
 
@@ -12,7 +12,26 @@ The count is about what the programs do, not about the proofs. The length limit 
 
 ## What Lean accepts
 
-Accepted means no errors, no `sorry`, exactly the theorem we asked for, and only Lean's standard axioms. In every reply we changed `lemma` to `theorem`, which plain Lean doesn't have, and dropped repeated `In` and `Out` lines. In the five tests with the bill and the tasks, Lean accepted 51 files: 32 as written, 2 that needed the first edit and 17 that needed the second.
+We count two things.
+- **The proof:** Lean proves exactly the theorem we asked for, without `sorry` and with nothing but its standard axioms.
+- **The whole file:** and there's no error anywhere else either. Often there is one, because we also asked for a `Decidable` instance, which lets a program check the spec, and many of those don't compile.
+
+| | Replies with a proof | Proof accepted | Whole file accepted |
+|---|---|---|---|
+| The four steps, "and a proof" | 100 | 28 | 13 |
+| The four steps, "and the word evenly" | 100 | 30 | 12 |
+| gpt-oss-120b, the 100 pairs | 100 | 20 | 5 |
+| gpt-oss-120b, splitting tasks | 60 | 19 | 8 |
+| DeepSeek V4 Pro | 18 | 4 | 3 |
+| gpt-oss-120b, first 18 | 18 | 3 | 1 |
+| DeepSeek V4.1 Flash | 18 | 9 | 9 |
+| gpt-oss-120b, shortening a text | 60 | 47 | 44 |
+| gpt-oss-120b, removing duplicates | 60 | 36 | 27 |
+| Nemotron 3.5 Super VL | 6 | 0 | 0 |
+
+At first we only published the whole files. [`proofs.py`](recount/proofs.py) checks every reply, and [`proofs.json`](recount/proofs.json) lists them. In 12 more replies the theorem ends up proved, but Lean reports an error in the proof itself or in a definition that isn't the instance. We don't count those.
+
+In every reply we changed `lemma` to `theorem`, which plain Lean doesn't have, and dropped repeated `In` and `Out` lines. In the five tests with the bill and the tasks, Lean accepted 51 whole files: 32 as written, 2 that needed the first edit and 17 that needed the second.
 
 ## All the tests, each on its own
 
@@ -47,15 +66,23 @@ We tried two more requests on gpt-oss-120b, 60 pairs each: "Shorten a text to at
 
 ## The proofs in the DeepSeek test
 
-18 replies, and we never said "evenly". On the first try, Lean accepted three. In all three, one person pays everything. Of the 18 programs, 7 make one person pay everything, 5 split evenly and 6 were cut off: five before any program, and one after it had written an even split. We noticed this after counting, and three is a small number. Only one of them passed as written.
+18 replies, and we never said "evenly". On the first try, Lean accepted the proof in four, and three of those are accepted as whole files. In all four, one person pays everything. Of the 18 programs, 7 make one person pay everything, 5 split evenly and 6 were cut off: five before any program, and one after it had written an even split. We noticed this after counting, and four is a small number. Only one whole file passed as written.
 
 ## The 300 specs
 
-These are the 100 replies with a proof from the 100 pairs, and the 200 from the last two of the four steps. We sorted them after counting: the pattern was noticed, not planned. Two AIs sorted the specs by reading. Lean could check 220 of them on one bill and agreed each time. A few could be sorted differently, but none of the 30 that Lean accepted.
+These are the 100 replies with a proof from the 100 pairs, and the 200 from the last two of the four steps. The 18 from the model's first test aren't in here. We sorted them after counting: the pattern was noticed, not planned. Two AIs sorted the specs by reading.
 
-17 of the 30 passed as written. In the other 13 we removed two lines the model had repeated, the ones that define `In` and `Out`. In reply 68 of the third step, the bill is $1 and nobody pays anything. Its spec asks for n shares and nothing else, and Lean accepted it as written.
+| The spec | All 300 | Proof accepted | What those programs do |
+|---|---|---|---|
+| repeats the program's calculation | 94 | 64 | all 64 split evenly |
+| asks for an even split in its own words | 60 | 1 | the leftover cents are lost |
+| asks only for the number of shares and the total, or for less | 146 | 13 | one person pays everything in 12, nobody pays in 1 |
 
-A spec that repeats the program's calculation isn't wrong. All 25 calculations are right. But the proof only compares the calculation with itself, so it couldn't have told us.
+[`specs.py`](recount/specs.py) asks Lean about one bill, $1 for three people. A spec in the last group should accept that one person pays everything, and one in the first two shouldn't. Lean settles 194 of the 300, and none of them contradicts our groups. A few could be sorted differently. Of the 64, three describe the quotient and the remainder instead of using `/` and `%`, but they still build the same list.
+
+Lean accepted 30 of the 300 as whole files, 17 of them as written. In the other 13 we removed two lines the model had repeated, the ones that define `In` and `Out`. In reply 69 of the third step (`i` is 68 in the files), the bill is $1 and nobody pays anything. Its spec asks for n shares and nothing else, and Lean accepted it as written.
+
+A spec that repeats the program's calculation isn't wrong. All 64 calculations are right: those programs split evenly on all 488 bills we ran (0 to 60 cents, 1 to 8 people). But the proof compares the calculation with the same formula, so it isn't what shows that the split is fair.
 
 ## The run at the top of the page
 

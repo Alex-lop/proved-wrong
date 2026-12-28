@@ -21,6 +21,16 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -u experiment/recount/recount.py ${{ matrix.test }}
+      - run: python3 -u experiment/recount/proofs.py ${{ matrix.test }}
+  specs:
+    name: the 300 specs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -u experiment/recount/specs.py
   page:
     name: page and app
     runs-on: ubuntu-24.04

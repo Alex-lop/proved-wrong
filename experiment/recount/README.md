@@ -2,6 +2,8 @@
 
 `python3 experiment/recount/recount.py` compiles and runs every program below with Lean, in a Docker container with no network, and rebuilds the table of the four steps in the main README and the table of all the tests in [`COUNTING.md`](../COUNTING.md). It fails if a count, a p-value or the group of a single reply is different. Or name one folder: `recount.py bill-100`.
 
+`python3 experiment/recount/proofs.py` asks Lean about every proof and fails if one is accepted that isn't in [`proofs.json`](proofs.json), or the other way round. `specs.py` checks how we sorted the 300 specs, as far as Lean can settle it.
+
 | Folder | Request | Model | Replies |
 |---|---|---|---|
 | `bill-four` | split a bill, four prompts | gpt-oss-120b | 400 |
@@ -23,6 +25,6 @@ Each folder has every reply (`replies.jsonl`), the prompts word for word (`promp
 **What you have to take our word for**
 - That the rules and hashes are from before the first call. We pushed everything afterwards.
 - That these are all the replies, and that these prompts were sent. We compared all 1,083 with the saved requests: same prompt, same text, same model, same limit. The saved requests aren't here.
-- Which proofs Lean accepted (that's in [`docs/fair.json`](../../docs/fair.json)), and how we sorted the 300 specs. This recounts the programs, not the proofs.
+- How we sorted those of the 300 specs that `specs.py` can't settle.
 
-**Reading the rules.** `shorten-60` and `duplicates-60` share one rule and one prompt file. `../proofpull/RULE.md` is `bill-18-v4pro/RULE.md`. The lead, the skeptic lane and alexlopez-20 are Claude sessions. The hash lists also name scripts that aren't here (`run.py`, `whole.py`, `loop.py`). `recount.py` was written afterwards. How it cuts the program out of a reply comes from alexlopez-20's own counter, and the sorting follows the rules. On all 1,083 replies it gives the same groups as the page.
+**Reading the rules.** `shorten-60` and `duplicates-60` share one rule and one prompt file. `../proofpull/RULE.md` is `bill-18-v4pro/RULE.md`. The lead, the skeptic lane and alexlopez-20 are Claude sessions. The hash lists also name scripts that aren't here (`run.py`, `whole.py`, `loop.py`). `recount.py` was written afterwards. How it cuts the program out of a reply comes from alexlopez-20's own counter, and the sorting follows the rules. On the 1,080 replies that count it gives the same groups as the page.
