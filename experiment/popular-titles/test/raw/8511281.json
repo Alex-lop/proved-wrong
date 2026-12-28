@@ -1,0 +1,226 @@
+{
+ "id": 8511281,
+ "started": "05:00:01",
+ "seconds": 5.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(value)  // value: json; returns true if the value is a non\u2011null object (including arrays, dates, regular expressions, etc.), false otherwise",
+   "params": [
+    {
+     "name": "value",
+     "type": "json"
+    }
+   ],
+   "returns": "true if the value is a non\u2011null object (including arrays, dates, regular expressions, etc.), false otherwise",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     null
+    ],
+    [
+     true
+    ],
+    [
+     false
+    ],
+    [
+     42
+    ],
+    [
+     -3.14
+    ],
+    [
+     "hello"
+    ],
+    [
+     {}
+    ],
+    [
+     {
+      "a": 1
+     }
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     []
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value !== null && typeof value === 'object';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value !== null && typeof value === 'object';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return typeof value === 'object' && value !== null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value !== null && typeof value === 'object';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, typeof null === \"object\", so we need an explicit null check.\n  // Everything else that typeof returns \"object\" (including arrays, dates, RegExp, etc.)\n  // should be considered a non\u2011null object.\n  return value !== null && typeof value === \"object\";\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JSON, objects, arrays, dates, RegExp etc. are all of type \"object\"\n  // Exclude null which also reports as \"object\"\n  return typeof value === 'object' && value !== null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, typeof null is \"object\", so we need an explicit null check.\n  // Everything else where typeof returns \"object\" (including arrays, dates,\n  // RegExp, plain objects, etc.) should be considered an object.\n  return value !== null && typeof value === \"object\";\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value !== null && typeof value === 'object';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JSON, objects are represented as plain objects, arrays, dates, RegExp, etc.\n  // We consider anything that typeof is \"object\" (or \"function\" for host objects like RegExp)\n  // but explicitly exclude null, which is also typeof \"object\".\n  return value !== null && (typeof value === \"object\" || typeof value === \"function\");\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, typeof null is \"object\", so we need to explicitly exclude null.\n  // For all other values, typeof will be \"object\" for objects, arrays, dates, RegExp, etc.\n  return value !== null && typeof value === 'object';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return typeof value === 'object' && value !== null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return typeof value === 'object' && value !== null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return typeof value === 'object' && value !== null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(value)  // value: json; returns true if the value is a non\u2011null object (including arrays, dates, regular expressions, etc.), false otherwise",
+  "params": [
+   {
+    "name": "value",
+    "type": "json"
+   }
+  ],
+  "returns": "true if the value is a non\u2011null object (including arrays, dates, regular expressions, etc.), false otherwise",
+  "tests": [
+   [
+    null
+   ],
+   [
+    true
+   ],
+   [
+    false
+   ],
+   [
+    42
+   ],
+   [
+    -3.14
+   ],
+   [
+    "hello"
+   ],
+   [
+    {}
+   ],
+   [
+    {
+     "a": 1
+    }
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   [
+    []
+   ]
+  ]
+ }
+}

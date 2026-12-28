@@ -1,0 +1,277 @@
+{
+ "req": "check for an empty/undefined/null string",
+ "sig": "function f(value)  // value: json; returns boolean",
+ "params": [
+  {
+   "name": "value",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   null
+  ],
+  [
+   "null"
+  ],
+  [
+   "undefined"
+  ],
+  [
+   "0"
+  ],
+  [
+   0
+  ],
+  [
+   false
+  ],
+  [
+   true
+  ],
+  [
+   "false"
+  ],
+  [
+   "true"
+  ],
+  [
+   "some text"
+  ],
+  [
+   123
+  ],
+  [
+   {}
+  ],
+  [
+   {
+    "key": "value"
+   }
+  ],
+  [
+   []
+  ],
+  [
+   [
+    ""
+   ]
+  ],
+  [
+   "\u200b"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 14,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "false",
+    "true",
+    "true",
+    "true",
+    "false",
+    "false",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "n": 4,
+   "say": null
+  },
+  {
+   "out": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "n": 1,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Return true if the value is null, undefined, or an empty string.\n  // Any other JSON value (including numbers, booleans, objects, arrays, non\u2011empty strings) returns false.\n  return value === null || value === undefined || value === '';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value == null || value === '' || (typeof value === 'string' && value.trim() === '');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value == null || value === '' || (typeof value === 'string' && value.trim() === '');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Return true if the input is a string that is null, undefined, empty, or only whitespace.\n  // Otherwise return false.\n  return (\n    typeof value !== 'string' ||\n    value === null ||\n    value === undefined ||\n    value.trim().length === 0\n  );\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n    return value == null || value === '';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return typeof value === 'string' && value.length === 0;\n}\n",
+   "c": 2
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value == null || value === '' || (typeof value === 'string' && value.trim() === '');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Return true if the input is null, undefined, not a string, or an empty string after trimming.\n  return (\n    value === null ||\n    value === undefined ||\n    typeof value !== 'string' ||\n    value.trim().length === 0\n  );\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n    // Return true if the value is undefined, null, not a string, or an empty string (including whitespace only)\n    if (value === undefined || value === null) return true;\n    if (typeof value !== \"string\") return true;\n    // Trim whitespace to treat strings like \"   \" as empty\n    return value.trim() === \"\";\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Return true if the input is considered empty, undefined, or null.\n  // Handles plain strings, strings wrapped in objects, and JSON null/undefined.\n  if (value === null || value === undefined) return true;\n  // If it's a primitive other than string (e.g., number, boolean), it's not empty.\n  if (typeof value !== 'string' && typeof value !== 'object') return false;\n  // For objects (including String objects), extract primitive value.\n  if (typeof value === 'object') {\n    // If it's a String object, use its primitive value.\n    if (value instanceof String) value = value.valueOf();\n    else return false; // other objects are not considered empty strings.\n  }\n  // At this point, value is a primitive string.\n  return value.trim().length === 0;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return value == null || value === \"\";\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return value === undefined || value === null || value === '' || (typeof value === 'object' && Object.keys(value).length === 0);\n}\n",
+   "c": 3
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value == null || value === '' || (typeof value === 'string' && value.trim() === '');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n    // Returns true if the value is an empty or undefined or null string.\n    return value === '' || value === null || value === undefined;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value == null || value === '' || (typeof value === 'string' && value.trim() === '');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  if (typeof value !== 'string') {\n    return true;\n  }\n  return value.trim().length === 0;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  if (value === null || value === undefined) {\n    return true;\n  }\n  if (typeof value === 'string') {\n    return value.length === 0;\n  }\n  return false;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return value === null || value === undefined || typeof value === 'string' && value.trim() === '';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  if (value === null || value === undefined) return true;\n  if (typeof value === 'string' && value.trim().length === 0) return true;\n  return false;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return value === undefined || value === null || value === '' || (typeof value === 'string' && value.trim() === '');\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 154059,
+ "title": "How do I check for an empty/undefined/null string in JavaScript?",
+ "link": "https://stackoverflow.com/questions/154059/how-do-i-check-for-an-empty-undefined-null-string-in-javascript",
+ "author": "casademora",
+ "author_link": "https://stackoverflow.com/users/5619/casademora",
+ "votes": 4169,
+ "license": "CC BY-SA 4.0",
+ "order": [
+  0,
+  1,
+  2,
+  14,
+  15
+ ],
+ "order_came": true,
+ "first": 14,
+ "result": "asked"
+}

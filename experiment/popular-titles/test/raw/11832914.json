@@ -1,0 +1,291 @@
+{
+ "id": 11832914,
+ "started": "04:59:28",
+ "seconds": 5.2,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(value)  // value: number; returns number",
+   "params": [
+    {
+     "name": "value",
+     "type": "number"
+    }
+   ],
+   "returns": "number",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     1.2
+    ],
+    [
+     1.23
+    ],
+    [
+     1.234
+    ],
+    [
+     1.235
+    ],
+    [
+     1.236
+    ],
+    [
+     1.999
+    ],
+    [
+     2.005
+    ],
+    [
+     2.0049
+    ],
+    [
+     0.005
+    ],
+    [
+     0.0049
+    ],
+    [
+     -1.234
+    ],
+    [
+     -0.001
+    ],
+    [
+     -0.005
+    ],
+    [
+     123456.78901
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0001
+    ],
+    [
+     1.9999
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return +value.toFixed(2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Return NaN for non\u2011numeric inputs\n  if (typeof value !== 'number' || !Number.isFinite(value)) return NaN;\n  // Round to two decimal places; if the number already has \u22642 decimals,\n  // this leaves it unchanged.\n  return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  const rounded = Math.round(value * 100) / 100;\n  return Number(rounded.toFixed(2));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // If the input is not a finite number, just return it unchanged\n  if (!Number.isFinite(value)) return value;\n  // Round to two decimal places\n  return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Return the original value for non\u2011finite numbers.\n  if (!Number.isFinite(value)) return value;\n  // Round to two decimal places.\n  const rounded = Math.round(value * 100) / 100;\n  return rounded;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Ensure the input is a valid number\n  if (typeof value !== 'number' || !Number.isFinite(value)) return NaN;\n  // Round to two decimal places; if fewer decimals exist, the value remains unchanged\n  return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Ensure the input is a valid number; otherwise return NaN\n  if (typeof value !== 'number' || !Number.isFinite(value)) return NaN;\n  // Round to at most two decimal places\n  return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Math.round((value + Number.EPSILON) * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Math.round(value * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Math.round((value + Number.EPSILON) * 100) / 100;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Math.round((value + Number.EPSILON) * 100) / 100;\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(value)  // value: number; returns number",
+  "params": [
+   {
+    "name": "value",
+    "type": "number"
+   }
+  ],
+  "returns": "number",
+  "tests": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1.2
+   ],
+   [
+    1.23
+   ],
+   [
+    1.234
+   ],
+   [
+    1.235
+   ],
+   [
+    1.236
+   ],
+   [
+    1.999
+   ],
+   [
+    2.005
+   ],
+   [
+    2.0049
+   ],
+   [
+    0.005
+   ],
+   [
+    0.0049
+   ],
+   [
+    -1.234
+   ],
+   [
+    -0.001
+   ],
+   [
+    -0.005
+   ],
+   [
+    123456.78901
+   ],
+   [
+    1.0
+   ],
+   [
+    1.0
+   ],
+   [
+    1.0001
+   ],
+   [
+    1.9999
+   ]
+  ]
+ }
+}

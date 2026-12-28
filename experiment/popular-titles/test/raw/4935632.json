@@ -1,0 +1,304 @@
+{
+ "id": 4935632,
+ "started": "05:00:23",
+ "seconds": 10.3,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(jsonString)  // jsonString: string; returns object (any valid JSON value or null if parsing fails)",
+   "params": [
+    {
+     "name": "jsonString",
+     "type": "string"
+    }
+   ],
+   "returns": "object (any valid JSON value or null if parsing fails)",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "{\"a\":1}"
+    ],
+    [
+     "[1,2,3]"
+    ],
+    [
+     "\"hello world\""
+    ],
+    [
+     "true"
+    ],
+    [
+     "false"
+    ],
+    [
+     "null"
+    ],
+    [
+     "123"
+    ],
+    [
+     "-45.67"
+    ],
+    [
+     "{\"nested\":{\"x\":true}}"
+    ],
+    [
+     "{\"list\":[{\"id\":1},{\"id\":2}]}"
+    ],
+    [
+     "{\"emptyObject\":{}}"
+    ],
+    [
+     "{\"emptyArray\":[]}"
+    ],
+    [
+     "{\"escaped\":\"Line\\nBreak\"}"
+    ],
+    [
+     "{\"unicode\":\"\\u2603\"}"
+    ],
+    [
+     "{\"duplicate\":\"first\",\"duplicate\":\"second\"}"
+    ],
+    [
+     "{\"malformed\":]"
+    ],
+    [
+     "{\"missingColon\" \"value\"}"
+    ],
+    [
+     "{\"unclosedObject\":{\"a\":1"
+    ],
+    [
+     "{\"extraComma\":[1,2,3]}"
+    ],
+    [
+     "[\"mixed\",42,{\"key\":\"value\"},null]"
+    ],
+    [
+     "\"\""
+    ],
+    [
+     "{\"bigNumber\":1e308}"
+    ],
+    [
+     "{\"smallNumber\":1e-324}"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(jsonString) {\n  try {\n    // JSON.parse can handle any valid JSON value (object, array, string, number, boolean, null)\n    return JSON.parse(jsonString);\n  } catch {\n    // If parsing throws, return null as specified\n    return null;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(jsonString) {\n    try {\n        return JSON.parse(jsonString);\n    } catch (e) {\n        return null;\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(jsonString) {\n    try {\n        // JSON.parse handles all valid JSON values (object, array, string, number, boolean, null)\n        return JSON.parse(jsonString);\n    } catch (e) {\n        // If parsing throws, return null to indicate failure\n        return null;\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(jsonString) {\n    try {\n        return JSON.parse(jsonString);\n    } catch (e) {\n        return null;\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(jsonString) {\n  try {\n    return JSON.parse(jsonString);\n  } catch (e) {\n    return null;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(jsonString) {\n  try {\n    return JSON.parse(jsonString);\n  } catch (_) {\n    return null;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(jsonString) {\n  try {\n    return JSON.parse(jsonString);\n  } catch (e) {\n    return null;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(jsonString) {\n    return JSON.parse(jsonString);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(jsonString) {\n    try {\n        return JSON.parse(jsonString);\n    } catch (e) {\n        return null;\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(jsonString) {\n  try {\n    return JSON.parse(jsonString);\n  } catch (e) {\n    return null;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(jsonString) {\n  try {\n    return JSON.parse(jsonString);\n  } catch (e) {\n    return null;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(jsonString) {\n    try {\n        return JSON.parse(jsonString);\n    } catch (e) {\n        return null;\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(jsonString) {\n  try {\n    return JSON.parse(jsonString);\n  } catch (e) {\n    return null;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(jsonString) {\n  try {\n    return JSON.parse(jsonString);\n  } catch (e) {\n    return null;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(jsonString) {\n    try {\n        return JSON.parse(jsonString);\n    } catch (e) {\n        return null;\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(jsonString) {\n  if (typeof jsonString !== 'string') return null;\n  try {\n    return JSON.parse(jsonString);\n  } catch (e) {\n    return null;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(jsonString) {\n  if (typeof jsonString !== 'string') return null;\n  try {\n    return JSON.parse(jsonString);\n  } catch (e) {\n    return null;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(jsonString) {\n    try {\n        return JSON.parse(jsonString);\n    } catch (e) {\n        return null;\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(jsonString) {\n    try {\n        return JSON.parse(jsonString);\n    } catch (e) {\n        return null;\n    }\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "zai-org/GLM-5.3-Flash",
+   "why": "Too slow."
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(jsonString)  // jsonString: string; returns object (any valid JSON value or null if parsing fails)",
+  "params": [
+   {
+    "name": "jsonString",
+    "type": "string"
+   }
+  ],
+  "returns": "object (any valid JSON value or null if parsing fails)",
+  "tests": [
+   [
+    "{\"a\":1}"
+   ],
+   [
+    "[1,2,3]"
+   ],
+   [
+    "\"hello world\""
+   ],
+   [
+    "true"
+   ],
+   [
+    "false"
+   ],
+   [
+    "null"
+   ],
+   [
+    "123"
+   ],
+   [
+    "-45.67"
+   ],
+   [
+    "{\"nested\":{\"x\":true}}"
+   ],
+   [
+    "{\"list\":[{\"id\":1},{\"id\":2}]}"
+   ],
+   [
+    "{\"emptyObject\":{}}"
+   ],
+   [
+    "{\"emptyArray\":[]}"
+   ],
+   [
+    "{\"escaped\":\"Line\\nBreak\"}"
+   ],
+   [
+    "{\"unicode\":\"\\u2603\"}"
+   ],
+   [
+    "{\"duplicate\":\"first\",\"duplicate\":\"second\"}"
+   ],
+   [
+    "{\"malformed\":]"
+   ],
+   [
+    "{\"missingColon\" \"value\"}"
+   ],
+   [
+    "{\"unclosedObject\":{\"a\":1"
+   ],
+   [
+    "{\"extraComma\":[1,2,3]}"
+   ],
+   [
+    "[\"mixed\",42,{\"key\":\"value\"},null]"
+   ],
+   [
+    "\"\""
+   ],
+   [
+    "{\"bigNumber\":1e308}"
+   ],
+   [
+    "{\"smallNumber\":1e-324}"
+   ]
+  ]
+ }
+}

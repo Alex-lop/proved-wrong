@@ -1,0 +1,325 @@
+{
+ "req": "convert decimal to hexadecimal",
+ "sig": "function f(dec)  // dec: number; returns hexadecimal string (uppercase, without 0x prefix)",
+ "params": [
+  {
+   "name": "dec",
+   "type": "number"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   15
+  ],
+  [
+   16
+  ],
+  [
+   31
+  ],
+  [
+   32
+  ],
+  [
+   255
+  ],
+  [
+   256
+  ],
+  [
+   511
+  ],
+  [
+   512
+  ],
+  [
+   1023
+  ],
+  [
+   1024
+  ],
+  [
+   4095
+  ],
+  [
+   4096
+  ],
+  [
+   65535
+  ],
+  [
+   65536
+  ],
+  [
+   123456
+  ],
+  [
+   999999
+  ],
+  [
+   -1
+  ],
+  [
+   -15
+  ],
+  [
+   -16
+  ],
+  [
+   -255
+  ],
+  [
+   2147483647
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "\"0\"",
+    "\"1\"",
+    "\"9\"",
+    "\"A\"",
+    "\"F\"",
+    "\"10\"",
+    "\"1F\"",
+    "\"20\"",
+    "\"FF\"",
+    "\"100\"",
+    "\"1FF\"",
+    "\"200\"",
+    "\"3FF\"",
+    "\"400\"",
+    "\"FFF\"",
+    "\"1000\"",
+    "\"FFFF\"",
+    "\"10000\"",
+    "\"1E240\"",
+    "\"F423F\"",
+    "\"-1\"",
+    "\"-F\"",
+    "\"-10\"",
+    "\"-FF\"",
+    "\"7FFFFFFF\""
+   ],
+   "n": 16,
+   "say": null
+  },
+  {
+   "out": [
+    "\"0\"",
+    "\"1\"",
+    "\"9\"",
+    "\"A\"",
+    "\"F\"",
+    "\"10\"",
+    "\"1F\"",
+    "\"20\"",
+    "\"FF\"",
+    "\"100\"",
+    "\"1FF\"",
+    "\"200\"",
+    "\"3FF\"",
+    "\"400\"",
+    "\"FFF\"",
+    "\"1000\"",
+    "\"FFFF\"",
+    "\"10000\"",
+    "\"1E240\"",
+    "\"F423F\"",
+    "\"FFFFFFFF\"",
+    "\"FFFFFFF1\"",
+    "\"FFFFFFF0\"",
+    "\"FFFFFF01\"",
+    "\"7FFFFFFF\""
+   ],
+   "n": 3,
+   "say": null
+  },
+  {
+   "out": [
+    "\"0\"",
+    "\"1\"",
+    "\"9\"",
+    "\"A\"",
+    "\"F\"",
+    "\"10\"",
+    "\"1F\"",
+    "\"20\"",
+    "\"FF\"",
+    "\"100\"",
+    "\"1FF\"",
+    "\"200\"",
+    "\"3FF\"",
+    "\"400\"",
+    "\"FFF\"",
+    "\"1000\"",
+    "\"FFFF\"",
+    "\"10000\"",
+    "\"1E240\"",
+    "\"F423F\"",
+    "!",
+    "!",
+    "!",
+    "!",
+    "\"7FFFFFFF\""
+   ],
+   "n": 1,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dec) {\n    return dec.toString(16).toUpperCase();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(dec) {\n  // Ensure the input is a finite integer\n  if (!Number.isFinite(dec) || !Number.isInteger(dec)) throw new TypeError('Input must be an integer.');\n  // Handle negative numbers by converting to two's\u2011complement representation of 32 bits,\n  // then trimming leading zeros.\n  if (dec < 0) {\n    // Use unsigned right shift to get the 32\u2011bit unsigned representation\n    dec = dec >>> 0;\n  }\n  // Convert to hexadecimal and force uppercase\n  let hex = dec.toString(16).toUpperCase();\n  // Remove any leading zeros that may appear (e.g., for 0)\n  return hex.replace(/^0+(?=[A-F0-9])/,'') || '0';\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dec) {\n    return dec.toString(16).toUpperCase();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(dec) {\n    return dec.toString(16).toUpperCase();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dec) {\n    return dec.toString(16).toUpperCase();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(dec) {\n  // Handle negative numbers by converting to two's complement 32\u2011bit representation\n  // (optional; remove if only non\u2011negative inputs are expected)\n  if (dec < 0) {\n    // >>> 0 forces a signed 32\u2011bit integer into an unsigned 32\u2011bit range\n    dec = dec >>> 0;\n  }\n\n  // Edge case: 0 should return \"0\"\n  if (dec === 0) return \"0\";\n\n  const hexDigits = \"0123456789ABCDEF\";\n  let result = \"\";\n\n  while (dec > 0) {\n    const digit = dec % 16;\n    result = hexDigits[digit] + result;\n    dec = Math.floor(dec / 16);\n  }\n\n  return result;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dec) {\n    return dec.toString(16).toUpperCase();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(dec) {\n  if (typeof dec !== 'number' || !Number.isFinite(dec) || dec < 0) {\n    throw new TypeError('Input must be a non\u2011negative finite number');\n  }\n  // Handle zero explicitly\n  if (dec === 0) return '0';\n\n  const hexDigits = '0123456789ABCDEF';\n  let result = '';\n  let n = Math.trunc(dec); // drop any fractional part\n\n  while (n > 0) {\n    const digit = n & 0xF;           // n % 16 but faster for integers\n    result = hexDigits[digit] + result;\n    n = n >>> 0;                     // ensure unsigned shift\n    n = n / 16 >>> 0;                // integer division by 16\n  }\n  return result;\n}\n",
+   "c": 2
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(dec) {\n  // Handle negative numbers by converting the absolute value and prefixing a minus sign\n  const negative = dec < 0;\n  // Use >>> 0 to coerce to unsigned 32\u2011bit for large positive numbers,\n  // but for numbers beyond 32\u2011bit we fall back to manual conversion.\n  let hex;\n  if (Number.isSafeInteger(dec) && Math.abs(dec) <= 0xFFFFFFFF) {\n    // For safe 32\u2011bit range we can use built\u2011in toString\n    hex = Math.abs(dec).toString(16).toUpperCase();\n  } else {\n    // Manual conversion for larger integers (still safe up to Number.MAX_SAFE_INTEGER)\n    const digits = \"0123456789ABCDEF\";\n    let n = Math.abs(dec);\n    if (n === 0) {\n      hex = \"0\";\n    } else {\n      hex = \"\";\n      while (n > 0) {\n        const digit = n % 16;\n        hex = digits[digit] + hex;\n        n = Math.floor(n / 16);\n      }\n    }\n  }\n  return negative ? \"-\" + hex : hex;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(dec) {\n  // Handle special cases\n  if (typeof dec !== 'number' || !isFinite(dec)) return '';\n  // Convert to unsigned 32\u2011bit integer (mirrors typical JS toString(16) behavior for negatives)\n  const uint = dec >>> 0;\n  // Convert to hex, pad to at least one digit, then uppercase\n  return uint.toString(16).toUpperCase();\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dec) {\n    return dec.toString(16).toUpperCase();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(dec) {\n  return dec.toString(16).toUpperCase();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(dec) {\n    return dec.toString(16).toUpperCase();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(dec) {\n    return dec.toString(16).toUpperCase();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(dec) {\n  return dec.toString(16).toUpperCase();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(dec) {\n  if (dec === 0) return '0';\n  var isNegative = dec < 0;\n  dec = Math.abs(dec);\n  var hexChars = '0123456789ABCDEF';\n  var hex = '';\n  while (dec > 0) {\n    var remainder = dec % 16;\n    hex = hexChars[remainder] + hex;\n    dec = Math.floor(dec / 16);\n  }\n  return isNegative ? '-' + hex : hex;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(dec) {\n  return Math.floor(dec).toString(16).toUpperCase();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(dec) {\n  if (dec === 0) return \"0\";\n  const digits = \"0123456789ABCDEF\";\n  let neg = dec < 0;\n  dec = Math.abs(dec);\n  let hex = \"\";\n  while (dec > 0) {\n    hex = digits[dec % 16] + hex;\n    dec = Math.floor(dec / 16);\n  }\n  return neg ? \"-\" + hex : hex;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(dec) {\n  if (!Number.isFinite(dec)) return String(dec);\n  let n = Math.trunc(dec);\n  const neg = n < 0;\n  n = Math.abs(n);\n  let hex = n.toString(16).toUpperCase();\n  return (neg ? \"-\" : \"\") + hex;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(dec) {\n  if (dec === 0) return \"0\";\n  const neg = dec < 0;\n  let n = Math.floor(Math.abs(dec));\n  const digits = \"0123456789ABCDEF\";\n  let hex = \"\";\n  while (n > 0) {\n    hex = digits[n % 16] + hex;\n    n = Math.floor(n / 16);\n  }\n  return (neg ? \"-\" : \"\") + hex;\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 57803,
+ "title": "How to convert decimal to hexadecimal in JavaScript",
+ "link": "https://stackoverflow.com/questions/57803/how-to-convert-decimal-to-hexadecimal-in-javascript",
+ "author": "Luke Smith",
+ "author_link": "https://stackoverflow.com/users/5556/luke-smith",
+ "votes": 1973,
+ "license": "CC BY-SA 4.0",
+ "order": [
+  0,
+  1,
+  9,
+  10,
+  15,
+  16,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  11,
+  12,
+  13,
+  14,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "order_came": true,
+ "first": 20,
+ "result": "asked"
+}

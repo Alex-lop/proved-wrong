@@ -1,0 +1,413 @@
+{
+ "id": 27509,
+ "started": "04:59:42",
+ "seconds": 5.4,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(obj, prop)  // obj: json; prop: string; returns boolean",
+   "params": [
+    {
+     "name": "obj",
+     "type": "json"
+    },
+    {
+     "name": "prop",
+     "type": "string"
+    }
+   ],
+   "returns": "boolean",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     {
+      "a": 1,
+      "b": 2
+     },
+     "a"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2
+     },
+     "c"
+    ],
+    [
+     {
+      "x": null
+     },
+     "x"
+    ],
+    [
+     {},
+     "toString"
+    ],
+    [
+     {
+      "foo": {
+       "bar": 5
+      }
+     },
+     "foo"
+    ],
+    [
+     {
+      "foo": {
+       "bar": 5
+      }
+     },
+     "baz"
+    ],
+    [
+     {
+      "0": "zero",
+      "1": "one"
+     },
+     "0"
+    ],
+    [
+     {
+      "0": "zero",
+      "1": "one"
+     },
+     "2"
+    ],
+    [
+     {
+      "hasOwn": true
+     },
+     "hasOwn"
+    ],
+    [
+     {
+      "hasOwn": true
+     },
+     "hasOwnProperty"
+    ],
+    [
+     {
+      "constructor": 42
+     },
+     "constructor"
+    ],
+    [
+     {
+      "constructor": 42
+     },
+     "__proto__"
+    ],
+    [
+     {
+      "a": 0
+     },
+     "a"
+    ],
+    [
+     {
+      "a": false
+     },
+     "a"
+    ],
+    [
+     {
+      "a": ""
+     },
+     "a"
+    ],
+    [
+     {
+      "a": "value"
+     },
+     "a"
+    ],
+    [
+     {
+      "[symbol]": "sym"
+     },
+     "[symbol]"
+    ],
+    [
+     null,
+     "any"
+    ],
+    [
+     {
+      "a": 1
+     },
+     "A"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  return obj !== null && typeof obj === 'object' && prop in obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n    // Ensure we have an object; if not, treat as undefined property\n    if (obj === null || typeof obj !== \"object\") return true;\n    // Use hasOwnProperty to differentiate between missing and explicit undefined\n    return !Object.prototype.hasOwnProperty.call(obj, prop) || obj[prop] === undefined;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an object (excluding null) and prop is a string\n  if (obj === null || typeof obj !== 'object' || typeof prop !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own properties; undefined values still count as defined\n  return !Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  return obj !== null && typeof obj === 'object' && !(prop in obj);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  return obj !== null && typeof obj === 'object' && !(prop in obj);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  return obj && obj.hasOwnProperty(prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, prop) {\n  return obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, prop) && obj[prop] !== undefined;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n    // Return true if the property exists on the object (including inherited) and is NOT undefined.\n    // Return false if the property does not exist or its value is exactly undefined.\n    // Handles non\u2011object inputs gracefully.\n    if (obj === null || typeof obj !== 'object' && typeof obj !== 'function') return false;\n    // Use the in operator to check existence in the prototype chain,\n    // then verify the actual value is not undefined.\n    return prop in obj && obj[prop] !== undefined;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, prop) {\n  return obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an object; if not, treat as undefined property\n  if (obj === null || typeof obj !== 'object') return true;\n  // Property doesn't exist at all\n  if (!(prop in obj)) return true;\n  // Property exists but its value is undefined\n  return typeof obj[prop] === 'undefined';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, prop) {\n  return obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, prop) && obj[prop] !== undefined;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n    // Return true if the property is undefined or does not exist\n    return obj == null || obj[prop] === undefined;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, prop) {\n  try {\n    return obj == null || !(prop in obj) || obj[prop] === undefined;\n  } catch (e) {\n    return true;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, prop) {\n  if (obj === null || typeof obj !== 'object') return false;\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, prop) {\n  try {\n    if (obj === null || obj === undefined) return false;\n    if (!(prop in obj) && !Object.prototype.hasOwnProperty.call(obj, prop)) return false;\n    const value = obj[prop];\n    return value === undefined;\n  } catch (e) {\n    return false;\n  }\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(obj, prop)  // obj: json; prop: string; returns boolean",
+  "params": [
+   {
+    "name": "obj",
+    "type": "json"
+   },
+   {
+    "name": "prop",
+    "type": "string"
+   }
+  ],
+  "returns": "boolean",
+  "tests": [
+   [
+    {
+     "a": 1,
+     "b": 2
+    },
+    "a"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2
+    },
+    "c"
+   ],
+   [
+    {
+     "x": null
+    },
+    "x"
+   ],
+   [
+    {},
+    "toString"
+   ],
+   [
+    {
+     "foo": {
+      "bar": 5
+     }
+    },
+    "foo"
+   ],
+   [
+    {
+     "foo": {
+      "bar": 5
+     }
+    },
+    "baz"
+   ],
+   [
+    {
+     "0": "zero",
+     "1": "one"
+    },
+    "0"
+   ],
+   [
+    {
+     "0": "zero",
+     "1": "one"
+    },
+    "2"
+   ],
+   [
+    {
+     "hasOwn": true
+    },
+    "hasOwn"
+   ],
+   [
+    {
+     "hasOwn": true
+    },
+    "hasOwnProperty"
+   ],
+   [
+    {
+     "constructor": 42
+    },
+    "constructor"
+   ],
+   [
+    {
+     "constructor": 42
+    },
+    "__proto__"
+   ],
+   [
+    {
+     "a": 0
+    },
+    "a"
+   ],
+   [
+    {
+     "a": false
+    },
+    "a"
+   ],
+   [
+    {
+     "a": ""
+    },
+    "a"
+   ],
+   [
+    {
+     "a": "value"
+    },
+    "a"
+   ],
+   [
+    {
+     "[symbol]": "sym"
+    },
+    "[symbol]"
+   ],
+   [
+    null,
+    "any"
+   ],
+   [
+    {
+     "a": 1
+    },
+    "A"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,539 @@
+{
+ "id": 351409,
+ "started": "04:59:48",
+ "seconds": 5.1,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(arr, item)  // arr: json; item: json; returns array",
+   "params": [
+    {
+     "name": "arr",
+     "type": "json"
+    },
+    {
+     "name": "item",
+     "type": "json"
+    }
+   ],
+   "returns": "array",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [],
+     1
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     4
+    ],
+    [
+     [
+      true,
+      false
+     ],
+     true
+    ],
+    [
+     [
+      null
+     ],
+     null
+    ],
+    [
+     [
+      "a",
+      "b"
+     ],
+     "c"
+    ],
+    [
+     [
+      {
+       "a": 1
+      }
+     ],
+     {
+      "b": 2
+     }
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    [
+     [
+      []
+     ],
+     []
+    ],
+    [
+     [
+      [
+       "x"
+      ]
+     ],
+     "y"
+    ],
+    [
+     [
+      42
+     ],
+     "answer"
+    ],
+    [
+     [
+      {
+       "x": 10
+      }
+     ],
+     {
+      "x": 10
+     }
+    ],
+    [
+     [
+      true
+     ],
+     false
+    ],
+    [
+     [
+      false
+     ],
+     true
+    ],
+    [
+     [
+      0
+     ],
+     0
+    ],
+    [
+     [
+      -1
+     ],
+     -2
+    ],
+    [
+     [
+      [
+       1,
+       2
+      ]
+     ],
+     3
+    ],
+    [
+     [
+      {
+       "a": [
+        1
+       ]
+      }
+     ],
+     {
+      "b": 2
+     }
+    ],
+    [
+     [
+      {
+       "a": 1
+      }
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ],
+    [
+     [
+      [
+       "a"
+      ]
+     ],
+     null
+    ],
+    [
+     [
+      null
+     ],
+     "start"
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     null
+    ],
+    [
+     [
+      {
+       "key": "value"
+      }
+     ],
+     {
+      "key": "new"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, item) {\n  // Ensure the input is an array; if not, treat it as an empty array\n  if (!Array.isArray(arr)) arr = [];\n\n  // Append the item to a shallow copy of the array to avoid mutating the original\n  const result = arr.slice();\n  result.push(item);\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, item) {\n    return arr.concat(item);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, item) {\n    // Ensure we have a proper array; if not, treat it as empty.\n    const result = Array.isArray(arr) ? arr.slice() : [];\n    // Append the item (which can be any JSON-serializable value).\n    result.push(item);\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, item) {\n    return arr.concat(item);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, item) {\n    return [...arr, item];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, item) {\n    return [...arr, item];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, item) {\n  // Ensure the input is an array; if not, treat it as an empty array.\n  if (!Array.isArray(arr)) arr = [];\n\n  // Append the item to a shallow copy of the array to avoid mutating the original.\n  const result = arr.slice();\n  result.push(item);\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, item) {\n  return [...arr, item];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, item) {\n  return [...arr, item];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, item) {\n    return arr.concat(item);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, item) {\n  arr.push(item);\n  return arr;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, item) {\n  arr.push(item);\n  return arr;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, item) {\n  arr.push(item);\n  return arr;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, item) {\n    // Ensure the first argument is an array; if not, try to parse it as JSON.\n    if (!Array.isArray(arr)) {\n        try {\n            arr = JSON.parse(arr);\n        } catch (_) {\n            // If parsing fails, default to an empty array.\n            arr = [];\n        }\n        if (!Array.isArray(arr)) arr = [];\n    }\n\n    // Deep copy the item to avoid mutating the original reference.\n    const copy = (function deepCopy(val) {\n        if (val === null || typeof val !== 'object') return val;\n        if (Array.isArray(val)) return val.map(deepCopy);\n        const obj = {};\n        for (const k in val) {\n            if (Object.prototype.hasOwnProperty.call(val, k)) {\n                obj[k] = deepCopy(val[k]);\n            }\n        }\n        return obj;\n    })(item);\n\n    // Append the copied item and return the new array.\n    return [...arr, copy];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, item) {\n  return [...arr, item];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, item) {\n  // Ensure the first argument is an array; if not, try to parse it as JSON.\n  let result;\n  if (Array.isArray(arr)) {\n    result = arr.slice(); // shallow copy to avoid mutating the original\n  } else {\n    try {\n      const parsed = JSON.parse(arr);\n      result = Array.isArray(parsed) ? parsed.slice() : [];\n    } catch (_) {\n      result = [];\n    }\n  }\n\n  // Append the item (clone it if it's an object/array to avoid reference issues)\n  if (item && typeof item === 'object') {\n    // Deep copy via structuredClone if available, otherwise fallback to JSON round\u2011trip\n    if (typeof structuredClone === 'function') {\n      result.push(structuredClone(item));\n    } else {\n      result.push(JSON.parse(JSON.stringify(item)));\n    }\n  } else {\n    result.push(item);\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, item) {\n  arr.push(item);\n  return arr;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, item) {\n    return [...arr, item];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, item) {\n  if (!Array.isArray(arr)) arr = [];\n  arr.push(item);\n  return arr;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, item) {\n  const a = Array.isArray(arr) ? arr.slice() : [];\n  a.push(item);\n  return a;\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    15,
+    16,
+    17,
+    18,
+    22
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(arr, item)  // arr: json; item: json; returns array",
+  "params": [
+   {
+    "name": "arr",
+    "type": "json"
+   },
+   {
+    "name": "item",
+    "type": "json"
+   }
+  ],
+  "returns": "array",
+  "tests": [
+   [
+    [],
+    1
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    4
+   ],
+   [
+    [
+     true,
+     false
+    ],
+    true
+   ],
+   [
+    [
+     null
+    ],
+    null
+   ],
+   [
+    [
+     "a",
+     "b"
+    ],
+    "c"
+   ],
+   [
+    [
+     {
+      "a": 1
+     }
+    ],
+    {
+     "b": 2
+    }
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   [
+    [
+     []
+    ],
+    []
+   ],
+   [
+    [
+     [
+      "x"
+     ]
+    ],
+    "y"
+   ],
+   [
+    [
+     42
+    ],
+    "answer"
+   ],
+   [
+    [
+     {
+      "x": 10
+     }
+    ],
+    {
+     "x": 10
+    }
+   ],
+   [
+    [
+     true
+    ],
+    false
+   ],
+   [
+    [
+     false
+    ],
+    true
+   ],
+   [
+    [
+     0
+    ],
+    0
+   ],
+   [
+    [
+     -1
+    ],
+    -2
+   ],
+   [
+    [
+     [
+      1,
+      2
+     ]
+    ],
+    3
+   ],
+   [
+    [
+     {
+      "a": [
+       1
+      ]
+     }
+    ],
+    {
+     "b": 2
+    }
+   ],
+   [
+    [
+     {
+      "a": 1
+     }
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   [
+    [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    [
+     "c",
+     "d"
+    ]
+   ],
+   [
+    [
+     [
+      "a"
+     ]
+    ],
+    null
+   ],
+   [
+    [
+     null
+    ],
+    "start"
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    null
+   ],
+   [
+    [
+     {
+      "key": "value"
+     }
+    ],
+    {
+     "key": "new"
+    }
+   ]
+  ]
+ }
+}

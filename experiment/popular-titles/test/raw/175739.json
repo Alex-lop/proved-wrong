@@ -1,0 +1,281 @@
+{
+ "id": 175739,
+ "started": "05:00:09",
+ "seconds": 6.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(value)  // value: string; returns boolean",
+   "params": [
+    {
+     "name": "value",
+     "type": "string"
+    }
+   ],
+   "returns": "boolean",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "123"
+    ],
+    [
+     "0"
+    ],
+    [
+     "-42"
+    ],
+    [
+     "+7"
+    ],
+    [
+     "3.1415"
+    ],
+    [
+     "-0.001"
+    ],
+    [
+     "2e10"
+    ],
+    [
+     "-5E-3"
+    ],
+    [
+     "1,000"
+    ],
+    [
+     "123abc"
+    ],
+    [
+     "NaN"
+    ],
+    [
+     "Infinity"
+    ],
+    [
+     "-Infinity"
+    ],
+    [
+     "0xFF"
+    ],
+    [
+     "0b1010"
+    ],
+    [
+     "."
+    ],
+    [
+     "+.5"
+    ],
+    [
+     "-."
+    ],
+    [
+     "1e"
+    ],
+    [
+     "e10"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    if (typeof value !== 'string' || value.trim() === '') return false;\n    const num = parseFloat(value);\n    return !isNaN(num) && isFinite(num);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return !isNaN(value) && value.trim() !== \"\";\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return value !== '' && !isNaN(value) && value.trim() !== '';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    if (typeof value !== 'string' || value.trim() === '') return false;\n    const num = parseFloat(value);\n    return !isNaN(num) && isFinite(num);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return !isNaN(value) && value.trim() !== '';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return typeof value === 'string' && value.trim() !== '' && !isNaN(Number(value.trim())) && isFinite(value.trim());\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return typeof value === 'string' && value.trim() !== '' && !isNaN(Number(value)) && isFinite(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  // Trim whitespace and use Number to test for finite numbers\n  return !isNaN(Number(value.trim())) && isFinite(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    if (typeof value !== 'string' || value.trim() === '') return false;\n    const num = parseFloat(value);\n    return !isNaN(num) && isFinite(num);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    if (typeof value !== 'string' || value.trim() === '') return false;\n    const num = parseFloat(value);\n    return !isNaN(num) && isFinite(num);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Ensure we have a string\n  if (typeof value !== 'string') return false;\n\n  // Trim whitespace (Number parsing also ignores surrounding spaces)\n  const s = value.trim();\n\n  // Empty string is not a valid number\n  if (s === '') return false;\n\n  // Regex for decimal numbers, optional sign, optional exponent\n  const regex = /^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?$/;\n\n  return regex.test(s);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    if (typeof value !== 'string' || value.trim() === '') return false;\n    const num = parseFloat(value);\n    return !isNaN(num) && isFinite(num);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Must be a string; otherwise it's automatically invalid\n  if (typeof value !== 'string') return false;\n\n  // Trim whitespace (Number parsing also ignores surrounding spaces)\n  const s = value.trim();\n\n  // Empty string is not a valid number\n  if (s === '') return false;\n\n  // Regex covering:\n  // optional sign, integer or decimal part, optional exponent\n  const regex = /^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?$/;\n  return regex.test(s);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Must be a string; otherwise it's automatically invalid.\n  if (typeof value !== 'string') return false;\n\n  // Trim whitespace because Number() ignores surrounding spaces.\n  const s = value.trim();\n\n  // Empty string after trimming is not a number.\n  if (s === '') return false;\n\n  // Regex matches:\n  //   optional sign,\n  //   either digits with optional decimal part OR a leading dot with digits,\n  //   optional exponent part.\n  const numberRegex = /^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?$/;\n  return numberRegex.test(s);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Quick reject non\u2011string values\n  if (typeof value !== 'string') return false;\n\n  // Trim surrounding whitespace\n  const s = value.trim();\n  if (s === '') return false;\n\n  // Regular expression that matches:\n  // optional sign, digits with optional decimal point,\n  // optional exponent part (e or E with optional sign and digits)\n  const numberRegex = /^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?$/;\n  return numberRegex.test(s);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  // Trim whitespace from both ends\n  const s = value.trim();\n\n  // Reject empty strings\n  if (s === '') return false;\n\n  // Allow an optional sign at the start\n  const rest = s.replace(/^[+-]/, '');\n\n  // Check if the remaining part is a valid number format\n  // This handles integers, decimals (with optional leading dot), and scientific notation\n  if (!/^(\\d+\\.?\\d*|\\.\\d+)(e[+-]?\\d+)?$/i.test(rest)) {\n    return false;\n  }\n\n  // Try to convert to a number and check for special cases (NaN, Infinity)\n  const num = Number(s);\n  return !isNaN(num) && isFinite(num);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Quick reject non\u2011string values\n  if (typeof value !== \"string\") return false;\n\n  // Trim surrounding whitespace (allowed by Number parsing)\n  const s = value.trim();\n\n  // Empty string after trimming is not a number\n  if (s === \"\") return false;\n\n  // Use the built\u2011in Number conversion and then verify that the\n  // original string represents exactly that number.\n  // This handles:\n  //   - optional leading +/-\n  //   - decimal point\n  //   - exponent (e or E)\n  //   - Infinity and NaN are excluded\n  const n = Number(s);\n  if (!Number.isFinite(n)) return false; // reject Infinity, -Infinity, NaN\n\n  // Re\u2011serialize the number in a way that matches how JavaScript\n  // parses literals, then compare with the trimmed input.\n  // Using toString on numbers gives a canonical form:\n  //   1 -> \"1\", 1.0 -> \"1\", 1e3 -> \"1000\", etc.\n  // For exponential forms we need a more permissive check, so we\n  // compare against a regular expression that matches all valid\n  // numeric literals.\n  const numericLiteral =\n    /^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?$/;\n\n  return numericLiteral.test(s);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  if (typeof value !== 'string' || value.trim() === '') return false;\n  const trimmed = value.trim();\n  const num = Number(trimmed);\n  if (Number.isNaN(num)) return false;\n  // Reject strings that Number() accepts but aren't plain numeric literals\n  return /^[-+]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][-+]?\\d+)?$/.test(trimmed);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  if (typeof value !== 'string') return false;\n  const s = value.trim();\n  if (s === '' || s === '+' || s === '-') return false;\n\n  // Hex notation: 0x / 0X with at least one hex digit\n  if (/^[+-]?0[xX][0-9a-fA-F]+$/.test(s)) return true;\n\n  let i = 0;\n  if (s[i] === '+' || s[i] === '-') i++;\n\n  let digits = 0, dots = 0;\n  while (i < s.length) {\n    const c = s[i];\n    if (c === '.') {\n      if (++dots > 1) return false;\n    } else if (c >= '0' && c <= '9') {\n      digits++;\n    } else if (c === 'e' || c === 'E') {\n      // exponent part\n      i++;\n      if (i < s.length && (s[i] === '+' || s[i] === '-')) i++;\n      let expDigits = 0;\n      while (i < s.length) {\n        const d = s[i];\n        if (d >= '0' && d <= '9') { expDigits++; i++; }\n        else return false;\n      }\n      if (expDigits === 0) return false;\n      return digits > 0;\n    } else {\n      return false;\n    }\n    i++;\n  }\n  return digits > 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  if (typeof value !== 'string') return false;\n  const s = value.trim();\n  if (s === '') return false;\n  // sign\n  let i = 0;\n  if (s[i] === '+' || s[i] === '-') i++;\n  let intPart = '';\n  let fracPart = '';\n  let expPart = '';\n  // digits before decimal\n  while (i < s.length && s[i] >= '0' && s[i] <= '9') intPart += s[i++];\n  // decimal part\n  if (i < s.length && s[i] === '.') {\n    i++;\n    while (i < s.length && s[i] >= '0' && s[i] <= '9') fracPart += s[i++];\n  }\n  // exponent part\n  if (i < s.length && (s[i] === 'e' || s[i] === 'E')) {\n    i++;\n    if (i < s.length && (s[i] === '+' || s[i] === '-')) i++;\n    while (i < s.length && s[i] >= '0' && s[i] <= '9') expPart += s[i++];\n  }\n  if (i !== s.length) return false;          // trailing junk\n  if (intPart === '' && fracPart === '') return false; // no digits\n  if ((s[i - 1] === 'e' || s[i - 1] === 'E' || s[i - 1] === '+' || s[i - 1] === '-') && expPart === '') return false;\n  return true;\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    16
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(value)  // value: string; returns boolean",
+  "params": [
+   {
+    "name": "value",
+    "type": "string"
+   }
+  ],
+  "returns": "boolean",
+  "tests": [
+   [
+    "123"
+   ],
+   [
+    "0"
+   ],
+   [
+    "-42"
+   ],
+   [
+    "+7"
+   ],
+   [
+    "3.1415"
+   ],
+   [
+    "-0.001"
+   ],
+   [
+    "2e10"
+   ],
+   [
+    "-5E-3"
+   ],
+   [
+    "1,000"
+   ],
+   [
+    "123abc"
+   ],
+   [
+    "NaN"
+   ],
+   [
+    "Infinity"
+   ],
+   [
+    "-Infinity"
+   ],
+   [
+    "0xFF"
+   ],
+   [
+    "0b1010"
+   ],
+   [
+    "."
+   ],
+   [
+    "+.5"
+   ],
+   [
+    "-."
+   ],
+   [
+    "1e"
+   ],
+   [
+    "e10"
+   ]
+  ]
+ }
+}

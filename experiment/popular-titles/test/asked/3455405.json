@@ -1,0 +1,330 @@
+{
+ "req": "remove a key from a JavaScript object",
+ "sig": "function f(obj, key)  // obj: json; key: string; returns object without the specified key (if present)",
+ "params": [
+  {
+   "name": "obj",
+   "type": "json"
+  },
+  {
+   "name": "key",
+   "type": "string"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   {
+    "a": 1,
+    "b": 2
+   },
+   "a"
+  ],
+  [
+   {
+    "a": 1,
+    "b": 2
+   },
+   "b"
+  ],
+  [
+   {
+    "a": 1,
+    "b": 2
+   },
+   "c"
+  ],
+  [
+   {},
+   "a"
+  ],
+  [
+   {
+    "a": null
+   },
+   "a"
+  ],
+  [
+   {
+    "a": 1,
+    "b": 2,
+    "c": 3
+   },
+   "b"
+  ],
+  [
+   {
+    "a": 1,
+    "b": 2,
+    "c": 3
+   },
+   "d"
+  ],
+  [
+   {
+    "nested": {
+     "x": 10,
+     "y": 20
+    }
+   },
+   "nested"
+  ],
+  [
+   {
+    "nested": {
+     "x": 10,
+     "y": 20
+    }
+   },
+   "x"
+  ],
+  [
+   {
+    "0": "zero",
+    "1": "one"
+   },
+   "0"
+  ],
+  [
+   {
+    "true": true,
+    "false": false
+   },
+   "true"
+  ],
+  [
+   {
+    "list": [
+     1,
+     2,
+     3
+    ]
+   },
+   "list"
+  ],
+  [
+   {
+    "list": [
+     1,
+     2,
+     3
+    ]
+   },
+   "0"
+  ],
+  [
+   {
+    "a": {
+     "b": {
+      "c": 3
+     }
+    }
+   },
+   "a"
+  ],
+  [
+   {
+    "a": {
+     "b": {
+      "c": 3
+     }
+    }
+   },
+   "b"
+  ],
+  [
+   {
+    "nullKey": null
+   },
+   "nullKey"
+  ],
+  [
+   {
+    "boolKey": true
+   },
+   "boolKey"
+  ],
+  [
+   {
+    "numKey": 42
+   },
+   "numKey"
+  ],
+  [
+   {
+    "duplicate": "second"
+   },
+   "duplicate"
+  ],
+  [
+   {
+    "a": 1,
+    "b": 2,
+    "c": 3
+   },
+   "c"
+  ],
+  [
+   {
+    "a": 1,
+    "b": 2,
+    "c": 3
+   },
+   "a"
+  ],
+  [
+   {
+    "a": 1,
+    "b": 2,
+    "c": 3
+   },
+   "b"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "{\"b\":2}",
+    "{\"a\":1}",
+    "{\"a\":1,\"b\":2}",
+    "{}",
+    "{}",
+    "{\"a\":1,\"c\":3}",
+    "{\"a\":1,\"b\":2,\"c\":3}",
+    "{}",
+    "{\"nested\":{\"x\":10,\"y\":20}}",
+    "{\"1\":\"one\"}",
+    "{\"false\":false}",
+    "{}",
+    "{\"list\":[1,2,3]}",
+    "{}",
+    "{\"a\":{\"b\":{\"c\":3}}}",
+    "{}",
+    "{}",
+    "{}",
+    "{}",
+    "{\"a\":1,\"b\":2}",
+    "{\"b\":2,\"c\":3}",
+    "{\"a\":1,\"c\":3}"
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    const result = { ...obj };\n    delete result[key];\n    return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    const result = { ...obj };\n    delete result[key];\n    return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  delete obj[key];\n  return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  delete obj[key];\n  return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n    // Ensure we have a plain object; if not, return it unchanged\n    if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return obj;\n\n    // Create a shallow copy to avoid mutating the original\n    const result = {};\n\n    // Copy all own enumerable properties except the one to remove\n    for (const prop in obj) {\n        if (Object.prototype.hasOwnProperty.call(obj, prop) && prop !== key) {\n            result[prop] = obj[prop];\n        }\n    }\n\n    return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure we are working with a plain object; if not, return it unchanged.\n  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return obj;\n\n  // Create a shallow copy without mutating the original.\n  const { [key]: _, ...rest } = obj;\n  return rest;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure we are working with a plain object; if not, return it unchanged\n  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return obj;\n\n  // Create a shallow copy to avoid mutating the original object\n  const { [key]: _, ...rest } = obj;\n  return rest;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure we work with a plain object; if not, return it unchanged.\n  if (obj === null || typeof obj !== \"object\" || Array.isArray(obj)) return obj;\n\n  // Create a shallow copy to avoid mutating the original object.\n  const result = {};\n  for (const prop in obj) {\n    if (Object.prototype.hasOwnProperty.call(obj, prop) && prop !== key) {\n      result[prop] = obj[prop];\n    }\n  }\n  return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key) {\n  const result = { ...obj };\n  delete result[key];\n  return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    const result = { ...obj };\n    delete result[key];\n    return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key) {\n  const result = {};\n  for (const k in obj) {\n    if (k !== key) {\n      result[k] = obj[k];\n    }\n  }\n  return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure we work with a plain object; if not, return it unchanged\n  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return obj;\n\n  // Create a shallow copy to avoid mutating the original object\n  const { [key]: _, ...rest } = obj;\n  return rest;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    const result = { ...obj };\n    delete result[key];\n    return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  const { [key]: removed, ...rest } = obj;\n  return rest;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    const result = { ...obj };\n    delete result[key];\n    return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  delete obj[key];\n  return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key) {\n  const copy = { ...obj };\n  delete copy[key];\n  return copy;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key) {\n  const result = { ...obj };\n  delete result[key];\n  return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key) {\n  const result = { ...obj };\n  delete result[key];\n  return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key) {\n  const copy = {};\n  for (const k in obj) {\n    if (k !== key) copy[k] = obj[k];\n  }\n  return copy;\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 3455405,
+ "title": "How do I remove a key from a JavaScript object?",
+ "link": "https://stackoverflow.com/questions/3455405/how-do-i-remove-a-key-from-a-javascript-object",
+ "author": "Martin Ongtangco",
+ "author_link": "https://stackoverflow.com/users/162381/martin-ongtangco",
+ "votes": 1905,
+ "license": null,
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

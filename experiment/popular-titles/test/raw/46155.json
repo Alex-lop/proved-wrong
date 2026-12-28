@@ -1,0 +1,309 @@
+{
+ "id": 46155,
+ "started": "04:59:26",
+ "seconds": 7.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(email)  // email: string; returns boolean",
+   "params": [
+    {
+     "name": "email",
+     "type": "string"
+    }
+   ],
+   "returns": "boolean",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "simple@example.com"
+    ],
+    [
+     "very.common@example.com"
+    ],
+    [
+     "disposable.style.email.with+symbol@example.com"
+    ],
+    [
+     "other.email-with-dash@example.com"
+    ],
+    [
+     "x@example.com"
+    ],
+    [
+     "example-indeed@strange-example.com"
+    ],
+    [
+     "admin@mailserver1"
+    ],
+    [
+     "user@localserver"
+    ],
+    [
+     "user@[192.168.2.1]"
+    ],
+    [
+     "\"much.more\\ unusual\"@example.com"
+    ],
+    [
+     "\"very.unusual.@.unusual.com\"@example.com"
+    ],
+    [
+     "\"very.unusual.@.unusual.com\"@sub.example.com"
+    ],
+    [
+     "plainaddress"
+    ],
+    [
+     "@missinglocal.org"
+    ],
+    [
+     "username@.com"
+    ],
+    [
+     "username@.com."
+    ],
+    [
+     "username@-example.com"
+    ],
+    [
+     "username@example..com"
+    ],
+    [
+     "username@example.com (Joe Smith)"
+    ],
+    [
+     "username@example"
+    ],
+    [
+     "username@example.c"
+    ],
+    [
+     "username@\u4f8b\u3048.\u30c6\u30b9\u30c8"
+    ],
+    [
+     "user name@example.com"
+    ],
+    [
+     "user\\@name@example.com"
+    ],
+    [
+     "user.name@example..com"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(email) {\n  // Quick type check\n  if (typeof email !== 'string') return false;\n  // Trim whitespace\n  email = email.trim();\n  // Basic RFC 5322 compliant regex (simplified for practicality)\n  const regex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$/;\n  return regex.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(email) {\n  return /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*$/.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(email) {\n  const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  return emailRegex.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(email) {\n  // Quick sanity checks\n  if (typeof email !== 'string') return false;\n  // RFC 5322 simplified regex\n  const regex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*$/;\n  return regex.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(email) {\n    const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;\n    return regex.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(email) {\n    const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;\n    return regex.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(email) {\n    // Regular expression for basic email validation\n    // Supports common patterns: user@domain, user.name@sub.domain.com, user+tag@domain.com\n    const regex = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+$/;\n    return regex.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(email) {\n    const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;\n    return regex.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(email) {\n  // Quick type check\n  if (typeof email !== 'string') return false;\n\n  // Trim whitespace\n  email = email.trim();\n\n  // Basic email structure validation:\n  // - local part: allowed characters per RFC 5322 (simplified)\n  // - @ symbol\n  // - domain part: labels separated by dots, each label starts/ends with alphanum,\n  //   may contain hyphens, TLD at least two letters\n  const emailRegex = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,})$/i;\n  return emailRegex.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(email) {\n    const regex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n    return regex.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(email) {\n    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;\n    return emailRegex.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(email) {\n  // Quick sanity check: must be a non\u2011empty string\n  if (typeof email !== \"string\" || !email) return false;\n\n  // RFC\u20115322 simplified pattern:\n  // - local part: alphanumerics plus allowed symbols, dot-separated, no leading/trailing dot\n  // - domain: labels start/end with alphanumerics, hyphens allowed inside, separated by dots\n  // - TLD: 2\u201163 letters\n  const regex = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$/i;\n  return regex.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(email) {\n  // Quick sanity checks\n  if (typeof email !== 'string' || !email) return false;\n\n  // Basic RFC 5322\u2011compliant regex (covers most real\u2011world addresses)\n  const re = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}|(?:\\d{1,3}\\.){3}\\d{1,3})$/i;\n  if (!re.test(email)) return false;\n\n  // Additional sanity: each domain label max 63 chars, total domain max 255 chars\n  const domain = email.split('@')[1];\n  if (domain.length > 255) return false;\n  const labels = domain.split('.');\n  for (const lbl of labels) {\n    if (lbl.length > 63) return false;\n  }\n\n  // Local\u2011part length must be <= 64 characters\n  const local = email.split('@')[0];\n  if (local.length > 64) return false;\n\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(email) {\n  if (typeof email !== \"string\") return false;\n  const at = email.indexOf(\"@\");\n  if (at <= 0) return false;\n  const dot = email.lastIndexOf(\".\");\n  if (dot <= at + 1) return false;\n  if (dot === email.length - 1) return false;\n  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(email) {\n  // Regex for basic email validation\n  // Starts with alphanumeric or special chars, followed by @, then domain with at least one dot\n  const re = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;\n  return re.test(email);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(email) {\n  if (typeof email !== 'string') return false;\n  const s = email.trim();\n  if (s.length === 0 || s.length > 254) return false;\n  const re = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;\n  if (!re.test(s)) return false;\n  const [local] = s.split('@');\n  if (local.length === 0 || local.length > 64) return false;\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(email) {\n    // Trim leading/trailing whitespace\n    email = email.trim();\n    // Basic format check: must contain exactly one @, and have characters on both sides\n    const parts = email.split('@');\n    if (parts.length !== 2) return false;\n    const [local, domain] = parts;\n    if (!local || !domain) return false;\n    // Local part: allow letters, digits, and these special chars: ! # $ % & ' * + - / = ? ^ _ ` { | } ~\n    // No spaces, no starting/ending with a dot, no consecutive dots\n    const localRegex = /^[a-zA-Z0-9!#$%&'*+\\/=?^_\\`{|}~.-]+$/;\n    if (!localRegex.test(local)) return false;\n    if (local.startsWith('.') || local.endsWith('.')) return false;\n    if (local.includes('..')) return false;\n    // Domain part: must contain at least one dot, TLD must be at least 2 chars\n    const domainRegex = /^[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$/;\n    if (!domainRegex.test(domain)) return false;\n    // Ensure TLD is at least 2 characters\n    const tld = domain.split('.').pop();\n    if (tld.length < 2) return false;\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(email) {\n  if (typeof email !== \"string\") return false;\n\n  // Overall structure: local-part @ domain\n  const parts = email.split(\"@\");\n  if (parts.length !== 2) return false;\n\n  const [local, domain] = parts;\n\n  // Validate local part\n  if (local.length === 0 || local.length > 64) return false;\n  if (local.startsWith(\".\") || local.endsWith(\".\")) return false;\n  if (local.includes(\"..\")) return false;\n  // Allowed characters in local part (unquoted, practical subset)\n  if (!/^[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]+$/.test(local)) return false;\n\n  // Validate domain\n  if (domain.length === 0 || domain.length > 253) return false;\n  if (domain.startsWith(\"-\") || domain.endsWith(\"-\")) return false;\n  if (domain.startsWith(\".\") || domain.endsWith(\".\")) return false;\n  if (domain.includes(\"..\")) return false;\n\n  const labels = domain.split(\".\");\n  if (labels.length < 2) return false;\n  for (const label of labels) {\n    if (label.length === 0 || label.length > 63) return false;\n    if (!/^[A-Za-z0-9-]+$/.test(label)) return false;\n    if (label.startsWith(\"-\") || label.endsWith(\"-\")) return false;\n  }\n\n  // TLD should be alphabetic, at least 2 chars\n  const tld = labels[labels.length - 1];\n  if (!/^[A-Za-z]{2,}$/.test(tld)) return false;\n\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(email) {\n  // Trim whitespace and check basic structure\n  if (typeof email !== 'string') return false;\n  email = email.trim();\n  if (email.length === 0) return false;\n\n  // Split into local and domain parts\n  const parts = email.split('@');\n  if (parts.length !== 2) return false;\n\n  const local = parts[0];\n  const domain = parts[1];\n\n  // Local part rules\n  if (local.length === 0 || local.length > 64) return false;\n  // Cannot start or end with a dot, and no consecutive dots\n  if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;\n  // Allow letters, digits, and these special chars: ! # $ % & ' * + - / = ? ^ _ ` { | } ~\n  // (Period is allowed above but not at start/end or consecutive)\n  for (let i = 0; i < local.length; i++) {\n    const code = local.charCodeAt(i);\n    // 0-9\n    if (code >= 48 && code <= 57) continue;\n    // A-Z\n    if (code >= 65 && code <= 90) continue;\n    // a-z\n    if (code >= 97 && code <= 122) continue;\n    // Special allowed chars\n    if (code === 33 || code === 35 || code === 36 || code === 37 || code === 38 ||\n        code === 39 || code === 42 || code === 43 || code === 45 || code === 47 ||\n        code === 61 || code === 63 || code === 94 || code === 95 || code === 96 ||\n        code === 123 || code === 124 || code === 125 || code === 126) continue;\n    return false; // Invalid character\n  }\n\n  // Domain part rules\n  if (domain.length === 0 || domain.length > 255) return false;\n  // Domain labels separated by dots\n  const labels = domain.split('.');\n  if (labels.length < 2) return false; // At least one dot required (e.g., example.com)\n  for (let i = 0; i < labels.length; i++) {\n    const label = labels[i];\n    if (label.length === 0 || label.length > 63) return false;\n    // Cannot start or end with a hyphen\n    if (label.startsWith('-') || label.endsWith('-')) return false;\n    // Allow letters, digits, and hyphens\n    for (let j = 0; j < label.length; j++) {\n      const code = label.charCodeAt(j);\n      if ((code >= 48 && code <= 57) || // 0-9\n          (code >= 65 && code <= 90) || // A-Z\n          (code >= 97 && code <= 122)) { // a-z\n        continue;\n      }\n      if (code !== 45) return false; // hyphen\n      return false; // Invalid character\n    }\n  }\n\n  // Top-level domain must be at least 2 characters\n  const tld = labels[labels.length - 1];\n  if (tld.length < 2) return false;\n\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(email) {\n  if (typeof email !== \"string\") return false;\n  email = email.trim();\n  if (email.length === 0 || email.length > 254) return false;\n\n  // Split into local part and domain (must have exactly one @)\n  const at = email.lastIndexOf(\"@\");\n  if (at < 1 || at === email.length - 1) return false;\n  const local = email.slice(0, at);\n  const domain = email.slice(at + 1);\n\n  if (local.length > 64) return false;\n\n  // Validate local part: allow quoted string or dot-atom\n  let localValid;\n  if (local.startsWith('\"') && local.endsWith('\"') && local.length >= 2) {\n    // quoted string: no unescaped quotes/backslashes inside\n    const inner = local.slice(1, -1);\n    localValid = !/(^|[^\\\\])\"|[^\\\\]\\\\[^\\\\]/.test(inner) && !inner.includes(\"\\n\");\n  } else {\n    localValid = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]+$/.test(local) &&\n      !local.startsWith(\".\") && !local.endsWith(\".\") && !local.includes(\"..\");\n  }\n  if (!localValid) return false;\n\n  // Validate domain: sequence of labels separated by dots\n  if (domain.includes(\"..\")) return false;\n  const labels = domain.split(\".\");\n  if (labels.length < 2) return false;\n  const labelRe = /^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$/;\n  for (const label of labels) {\n    if (label.length === 0 || label.length > 63) return false;\n    if (!labelRe.test(label)) return false;\n  }\n  // TLD should be alphabetic-ish (not all digits)\n  const tld = labels[labels.length - 1];\n  if (/^\\d+$/.test(tld)) return false;\n\n  return true;\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    21
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(email)  // email: string; returns boolean",
+  "params": [
+   {
+    "name": "email",
+    "type": "string"
+   }
+  ],
+  "returns": "boolean",
+  "tests": [
+   [
+    "simple@example.com"
+   ],
+   [
+    "very.common@example.com"
+   ],
+   [
+    "disposable.style.email.with+symbol@example.com"
+   ],
+   [
+    "other.email-with-dash@example.com"
+   ],
+   [
+    "x@example.com"
+   ],
+   [
+    "example-indeed@strange-example.com"
+   ],
+   [
+    "admin@mailserver1"
+   ],
+   [
+    "user@localserver"
+   ],
+   [
+    "user@[192.168.2.1]"
+   ],
+   [
+    "\"much.more\\ unusual\"@example.com"
+   ],
+   [
+    "\"very.unusual.@.unusual.com\"@example.com"
+   ],
+   [
+    "\"very.unusual.@.unusual.com\"@sub.example.com"
+   ],
+   [
+    "plainaddress"
+   ],
+   [
+    "@missinglocal.org"
+   ],
+   [
+    "username@.com"
+   ],
+   [
+    "username@.com."
+   ],
+   [
+    "username@-example.com"
+   ],
+   [
+    "username@example..com"
+   ],
+   [
+    "username@example.com (Joe Smith)"
+   ],
+   [
+    "username@example"
+   ],
+   [
+    "username@example.c"
+   ],
+   [
+    "username@\u4f8b\u3048.\u30c6\u30b9\u30c8"
+   ],
+   [
+    "user name@example.com"
+   ],
+   [
+    "user\\@name@example.com"
+   ],
+   [
+    "user.name@example..com"
+   ]
+  ]
+ }
+}

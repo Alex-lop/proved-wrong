@@ -1,0 +1,413 @@
+{
+ "id": 135448,
+ "started": "05:00:18",
+ "seconds": 9.9,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(obj, prop)  // obj: json; prop: string; returns boolean",
+   "params": [
+    {
+     "name": "obj",
+     "type": "json"
+    },
+    {
+     "name": "prop",
+     "type": "string"
+    }
+   ],
+   "returns": "boolean",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     {},
+     "a"
+    ],
+    [
+     {
+      "a": 1
+     },
+     "a"
+    ],
+    [
+     {
+      "a": null
+     },
+     "a"
+    ],
+    [
+     {
+      "a": 0
+     },
+     "a"
+    ],
+    [
+     {
+      "a": false
+     },
+     "a"
+    ],
+    [
+     {
+      "a": ""
+     },
+     "a"
+    ],
+    [
+     {
+      "a": {}
+     },
+     "a"
+    ],
+    [
+     {
+      "a": []
+     },
+     "a"
+    ],
+    [
+     {
+      "a": {
+       "b": 2
+      }
+     },
+     "b"
+    ],
+    [
+     {
+      "a": {
+       "b": 2
+      }
+     },
+     "a"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2
+     },
+     "c"
+    ],
+    [
+     {
+      "toString": 123
+     },
+     "toString"
+    ],
+    [
+     {
+      "hasOwnProperty": 123
+     },
+     "hasOwnProperty"
+    ],
+    [
+     {
+      "a": 1
+     },
+     "toString"
+    ],
+    [
+     {
+      "__proto__": {
+       "x": 1
+      }
+     },
+     "__proto__"
+    ],
+    [
+     {
+      "__proto__": {
+       "x": 1
+      }
+     },
+     "x"
+    ],
+    [
+     {
+      "a": 1,
+      "b": null
+     },
+     "b"
+    ],
+    [
+     {
+      "0": "zero"
+     },
+     "0"
+    ],
+    [
+     null,
+     "a"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an object (excluding null) and prop is a string\n  if (obj === null || typeof obj !== 'object' || typeof prop !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) properties\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an object (excluding null) and prop is a string\n  if (obj === null || typeof obj !== \"object\" || typeof prop !== \"string\") {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) properties\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return obj !== null && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an object (excluding null) and prop is a string\n  if (obj === null || typeof obj !== 'object' || typeof prop !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) properties\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an object (excluding null) and prop is a string\n  if (obj === null || typeof obj !== 'object' || typeof prop !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (not inherited) properties\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  return obj && typeof obj === 'object' && prop in obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an object (excluding null) and prop is a string\n  if (obj === null || typeof obj !== 'object' || typeof prop !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) properties\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  return prop in obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, prop) {\n  return obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, prop) {\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  return prop in obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, prop) {\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, prop) {\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, prop) {\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "zai-org/GLM-5.3-Flash",
+   "why": "Too slow."
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13,
+    16,
+    17
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(obj, prop)  // obj: json; prop: string; returns boolean",
+  "params": [
+   {
+    "name": "obj",
+    "type": "json"
+   },
+   {
+    "name": "prop",
+    "type": "string"
+   }
+  ],
+  "returns": "boolean",
+  "tests": [
+   [
+    {},
+    "a"
+   ],
+   [
+    {
+     "a": 1
+    },
+    "a"
+   ],
+   [
+    {
+     "a": null
+    },
+    "a"
+   ],
+   [
+    {
+     "a": 0
+    },
+    "a"
+   ],
+   [
+    {
+     "a": false
+    },
+    "a"
+   ],
+   [
+    {
+     "a": ""
+    },
+    "a"
+   ],
+   [
+    {
+     "a": {}
+    },
+    "a"
+   ],
+   [
+    {
+     "a": []
+    },
+    "a"
+   ],
+   [
+    {
+     "a": {
+      "b": 2
+     }
+    },
+    "b"
+   ],
+   [
+    {
+     "a": {
+      "b": 2
+     }
+    },
+    "a"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2
+    },
+    "c"
+   ],
+   [
+    {
+     "toString": 123
+    },
+    "toString"
+   ],
+   [
+    {
+     "hasOwnProperty": 123
+    },
+    "hasOwnProperty"
+   ],
+   [
+    {
+     "a": 1
+    },
+    "toString"
+   ],
+   [
+    {
+     "__proto__": {
+      "x": 1
+     }
+    },
+    "__proto__"
+   ],
+   [
+    {
+     "__proto__": {
+      "x": 1
+     }
+    },
+    "x"
+   ],
+   [
+    {
+     "a": 1,
+     "b": null
+    },
+    "b"
+   ],
+   [
+    {
+     "0": "zero"
+    },
+    "0"
+   ],
+   [
+    null,
+    "a"
+   ]
+  ]
+ }
+}

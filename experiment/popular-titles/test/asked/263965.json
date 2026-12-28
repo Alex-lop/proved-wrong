@@ -1,0 +1,508 @@
+{
+ "req": "convert a string to boolean",
+ "sig": "function f(value)  // value: string; returns boolean",
+ "params": [
+  {
+   "name": "value",
+   "type": "string"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   "true"
+  ],
+  [
+   "false"
+  ],
+  [
+   "True"
+  ],
+  [
+   "False"
+  ],
+  [
+   "TRUE"
+  ],
+  [
+   "FALSE"
+  ],
+  [
+   "yes"
+  ],
+  [
+   "no"
+  ],
+  [
+   "Yes"
+  ],
+  [
+   "No"
+  ],
+  [
+   "1"
+  ],
+  [
+   "0"
+  ],
+  [
+   "on"
+  ],
+  [
+   "off"
+  ],
+  [
+   "On"
+  ],
+  [
+   "Off"
+  ],
+  [
+   "maybe"
+  ],
+  [
+   "null"
+  ],
+  [
+   "undefined"
+  ],
+  [
+   "123"
+  ],
+  [
+   "0.0"
+  ],
+  [
+   "random text"
+  ],
+  [
+   "y"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 3,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 2,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "true",
+    "false",
+    "false",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 5,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "n": 4,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "n": 1,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n    if (typeof value !== 'string') return false;\n    const normalized = value.trim().toLowerCase();\n    return normalized === 'true' || normalized === '1' || normalized === 'yes' || normalized === 'y';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value.toLowerCase() === 'true';\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return value === \"true\" || value === true;\n}\n",
+   "c": 2
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  if (typeof value !== 'string') return false;\n  const normalized = value.trim().toLowerCase();\n  return normalized === 'true' || normalized === '1' || normalized === 'yes' || normalized === 'y' || normalized === 'on';\n}\n",
+   "c": 3
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Boolean(value);\n}\n",
+   "c": 4
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return value === 'true' || value === '1';\n}\n",
+   "c": 5
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value === 'true' || value === '1' || value === 'on' || value === 'yes';\n}\n",
+   "c": 6
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return String(value).trim().toLowerCase() === 'true';\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  const lower = String(value).trim().toLowerCase();\n  return lower === \"true\" || lower === \"1\" || lower === \"yes\" || lower === \"on\";\n}\n",
+   "c": 7
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return value === 'true';\n}\n",
+   "c": 2
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  if (value === '' || value === null || value === undefined) {\n    return false;\n  }\n  return value.toLowerCase() === 'true';\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n    if (typeof value !== 'string') return false;\n    const normalized = value.trim().toLowerCase();\n    // Common true indicators\n    const trueSet = new Set(['true', '1', 'yes', 'y', 'on']);\n    // Common false indicators (optional, can just rely on default false)\n    const falseSet = new Set(['false', '0', 'no', 'n', 'off']);\n    if (trueSet.has(normalized)) return true;\n    if (falseSet.has(normalized)) return false;\n    // Fallback: treat any non\u2011empty string that starts with a truthy char as true\n    return !!normalized && !falseSet.has(normalized);\n}\n",
+   "c": 8
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Normalize the input: trim whitespace and convert to lower case\n  const normalized = String(value).trim().toLowerCase();\n\n  // Values that should be interpreted as true\n  const truthy = new Set(['true', '1', 'yes', 'y', 'on']);\n\n  // Values that should be interpreted as false\n  const falsy = new Set(['false', '0', 'no', 'n', 'off']);\n\n  if (truthy.has(normalized)) return true;\n  if (falsy.has(normalized)) return false;\n\n  // Fallback: use JavaScript's truthiness conversion\n  // (non\u2011empty strings that aren't explicitly recognized become true)\n  return Boolean(normalized);\n}\n",
+   "c": 8
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    if (typeof value !== 'string') return false;\n    const lower = value.toLowerCase();\n    return lower === 'true' || lower === '1' || lower === 'yes' || lower === 'on';\n}\n",
+   "c": 7
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    if (typeof value !== 'string') return false;\n    const lower = value.toLowerCase().trim();\n    return lower === 'true' || lower === '1' || lower === 'yes' || lower === 'on';\n}\n",
+   "c": 7
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    if (typeof value !== 'string') return false;\n    const lower = value.toLowerCase().trim();\n    return lower === 'true' || lower === '1' || lower === 'yes' || lower === 'on';\n}\n",
+   "c": 7
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return /^(true|1|yes|on)$/i.test(String(value).trim());\n}\n",
+   "c": 7
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  if (typeof value !== 'string') return false;\n  // Trim whitespace and normalize case\n  const normalized = value.trim().toLowerCase();\n\n  // Values that should be considered true\n  const truthy = new Set([\n    'true',      // explicit boolean true\n    '1',         // numeric 1\n    'yes',       // affirmative\n    'y',         // short affirmative\n    'on',        // toggle on\n    'enabled',   // feature enabled\n    't'          // short true\n  ]);\n\n  // Values that should be considered false\n  const falsy = new Set([\n    'false',\n    '0',\n    'no',\n    'n',\n    'off',\n    'disabled',\n    'f'\n  ]);\n\n  if (truthy.has(normalized)) return true;\n  if (falsy.has(normalized)) return false;\n\n  // Fallback: treat any non\u2011empty string that isn't explicitly falsy as true\n  // Adjust this behavior as needed.\n  return normalized.length > 0;\n}\n",
+   "c": 8
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  if (typeof value === 'string') {\n    const v = value.trim().toLowerCase();\n    if (v === 'true' || v === '1' || v === 'yes' || v === 'on') return true;\n    if (v === 'false' || v === '0' || v === 'no' || v === 'off' || v === '') return false;\n  }\n  return Boolean(value);\n}\n",
+   "c": 8
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  if (typeof value !== 'string') return Boolean(value);\n  const s = value.trim().toLowerCase();\n  if (s === 'true' || s === '1' || s === 'yes') return true;\n  if (s === 'false' || s === '0' || s === 'no' || s === '') return false;\n  return Boolean(s);\n}\n",
+   "c": 9
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 263965,
+ "title": "How can I convert a string to boolean in JavaScript?",
+ "link": "https://stackoverflow.com/questions/263965/how-can-i-convert-a-string-to-boolean-in-javascript",
+ "author": "Kevin",
+ "author_link": "https://stackoverflow.com/users/4599/kevin",
+ "votes": 3624,
+ "license": "CC BY-SA 4.0",
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  22
+ ],
+ "order_came": true,
+ "first": 6,
+ "result": "asked"
+}

@@ -1,0 +1,306 @@
+{
+ "req": "add a key/value pair to a JavaScript object",
+ "sig": "function f(obj, key, value)  // obj: json; key: string; value: json; returns object with the new key/value pair added (or overwritten if the key already exists)",
+ "params": [
+  {
+   "name": "obj",
+   "type": "json"
+  },
+  {
+   "name": "key",
+   "type": "string"
+  },
+  {
+   "name": "value",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   {
+    "a": 1
+   },
+   "b",
+   2
+  ],
+  [
+   {
+    "a": 1
+   },
+   "a",
+   2
+  ],
+  [
+   {},
+   "x",
+   "hello"
+  ],
+  [
+   {
+    "x": "y"
+   },
+   "x",
+   "z"
+  ],
+  [
+   {
+    "list": [
+     1,
+     2
+    ]
+   },
+   "new",
+   true
+  ],
+  [
+   {
+    "nested": {
+     "a": 1
+    }
+   },
+   "nested",
+   {
+    "b": 2
+   }
+  ],
+  [
+   {
+    "a": null
+   },
+   "b",
+   null
+  ],
+  [
+   {
+    "": 5
+   },
+   "a",
+   10
+  ],
+  [
+   {
+    "a": 1
+   },
+   "b",
+   {
+    "c": 3
+   }
+  ],
+  [
+   {
+    "a": 1
+   },
+   "b",
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  [
+   {
+    "a": 1
+   },
+   "b",
+   {
+    "c": {
+     "d": 4
+    }
+   }
+  ],
+  [
+   {
+    "a": 1
+   },
+   "b",
+   false
+  ],
+  [
+   {
+    "a": 1
+   },
+   "b",
+   true
+  ],
+  [
+   {
+    "a": 1
+   },
+   "b",
+   0
+  ],
+  [
+   {
+    "a": 1
+   },
+   "b",
+   -1
+  ],
+  [
+   {
+    "a": 1
+   },
+   "b",
+   3.14
+  ],
+  [
+   {
+    "a": 1
+   },
+   "b",
+   null
+  ],
+  [
+   {
+    "a": 1
+   },
+   "b",
+   {
+    "toString": null
+   }
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "{\"a\":1,\"b\":2}",
+    "{\"a\":2}",
+    "{\"x\":\"hello\"}",
+    "{\"x\":\"z\"}",
+    "{\"list\":[1,2],\"new\":true}",
+    "{\"nested\":{\"b\":2}}",
+    "{\"a\":null,\"b\":null}",
+    "{\"\":5,\"a\":10}",
+    "{\"a\":1,\"b\":{\"c\":3}}",
+    "{\"a\":1,\"b\":[1,2,3]}",
+    "{\"a\":1,\"b\":{\"c\":{\"d\":4}}}",
+    "{\"a\":1,\"b\":false}",
+    "{\"a\":1,\"b\":true}",
+    "{\"a\":1,\"b\":0}",
+    "{\"a\":1,\"b\":-1}",
+    "{\"a\":1,\"b\":3.14}",
+    "{\"a\":1,\"b\":null}",
+    "{\"a\":1,\"b\":{\"toString\":null}}"
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key, value) {\n  // Ensure we are working with an object; if not, default to a new empty object\n  if (obj === null || typeof obj !== \"object\" || Array.isArray(obj)) {\n    obj = {};\n  }\n  // Add or overwrite the property\n  obj[key] = value;\n  // Return the updated object\n  return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key, value) {\n    // Ensure we have a proper object (null/undefined should become an empty object)\n    const result = (obj && typeof obj === 'object') ? Object.assign({}, obj) : {};\n    // Add or overwrite the specified key with the provided value\n    result[key] = value;\n    return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key, value) {\n  // Ensure we are working with an object (including arrays, but treat them as objects)\n  if (obj === null || typeof obj !== \"object\") {\n    throw new TypeError(\"First argument must be an object\");\n  }\n  // Clone the object to avoid mutating the original (shallow copy)\n  const result = Array.isArray(obj) ? obj.slice() : { ...obj };\n  // Add or overwrite the key/value pair\n  result[key] = value;\n  return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key, value) {\n  // Ensure we are working with an object (null/undefined become {}).\n  // If a non-object is passed (e.g., a primitive), we treat it as an empty object.\n  const result = (obj && typeof obj === 'object') ? { ...obj } : {};\n\n  // Add or overwrite the specified key with the provided value.\n  result[key] = value;\n\n  return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key, value) {\n  obj[key] = value;\n  return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key, value) {\n    obj[key] = value;\n    return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key, value) {\n    obj[key] = value;\n    return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key, value) {\n    obj[key] = value;\n    return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key, value) {\n  obj[key] = value;\n  return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key, value) {\n  // Ensure we are working with an object; if not, create a new one.\n  const result = (obj && typeof obj === 'object' && !Array.isArray(obj))\n    ? { ...obj }\n    : {};\n\n  // Add or overwrite the specified key/value pair.\n  result[key] = value;\n  return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key, value) {\n    obj[key] = value;\n    return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key, value) {\n    obj[key] = value;\n    return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key, value) {\n  obj[key] = value;\n  return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key, value) {\n  obj[key] = value;\n  return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key, value) {\n  return { ...obj, [key]: value };\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key, value) {\n  obj[key] = value;\n  return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key, value) {\n  obj[key] = value;\n  return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key, value) {\n  obj[key] = value;\n  return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key, value) {\n  obj[key] = value;\n  return obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key, value) {\n  const result = { ...obj };\n  result[key] = value;\n  return result;\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 1168807,
+ "title": "How can I add a key/value pair to a JavaScript object?",
+ "link": "https://stackoverflow.com/questions/1168807/how-can-i-add-a-key-value-pair-to-a-javascript-object",
+ "author": "James Skidmore",
+ "author_link": "https://stackoverflow.com/users/95267/james-skidmore",
+ "votes": 1999,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

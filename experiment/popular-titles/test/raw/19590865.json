@@ -1,0 +1,497 @@
+{
+ "id": 19590865,
+ "started": "05:00:15",
+ "seconds": 5.8,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(items, prop)  // items: json; prop: string; returns list of values (any type)",
+   "params": [
+    {
+     "name": "items",
+     "type": "json"
+    },
+    {
+     "name": "prop",
+     "type": "string"
+    }
+   ],
+   "returns": "list of values (any type)",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      {
+       "id": 1,
+       "name": "A"
+      },
+      {
+       "id": 2,
+       "name": "B"
+      }
+     ],
+     "name"
+    ],
+    [
+     [
+      {
+       "id": 1,
+       "value": 10
+      },
+      {
+       "id": 2,
+       "value": 20
+      }
+     ],
+     "value"
+    ],
+    [
+     [
+      [
+       {
+        "x": true
+       },
+       {
+        "x": false
+       },
+       {
+        "y": null
+       }
+      ]
+     ],
+     "x"
+    ],
+    [
+     [
+      [
+       {
+        "a": 1
+       },
+       {
+        "a": 2
+       },
+       {
+        "a": 3
+       }
+      ]
+     ],
+     "a"
+    ],
+    [
+     [
+      [
+       {
+        "a": 1
+       },
+       {
+        "b": 2
+       },
+       {
+        "a": 3
+       }
+      ]
+     ],
+     "a"
+    ],
+    [
+     [
+      [
+       {
+        "a": null
+       },
+       {
+        "a": "test"
+       },
+       {
+        "a": false
+       }
+      ]
+     ],
+     "a"
+    ],
+    [
+     [
+      [
+       {
+        "a": {
+         "inner": 5
+        }
+       },
+       {
+        "a": {
+         "inner": 10
+        }
+       }
+      ]
+     ],
+     "a"
+    ],
+    [
+     [
+      [
+       {
+        "a": 5
+       },
+       {
+        "a": null
+       },
+       {
+        "a": 7
+       }
+      ]
+     ],
+     "a"
+    ],
+    [
+     [
+      [
+       {
+        "a": 5
+       },
+       {
+        "b": 6
+       },
+       {
+        "c": 7
+       }
+      ]
+     ],
+     "a"
+    ],
+    [
+     [
+      [
+       {
+        "a": 5
+       },
+       {
+        "a": 6
+       },
+       {
+        "a": null
+       }
+      ]
+     ],
+     "a"
+    ],
+    [
+     [
+      [
+       {
+        "A": 1
+       },
+       {
+        "A": 2
+       }
+      ]
+     ],
+     "A"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.map(item => item[prop]);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.map(item => item[prop]);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  if (!Array.isArray(items)) return [];\n\n  const result = [];\n  for (let i = 0; i < items.length; i++) {\n    const item = items[i];\n    // Skip non\u2011object entries (null, undefined, primitives)\n    if (item !== null && typeof item === 'object' && prop in item) {\n      result.push(item[prop]);\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  if (!Array.isArray(items)) return [];\n  const result = [];\n  for (let i = 0; i < items.length; i++) {\n    const item = items[i];\n    if (item != null && Object.prototype.hasOwnProperty.call(item, prop)) {\n      result.push(item[prop]);\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.map(item => item[prop]);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  if (!Array.isArray(items)) return [];\n\n  const result = [];\n  for (let i = 0; i < items.length; i++) {\n    const item = items[i];\n    // Skip non\u2011objects (null, undefined, primitives)\n    if (item !== null && typeof item === 'object' && prop in item) {\n      result.push(item[prop]);\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  if (!Array.isArray(items)) return [];\n  const result = [];\n  for (let i = 0; i < items.length; i++) {\n    const item = items[i];\n    if (item != null && Object.prototype.hasOwnProperty.call(item, prop)) {\n      result.push(item[prop]);\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, prop) {\n  return items.map(o => o[prop]);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, prop) {\n  return items.map(item => item[prop]);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.map(item => item[prop]);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  if (!Array.isArray(items)) return [];\n  return items.map(item => (item != null && typeof item === 'object') ? item[prop] : undefined);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(items, prop) {\n  return items.map(function(item) {\n    return item[prop];\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, prop) {\n  return items.map(function(item) {\n    return item[prop];\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.map(item => item[prop]);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, prop) {\n  const result = [];\n  for (const item of items) {\n    if (prop in item) {\n      result.push(item[prop]);\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(items, prop) {\n  return items.map(function (item) {\n    return item[prop];\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(items, prop) {\n  return items.map(item => item[prop]);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(items, prop) {\n  return items.map(item => item[prop]);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(items, prop) {\n  return items.map(item => item[prop]);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(items, prop) {\n  return items.map(item => item[prop]);\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(items, prop)  // items: json; prop: string; returns list of values (any type)",
+  "params": [
+   {
+    "name": "items",
+    "type": "json"
+   },
+   {
+    "name": "prop",
+    "type": "string"
+   }
+  ],
+  "returns": "list of values (any type)",
+  "tests": [
+   [
+    [
+     {
+      "id": 1,
+      "name": "A"
+     },
+     {
+      "id": 2,
+      "name": "B"
+     }
+    ],
+    "name"
+   ],
+   [
+    [
+     {
+      "id": 1,
+      "value": 10
+     },
+     {
+      "id": 2,
+      "value": 20
+     }
+    ],
+    "value"
+   ],
+   [
+    [
+     [
+      {
+       "x": true
+      },
+      {
+       "x": false
+      },
+      {
+       "y": null
+      }
+     ]
+    ],
+    "x"
+   ],
+   [
+    [
+     [
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      },
+      {
+       "a": 3
+      }
+     ]
+    ],
+    "a"
+   ],
+   [
+    [
+     [
+      {
+       "a": 1
+      },
+      {
+       "b": 2
+      },
+      {
+       "a": 3
+      }
+     ]
+    ],
+    "a"
+   ],
+   [
+    [
+     [
+      {
+       "a": null
+      },
+      {
+       "a": "test"
+      },
+      {
+       "a": false
+      }
+     ]
+    ],
+    "a"
+   ],
+   [
+    [
+     [
+      {
+       "a": {
+        "inner": 5
+       }
+      },
+      {
+       "a": {
+        "inner": 10
+       }
+      }
+     ]
+    ],
+    "a"
+   ],
+   [
+    [
+     [
+      {
+       "a": 5
+      },
+      {
+       "a": null
+      },
+      {
+       "a": 7
+      }
+     ]
+    ],
+    "a"
+   ],
+   [
+    [
+     [
+      {
+       "a": 5
+      },
+      {
+       "b": 6
+      },
+      {
+       "c": 7
+      }
+     ]
+    ],
+    "a"
+   ],
+   [
+    [
+     [
+      {
+       "a": 5
+      },
+      {
+       "a": 6
+      },
+      {
+       "a": null
+      }
+     ]
+    ],
+    "a"
+   ],
+   [
+    [
+     [
+      {
+       "A": 1
+      },
+      {
+       "A": 2
+      }
+     ]
+    ],
+    "A"
+   ]
+  ]
+ }
+}

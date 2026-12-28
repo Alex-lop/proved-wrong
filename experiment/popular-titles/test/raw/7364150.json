@@ -1,0 +1,212 @@
+{
+ "id": 7364150,
+ "started": "05:00:06",
+ "seconds": 5.7,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(items, key, value)  // items: json; key: string; value: json; returns object or null",
+   "params": [
+    {
+     "name": "items",
+     "type": "json"
+    },
+    {
+     "name": "key",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "json"
+    }
+   ],
+   "returns": "object or null",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      [
+       {
+        "id": 1
+       }
+      ]
+     ],
+     "id",
+     1
+    ],
+    [
+     [
+      [
+       {
+        "id": 1
+       }
+      ]
+     ],
+     "id",
+     2
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, key, value) {\n  for (const item of items) {\n    if (item[key] === value) {\n      return item;\n    }\n  }\n  return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, key, value) {\n  if (!Array.isArray(items)) return null;\n  for (let i = 0; i < items.length; i++) {\n    const item = items[i];\n    if (item != null && Object.prototype.hasOwnProperty.call(item, key) && item[key] === value) {\n      return item;\n    }\n  }\n  return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, key, value) {\n    if (!Array.isArray(items)) return null;\n    for (let i = 0; i < items.length; i++) {\n        const obj = items[i];\n        if (obj != null && typeof obj === 'object' && obj.hasOwnProperty(key) && obj[key] === value) {\n            return obj;\n        }\n    }\n    return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, key, value) {\n    for (let i = 0; i < items.length; i++) {\n        if (items[i][key] === value) {\n            return items[i];\n        }\n    }\n    return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, key, value) {\n    for (const item of items) {\n        if (item[key] === value) {\n            return item;\n        }\n    }\n    return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, key, value) {\n  for (let i = 0; i < items.length; i++) {\n    if (items[i][key] === value) {\n      return items[i];\n    }\n  }\n  return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, key, value) {\n    for (let i = 0; i < items.length; i++) {\n        if (items[i][key] === value) {\n            return items[i];\n        }\n    }\n    return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "/**\n * Searches an array of objects for the first object where the given key's value\n * strictly equals the provided value.\n *\n * @param {Array<Object>} items - The array of objects to search.\n * @param {string} key          - The property name to inspect within each object.\n * @param {*} value             - The value to match against (any JSON\u2011serializable type).\n * @returns {Object|null}       - The matching object, or null if none found.\n */\nfunction f(items, key, value) {\n  if (!Array.isArray(items) || typeof key !== 'string') return null;\n  for (let i = 0; i < items.length; i++) {\n    const item = items[i];\n    if (item != null && Object.prototype.hasOwnProperty.call(item, key) && item[key] === value) {\n      return item;\n    }\n  }\n  return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, key, value) {\n    for (let i = 0; i < items.length; i++) {\n        if (items[i][key] === value) {\n            return items[i];\n        }\n    }\n    return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, key, value) {\n  return items.find(item => item[key] === value) || null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(items, key, value) {\n  for (let i = 0; i < items.length; i++) {\n    if (items[i][key] === value) {\n      return items[i];\n    }\n  }\n  return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "/**\n * Searches an array of objects for the first object where the given key's value\n * strictly equals the provided value.\n *\n * @param {Array<Object>} items - The array of objects to search.\n * @param {string} key           - The property name to compare.\n * @param {*} value             - The value to match (any JSON\u2011serializable type).\n * @returns {Object|null} The matching object, or null if none found.\n */\nfunction f(items, key, value) {\n    if (!Array.isArray(items) || typeof key !== 'string') {\n        return null;\n    }\n    for (let i = 0; i < items.length; i++) {\n        const obj = items[i];\n        // Ensure obj is an object and has the property directly (not via prototype)\n        if (obj !== null && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, key)) {\n            if (obj[key] === value) {\n                return obj;\n            }\n        }\n    }\n    return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(items, key, value) {\n  for (const item of items) {\n    if (item[key] === value) {\n      return item;\n    }\n  }\n  return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, key, value) {\n    for (let i = 0; i < items.length; i++) {\n        if (items[i][key] === value) {\n            return items[i];\n        }\n    }\n    return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(items, key, value) {\n  for (let i = 0; i < items.length; i++) {\n    if (items[i][key] === value) {\n      return items[i];\n    }\n  }\n  return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, key, value) {\n    for (let i = 0; i < items.length; i++) {\n        if (items[i][key] === value) {\n            return items[i];\n        }\n    }\n    return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(items, key, value) {\n  return items.find(item => item[key] === value) || null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(items, key, value) {\n  for (const item of items) {\n    if (item && item[key] === value) {\n      return item;\n    }\n  }\n  return null;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, key, value) {\n    if (!Array.isArray(items)) return null;\n    for (let i = 0; i < items.length; i++) {\n        const obj = items[i];\n        if (obj != null && typeof obj === 'object' && obj.hasOwnProperty(key)) {\n            // Use strict equality for primitive values, deep equality for objects/arrays\n            const candidate = obj[key];\n            if (candidate === value) return obj;\n            if (candidate && typeof candidate === 'object' && value && typeof value === 'object') {\n                if (deepEqual(candidate, value)) return obj;\n            }\n        }\n    }\n    return null;\n}\n\n// Helper for deep equality (handles objects and arrays)\nfunction deepEqual(a, b) {\n    if (a === b) return true;\n    if (a == null || b == null) return false;\n    if (typeof a !== typeof b) return false;\n\n    if (Array.isArray(a)) {\n        if (!Array.isArray(b) || a.length !== b.length) return false;\n        for (let i = 0; i < a.length; i++) {\n            if (!deepEqual(a[i], b[i])) return false;\n        }\n        return true;\n    }\n\n    if (typeof a === 'object') {\n        const aKeys = Object.keys(a);\n        const bKeys = Object.keys(b);\n        if (aKeys.length !== bKeys.length) return false;\n        for (let k of aKeys) {\n            if (!b.hasOwnProperty(k) || !deepEqual(a[k], b[k])) return false;\n        }\n        return true;\n    }\n\n    // Functions, symbols, etc. fall back to strict equality\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(items, key, value) {\n  function isEqual(a, b) {\n    if (a === b) return true;\n    if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) {\n      return Number.isNaN(a) && Number.isNaN(b);\n    }\n    if (Array.isArray(a) !== Array.isArray(b)) return false;\n    const keysA = Object.keys(a), keysB = Object.keys(b);\n    if (keysA.length !== keysB.length) return false;\n    return keysA.every(k => isEqual(a[k], b[k]));\n  }\n\n  if (!Array.isArray(items)) return null;\n  for (const item of items) {\n    if (item && typeof item === 'object' && isEqual(item[key], value)) {\n      return item;\n    }\n  }\n  return null;\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(items, key, value)  // items: json; key: string; value: json; returns object or null",
+  "params": [
+   {
+    "name": "items",
+    "type": "json"
+   },
+   {
+    "name": "key",
+    "type": "string"
+   },
+   {
+    "name": "value",
+    "type": "json"
+   }
+  ],
+  "returns": "object or null",
+  "tests": [
+   [
+    [
+     [
+      {
+       "id": 1
+      }
+     ]
+    ],
+    "id",
+    1
+   ],
+   [
+    [
+     [
+      {
+       "id": 1
+      }
+     ]
+    ],
+    "id",
+    2
+   ]
+  ]
+ }
+}

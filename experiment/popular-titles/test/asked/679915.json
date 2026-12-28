@@ -1,0 +1,375 @@
+{
+ "req": "test for an empty JavaScript object",
+ "sig": "function f(obj)  // obj: json; returns boolean",
+ "params": [
+  {
+   "name": "obj",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   {}
+  ],
+  [
+   {
+    "a": 1
+   }
+  ],
+  [
+   {
+    "": ""
+   }
+  ],
+  [
+   null
+  ],
+  [
+   123
+  ],
+  [
+   "string"
+  ],
+  [
+   true
+  ],
+  [
+   false
+  ],
+  [
+   []
+  ],
+  [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  [
+   {
+    "__proto__": {}
+   }
+  ],
+  [
+   {
+    "toString": null
+   }
+  ],
+  [
+   {
+    "length": 0
+   }
+  ],
+  [
+   {
+    "0": null
+   }
+  ],
+  [
+   {
+    "__proto__": null
+   }
+  ],
+  [
+   {
+    "a": null
+   }
+  ],
+  [
+   {
+    "a": 0
+   }
+  ],
+  [
+   {
+    "a": ""
+   }
+  ],
+  [
+   {
+    "a": false
+   }
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 8,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "!",
+    "true",
+    "false",
+    "true",
+    "true",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 7,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 2,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "null",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "!",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "false",
+    "true",
+    "false",
+    "true",
+    "true",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 1,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  // Return false for non-objects (null, arrays, primitives)\n  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return false;\n  // Object is empty if it has no own enumerable properties\n  return Object.keys(obj).length === 0;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return Object.keys(obj).length === 0;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  // Return false if obj is null/undefined or not an object\n  if (obj === null || typeof obj !== 'object') return false;\n  // Check if there are any own enumerable properties\n  return Object.keys(obj).length === 0;\n}\n",
+   "c": 2
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return Object.keys(obj).length === 0;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return Object.keys(obj).length === 0;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return Object.keys(obj).length === 0;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  // Return true if obj is a plain object with no own enumerable properties\n  // Also treat null, non\u2011object types, arrays, and functions as \"not empty\"\n  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return false;\n  // Ensure it's a plain object (not a class instance, Date, etc.)\n  if (Object.getPrototypeOf(obj) !== Object.prototype) return false;\n  // No own enumerable keys \u2192 empty\n  return Object.keys(obj).length === 0;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  // Ensure the input is an object (excluding null) and not an array\n  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return false;\n  // Check if the object has any own enumerable property\n  return Object.keys(obj).length === 0;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj) {\n  if (obj === null || typeof obj !== 'object') return false;\n  return Object.keys(obj).length === 0;\n}\n",
+   "c": 2
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return Object.keys(obj).length === 0;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj) {\n  return typeof obj === 'object' && obj !== null && !Array.isArray(obj) && Object.keys(obj).length === 0;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj) {\n    return obj && typeof obj === 'object' && !Array.isArray(obj) && Object.keys(obj).length === 0;\n}\n",
+   "c": 3
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj) {\n  return Object.keys(obj).length === 0 && obj.constructor === Object;\n}\n",
+   "c": 4
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj) {\n  return obj === null || obj === undefined ? false : Object.keys(obj).length === 0;\n}\n",
+   "c": 5
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  // Ensure the input is a non-null object (but not an array)\n  if (obj === null || typeof obj !== \"object\" || Array.isArray(obj)) return false;\n  // An object is empty if it has no own enumerable properties\n  return Object.keys(obj).length === 0;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj) {\n  return Object.keys(obj).length === 0;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj) {\n  return Object.keys(obj).length === 0;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj) {\n  return obj !== null && typeof obj === 'object' && !Array.isArray(obj) && Object.keys(obj).length === 0;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj) {\n  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) {\n    return false;\n  }\n  return Object.keys(obj).length === 0;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj) {\n  // Not an object (or null) -> not an empty object\n  if (obj === null || typeof obj !== \"object\" || Array.isArray(obj)) {\n    return false;\n  }\n  return Object.keys(obj).length === 0;\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 679915,
+ "title": "How do I test for an empty JavaScript object?",
+ "link": "https://stackoverflow.com/questions/679915/how-do-i-test-for-an-empty-javascript-object",
+ "author": "falmp",
+ "author_link": "https://stackoverflow.com/users/64784/falmp",
+ "votes": 3888,
+ "license": "CC BY-SA 4.0",
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "order_came": true,
+ "first": 3,
+ "result": "asked"
+}

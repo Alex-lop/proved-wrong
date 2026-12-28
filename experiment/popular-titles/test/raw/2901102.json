@@ -1,0 +1,326 @@
+{
+ "id": 2901102,
+ "started": "04:59:49",
+ "seconds": 4.8,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(num)  // num: number; returns string",
+   "params": [
+    {
+     "name": "num",
+     "type": "number"
+    }
+   ],
+   "returns": "string",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     5
+    ],
+    [
+     10
+    ],
+    [
+     99
+    ],
+    [
+     100
+    ],
+    [
+     101
+    ],
+    [
+     999
+    ],
+    [
+     1000
+    ],
+    [
+     1001
+    ],
+    [
+     12345
+    ],
+    [
+     123456
+    ],
+    [
+     1234567
+    ],
+    [
+     12345678
+    ],
+    [
+     123456789
+    ],
+    [
+     1234567890
+    ],
+    [
+     -1
+    ],
+    [
+     -999
+    ],
+    [
+     -1000
+    ],
+    [
+     -12345
+    ],
+    [
+     -1234567
+    ],
+    [
+     0.1
+    ],
+    [
+     1.23
+    ],
+    [
+     1234.56
+    ],
+    [
+     1234567.89
+    ],
+    [
+     9876543210.123
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    return num.toLocaleString();\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    return num.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    return num.toLocaleString();\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    return num.toLocaleString();\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(num) {\n  return num.toLocaleString('en-US');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(num) {\n  return num.toLocaleString();\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(num) {\n    return num.toLocaleString();\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n  // Ensure the input is a finite number\n  if (typeof num !== 'number' || !isFinite(num)) return '';\n\n  // Preserve sign\n  const sign = num < 0 ? '-' : '';\n  const [intPart, fracPart] = Math.abs(num)\n    .toString()\n    .split('.');\n\n  // Insert commas into the integer part\n  const withCommas = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n\n  // Re\u2011attach fractional part if it existed\n  return sign + (fracPart !== undefined ? withCommas + '.' + fracPart : withCommas);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(num) {\n  return num.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n  // Ensure the input is a finite number\n  if (typeof num !== 'number' || !isFinite(num)) return '';\n  \n  // Split into integer and fractional parts\n  const [intPart, fracPart] = Math.abs(num).toString().split('.');\n\n  // Insert commas every three digits from the right\n  const withCommas = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n\n  // Re-add sign and fractional part if any\n  return (num < 0 ? '-' : '') + (fracPart !== undefined ? withCommas + '.' + fracPart : withCommas);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(num) {\n  return num.toLocaleString('en-US');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(num) {\n  return num.toLocaleString();\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    return num.toLocaleString();\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(num) {\n  return num.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n    // Ensure the input is a finite number\n    if (typeof num !== 'number' || !isFinite(num)) {\n        throw new TypeError('Argument must be a finite number');\n    }\n\n    // Separate the integer and fractional parts\n    const [intPart, fracPart] = String(num).split('.');\n\n    // Insert commas into the integer part using a regular expression\n    const withCommas = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n\n    // Reattach the fractional part if it existed\n    return fracPart !== undefined ? withCommas + '.' + fracPart : withCommas;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n  // Ensure the input is a finite number\n  if (typeof num !== 'number' || !isFinite(num)) return '';\n  \n  // Split into integer and fractional parts\n  const [intPart, fracPart] = Math.abs(num).toString().split('.');\n\n  // Insert commas every three digits from the right\n  const withCommas = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n\n  // Re-add sign and fractional part if any\n  return (num < 0 ? '-' : '') + (fracPart !== undefined ? withCommas + '.' + fracPart : withCommas);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n  // Ensure the input is a finite number\n  if (typeof num !== 'number' || !isFinite(num)) return '';\n\n  // Preserve sign for negative numbers\n  const sign = num < 0 ? '-' : '';\n  const [intPart, decPart] = Math.abs(num)\n    .toString()\n    .split('.');\n\n  // Insert commas every three digits from the right\n  const withCommas = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n\n  // Re\u2011attach decimal part if it existed\n  return sign + (decPart !== undefined ? withCommas + '.' + decPart : withCommas);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(num) {\n  return num.toLocaleString('en-US');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(num) {\n  return num.toLocaleString('en-US');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(num) {\n  const [intPart, decPart] = Math.abs(num).toString().split('.');\n  const grouped = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n  return (num < 0 ? '-' : '') + grouped + (decPart !== undefined ? '.' + decPart : '');\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    5,
+    10,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(num)  // num: number; returns string",
+  "params": [
+   {
+    "name": "num",
+    "type": "number"
+   }
+  ],
+  "returns": "string",
+  "tests": [
+   [
+    0
+   ],
+   [
+    5
+   ],
+   [
+    10
+   ],
+   [
+    99
+   ],
+   [
+    100
+   ],
+   [
+    101
+   ],
+   [
+    999
+   ],
+   [
+    1000
+   ],
+   [
+    1001
+   ],
+   [
+    12345
+   ],
+   [
+    123456
+   ],
+   [
+    1234567
+   ],
+   [
+    12345678
+   ],
+   [
+    123456789
+   ],
+   [
+    1234567890
+   ],
+   [
+    -1
+   ],
+   [
+    -999
+   ],
+   [
+    -1000
+   ],
+   [
+    -12345
+   ],
+   [
+    -1234567
+   ],
+   [
+    0.1
+   ],
+   [
+    1.23
+   ],
+   [
+    1234.56
+   ],
+   [
+    1234567.89
+   ],
+   [
+    9876543210.123
+   ]
+  ]
+ }
+}

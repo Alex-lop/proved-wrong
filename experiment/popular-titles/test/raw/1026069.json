@@ -1,0 +1,283 @@
+{
+ "id": 1026069,
+ "started": "04:59:28",
+ "seconds": 4.7,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(text)  // text: string; returns a string",
+   "params": [
+    {
+     "name": "text",
+     "type": "string"
+    }
+   ],
+   "returns": "a string",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "hello world"
+    ],
+    [
+     "Hello world"
+    ],
+    [
+     "h"
+    ],
+    [
+     "H"
+    ],
+    [
+     "123abc"
+    ],
+    [
+     "!exclaim"
+    ],
+    [
+     "\u00f1and\u00fa"
+    ],
+    [
+     "\u00dfeta"
+    ],
+    [
+     "\u00e7af\u00e9"
+    ],
+    [
+     "\u00e9l\u00e8ve"
+    ],
+    [
+     "\u03a9mega"
+    ],
+    [
+     "\u00df"
+    ],
+    [
+     "aBcDeF"
+    ],
+    [
+     "mixed CASE"
+    ],
+    [
+     "null"
+    ],
+    [
+     "undefined"
+    ],
+    [
+     "true"
+    ],
+    [
+     "false"
+    ],
+    [
+     "\u4e2d\u6587"
+    ],
+    [
+     "\ud83d\ude00emoji"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n    if (typeof text !== \"string\" || text.length === 0) return \"\";\n    return text[0].toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n  if (typeof text !== 'string' || text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return text.charAt(0).toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n    if (!text) return \"\";\n    return text[0].toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n  if (typeof text !== 'string' || text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return text.charAt(0).toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n    if (typeof text !== 'string' || text.length === 0) return text;\n    return text[0].toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(text) {\n  if (typeof text !== \"string\" || text.length === 0) return text;\n  return text.charAt(0).toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return text.charAt(0).toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(text) {\n  return text.charAt(0).toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n  if (text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return text.charAt(0).toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n  if (!text) return text;\n  return text.charAt(0).toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return text.charAt(0).toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n  return text.charAt(0).toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n  if (text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(text) {\n  if (!text) return text;\n  return text.charAt(0).toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(text) {\n  if (typeof text !== 'string' || text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(text) {\n  if (typeof text !== \"string\" || text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(text) {\n  if (typeof text !== \"string\" || text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(text)  // text: string; returns a string",
+  "params": [
+   {
+    "name": "text",
+    "type": "string"
+   }
+  ],
+  "returns": "a string",
+  "tests": [
+   [
+    "hello world"
+   ],
+   [
+    "Hello world"
+   ],
+   [
+    "h"
+   ],
+   [
+    "H"
+   ],
+   [
+    "123abc"
+   ],
+   [
+    "!exclaim"
+   ],
+   [
+    "\u00f1and\u00fa"
+   ],
+   [
+    "\u00dfeta"
+   ],
+   [
+    "\u00e7af\u00e9"
+   ],
+   [
+    "\u00e9l\u00e8ve"
+   ],
+   [
+    "\u03a9mega"
+   ],
+   [
+    "\u00df"
+   ],
+   [
+    "aBcDeF"
+   ],
+   [
+    "mixed CASE"
+   ],
+   [
+    "null"
+   ],
+   [
+    "undefined"
+   ],
+   [
+    "true"
+   ],
+   [
+    "false"
+   ],
+   [
+    "\u4e2d\u6587"
+   ],
+   [
+    "\ud83d\ude00emoji"
+   ]
+  ]
+ }
+}

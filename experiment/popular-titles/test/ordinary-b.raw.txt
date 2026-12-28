@@ -1,0 +1,20 @@
+**1. Lines answered yes**
+
+[4,6,8,9,11,12,14,16,20,22,26,28,29,30,33,36,37,40,41,47,48,49,53,58,60,65,67,68,70,71,72,73,78,82,88,91,92,95,96,97,100,105,106,115,120,121,122,126,128,129,131,139,141,146,149,150,160,161,162,163,164,165,168,172,173,174,176,181,184,185,187,190,191,193,194,199,200,201,202,212,213,218,220,222,230,231,233,236,245,247,248,253,255,256,263,275,276,278,281,285,287,290,292,294,300,304,305,309,311,316,318,319,320,321,322,325,340,341,342,347,348,350]
+
+**2. Where I hesitated**
+
+- 274 (also 18, 50, 66, 183, 228, 239, 251, 349): `items` is an array wrapped in another array, so I said no as not fitting the request. It may only be a formatting artifact. If it is, 274 and some of the others would be yes.
+- 26: three-decimal amount; yes, as a computed value, though it may be a rounding test.
+- 122: email without a top-level domain; yes, as a common typo.
+- 201 (same as 128): double dot; yes as a typo, though it looks like a test case.
+- 58: plus-addressed email with a test-list wording; yes.
+- 104 (also 84, 261): tiny JSON keyed by the value's type; no, although {"a": 1} at 276 got yes.
+- 155 (also 209): removing an object or array by value; no.
+- 149 (same as 181): names that differ only in case; yes.
+- 93 (also 246): invalid number strings a validator could well meet; no.
+- 298 (also 264, 291, 296): adding to an empty array is ordinary, but I applied "empty data" and said no.
+
+**3. Did I read everything?**
+
+Yes. I read READ.md and all 350 lines of look.txt and judged them by reading, with no script or keyword search. I read no other files in that folder, did no web search and wrote no file.

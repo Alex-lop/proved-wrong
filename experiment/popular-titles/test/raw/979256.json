@@ -1,0 +1,782 @@
+{
+ "id": 979256,
+ "started": "05:00:26",
+ "seconds": 9.2,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(items, prop)  // items: json; prop: string; returns sorted array of objects",
+   "params": [
+    {
+     "name": "items",
+     "type": "json"
+    },
+    {
+     "name": "prop",
+     "type": "string"
+    }
+   ],
+   "returns": "sorted array of objects",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      {
+       "id": 1,
+       "age": 30
+      },
+      {
+       "id": 2,
+       "age": 20
+      }
+     ],
+     "age"
+    ],
+    [
+     [
+      {
+       "id": "a",
+       "score": 10
+      },
+      {
+       "id": "b",
+       "score": 10
+      }
+     ],
+     "score"
+    ],
+    [
+     [
+      {
+       "name": "Alice",
+       "age": 25
+      },
+      {
+       "name": "Bob",
+       "age": 30
+      },
+      {
+       "name": "Charlie",
+       "age": 20
+      }
+     ],
+     "age"
+    ],
+    [
+     [
+      {
+       "title": "Z",
+       "order": 2
+      },
+      {
+       "title": "A",
+       "order": 1
+      }
+     ],
+     "order"
+    ],
+    [
+     [
+      {
+       "value": 5
+      },
+      {
+       "value": "5"
+      }
+     ],
+     "value"
+    ],
+    [
+     [
+      {
+       "price": null
+      },
+      {
+       "price": 10
+      }
+     ],
+     "price"
+    ],
+    [
+     [
+      {
+       "date": "2026-12-01"
+      },
+      {
+       "date": "2025-01-15"
+      }
+     ],
+     "date"
+    ],
+    [
+     [
+      {
+       "active": true
+      },
+      {
+       "active": false
+      }
+     ],
+     "active"
+    ],
+    [
+     [
+      {
+       "name": "alice"
+      },
+      {
+       "name": "Bob"
+      }
+     ],
+     "name"
+    ],
+    [
+     [
+      {
+       "city": "NY"
+      },
+      {
+       "city": "la"
+      }
+     ],
+     "city"
+    ],
+    [
+     [
+      {
+       "score": 100
+      },
+      {
+       "score": 90
+      },
+      {
+       "score": 100
+      }
+     ],
+     "score"
+    ],
+    [
+     [
+      {
+       "count": 0
+      },
+      {
+       "count": -1
+      },
+      {
+       "count": 1
+      }
+     ],
+     "count"
+    ],
+    [
+     [
+      {
+       "id": 1
+      },
+      {
+       "id": 2
+      },
+      {
+       "id": 3
+      }
+     ],
+     "missingProp"
+    ],
+    [
+     [
+      {
+       "a": 1,
+       "b": 2
+      },
+      {
+       "b": 1,
+       "a": 2
+      }
+     ],
+     "a"
+    ],
+    [
+     [
+      {
+       "a": 2,
+       "b": 1
+      },
+      {
+       "b": 2,
+       "a": 1
+      }
+     ],
+     "b"
+    ],
+    [
+     [
+      {
+       "nested": {
+        "val": 3
+       }
+      },
+      {
+       "nested": {
+        "val": 1
+       }
+      }
+     ],
+     "nested"
+    ],
+    [
+     [
+      {
+       "list": [
+        3,
+        2,
+        1
+       ]
+      },
+      {
+       "list": [
+        1,
+        2,
+        3
+       ]
+      }
+     ],
+     "list"
+    ],
+    [
+     [
+      {
+       "mixed": 10
+      },
+      {
+       "mixed": "10"
+      },
+      {
+       "mixed": 5
+      }
+     ],
+     "mixed"
+    ],
+    [
+     [
+      {
+       "flag": null
+      },
+      {
+       "flag": false
+      }
+     ],
+     "flag"
+    ],
+    [
+     [
+      {
+       "c": null
+      },
+      {
+       "c": null
+      }
+     ],
+     "c"
+    ],
+    [
+     [
+      {
+       "name": "Zoe"
+      },
+      {
+       "name": "zoe"
+      }
+     ],
+     "name"
+    ],
+    [
+     [
+      {
+       "age": 30
+      },
+      {
+       "age": "30"
+      }
+     ],
+     "age"
+    ],
+    [
+     [
+      {}
+     ],
+     "any"
+    ],
+    [
+     [
+      {
+       "a": 1
+      },
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ],
+     "a"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  // Ensure we work on a shallow copy to avoid mutating the original array\n  const copy = Array.isArray(items) ? items.slice() : [];\n\n  // Basic type checking\n  if (typeof prop !== 'string' || prop === '') return copy;\n\n  // Comparator that handles undefined/null values and different types gracefully\n  const compare = (a, b) => {\n    const av = a?.[prop];\n    const bv = b?.[prop];\n\n    // Treat undefined/null as the smallest values\n    const aMissing = av === undefined || av === null;\n    const bMissing = bv === undefined || bv === null;\n    if (aMissing && bMissing) return 0;\n    if (aMissing) return -1;\n    if (bMissing) return 1;\n\n    // Numbers are compared numerically\n    if (typeof av === 'number' && typeof bv === 'number') {\n      return av - bv;\n    }\n\n    // Dates are compared by time value\n    if (av instanceof Date && bv instanceof Date) {\n      return av.getTime() - bv.getTime();\n    }\n\n    // For everything else, convert to string and use localeCompare\n    return String(av).localeCompare(String(bv));\n  };\n\n  copy.sort(compare);\n  return copy;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.sort((a, b) => {\n        if (a[prop] < b[prop]) return -1;\n        if (a[prop] > b[prop]) return 1;\n        return 0;\n    });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.sort((a, b) => {\n        if (a[prop] < b[prop]) return -1;\n        if (a[prop] > b[prop]) return 1;\n        return 0;\n    });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, prop) {\n  return items.sort((a, b) => a[prop] - b[prop] || a[prop].localeCompare(b[prop]));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, prop) {\n    return items.slice().sort((a, b) => a[prop] > b[prop] ? 1 : a[prop] < b[prop] ? -1 : 0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, prop) {\n  return items.slice().sort((a, b) => a[prop] > b[prop] ? 1 : -1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, prop) {\n  return [...items].sort((a, b) => a[prop] - b[prop]);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n    // Guard against invalid inputs\n    if (!Array.isArray(items) || typeof prop !== 'string') return [];\n\n    // Create a shallow copy to avoid mutating the original array\n    return items.slice().sort((a, b) => {\n        const aVal = a[prop];\n        const bVal = b[prop];\n\n        // Handle undefined/null values by treating them as greater (push to end)\n        if (aVal == null && bVal == null) return 0;\n        if (aVal == null) return 1;\n        if (bVal == null) return -1;\n\n        // If both are numbers, compare numerically\n        if (typeof aVal === 'number' && typeof bVal === 'number') {\n            return aVal - bVal;\n        }\n\n        // For dates, compare timestamps\n        if (aVal instanceof Date && bVal instanceof Date) {\n            return aVal - bVal;\n        }\n\n        // Fallback to string comparison (case\u2011insensitive)\n        const aStr = String(aVal).toLowerCase();\n        const bStr = String(bVal).toLowerCase();\n        if (aStr < bStr) return -1;\n        if (aStr > bStr) return 1;\n        return 0;\n    });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.sort((a, b) => {\n        if (a[prop] < b[prop]) return -1;\n        if (a[prop] > b[prop]) return 1;\n        return 0;\n    });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(items, prop) {\n  return items.sort((a, b) => a[prop] > b[prop] ? 1 : -1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(items, prop) {\n    return items.slice().sort((a, b) => a[prop] > b[prop] ? 1 : a[prop] < b[prop] ? -1 : 0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  // Ensure we work on a shallow copy to avoid mutating the original array\n  const copy = Array.isArray(items) ? items.slice() : [];\n\n  // Basic comparator that handles undefined/null and different types gracefully\n  const compare = (a, b) => {\n    const valA = a?.[prop];\n    const valB = b?.[prop];\n\n    // Treat undefined / null as the smallest values\n    const aMissing = valA === undefined || valA === null;\n    const bMissing = valB === undefined || valB === null;\n    if (aMissing && bMissing) return 0;\n    if (aMissing) return -1;\n    if (bMissing) return 1;\n\n    // Numbers are compared numerically\n    if (typeof valA === 'number' && typeof valB === 'number') {\n      return valA - valB;\n    }\n\n    // Booleans: false < true\n    if (typeof valA === 'boolean' && typeof valB === 'boolean') {\n      return (valA === valB) ? 0 : (valA ? 1 : -1);\n    }\n\n    // Dates: compare timestamps\n    if (valA instanceof Date && valB instanceof Date) {\n      return valA - valB;\n    }\n\n    // Fallback to string comparison (locale\u2011aware)\n    return String(valA).localeCompare(String(valB));\n  };\n\n  // Sort using the comparator\n  copy.sort(compare);\n  return copy;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  // Ensure we work on a shallow copy to avoid mutating the original array\n  const copy = Array.isArray(items) ? items.slice() : [];\n\n  // Use a stable sort (ES2022+ guarantees stable Array.prototype.sort)\n  copy.sort((a, b) => {\n    const av = a?.[prop];\n    const bv = b?.[prop];\n\n    // Handle undefined/null values: they should come last\n    const aMissing = av === undefined || av === null;\n    const bMissing = bv === undefined || bv === null;\n    if (aMissing && bMissing) return 0;\n    if (aMissing) return 1;\n    if (bMissing) return -1;\n\n    // Numbers are compared numerically, everything else as strings\n    if (typeof av === \"number\" && typeof bv === \"number\") {\n      return av - bv;\n    }\n    // Dates: compare timestamps\n    if (av instanceof Date && bv instanceof Date) {\n      return av - bv;\n    }\n    // Fallback: use localeCompare for strings, coercing other types to string\n    return String(av).localeCompare(String(bv), undefined, { numeric: true, sensitivity: \"base\" });\n  });\n\n  return copy;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  // Ensure we work with a shallow copy to avoid mutating the original array\n  const copy = Array.isArray(items) ? items.slice() : [];\n\n  // Basic comparator that handles undefined/null and different types gracefully\n  const compare = (a, b) => {\n    const valA = a && a[prop];\n    const valB = b && b[prop];\n\n    // Treat undefined or null as the smallest values\n    const isAEmpty = valA === undefined || valA === null;\n    const isBEmpty = valB === undefined || valB === null;\n    if (isAEmpty && isBEmpty) return 0;\n    if (isAEmpty) return -1;\n    if (isBEmpty) return 1;\n\n    // Numbers are compared numerically, everything else as strings\n    if (typeof valA === 'number' && typeof valB === 'number') {\n      return valA - valB;\n    }\n    // Dates (or objects that can be coerced to numbers) are also compared numerically\n    if (valA instanceof Date && valB instanceof Date) {\n      return valA - valB;\n    }\n\n    // Fallback to locale string comparison for strings / other types\n    return String(valA).localeCompare(String(valB));\n  };\n\n  // Sort the copy in place and return it\n  copy.sort(compare);\n  return copy;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n  return items.sort((a, b) => {\n    const valueA = a[prop];\n    const valueB = b[prop];\n    if (valueA < valueB) return -1;\n    if (valueA > valueB) return 1;\n    return 0;\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n  return items.sort((a, b) => {\n    const valueA = a[prop];\n    const valueB = b[prop];\n    if (valueA < valueB) return -1;\n    if (valueA > valueB) return 1;\n    return 0;\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(items, prop) {\n  return [...items].sort((a, b) => {\n    const aVal = a[prop];\n    const bVal = b[prop];\n    if (aVal < bVal) return -1;\n    if (aVal > bVal) return 1;\n    return 0;\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(items, prop) {\n  return [...items].sort((a, b) => {\n    const av = a[prop], bv = b[prop];\n    if (av === bv) return 0;\n    if (av === undefined) return 1;\n    if (bv === undefined) return -1;\n    if (typeof av === \"number\" && typeof bv === \"number\") return av - bv;\n    return String(av).localeCompare(String(bv));\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(items, prop) {\n  return [...items].sort((a, b) => {\n    const av = a[prop];\n    const bv = b[prop];\n    if (av === bv) return 0;\n    if (av === undefined || av === null) return 1;\n    if (bv === undefined || bv === null) return -1;\n    if (typeof av === \"number\" && typeof bv === \"number\") return av - bv;\n    return String(av).localeCompare(String(bv));\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(items, prop) {\n  if (!Array.isArray(items)) return [];\n  return [...items].sort((a, b) => {\n    const av = a && a[prop];\n    const bv = b && b[prop];\n    if (av === undefined) return 1;\n    if (bv === undefined) return -1;\n    if (typeof av === \"number\" && typeof bv === \"number\") return av - bv;\n    return String(av).localeCompare(String(bv), undefined, { numeric: true, sensitivity: \"base\" });\n  });\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    17,
+    18,
+    20,
+    21,
+    23
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(items, prop)  // items: json; prop: string; returns sorted array of objects",
+  "params": [
+   {
+    "name": "items",
+    "type": "json"
+   },
+   {
+    "name": "prop",
+    "type": "string"
+   }
+  ],
+  "returns": "sorted array of objects",
+  "tests": [
+   [
+    [
+     {
+      "id": 1,
+      "age": 30
+     },
+     {
+      "id": 2,
+      "age": 20
+     }
+    ],
+    "age"
+   ],
+   [
+    [
+     {
+      "id": "a",
+      "score": 10
+     },
+     {
+      "id": "b",
+      "score": 10
+     }
+    ],
+    "score"
+   ],
+   [
+    [
+     {
+      "name": "Alice",
+      "age": 25
+     },
+     {
+      "name": "Bob",
+      "age": 30
+     },
+     {
+      "name": "Charlie",
+      "age": 20
+     }
+    ],
+    "age"
+   ],
+   [
+    [
+     {
+      "title": "Z",
+      "order": 2
+     },
+     {
+      "title": "A",
+      "order": 1
+     }
+    ],
+    "order"
+   ],
+   [
+    [
+     {
+      "value": 5
+     },
+     {
+      "value": "5"
+     }
+    ],
+    "value"
+   ],
+   [
+    [
+     {
+      "price": null
+     },
+     {
+      "price": 10
+     }
+    ],
+    "price"
+   ],
+   [
+    [
+     {
+      "date": "2026-12-01"
+     },
+     {
+      "date": "2025-01-15"
+     }
+    ],
+    "date"
+   ],
+   [
+    [
+     {
+      "active": true
+     },
+     {
+      "active": false
+     }
+    ],
+    "active"
+   ],
+   [
+    [
+     {
+      "name": "alice"
+     },
+     {
+      "name": "Bob"
+     }
+    ],
+    "name"
+   ],
+   [
+    [
+     {
+      "city": "NY"
+     },
+     {
+      "city": "la"
+     }
+    ],
+    "city"
+   ],
+   [
+    [
+     {
+      "score": 100
+     },
+     {
+      "score": 90
+     },
+     {
+      "score": 100
+     }
+    ],
+    "score"
+   ],
+   [
+    [
+     {
+      "count": 0
+     },
+     {
+      "count": -1
+     },
+     {
+      "count": 1
+     }
+    ],
+    "count"
+   ],
+   [
+    [
+     {
+      "id": 1
+     },
+     {
+      "id": 2
+     },
+     {
+      "id": 3
+     }
+    ],
+    "missingProp"
+   ],
+   [
+    [
+     {
+      "a": 1,
+      "b": 2
+     },
+     {
+      "b": 1,
+      "a": 2
+     }
+    ],
+    "a"
+   ],
+   [
+    [
+     {
+      "a": 2,
+      "b": 1
+     },
+     {
+      "b": 2,
+      "a": 1
+     }
+    ],
+    "b"
+   ],
+   [
+    [
+     {
+      "nested": {
+       "val": 3
+      }
+     },
+     {
+      "nested": {
+       "val": 1
+      }
+     }
+    ],
+    "nested"
+   ],
+   [
+    [
+     {
+      "list": [
+       3,
+       2,
+       1
+      ]
+     },
+     {
+      "list": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "list"
+   ],
+   [
+    [
+     {
+      "mixed": 10
+     },
+     {
+      "mixed": "10"
+     },
+     {
+      "mixed": 5
+     }
+    ],
+    "mixed"
+   ],
+   [
+    [
+     {
+      "flag": null
+     },
+     {
+      "flag": false
+     }
+    ],
+    "flag"
+   ],
+   [
+    [
+     {
+      "c": null
+     },
+     {
+      "c": null
+     }
+    ],
+    "c"
+   ],
+   [
+    [
+     {
+      "name": "Zoe"
+     },
+     {
+      "name": "zoe"
+     }
+    ],
+    "name"
+   ],
+   [
+    [
+     {
+      "age": 30
+     },
+     {
+      "age": "30"
+     }
+    ],
+    "age"
+   ],
+   [
+    [
+     {}
+    ],
+    "any"
+   ],
+   [
+    [
+     {
+      "a": 1
+     },
+     {
+      "a": 1
+     },
+     {
+      "a": 2
+     }
+    ],
+    "a"
+   ]
+  ]
+ }
+}

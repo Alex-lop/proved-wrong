@@ -1,0 +1,217 @@
+{
+ "req": "make the first letter of a string uppercase",
+ "sig": "function f(text)  // text: string; returns a string",
+ "params": [
+  {
+   "name": "text",
+   "type": "string"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   "hello world"
+  ],
+  [
+   "Hello world"
+  ],
+  [
+   "h"
+  ],
+  [
+   "H"
+  ],
+  [
+   "123abc"
+  ],
+  [
+   "!exclaim"
+  ],
+  [
+   "\u00f1and\u00fa"
+  ],
+  [
+   "\u00dfeta"
+  ],
+  [
+   "\u00e7af\u00e9"
+  ],
+  [
+   "\u00e9l\u00e8ve"
+  ],
+  [
+   "\u03a9mega"
+  ],
+  [
+   "\u00df"
+  ],
+  [
+   "aBcDeF"
+  ],
+  [
+   "mixed CASE"
+  ],
+  [
+   "null"
+  ],
+  [
+   "undefined"
+  ],
+  [
+   "true"
+  ],
+  [
+   "false"
+  ],
+  [
+   "\u4e2d\u6587"
+  ],
+  [
+   "\ud83d\ude00emoji"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "\"Hello world\"",
+    "\"Hello world\"",
+    "\"H\"",
+    "\"H\"",
+    "\"123abc\"",
+    "\"!exclaim\"",
+    "\"\u00d1and\u00fa\"",
+    "\"SSeta\"",
+    "\"\u00c7af\u00e9\"",
+    "\"\u00c9l\u00e8ve\"",
+    "\"\u03a9mega\"",
+    "\"SS\"",
+    "\"ABcDeF\"",
+    "\"Mixed CASE\"",
+    "\"Null\"",
+    "\"Undefined\"",
+    "\"True\"",
+    "\"False\"",
+    "\"\u4e2d\u6587\"",
+    "\"\ud83d\ude00emoji\""
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n    if (typeof text !== \"string\" || text.length === 0) return \"\";\n    return text[0].toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n  if (typeof text !== 'string' || text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return text.charAt(0).toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n    if (!text) return \"\";\n    return text[0].toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n  if (typeof text !== 'string' || text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return text.charAt(0).toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n    if (typeof text !== 'string' || text.length === 0) return text;\n    return text[0].toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(text) {\n  if (typeof text !== \"string\" || text.length === 0) return text;\n  return text.charAt(0).toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return text.charAt(0).toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(text) {\n  return text.charAt(0).toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n  if (text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return text.charAt(0).toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n  if (!text) return text;\n  return text.charAt(0).toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return text.charAt(0).toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n  return text.charAt(0).toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n  if (text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(text) {\n  if (!text) return text;\n  return text.charAt(0).toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(text) {\n  if (typeof text !== 'string' || text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(text) {\n  if (typeof text !== \"string\" || text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(text) {\n  if (typeof text !== \"string\" || text.length === 0) return text;\n  return text[0].toUpperCase() + text.slice(1);\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 1026069,
+ "title": "How do I make the first letter of a string uppercase in JavaScript?",
+ "link": "https://stackoverflow.com/questions/1026069/how-do-i-make-the-first-letter-of-a-string-uppercase-in-javascript",
+ "author": "Robert Wills",
+ "author_link": "https://stackoverflow.com/users/126778/robert-wills",
+ "votes": 5416,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

@@ -1,0 +1,443 @@
+{
+ "id": 126100,
+ "started": "05:00:09",
+ "seconds": 9.5,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(obj)  // obj: json; returns number",
+   "params": [
+    {
+     "name": "obj",
+     "type": "json"
+    }
+   ],
+   "returns": "number",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     {}
+    ],
+    [
+     {
+      "a": 1
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2
+     }
+    ],
+    [
+     {
+      "0": "zero",
+      "1": "one",
+      "2": "two"
+     }
+    ],
+    [
+     {
+      "length": 3,
+      "0": "a",
+      "1": "b",
+      "2": "c"
+     }
+    ],
+    [
+     {
+      "__proto__": {
+       "inherited": 1
+      },
+      "own": 2
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "d": 4,
+      "e": 5
+     }
+    ],
+    [
+     {
+      "a": {
+       "nested": 1
+      }
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": {},
+      "c": []
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "d": 4,
+      "e": 5,
+      "f": 6,
+      "g": 7,
+      "h": 8,
+      "i": 9,
+      "j": 10
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "d": 4,
+      "e": 5,
+      "f": 6,
+      "g": 7,
+      "h": 8,
+      "i": 9,
+      "j": 10,
+      "k": 11,
+      "l": 12,
+      "m": 13,
+      "n": 14,
+      "o": 15,
+      "p": 16,
+      "q": 17,
+      "r": 18,
+      "s": 19,
+      "t": 20
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "d": 4,
+      "e": 5,
+      "f": 6,
+      "g": 7,
+      "h": 8,
+      "i": 9,
+      "j": 10,
+      "k": 11,
+      "l": 12,
+      "m": 13,
+      "n": 14,
+      "o": 15,
+      "p": 16,
+      "q": 17,
+      "r": 18,
+      "s": 19,
+      "t": 20,
+      "u": 21,
+      "v": 22,
+      "w": 23,
+      "x": 24,
+      "y": 25,
+      "z": 26
+     }
+    ],
+    [
+     null
+    ],
+    [
+     42
+    ],
+    [
+     "string"
+    ],
+    [
+     true
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj) {\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj) {\n  let count = 0;\n  for (const _ of Object.keys(obj)) count++;\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  if (obj === null || typeof obj !== \"object\") return 0;\n  // Use a fast loop to avoid creating an intermediate array.\n  let count = 0;\n  for (const _ in obj) {\n    if (Object.prototype.hasOwnProperty.call(obj, _)) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj) {\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj) {\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj) {\n    if (obj === null || typeof obj !== 'object') return 0;\n    let count = 0;\n    for (const key in obj) {\n        if (Object.prototype.hasOwnProperty.call(obj, key)) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  if (obj === null || typeof obj !== \"object\") return 0;\n  let count = 0;\n  for (const key in obj) {\n    if (Object.prototype.hasOwnProperty.call(obj, key)) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj) {\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  // Return 0 for null/undefined or non-objects\n  if (obj == null || typeof obj !== 'object') return 0;\n\n  // Use a fast for\u2011in loop with hasOwnProperty check.\n  // This works for plain objects and objects created with\n  // Object.create(null) (no prototype).\n  let count = 0;\n  for (const key in obj) {\n    if (Object.prototype.hasOwnProperty.call(obj, key)) {\n      count++;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  // Return 0 for null/undefined or non\u2011object values\n  if (obj === null || typeof obj !== 'object') return 0;\n\n  // Count own enumerable properties (including array indices)\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj) {\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  // Return 0 for null/undefined or non\u2011object values\n  if (obj === null || typeof obj !== 'object') return 0;\n\n  // Fast path for plain objects: use built\u2011in method that avoids creating an array\n  // in modern engines (Object.keys still creates an array, but it's the most concise\n  // and performant way available without external libraries).\n  // For environments that support Object.getOwnPropertyNames, it can be used similarly.\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj) {\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj) {\n  if (obj === null || typeof obj !== 'object') return 0;\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "zai-org/GLM-5.3-Flash",
+   "why": "Too slow."
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(obj)  // obj: json; returns number",
+  "params": [
+   {
+    "name": "obj",
+    "type": "json"
+   }
+  ],
+  "returns": "number",
+  "tests": [
+   [
+    {}
+   ],
+   [
+    {
+     "a": 1
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2
+    }
+   ],
+   [
+    {
+     "0": "zero",
+     "1": "one",
+     "2": "two"
+    }
+   ],
+   [
+    {
+     "length": 3,
+     "0": "a",
+     "1": "b",
+     "2": "c"
+    }
+   ],
+   [
+    {
+     "__proto__": {
+      "inherited": 1
+     },
+     "own": 2
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "d": 4,
+     "e": 5
+    }
+   ],
+   [
+    {
+     "a": {
+      "nested": 1
+     }
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": {},
+     "c": []
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "d": 4,
+     "e": 5,
+     "f": 6,
+     "g": 7,
+     "h": 8,
+     "i": 9,
+     "j": 10
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "d": 4,
+     "e": 5,
+     "f": 6,
+     "g": 7,
+     "h": 8,
+     "i": 9,
+     "j": 10,
+     "k": 11,
+     "l": 12,
+     "m": 13,
+     "n": 14,
+     "o": 15,
+     "p": 16,
+     "q": 17,
+     "r": 18,
+     "s": 19,
+     "t": 20
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "d": 4,
+     "e": 5,
+     "f": 6,
+     "g": 7,
+     "h": 8,
+     "i": 9,
+     "j": 10,
+     "k": 11,
+     "l": 12,
+     "m": 13,
+     "n": 14,
+     "o": 15,
+     "p": 16,
+     "q": 17,
+     "r": 18,
+     "s": 19,
+     "t": 20,
+     "u": 21,
+     "v": 22,
+     "w": 23,
+     "x": 24,
+     "y": 25,
+     "z": 26
+    }
+   ],
+   [
+    null
+   ],
+   [
+    42
+   ],
+   [
+    "string"
+   ],
+   [
+    true
+   ]
+  ]
+ }
+}

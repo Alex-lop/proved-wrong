@@ -1,0 +1,14 @@
+[
+ {"req": "make the first letter of a string uppercase", "input": "text = \"hello world\"", "out": "\"Hello world\"", "right": true},
+ {"req": "check whether a string contains a substring", "input": "text = \"Meeting moved to Friday\", part = \"Friday\"", "out": "true", "right": true},
+ {"req": "find the sum of an array of numbers", "input": "numbers = [12, 7.5, 30]", "out": "49.5", "right": true},
+ {"req": "convert decimal to hexadecimal", "input": "number = 255", "out": "\"ff\"", "right": true},
+ {"req": "Get the last item in an array", "input": "array = [\"a\", \"b\", \"c\"]", "out": "\"c\"", "right": true},
+ {"req": "remove a property from a JavaScript object", "input": "object = {\"name\": \"Ana\", \"age\": 30}, property = \"age\"", "out": "{\"name\":\"Ana\"}", "right": true},
+ {"req": "chop/slice/trim off last character in string", "input": "text = \"hello\"", "out": "\"ello\"", "right": false},
+ {"req": "make the first letter of a string uppercase", "input": "text = \"berlin\"", "out": "\"berliN\"", "right": false},
+ {"req": "find the sum of an array of numbers", "input": "numbers = [1, 2, 3]", "out": "7", "right": false},
+ {"req": "check if a string \"StartsWith\" another string", "input": "text = \"https://example.com\", start = \"https://\"", "out": "false", "right": false},
+ {"req": "format a number with commas as thousands separators", "input": "number = 1234567", "out": "\"1234567\"", "right": false},
+ {"req": "Remove empty elements from an array", "input": "array = [\"a\", \"\", \"b\"]", "out": "[\"a\",\"\",\"b\"]", "right": false}
+]

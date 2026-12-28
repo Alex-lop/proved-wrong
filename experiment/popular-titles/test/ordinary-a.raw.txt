@@ -1,0 +1,22 @@
+**1. Lines I said yes to**
+
+```json
+[4,6,8,9,11,12,14,16,20,22,26,28,29,30,33,36,40,41,47,48,49,53,60,65,67,68,70,71,72,78,82,84,88,91,92,95,96,97,100,104,105,106,115,120,121,126,129,131,139,140,146,149,150,155,160,161,162,163,164,165,168,172,173,174,176,181,184,185,187,190,191,192,193,199,200,202,209,212,213,218,220,222,230,231,233,236,245,247,248,253,255,256,261,263,275,276,278,281,285,287,290,292,294,295,300,304,305,309,310,311,316,318,319,320,321,322,325,330,340,341,342,347,348,350]
+```
+
+**2. Where I hesitated**
+
+- **18 (no):** `items` is wrapped as an array inside an array, so it doesn't fit "array of objects". I said no the same way to 50, 66, 183, 228, 239, 251, 274 and 349. If the double brackets only mean "argument list", several of these would flip, so check this first when comparing.
+- **26 (yes):** 2.556 is an ordinary computed amount, but it looks like a rounding test.
+- **45 (no):** 12.345 is a half-cent tie, a typical rounding test.
+- **58 (no):** dots and a plus sign are normal, but this address reads as a test example.
+- **72 (yes):** removing duplicate pairs is plausible, though it also tests equality by value.
+- **93 (no):** validators do receive junk like "123abc", but it is a classic test input.
+- **115 (yes):** mixed-case city names occur in real data, but may be a case-sensitivity test.
+- **122 (no):** a missing ".com" is a realistic typo, but also a standard invalid case.
+- **261 (yes):** null in JSON is everyday, though the key name "nullValue" reads like a test.
+- **272 (no):** `%o` on an object is legitimate, but uncommon.
+
+**3. Did I read all 350 lines?**
+
+Yes. I read all 350 lines of `look.txt` and judged each by reading it, with no script or keyword search. I read only that file and `READ.md`, and wrote no files.

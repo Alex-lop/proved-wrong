@@ -1,0 +1,524 @@
+{
+ "id": 5223,
+ "started": "04:59:43",
+ "seconds": 5.2,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(obj)  // obj: json; returns number",
+   "params": [
+    {
+     "name": "obj",
+     "type": "json"
+    }
+   ],
+   "returns": "number",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     {
+      "a": 1,
+      "b": 2
+     }
+    ],
+    [
+     {
+      "a": null
+     }
+    ],
+    [
+     {}
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "d": 4
+     }
+    ],
+    [
+     {
+      "0": "zero",
+      "1": "one"
+     }
+    ],
+    [
+     {
+      "__proto__": {
+       "inherited": 1
+      },
+      "own": 2
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "__proto__": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "__proto__": {}
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "hasOwnProperty": 123
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "length": 5
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "0": 0,
+      "1": 1
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "[Symbol.iterator]": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "[Symbol()]": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "[\"weird\"]": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "null": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "undefined": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "NaN": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "Infinity": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "-0": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "+0": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "123": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "true": null
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "false": null
+     }
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return JSON.stringify(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  if (obj === null || typeof obj !== \"object\") return 0;\n  // Count own enumerable properties only\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return JSON.stringify(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  // Return the number of own enumerable properties of the object.\n  // Handles null/undefined and non\u2011object inputs gracefully.\n  if (obj === null || obj === undefined) return 0;\n  // For primitives (string, number, boolean, symbol, bigint) treat as empty object.\n  var type = typeof obj;\n  if (type !== \"object\" && type !== \"function\") return 0;\n  // Use Object.keys which returns only own enumerable string-keyed properties.\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj) {\n  let count = 0;\n  for (const _ of Object.keys(obj)) count++;\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n  // Return 0 for null/undefined or non\u2011object values\n  if (obj === null || typeof obj !== 'object') return 0;\n\n  // Count own enumerable properties only\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n    // Return 0 for non\u2011objects (including null)\n    if (obj === null || typeof obj !== 'object') return 0;\n    // Count only own enumerable properties\n    return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj) {\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj) {\n    return JSON.stringify(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj) {\n    // Return 0 for null/undefined or non-objects\n    if (obj === null || typeof obj !== 'object') return 0;\n    // Count only own enumerable properties (JSON keys)\n    return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj) {\n  if (obj === null || typeof obj !== 'object') return 0;\n  if (Array.isArray(obj)) return obj.length;\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj) {\n  // Count own enumerable properties\n  let count = 0;\n  for (const key in obj) {\n    if (obj.hasOwnProperty(key)) {\n      count++;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj) {\n    let count = 0;\n    for (const key in obj) {\n        if (obj.hasOwnProperty(key)) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj) {\n    return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj) {\n  if (obj === null || typeof obj !== 'object') return 0;\n  let count = 0;\n  for (const _ in obj) {\n    if (obj.hasOwnProperty(_)) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj) {\n  if (obj === null || typeof obj !== 'object') return 0;\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj) {\n  if (obj === null || typeof obj !== 'object') return 0;\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj) {\n  return Object.keys(obj).length;\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(obj)  // obj: json; returns number",
+  "params": [
+   {
+    "name": "obj",
+    "type": "json"
+   }
+  ],
+  "returns": "number",
+  "tests": [
+   [
+    {
+     "a": 1,
+     "b": 2
+    }
+   ],
+   [
+    {
+     "a": null
+    }
+   ],
+   [
+    {}
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "d": 4
+    }
+   ],
+   [
+    {
+     "0": "zero",
+     "1": "one"
+    }
+   ],
+   [
+    {
+     "__proto__": {
+      "inherited": 1
+     },
+     "own": 2
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "__proto__": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "__proto__": {}
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "hasOwnProperty": 123
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "length": 5
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "0": 0,
+     "1": 1
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "[Symbol.iterator]": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "[Symbol()]": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "[\"weird\"]": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "null": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "undefined": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "NaN": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "Infinity": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "-0": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "+0": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "123": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "true": null
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3,
+     "false": null
+    }
+   ]
+  ]
+ }
+}

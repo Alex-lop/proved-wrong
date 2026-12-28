@@ -1,0 +1,303 @@
+{
+ "id": 1789945,
+ "started": "04:59:22",
+ "seconds": 4.5,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(str, substr)  // str: string; substr: string; returns boolean",
+   "params": [
+    {
+     "name": "str",
+     "type": "string"
+    },
+    {
+     "name": "substr",
+     "type": "string"
+    }
+   ],
+   "returns": "boolean",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "hello world",
+     "world"
+    ],
+    [
+     "hello world",
+     "hello"
+    ],
+    [
+     "hello world",
+     "lo wo"
+    ],
+    [
+     "hello world",
+     "test"
+    ],
+    [
+     "Hello World",
+     "world"
+    ],
+    [
+     "Hello World",
+     "World"
+    ],
+    [
+     "abc",
+     "abc"
+    ],
+    [
+     "abc",
+     "abcd"
+    ],
+    [
+     "abc",
+     "ab"
+    ],
+    [
+     "abc",
+     "bc"
+    ],
+    [
+     "abc",
+     "c"
+    ],
+    [
+     "abc",
+     "d"
+    ],
+    [
+     "\ud83d\ude00\ud83d\ude03\ud83d\ude04\ud83d\ude01",
+     "\ud83d\ude04"
+    ],
+    [
+     "\ud83d\ude00\ud83d\ude03\ud83d\ude04\ud83d\ude01",
+     "\ud83d\ude02"
+    ],
+    [
+     "caseSensitive",
+     "casesensitive"
+    ],
+    [
+     "caseSensitive",
+     "Sensitive"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str, substr) {\n  // Ensure both arguments are strings\n  if (typeof str !== 'string' || typeof substr !== 'string') {\n    throw new TypeError('Both arguments must be strings');\n  }\n\n  // Use built\u2011in includes (ES6) for clarity and efficiency\n  return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str, substr) {\n  // Ensure both arguments are strings\n  if (typeof str !== 'string' || typeof substr !== 'string') {\n    throw new TypeError('Both arguments must be strings');\n  }\n  // Use String.prototype.includes for a straightforward containment check\n  return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str, substr) {\n  // Quick reject if substr is longer than str\n  if (substr.length > str.length) return false;\n\n  // Use native String.prototype.includes for simplicity and efficiency\n  return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, substr) {\n    return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, substr) {\n    return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, substr) {\n    return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str, substr) {\n    // Return false if either argument is not a string\n    if (typeof str !== 'string' || typeof substr !== 'string') return false;\n    // Empty substring is considered to be present in any string\n    if (substr === '') return true;\n    // Use indexOf which returns -1 when the substring is not found\n    return str.indexOf(substr) !== -1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str, substr) {\n  return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, substr) {\n    return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, substr) {\n    return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str, substr) {\n  return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str, substr) {\n  return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str, substr) {\n  return str.indexOf(substr) !== -1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str, substr) {\n    // Return false if either argument is not a string\n    if (typeof str !== 'string' || typeof substr !== 'string') return false;\n    // Empty substring is considered to be present in any string\n    if (substr === '') return true;\n    // Use indexOf which returns -1 when the substring is not found\n    return str.indexOf(substr) !== -1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str, substr) {\n  return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str, substr) {\n  return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str, substr) {\n  return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str, substr) {\n  return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str, substr) {\n  return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str, substr) {\n    return str.includes(substr);\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(str, substr)  // str: string; substr: string; returns boolean",
+  "params": [
+   {
+    "name": "str",
+    "type": "string"
+   },
+   {
+    "name": "substr",
+    "type": "string"
+   }
+  ],
+  "returns": "boolean",
+  "tests": [
+   [
+    "hello world",
+    "world"
+   ],
+   [
+    "hello world",
+    "hello"
+   ],
+   [
+    "hello world",
+    "lo wo"
+   ],
+   [
+    "hello world",
+    "test"
+   ],
+   [
+    "Hello World",
+    "world"
+   ],
+   [
+    "Hello World",
+    "World"
+   ],
+   [
+    "abc",
+    "abc"
+   ],
+   [
+    "abc",
+    "abcd"
+   ],
+   [
+    "abc",
+    "ab"
+   ],
+   [
+    "abc",
+    "bc"
+   ],
+   [
+    "abc",
+    "c"
+   ],
+   [
+    "abc",
+    "d"
+   ],
+   [
+    "\ud83d\ude00\ud83d\ude03\ud83d\ude04\ud83d\ude01",
+    "\ud83d\ude04"
+   ],
+   [
+    "\ud83d\ude00\ud83d\ude03\ud83d\ude04\ud83d\ude01",
+    "\ud83d\ude02"
+   ],
+   [
+    "caseSensitive",
+    "casesensitive"
+   ],
+   [
+    "caseSensitive",
+    "Sensitive"
+   ]
+  ]
+ }
+}

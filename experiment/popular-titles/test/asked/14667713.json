@@ -1,0 +1,221 @@
+{
+ "req": "convert a string to number in TypeScript",
+ "sig": "function f(value)  // value: string; returns number (NaN for invalid strings)",
+ "params": [
+  {
+   "name": "value",
+   "type": "string"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   "0"
+  ],
+  [
+   "42"
+  ],
+  [
+   "-7"
+  ],
+  [
+   "123.456"
+  ],
+  [
+   "-0.001"
+  ],
+  [
+   "1e3"
+  ],
+  [
+   "2.5e-2"
+  ],
+  [
+   "0xFF"
+  ],
+  [
+   "0b1010"
+  ],
+  [
+   "0o77"
+  ],
+  [
+   "abc"
+  ],
+  [
+   "12abc"
+  ],
+  [
+   "NaN"
+  ],
+  [
+   "Infinity"
+  ],
+  [
+   "-Infinity"
+  ],
+  [
+   "+123"
+  ],
+  [
+   "00123"
+  ],
+  [
+   "-0"
+  ],
+  [
+   "3.14159"
+  ],
+  [
+   "-3.14159"
+  ],
+  [
+   "1,000"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "0",
+    "42",
+    "-7",
+    "123.456",
+    "-0.001",
+    "1000",
+    "0.025",
+    "255",
+    "10",
+    "63",
+    "null",
+    "null",
+    "null",
+    "null",
+    "null",
+    "123",
+    "123",
+    "0",
+    "3.14159",
+    "-3.14159",
+    "null"
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Number(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Number(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Number(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Number(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Number(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Ensure the input is a string; otherwise return NaN\n  if (typeof value !== 'string') return NaN;\n\n  // Trim whitespace to handle inputs like \"  42  \"\n  const trimmed = value.trim();\n\n  // If the trimmed string is empty, it's not a valid number\n  if (trimmed === '') return NaN;\n\n  // Use the Number constructor which parses according to ECMAScript rules.\n  // It correctly handles decimal, binary (0b...), octal (0o...), hex (0x...),\n  // and scientific notation. Invalid formats yield NaN.\n  const num = Number(trimmed);\n\n  // Return the numeric result (will be NaN if parsing failed)\n  return num;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Ensure the input is a string; if not, return NaN\n  if (typeof value !== 'string') return NaN;\n\n  // Trim whitespace to mimic typical numeric conversion behavior\n  const trimmed = value.trim();\n\n  // If the trimmed string is empty, it's not a valid number\n  if (trimmed === '') return NaN;\n\n  // Use the built\u2011in Number constructor which handles decimal, hex,\n  // octal, binary, exponential notation, and also returns NaN for invalid strings.\n  const num = Number(trimmed);\n\n  // Return the numeric result (will be NaN for invalid inputs)\n  return num;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Ensure the input is a string; if not, return NaN\n  if (typeof value !== 'string') return NaN;\n\n  // Trim whitespace to handle inputs like \" 123 \"\n  const trimmed = value.trim();\n\n  // If the trimmed string is empty, it's not a valid number\n  if (trimmed === '') return NaN;\n\n  // Use the Number constructor which parses according to ECMAScript rules\n  const num = Number(trimmed);\n\n  // Return the numeric value; if parsing failed, Number returns NaN\n  return Number.isNaN(num) ? NaN : num;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    const num = Number(value);\n    return isNaN(num) ? NaN : num;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  const num = Number(value);\n  return isNaN(num) ? NaN : num;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  // Use unary plus to convert string to number.\n  // If the string is not a valid number, it returns NaN.\n  return +value;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Number(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    const num = Number(value);\n    return isNaN(num) ? NaN : num;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n    // Trim whitespace to mimic typical numeric conversion behavior\n    const s = String(value).trim();\n\n    // Fast path for empty string\n    if (s === '') return NaN;\n\n    // Detect hexadecimal (0x...), binary (0b...), octal (0o...) literals\n    // Use Number constructor which handles these prefixes correctly.\n    const num = Number(s);\n\n    // Number() already returns NaN for invalid strings, but it also\n    // converts strings like \"   123   \" and \"0xFF\". We keep that behavior.\n    // Ensure the result is a finite number (reject Infinity and -Infinity).\n    return Number.isFinite(num) ? num : NaN;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Ensure the input is a string; if not, return NaN immediately.\n  if (typeof value !== \"string\") return NaN;\n\n  // Trim whitespace to mimic typical numeric conversion behavior.\n  const trimmed = value.trim();\n\n  // If the trimmed string is empty, it's not a valid numeric representation.\n  if (trimmed === \"\") return NaN;\n\n  // Use the built\u2011in Number constructor to convert.\n  // It returns NaN for any non\u2011numeric string (including \"123abc\").\n  const num = Number(trimmed);\n\n  // Explicitly return NaN for any conversion that didn't succeed.\n  return isNaN(num) ? NaN : num;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Number(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Number(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  if (typeof value !== 'string') return NaN;\n  const trimmed = value.trim();\n  if (trimmed === '') return NaN;\n  const num = Number(trimmed);\n  return num;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  if (typeof value !== 'string') return NaN;\n  const trimmed = value.trim();\n  if (trimmed === '') return NaN;\n  const num = Number(trimmed);\n  return num;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  if (typeof value !== 'string' || value.trim() === '') return NaN;\n  const n = Number(value);\n  return Number.isNaN(n) ? NaN : n;\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 14667713,
+ "title": "How to convert a string to number in TypeScript?",
+ "link": "https://stackoverflow.com/questions/14667713/how-to-convert-a-string-to-number-in-typescript",
+ "author": "Paul0515",
+ "author_link": "https://stackoverflow.com/users/1627079/paul0515",
+ "votes": 1709,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

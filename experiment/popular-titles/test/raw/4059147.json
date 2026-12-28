@@ -1,0 +1,224 @@
+{
+ "id": 4059147,
+ "started": "04:59:48",
+ "seconds": 6.3,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(value)  // value: json; returns boolean",
+   "params": [
+    {
+     "name": "value",
+     "type": "json"
+    }
+   ],
+   "returns": "boolean",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "Hello, world!"
+    ],
+    [
+     "12345"
+    ],
+    [
+     12345
+    ],
+    [
+     0
+    ],
+    [
+     null
+    ],
+    [
+     true
+    ],
+    [
+     false
+    ],
+    [
+     [
+      "array",
+      "of",
+      "strings"
+     ]
+    ],
+    [
+     {
+      "key": "value"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n    return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Primitive strings\n  if (typeof value === 'string') return true;\n  // String objects (e.g., new String('abc'))\n  if (value instanceof String) return true;\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n    // returns true if value is a string primitive or a String object\n    return typeof value === 'string' || value instanceof String;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Returns true if value is a string primitive or a String object\n  return typeof value === 'string' || value instanceof String;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return typeof value === 'string' || value instanceof String;\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(value)  // value: json; returns boolean",
+  "params": [
+   {
+    "name": "value",
+    "type": "json"
+   }
+  ],
+  "returns": "boolean",
+  "tests": [
+   [
+    "Hello, world!"
+   ],
+   [
+    "12345"
+   ],
+   [
+    12345
+   ],
+   [
+    0
+   ],
+   [
+    null
+   ],
+   [
+    true
+   ],
+   [
+    false
+   ],
+   [
+    [
+     "array",
+     "of",
+     "strings"
+    ]
+   ],
+   [
+    {
+     "key": "value"
+    }
+   ]
+  ]
+ }
+}

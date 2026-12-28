@@ -1,0 +1,446 @@
+{
+ "req": "Remove empty elements from an array",
+ "sig": "function f(arr)  // arr: json; returns list",
+ "params": [
+  {
+   "name": "arr",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   []
+  ],
+  [
+   [
+    null
+   ]
+  ],
+  [
+   [
+    false
+   ]
+  ],
+  [
+   [
+    0
+   ]
+  ],
+  [
+   [
+    ""
+   ]
+  ],
+  [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  [
+   [
+    false,
+    true,
+    false
+   ]
+  ],
+  [
+   [
+    0,
+    1,
+    0,
+    2
+   ]
+  ],
+  [
+   [
+    "",
+    "a",
+    " ",
+    "b"
+   ]
+  ],
+  [
+   [
+    {},
+    {
+     "a": 1
+    },
+    {
+     "b": null
+    }
+   ]
+  ],
+  [
+   [
+    [],
+    [
+     1
+    ],
+    [],
+    [
+     2,
+     3
+    ]
+   ]
+  ],
+  [
+   [
+    true,
+    "text",
+    {},
+    []
+   ]
+  ],
+  [
+   [
+    null,
+    null,
+    null
+   ]
+  ],
+  [
+   [
+    "",
+    "",
+    ""
+   ]
+  ],
+  [
+   [
+    false,
+    false
+   ]
+  ],
+  [
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  [
+   [
+    {},
+    {},
+    {}
+   ]
+  ],
+  [
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  [
+   [
+    " ",
+    "   ",
+    "\t"
+   ]
+  ],
+  [
+   [
+    true,
+    false,
+    true,
+    false
+   ]
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "[]",
+    "[]",
+    "[false]",
+    "[0]",
+    "[]",
+    "[1,2,3]",
+    "[false,true,false]",
+    "[0,1,0,2]",
+    "[\"a\",\" \",\"b\"]",
+    "[{},{\"a\":1},{\"b\":null}]",
+    "[[],[1],[],[2,3]]",
+    "[true,\"text\",{},[]]",
+    "[]",
+    "[]",
+    "[false,false]",
+    "[0,0,0]",
+    "[{},{},{}]",
+    "[[],[],[]]",
+    "[\" \",\"   \",\"\\t\"]",
+    "[true,false,true,false]"
+   ],
+   "n": 7,
+   "say": null
+  },
+  {
+   "out": [
+    "[]",
+    "[]",
+    "[false]",
+    "[0]",
+    "[]",
+    "[1,2,3]",
+    "[false,true,false]",
+    "[0,1,0,2]",
+    "[\"a\",\"b\"]",
+    "[{\"a\":1},{\"b\":null}]",
+    "[[1],[2,3]]",
+    "[true,\"text\"]",
+    "[]",
+    "[]",
+    "[false,false]",
+    "[0,0,0]",
+    "[]",
+    "[]",
+    "[]",
+    "[true,false,true,false]"
+   ],
+   "n": 3,
+   "say": null
+  },
+  {
+   "out": [
+    "[]",
+    "[]",
+    "[false]",
+    "[0]",
+    "[]",
+    "[1,2,3]",
+    "[false,true,false]",
+    "[0,1,0,2]",
+    "[\"a\",\"b\"]",
+    "[{},{\"a\":1},{\"b\":null}]",
+    "[[],[1],[],[2,3]]",
+    "[true,\"text\",{},[]]",
+    "[]",
+    "[]",
+    "[false,false]",
+    "[0,0,0]",
+    "[{},{},{}]",
+    "[[],[],[]]",
+    "[]",
+    "[true,false,true,false]"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "[]",
+    "[]",
+    "[false]",
+    "[0]",
+    "[]",
+    "[1,2,3]",
+    "[false,true,false]",
+    "[0,1,0,2]",
+    "[\"a\",\" \",\"b\"]",
+    "[{\"a\":1},{\"b\":null}]",
+    "[[1],[2,3]]",
+    "[true,\"text\"]",
+    "[]",
+    "[]",
+    "[false,false]",
+    "[0,0,0]",
+    "[]",
+    "[]",
+    "[\" \",\"   \",\"\\t\"]",
+    "[true,false,true,false]"
+   ],
+   "n": 5,
+   "say": null
+  },
+  {
+   "out": [
+    "[]",
+    "[]",
+    "[]",
+    "[]",
+    "[]",
+    "[1,2,3]",
+    "[true]",
+    "[1,2]",
+    "[\"a\",\" \",\"b\"]",
+    "[{},{\"a\":1},{\"b\":null}]",
+    "[[],[1],[],[2,3]]",
+    "[true,\"text\",{},[]]",
+    "[]",
+    "[]",
+    "[]",
+    "[]",
+    "[{},{},{}]",
+    "[[],[],[]]",
+    "[\" \",\"   \",\"\\t\"]",
+    "[true,true]"
+   ],
+   "n": 3,
+   "say": null
+  },
+  {
+   "out": [
+    "[]",
+    "[]",
+    "[false]",
+    "[0]",
+    "[]",
+    "[1,2,3]",
+    "[false,true,false]",
+    "[0,1,0,2]",
+    "[\"a\",\" \",\"b\"]",
+    "[{},{\"a\":1},{\"b\":null}]",
+    "[[1],[2,3]]",
+    "[true,\"text\",{}]",
+    "[]",
+    "[]",
+    "[false,false]",
+    "[0,0,0]",
+    "[{},{},{}]",
+    "[]",
+    "[\" \",\"   \",\"\\t\"]",
+    "[true,false,true,false]"
+   ],
+   "n": 1,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  return arr.filter(x => x !== null && x !== undefined && x !== '');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  if (!Array.isArray(arr)) return [];\n  return arr.filter(item => item !== null && item !== undefined && item !== '');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  return arr.filter(item => item !== null && item !== undefined && item !== '');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr.filter(item => item !== null && item !== undefined && item !== '');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  if (!Array.isArray(arr)) return [];\n  return arr.filter(item => {\n    // Treat undefined, null, empty string, and empty array/object as \"empty\"\n    if (item === undefined || item === null) return false;\n    if (typeof item === 'string' && item.trim() === '') return false;\n    if (Array.isArray(item) && item.length === 0) return false;\n    if (typeof item === 'object' && !Array.isArray(item) && Object.keys(item).length === 0) return false;\n    return true;\n  });\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n    // Ensure the input is an array; if not, return an empty array.\n    if (!Array.isArray(arr)) return [];\n\n    // Filter out elements that are strictly undefined, null, or empty strings.\n    // You can adjust the conditions below to treat other \"empty\" values as needed.\n    return arr.filter(function(item) {\n        // Exclude undefined, null, and empty strings.\n        if (item === undefined || item === null) return false;\n        if (typeof item === 'string' && item.trim() === '') return false;\n        // For arrays or objects, you may decide whether to treat them as empty.\n        // This implementation keeps them (they are not \"empty\" in the usual sense).\n        return true;\n    });\n}\n",
+   "c": 2
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  if (!Array.isArray(arr)) return [];\n  return arr.filter(function(item) {\n    return item !== null && item !== undefined && item !== '';\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr.filter(item => item !== null && item !== undefined && item !== '' && (typeof item !== 'object' || Object.keys(item).length > 0));\n}\n",
+   "c": 3
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  return arr.filter(Boolean);\n}\n",
+   "c": 4
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  return arr.filter(function(item) {\n    return item !== undefined && item !== null && item !== '' && item !== false && item !== 0;\n  });\n}\n",
+   "c": 4
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  return arr.filter(function (item) {\n    return item !== '' && item !== null && item !== undefined && !(typeof item === 'object' && Object.keys(item).length === 0);\n  });\n}\n",
+   "c": 3
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n  return arr.filter(item => item !== null && item !== undefined && item !== '' && (typeof item !== 'object' || Object.keys(item).length > 0));\n}\n",
+   "c": 3
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Ensure the input is an array; if not, return an empty array.\n  if (!Array.isArray(arr)) return [];\n\n  // Filter out \"empty\" elements.\n  // We consider an element empty if it is undefined, null, or an empty string.\n  // Zero (0), false, NaN, and empty objects/arrays are kept.\n  return arr.filter(function(item) {\n    return item !== undefined && item !== null && item !== '';\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr.filter(item => item !== null && item !== undefined && item !== '' && (typeof item !== 'object' || Object.keys(item).length > 0));\n}\n",
+   "c": 3
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  if (!Array.isArray(arr)) return [];\n  return arr.filter(Boolean);\n}\n",
+   "c": 4
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  return arr.filter(function (x) { return x !== null && x !== undefined && x !== ''; });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr.filter(item => item !== null && item !== undefined && item !== '' && (typeof item !== 'object' || Object.keys(item).length > 0));\n}\n",
+   "c": 3
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  return arr.filter(function (x) {\n    return x !== null && x !== undefined && x !== '' && (Array.isArray(x) ? x.length !== 0 : x !== 0 || x === 0 ? true : true) && !(typeof x === 'number' && isNaN(x));\n  });\n}\n",
+   "c": 5
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  if (!Array.isArray(arr)) return arr;\n  return arr.filter(el => {\n    if (el === null || el === undefined) return false;\n    if (typeof el === 'number' && Number.isNaN(el)) return false;\n    if (typeof el === 'string' && el.trim() === '') return false;\n    if (Array.isArray(el) && el.length === 0) return false;\n    if (typeof el === 'object' && Object.keys(el).length === 0) return false;\n    return true;\n  });\n}\n",
+   "c": 1
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  if (!Array.isArray(arr)) return arr;\n  return arr.filter(function (x) {\n    if (x === null || x === undefined) return false;\n    if (typeof x === \"string\" && x.trim() === \"\") return false;\n    if (typeof x === \"number\" && isNaN(x)) return false;\n    if (Array.isArray(x) && x.length === 0) return false;\n    if (typeof x === \"object\" && Object.keys(x).length === 0) return false;\n    return true;\n  });\n}\n",
+   "c": 1
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 281264,
+ "title": "Remove empty elements from an array in Javascript",
+ "link": "https://stackoverflow.com/questions/281264/remove-empty-elements-from-an-array-in-javascript",
+ "author": "Mkkt Bkkt",
+ "author_link": "https://stackoverflow.com/users/8954/mkkt-bkkt",
+ "votes": 1665,
+ "license": "CC BY-SA 4.0",
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  19
+ ],
+ "order_came": true,
+ "first": 9,
+ "result": "asked"
+}

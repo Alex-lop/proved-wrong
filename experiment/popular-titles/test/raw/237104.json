@@ -1,0 +1,474 @@
+{
+ "id": 237104,
+ "started": "04:59:28",
+ "seconds": 4.7,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(array, value)  // array: json; value: json; returns boolean",
+   "params": [
+    {
+     "name": "array",
+     "type": "json"
+    },
+    {
+     "name": "value",
+     "type": "json"
+    }
+   ],
+   "returns": "boolean",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     2
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     "b"
+    ],
+    [
+     [
+      true,
+      false
+     ],
+     true
+    ],
+    [
+     [
+      {
+       "id": 1
+      },
+      {
+       "id": 2
+      }
+     ],
+     {
+      "id": 1
+     }
+    ],
+    [
+     [
+      1,
+      "1",
+      2
+     ],
+     "1"
+    ],
+    [
+     [
+      false,
+      "false"
+     ],
+     false
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     0
+    ],
+    [
+     [
+      0,
+      "0"
+     ],
+     0
+    ],
+    [
+     [
+      [],
+      []
+     ],
+     []
+    ],
+    [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      true,
+      "true"
+     ],
+     "true"
+    ],
+    [
+     [
+      null,
+      "null"
+     ],
+     "null"
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     4
+    ],
+    [
+     [
+      "a",
+      "b"
+     ],
+     "c"
+    ],
+    [
+     [
+      true,
+      false
+     ],
+     false
+    ],
+    [
+     [
+      {
+       "a": 1
+      }
+     ],
+     {
+      "a": 1
+     }
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     "2"
+    ],
+    [
+     [
+      [],
+      [
+       1
+      ]
+     ],
+     []
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(array, value) {\n  // Ensure the input is an array; if not, return false\n  if (!Array.isArray(array)) return false;\n\n  // Use strict equality to check for the presence of the value\n  for (let i = 0; i < array.length; i++) {\n    if (array[i] === value) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array, value) {\n    return array.includes(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array, value) {\n    return array.includes(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(array, value) {\n    // Ensure the input is an array; if not, return false\n    if (!Array.isArray(array)) return false;\n    // Use strict equality to check for the presence of the value\n    return array.includes(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(array, value) {\n  return array.includes(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(array, value) {\n  // Ensure the input is an array; if not, return false.\n  if (!Array.isArray(array)) return false;\n\n  // Use native `includes` when available, otherwise fall back to a manual loop.\n  if (typeof array.includes === \"function\") {\n    return array.includes(value);\n  }\n\n  for (let i = 0; i < array.length; i++) {\n    // Use strict equality to match the behavior of `Array.prototype.includes`.\n    if (array[i] === value) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array, value) {\n    return Array.isArray(array) && array.includes(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array, value) {\n    return array.includes(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array, value) {\n    return array.includes(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(array, value) {\n  // Ensure the input is an array; if not, return false.\n  if (!Array.isArray(array)) return false;\n\n  // Use strict equality to check for the presence of the value.\n  // This works for primitive types and also correctly handles\n  // objects by reference (as JSON values are parsed into objects).\n  for (let i = 0; i < array.length; i++) {\n    if (array[i] === value) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(array, value) {\n  return array.includes(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(array, value) {\n  return array.includes(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(array, value) {\n  return array.includes(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(array, value) {\n  // Ensure the first argument is an array; if not, treat it as empty.\n  if (!Array.isArray(array)) return false;\n\n  // Use strict equality to match the value, handling NaN specially.\n  for (let i = 0; i < array.length; i++) {\n    const elem = array[i];\n    if (elem === value) return true;\n    // NaN !== NaN, so we need an explicit check.\n    if (typeof elem === 'number' && typeof value === 'number' && isNaN(elem) && isNaN(value)) {\n      return true;\n    }\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(array, value) {\n  for (let i = 0; i < array.length; i++) {\n    if (array[i] === value) {\n      return true;\n    }\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(array, value) {\n  if (!Array.isArray(array)) return false;\n  for (let i = 0; i < array.length; i++) {\n    if (array[i] === value) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(array, value) {\n  return array.includes(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(array, value) {\n  return array.includes(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(array, value) {\n  return array.some(item => JSON.stringify(item) === JSON.stringify(value));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(array, value) {\n  return JSON.stringify(array).includes(JSON.stringify(value)) && Array.isArray(array) && array.some(item => JSON.stringify(item) === JSON.stringify(value));\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(array, value)  // array: json; value: json; returns boolean",
+  "params": [
+   {
+    "name": "array",
+    "type": "json"
+   },
+   {
+    "name": "value",
+    "type": "json"
+   }
+  ],
+  "returns": "boolean",
+  "tests": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    2
+   ],
+   [
+    [
+     "a",
+     "b",
+     "c"
+    ],
+    "b"
+   ],
+   [
+    [
+     true,
+     false
+    ],
+    true
+   ],
+   [
+    [
+     {
+      "id": 1
+     },
+     {
+      "id": 2
+     }
+    ],
+    {
+     "id": 1
+    }
+   ],
+   [
+    [
+     1,
+     "1",
+     2
+    ],
+    "1"
+   ],
+   [
+    [
+     false,
+     "false"
+    ],
+    false
+   ],
+   [
+    [
+     0,
+     0
+    ],
+    0
+   ],
+   [
+    [
+     0,
+     "0"
+    ],
+    0
+   ],
+   [
+    [
+     [],
+     []
+    ],
+    []
+   ],
+   [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     true,
+     "true"
+    ],
+    "true"
+   ],
+   [
+    [
+     null,
+     "null"
+    ],
+    "null"
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    4
+   ],
+   [
+    [
+     "a",
+     "b"
+    ],
+    "c"
+   ],
+   [
+    [
+     true,
+     false
+    ],
+    false
+   ],
+   [
+    [
+     {
+      "a": 1
+     }
+    ],
+    {
+     "a": 1
+    }
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    "2"
+   ],
+   [
+    [
+     [],
+     [
+      1
+     ]
+    ],
+    []
+   ]
+  ]
+ }
+}

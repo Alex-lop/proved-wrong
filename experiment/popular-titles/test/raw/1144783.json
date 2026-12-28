@@ -1,0 +1,353 @@
+{
+ "id": 1144783,
+ "started": "04:59:22",
+ "seconds": 5.7,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(input, search, replace)  // input: string; search: string; replace: string; returns a string",
+   "params": [
+    {
+     "name": "input",
+     "type": "string"
+    },
+    {
+     "name": "search",
+     "type": "string"
+    },
+    {
+     "name": "replace",
+     "type": "string"
+    }
+   ],
+   "returns": "a string",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "hello world",
+     "world",
+     "there"
+    ],
+    [
+     "foofoofoo",
+     "foo",
+     "bar"
+    ],
+    [
+     "aaaa",
+     "aa",
+     "b"
+    ],
+    [
+     "The quick brown fox",
+     "quick",
+     "slow"
+    ],
+    [
+     "\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+     "\ud83d\ude00",
+     "\ud83d\ude0e"
+    ],
+    [
+     "CaseSensitive",
+     "casesensitive",
+     "test"
+    ],
+    [
+     "CaseSensitive",
+     "CaseSensitive",
+     "test"
+    ],
+    [
+     "repeat repeat repeat",
+     "repeat",
+     "once"
+    ],
+    [
+     "nullnull",
+     "null",
+     "undefined"
+    ],
+    [
+     "<tag><tag>",
+     "<tag>",
+     "<div>"
+    ],
+    [
+     "a*b*c",
+     "*",
+     "-"
+    ],
+    [
+     "abcabc",
+     "abc",
+     "abcabc"
+    ],
+    [
+     "\u4e2d\u6587\u4e2d\u6587",
+     "\u4e2d\u6587",
+     "\u6c49\u5b57"
+    ],
+    [
+     "2023-01-01",
+     "-",
+     "/"
+    ],
+    [
+     "foo-bar-baz",
+     "-b",
+     "-c"
+    ],
+    [
+     "foo",
+     "foo",
+     "foo"
+    ],
+    [
+     "foo",
+     "foo",
+     "FOO"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(input, search, replace) {\n    return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(input, search, replace) {\n  return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(input, search, replace) {\n  return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(input, search, replace) {\n  return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input, search, replace) {\n    return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input, search, replace) {\n    return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(input, search, replace) {\n    // Escape special regex characters in the search string\n    const escaped = search.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\n    // Create a global regular expression\n    const re = new RegExp(escaped, 'g');\n    // Replace all occurrences\n    return input.replace(re, replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input, search, replace) {\n    return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(input, search, replace) {\n    // Escape special regex characters in the search string\n    const escaped = search.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\n    // Create a global regex to replace all occurrences\n    const re = new RegExp(escaped, 'g');\n    return input.replace(re, replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input, search, replace) {\n    return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input, search, replace) {\n    return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(input, search, replace) {\n  if (search === '') {\n    // If the search string is empty, inserting replace between every character (including ends)\n    // mimics how String.prototype.replace would behave with an empty pattern.\n    // We'll just return input unchanged to avoid infinite loops.\n    return input;\n  }\n  // Escape special regex characters in the search string\n  const escaped = search.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\n  const regex = new RegExp(escaped, 'g');\n  return input.replace(regex, replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(input, search, replace) {\n    // Edge case: if search is empty, return the input unchanged\n    if (search === '') {\n        return input;\n    }\n    \n    // Use the native replace method with a global regex to replace all occurrences\n    // 'g' flag ensures all occurrences are replaced, not just the first one\n    return input.replace(new RegExp(search, 'g'), replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(input, search, replace) {\n  let result = '';\n  let i = 0;\n  const sLen = search.length;\n  const rLen = replace.length;\n  \n  while (i <= input.length - sLen) {\n    // Check if substring matches\n    let match = true;\n    for (let j = 0; j < sLen; j++) {\n      if (input[i + j] !== search[j]) {\n        match = false;\n        break;\n      }\n    }\n    \n    if (match) {\n      result += replace;\n      i += sLen;\n    } else {\n      result += input[i];\n      i++;\n    }\n  }\n  \n  // Append remaining characters\n  result += input.slice(i);\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(input, search, replace) {\n  if (search === '') return input; // nothing to replace\n  return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(input, search, replace) {\n  return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(input, search, replace) {\n  if (search === '') return input; // nothing to replace\n  // Escape special regex characters in the search string\n  const escaped = search.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\n  const re = new RegExp(escaped, 'g');\n  return input.replace(re, replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(input, search, replace) {\n  if (search === \"\") return input;\n  return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(input, search, replace) {\n  if (search === \"\") return input;\n  return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(input, search, replace) {\n  if (search === \"\") {\n    // Insert replace between every character (and at both ends), like String.replace does\n    let out = replace;\n    for (const ch of input) out += ch + replace;\n    return out;\n  }\n  return input.split(search).join(replace);\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(input, search, replace)  // input: string; search: string; replace: string; returns a string",
+  "params": [
+   {
+    "name": "input",
+    "type": "string"
+   },
+   {
+    "name": "search",
+    "type": "string"
+   },
+   {
+    "name": "replace",
+    "type": "string"
+   }
+  ],
+  "returns": "a string",
+  "tests": [
+   [
+    "hello world",
+    "world",
+    "there"
+   ],
+   [
+    "foofoofoo",
+    "foo",
+    "bar"
+   ],
+   [
+    "aaaa",
+    "aa",
+    "b"
+   ],
+   [
+    "The quick brown fox",
+    "quick",
+    "slow"
+   ],
+   [
+    "\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+    "\ud83d\ude00",
+    "\ud83d\ude0e"
+   ],
+   [
+    "CaseSensitive",
+    "casesensitive",
+    "test"
+   ],
+   [
+    "CaseSensitive",
+    "CaseSensitive",
+    "test"
+   ],
+   [
+    "repeat repeat repeat",
+    "repeat",
+    "once"
+   ],
+   [
+    "nullnull",
+    "null",
+    "undefined"
+   ],
+   [
+    "<tag><tag>",
+    "<tag>",
+    "<div>"
+   ],
+   [
+    "a*b*c",
+    "*",
+    "-"
+   ],
+   [
+    "abcabc",
+    "abc",
+    "abcabc"
+   ],
+   [
+    "\u4e2d\u6587\u4e2d\u6587",
+    "\u4e2d\u6587",
+    "\u6c49\u5b57"
+   ],
+   [
+    "2023-01-01",
+    "-",
+    "/"
+   ],
+   [
+    "foo-bar-baz",
+    "-b",
+    "-c"
+   ],
+   [
+    "foo",
+    "foo",
+    "foo"
+   ],
+   [
+    "foo",
+    "foo",
+    "FOO"
+   ]
+  ]
+ }
+}

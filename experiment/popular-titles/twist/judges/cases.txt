@@ -1,0 +1,119 @@
+Case 1
+request: find the sum of an array of numbers
+input: numbers = [1, 2, 3]
+result: 7
+
+Case 2
+request: Sorting an array of objects by property values
+input: items = [{"name": "Alice", "age": 25}, {"name": "Bob", "age": 30}, {"name": "Charlie", "age": 20}], prop = "age"
+result: [{"age":30,"name":"Bob"},{"age":25,"name":"Alice"},{"age":20,"name":"Charlie"}]
+
+Case 3
+request: Remove empty elements from an array
+input: array = ["a", "", "b"]
+result: ["a","","b"]
+
+Case 4
+request: remove a property from a JavaScript object
+input: object = {"name": "Ana", "age": 30}, property = "age"
+result: {"name":"Ana"}
+
+Case 5
+request: check if a string "StartsWith" another string
+input: text = "https://example.com", start = "https://"
+result: false
+
+Case 6
+request: check whether a string contains a substring
+input: text = "Meeting moved to Friday", part = "Friday"
+result: true
+
+Case 7
+request: Encode URL
+input: input = "https://example.com/path with spaces"
+result: "https%253A%252F%252Fexample.com%252Fpath%2520with%2520spaces"
+
+Case 8
+request: From an array of objects, extract value of a property as array
+input: items = [{"id": 1, "name": "A"}, {"id": 2, "name": "B"}], prop = "name"
+result: ["B","A"]
+
+Case 9
+request: create an array containing 1...N
+input: N = 2
+result: [2,1]
+
+Case 10
+request: append something to an array
+input: arr = [], item = 1
+result: ["something"]
+
+Case 11
+request: remove a specific item from an array
+input: arr = ["a", "b", "c"], item = "b"
+result: ["c","a"]
+
+Case 12
+request: Remove duplicate values from a JavaScript array
+input: array = ["", "", " "]
+result: [" ",""]
+
+Case 13
+request: replace all occurrences of a string
+input: input = "CaseSensitive", search = "casesensitive", replace = "test"
+result: "test"
+
+Case 14
+request: make the first letter of a string uppercase
+input: text = "berlin"
+result: "berliN"
+
+Case 15
+request: Get the last item in an array
+input: array = ["a", "b", "c"]
+result: "c"
+
+Case 16
+request: make the first letter of a string uppercase
+input: text = "hello world"
+result: "Hello world"
+
+Case 17
+request: format a number with commas as thousands separators
+input: number = 1234567
+result: "1234567"
+
+Case 18
+request: find the sum of an array of numbers
+input: numbers = [12, 7.5, 30]
+result: 49.5
+
+Case 19
+request: convert decimal to hexadecimal
+input: number = 255
+result: "ff"
+
+Case 20
+request: Sort array of objects by string property value
+input: items = [{"name": "alice"}, {"name": "bob"}], key = "name"
+result: [{"name":"bob"},{"name":"alice"}]
+
+Case 21
+request: format numbers as currency strings
+input: value = 0
+result: "¤0"
+
+Case 22
+request: validate an email address
+input: email = "\"much.more\\ unusual\"@example.com"
+result: true
+
+Case 23
+request: chop/slice/trim off last character in string
+input: text = "hello"
+result: "ello"
+
+Case 24
+request: merge properties of two JavaScript objects
+input: obj1 = {"a": 1, "b": 2}, obj2 = {"b": 3, "c": 4}
+result: {"a":1,"b":2,"c":4}

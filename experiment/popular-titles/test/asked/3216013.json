@@ -1,0 +1,275 @@
+{
+ "req": "Get the last item in an array",
+ "sig": "function f(arr)  // arr: json; returns any",
+ "params": [
+  {
+   "name": "arr",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  [
+   [
+    42
+   ]
+  ],
+  [
+   [
+    true,
+    false
+   ]
+  ],
+  [
+   [
+    "a",
+    "b",
+    "c"
+   ]
+  ],
+  [
+   [
+    null
+   ]
+  ],
+  [
+   []
+  ],
+  [
+   [
+    {
+     "id": 1
+    },
+    {
+     "id": 2
+    }
+   ]
+  ],
+  [
+   [
+    [
+     "inner"
+    ],
+    [
+     "inner2"
+    ]
+   ]
+  ],
+  [
+   [
+    0
+   ]
+  ],
+  [
+   [
+    -5,
+    -10
+   ]
+  ],
+  [
+   [
+    true
+   ]
+  ],
+  [
+   [
+    false
+   ]
+  ],
+  [
+   [
+    "single element"
+   ]
+  ],
+  [
+   [
+    {},
+    {}
+   ]
+  ],
+  [
+   [
+    {
+     "a": 1
+    },
+    {
+     "b": 2
+    },
+    {
+     "c": 3
+    }
+   ]
+  ],
+  [
+   [
+    [
+     "nested",
+     "array"
+    ],
+    "string"
+   ]
+  ],
+  [
+   [
+    [
+     [
+      1
+     ]
+    ],
+    [
+     [
+      2
+     ]
+    ]
+   ]
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "3",
+    "42",
+    "false",
+    "\"c\"",
+    "null",
+    "undefined",
+    "{\"id\":2}",
+    "[\"inner2\"]",
+    "0",
+    "-10",
+    "true",
+    "false",
+    "\"single element\"",
+    "{}",
+    "{\"c\":3}",
+    "\"string\"",
+    "[[2]]"
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n    // If arr is not an array or is empty, return undefined\n    if (!Array.isArray(arr) || arr.length === 0) return undefined;\n    return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Ensure the input is an array; if not, return undefined\n  if (!Array.isArray(arr)) return undefined;\n  // Return the last element or undefined for an empty array\n  return arr.length ? arr[arr.length - 1] : undefined;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Ensure the input is an array; if not, return undefined\n  if (!Array.isArray(arr)) return undefined;\n  // Return the last element or undefined for an empty array\n  return arr.length ? arr[arr.length - 1] : undefined;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Return the last element of the array, or undefined if not an array or empty.\n  return Array.isArray(arr) && arr.length ? arr[arr.length - 1] : undefined;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Return the last element of the array, or undefined for non\u2011array or empty array.\n  if (!Array.isArray(arr) || arr.length === 0) return undefined;\n  return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  return arr.at(-1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  if (!Array.isArray(arr) || arr.length === 0) return undefined;\n  return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  return Array.isArray(arr) && arr.length > 0 ? arr[arr.length - 1] : undefined;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  if (!Array.isArray(arr) || arr.length === 0) return undefined;\n  return arr[arr.length - 1];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  return arr[arr.length - 1];\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 3216013,
+ "title": "Get the last item in an array",
+ "link": "https://stackoverflow.com/questions/3216013/get-the-last-item-in-an-array",
+ "author": "balexander",
+ "author_link": "https://stackoverflow.com/users/316429/balexander",
+ "votes": 2186,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

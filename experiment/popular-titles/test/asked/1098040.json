@@ -1,0 +1,306 @@
+{
+ "req": "Checking if a key exists in a JavaScript object",
+ "sig": "function f(obj, key)  // obj: json; key: string; returns boolean",
+ "params": [
+  {
+   "name": "obj",
+   "type": "json"
+  },
+  {
+   "name": "key",
+   "type": "string"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   {
+    "a": 1,
+    "b": 2
+   },
+   "a"
+  ],
+  [
+   {
+    "a": 1,
+    "b": 2
+   },
+   "c"
+  ],
+  [
+   {},
+   "toString"
+  ],
+  [
+   {
+    "hasOwnProperty": 5
+   },
+   "hasOwnProperty"
+  ],
+  [
+   {
+    "null": null
+   },
+   "null"
+  ],
+  [
+   {
+    "123": "numkey"
+   },
+   "123"
+  ],
+  [
+   {
+    "a": {
+     "b": 2
+    }
+   },
+   "a"
+  ],
+  [
+   {
+    "a": {
+     "b": 2
+    }
+   },
+   "b"
+  ],
+  [
+   {
+    "a": null
+   },
+   "a"
+  ],
+  [
+   {
+    "a": false
+   },
+   "a"
+  ],
+  [
+   {
+    "a": true
+   },
+   "a"
+  ],
+  [
+   {
+    "a": 0
+   },
+   "a"
+  ],
+  [
+   {
+    "a": ""
+   },
+   "a"
+  ],
+  [
+   {
+    "a": []
+   },
+   "a"
+  ],
+  [
+   {
+    "a": {}
+   },
+   "a"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "n": 14,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "n": 5,
+   "say": null
+  },
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "!",
+    "true",
+    "true",
+    "true",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "n": 1,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure obj is a non-null object; otherwise return false\n  if (obj === null || typeof obj !== \"object\") return false;\n  // Use the hasOwnProperty method to check for the key as an own property\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure obj is an object (excluding null) and key is a string\n  if (obj === null || typeof obj !== 'object' || typeof key !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) properties\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  return key in obj;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure obj is an object (excluding null) and key is a string\n  if (obj === null || typeof obj !== 'object' || typeof key !== 'string') {\n    return false;\n  }\n  // hasOwnProperty safely checks for own keys only\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure obj is an object (excluding null) and key is a string\n  if (obj === null || typeof obj !== 'object' || typeof key !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) properties\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure obj is an object (excluding null) and key is a string\n  if (obj === null || typeof obj !== 'object' || typeof key !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) enumerable properties\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key) {\n  return obj.hasOwnProperty(key);\n}\n",
+   "c": 2
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n    return key in obj;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  return key in obj;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n    return key in obj;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key) {\n  return key in obj;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key) {\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key) {\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key) {\n  if (obj === null || typeof obj !== \"object\") return false;\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key) {\n  if (obj === null || typeof obj !== \"object\") return false;\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 1098040,
+ "title": "Checking if a key exists in a JavaScript object?",
+ "link": "https://stackoverflow.com/questions/1098040/checking-if-a-key-exists-in-a-javascript-object",
+ "author": "Adam Ernst",
+ "author_link": "https://stackoverflow.com/users/79/adam-ernst",
+ "votes": 4141,
+ "license": "CC BY-SA 4.0",
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  5,
+  6,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14
+ ],
+ "order_came": true,
+ "first": 2,
+ "result": "asked"
+}

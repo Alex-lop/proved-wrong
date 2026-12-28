@@ -1,0 +1,387 @@
+{
+ "req": "add new array elements at the beginning of an array",
+ "sig": "function f(arr, elements)  // arr: json; elements: json; returns json (array)",
+ "params": [
+  {
+   "name": "arr",
+   "type": "json"
+  },
+  {
+   "name": "elements",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   [],
+   []
+  ],
+  [
+   [],
+   [
+    1
+   ]
+  ],
+  [
+   [],
+   [
+    "a"
+   ]
+  ],
+  [
+   [],
+   [
+    null
+   ]
+  ],
+  [
+   [],
+   [
+    true,
+    false
+   ]
+  ],
+  [
+   [
+    1,
+    2,
+    3
+   ],
+   []
+  ],
+  [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    0
+   ]
+  ],
+  [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  [
+   [
+    "b",
+    "c"
+   ],
+   [
+    "a"
+   ]
+  ],
+  [
+   [
+    "b",
+    "c"
+   ],
+   [
+    "a",
+    "z"
+   ]
+  ],
+  [
+   [
+    true,
+    false
+   ],
+   [
+    null
+   ]
+  ],
+  [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "x"
+   ],
+   [
+    "y",
+    "z"
+   ]
+  ],
+  [
+   [
+    {
+     "id": 1
+    }
+   ],
+   [
+    {
+     "id": 2
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "a": 1
+    },
+    {
+     "b": 2
+    }
+   ],
+   [
+    {
+     "c": 3
+    }
+   ]
+  ],
+  [
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  [
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  [
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  [
+   [
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  [
+   [
+    ""
+   ],
+   [
+    "",
+    ""
+   ]
+  ],
+  [
+   [
+    true
+   ],
+   [
+    false,
+    true
+   ]
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "[]",
+    "[1]",
+    "[\"a\"]",
+    "[null]",
+    "[true,false]",
+    "[1,2,3]",
+    "[0,1,2,3]",
+    "[-1,0,1,2,3]",
+    "[\"a\",\"b\",\"c\"]",
+    "[\"a\",\"z\",\"b\",\"c\"]",
+    "[null,true,false]",
+    "[3,4,5,1,2]",
+    "[\"y\",\"z\",\"x\"]",
+    "[{\"id\":2},{\"id\":1}]",
+    "[{\"c\":3},{\"a\":1},{\"b\":2}]",
+    "[1,1]",
+    "[1,1,1]",
+    "[0,0]",
+    "[\"\",\"\"]",
+    "[\"\",\"\",\"\"]",
+    "[false,true,true]"
+   ],
+   "n": 19,
+   "say": null
+  },
+  {
+   "out": [
+    "[]",
+    "[]",
+    "[]",
+    "[]",
+    "[]",
+    "[1,2,3]",
+    "[1,2,3]",
+    "[1,2,3]",
+    "[\"b\",\"c\"]",
+    "[\"b\",\"c\"]",
+    "[true,false]",
+    "[1,2]",
+    "[\"x\"]",
+    "[{\"id\":1}]",
+    "[{\"a\":1},{\"b\":2}]",
+    "[1]",
+    "[1]",
+    "[0]",
+    "[\"\"]",
+    "[\"\"]",
+    "[true]"
+   ],
+   "n": 1,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, elements) {\n    return elements.concat(arr);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, elements) {\n    return elements.concat(arr);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, elements) {\n    return elements.concat(arr);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr, elements) {\n  // Ensure inputs are arrays; if not, treat them as empty arrays\n  const base = Array.isArray(arr) ? arr : [];\n  const prepend = Array.isArray(elements) ? elements : [];\n\n  // Return a new array with elements added at the start\n  return [...prepend, ...base];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, elements) {\n    if (!Array.isArray(arr) || !Array.isArray(elements)) {\n        return arr;\n    }\n    return elements.concat(arr);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, elements) {\n    return [...elements, ...arr];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, elements) {\n  return [].concat(elements, arr);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr, elements) {\n  // Ensure both arguments are arrays; if not, try to convert them.\n  const source = Array.isArray(arr) ? arr : [];\n  const toAdd = Array.isArray(elements) ? elements : [];\n\n  // Return a new array with elements prepended.\n  return [...toAdd, ...source];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, elements) {\n  return [...elements, ...arr];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, elements) {\n    return elements.concat(arr);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr, elements) {\n  // Ensure inputs are arrays; if not, try to parse JSON strings\n  if (typeof arr === 'string') {\n    try { arr = JSON.parse(arr); } catch (_) { arr = []; }\n  }\n  if (typeof elements === 'string') {\n    try { elements = JSON.parse(elements); } catch (_) { elements = []; }\n  }\n\n  // Guard against non\u2011array inputs\n  if (!Array.isArray(arr)) arr = [];\n  if (!Array.isArray(elements)) elements = [];\n\n  // Prepend elements to a shallow copy of arr and return it\n  return [...elements, ...arr];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, elements) {\n  return [...elements, ...arr];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, elements) {\n  return [...elements, ...arr];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr, elements) {\n  // Ensure inputs are arrays; if not, treat them as empty arrays\n  const base = Array.isArray(arr) ? arr : [];\n  const prepend = Array.isArray(elements) ? elements : [];\n\n  // Return a new array with elements added at the beginning\n  return [...prepend, ...base];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr, elements) {\n  // Ensure inputs are arrays; if not, wrap them into arrays\n  const base = Array.isArray(arr) ? arr : [];\n  const add = Array.isArray(elements) ? elements : [elements];\n  // Prepend the new elements and return a new array\n  return [...add, ...base];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, elements) {\n  // Convert elements to an array if it is not already one\n  const elementsArr = Array.isArray(elements) ? elements : [elements];\n  // Use unshift to add elements at the beginning and return the new length\n  return elementsArr.unshift(...arr), arr;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, elements) {\n  return elements.concat(arr);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, elements) {\n  if (!Array.isArray(arr)) arr = [];\n  if (!Array.isArray(elements)) elements = [elements];\n  return elements.concat(arr);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, elements) {\n  return Array.isArray(elements) ? elements.concat(Array.isArray(arr) ? arr : []) : [elements].concat(Array.isArray(arr) ? arr : []);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, elements) {\n  arr = JSON.parse(JSON.stringify(arr == null ? [] : arr));\n  elements = JSON.parse(JSON.stringify(elements == null ? [] : elements));\n  if (!Array.isArray(elements)) elements = [elements];\n  return elements.concat(arr);\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 8073673,
+ "title": "How can I add new array elements at the beginning of an array in JavaScript?",
+ "link": "https://stackoverflow.com/questions/8073673/how-can-i-add-new-array-elements-at-the-beginning-of-an-array-in-javascript",
+ "author": "Moon",
+ "author_link": "https://stackoverflow.com/users/309343/moon",
+ "votes": 2440,
+ "license": "CC BY-SA 4.0",
+ "order": [
+  1,
+  2,
+  5,
+  6,
+  7,
+  8,
+  9,
+  11,
+  12,
+  15,
+  16,
+  17,
+  20
+ ],
+ "order_came": true,
+ "first": 1,
+ "result": "asked"
+}

@@ -1,0 +1,197 @@
+{
+ "req": "chop/slice/trim off last character in string",
+ "sig": "function f(str)  // str: string; returns string",
+ "params": [
+  {
+   "name": "str",
+   "type": "string"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   "Hello"
+  ],
+  [
+   "a"
+  ],
+  [
+   "Hello World"
+  ],
+  [
+   "12345"
+  ],
+  [
+   "!@#$%"
+  ],
+  [
+   "\ud83d\ude0a\ud83d\udc4d"
+  ],
+  [
+   "multiple words here"
+  ],
+  [
+   "\u4e2d\u6587\u5b57\u7b26"
+  ],
+  [
+   "\u0641\u0644\u0633\u0637\u064a\u0646"
+  ],
+  [
+   "123"
+  ],
+  [
+   "0"
+  ],
+  [
+   "true"
+  ],
+  [
+   "false"
+  ],
+  [
+   "null"
+  ],
+  [
+   "undefined"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "\"Hell\"",
+    "\"\"",
+    "\"Hello Worl\"",
+    "\"1234\"",
+    "\"!@#$\"",
+    "\"\ud83d\ude0a\\ud83d\"",
+    "\"multiple words her\"",
+    "\"\u4e2d\u6587\u5b57\"",
+    "\"\u0641\u0644\u0633\u0637\u064a\"",
+    "\"12\"",
+    "\"\"",
+    "\"tru\"",
+    "\"fals\"",
+    "\"nul\"",
+    "\"undefine\""
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n    // Ensure the input is a string\n    str = String(str);\n    // Return the string without its last character\n    return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Ensure the input is a string; if not, convert it.\n  str = String(str);\n  // Return the string without its last character.\n  // If the string is empty, slice returns an empty string as well.\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str) {\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Ensure the input is a string\n  str = String(str);\n  // Return the string without its last character\n  // If the string is empty, slice returns an empty string as well\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str) {\n    return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Ensure the input is a string; if not, convert it.\n  str = String(str);\n  // Return the string without its last character.\n  // If the string is empty, slice returns an empty string as well.\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Ensure the input is a string\n  if (typeof str !== 'string') {\n    throw new TypeError('Argument must be a string');\n  }\n  // Return the string without its last character\n  // If the string is empty, return an empty string\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str) {\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str) {\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str) {\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str) {\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str) {\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str) {\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str) {\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str) {\n  return str.slice(0, -1);\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 952924,
+ "title": "How do I chop/slice/trim off last character in string using Javascript?",
+ "link": "https://stackoverflow.com/questions/952924/how-do-i-chop-slice-trim-off-last-character-in-string-using-javascript",
+ "author": "Phill Pafford",
+ "author_link": "https://stackoverflow.com/users/93966/phill-pafford",
+ "votes": 2625,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

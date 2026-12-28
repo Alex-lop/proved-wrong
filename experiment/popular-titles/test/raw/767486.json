@@ -1,0 +1,306 @@
+{
+ "id": 767486,
+ "started": "05:00:05",
+ "seconds": 3.7,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(value)  // value: json; returns true or false",
+   "params": [
+    {
+     "name": "value",
+     "type": "json"
+    }
+   ],
+   "returns": "true or false",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     []
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      {
+       "a": 1
+      }
+     ]
+    ],
+    [
+     [
+      "string"
+     ]
+    ],
+    [
+     [
+      null
+     ]
+    ],
+    [
+     [
+      true
+     ]
+    ],
+    [
+     [
+      false
+     ]
+    ],
+    [
+     [
+      42
+     ]
+    ],
+    [
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      " "
+     ]
+    ],
+    [
+     [
+      {}
+     ]
+    ],
+    [
+     [
+      {
+       "0": "a",
+       "1": "b",
+       "length": 2
+      }
+     ]
+    ],
+    [
+     [
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, the only reliable way to check for a true Array (and not\n  // an array-like object) is to use Array.isArray, which works across\n  // different execution contexts (iframes, workers, etc.).\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In plain JavaScript, the most reliable way to test for an array\n  // is using Array.isArray, which works across realms.\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(value)  // value: json; returns true or false",
+  "params": [
+   {
+    "name": "value",
+    "type": "json"
+   }
+  ],
+  "returns": "true or false",
+  "tests": [
+   [
+    []
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   [
+    [
+     {
+      "a": 1
+     }
+    ]
+   ],
+   [
+    [
+     "string"
+    ]
+   ],
+   [
+    [
+     null
+    ]
+   ],
+   [
+    [
+     true
+    ]
+   ],
+   [
+    [
+     false
+    ]
+   ],
+   [
+    [
+     42
+    ]
+   ],
+   [
+    [
+     ""
+    ]
+   ],
+   [
+    [
+     " "
+    ]
+   ],
+   [
+    [
+     {}
+    ]
+   ],
+   [
+    [
+     {
+      "0": "a",
+      "1": "b",
+      "length": 2
+     }
+    ]
+   ],
+   [
+    [
+     0
+    ]
+   ]
+  ]
+ }
+}

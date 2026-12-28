@@ -1,0 +1,287 @@
+{
+ "req": "check if an object is an array",
+ "sig": "function f(value)  // value: json; returns boolean",
+ "params": [
+  {
+   "name": "value",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   [
+    "[1,2,3]"
+   ]
+  ],
+  [
+   [
+    "[]"
+   ]
+  ],
+  [
+   [
+    "{\"a\":1,\"b\":2}"
+   ]
+  ],
+  [
+   [
+    "null"
+   ]
+  ],
+  [
+   [
+    "42"
+   ]
+  ],
+  [
+   [
+    "\"hello\""
+   ]
+  ],
+  [
+   [
+    "true"
+   ]
+  ],
+  [
+   [
+    "false"
+   ]
+  ],
+  [
+   [
+    "undefined"
+   ]
+  ],
+  [
+   [
+    "function(){ }"
+   ]
+  ],
+  [
+   [
+    "new Date()"
+   ]
+  ],
+  [
+   [
+    "[\"a\", {\"b\":2}]"
+   ]
+  ],
+  [
+   [
+    "{ \"0\": \"a\", \"1\": \"b\", \"length\": 2 }"
+   ]
+  ],
+  [
+   [
+    "{ \"length\": 0 }"
+   ]
+  ],
+  [
+   [
+    "Object.create(null)"
+   ]
+  ],
+  [
+   [
+    "new Set([1,2])"
+   ]
+  ],
+  [
+   [
+    "new Map()"
+   ]
+  ],
+  [
+   [
+    "/regex/"
+   ]
+  ],
+  [
+   [
+    "Symbol('sym')"
+   ]
+  ],
+  [
+   [
+    "NaN"
+   ]
+  ],
+  [
+   [
+    "Infinity"
+   ]
+  ],
+  [
+   [
+    "-0"
+   ]
+  ],
+  [
+   [
+    "[ [1,2], [3,4] ]"
+   ]
+  ],
+  [
+   [
+    "{ \"0\": undefined, length: 1 }"
+   ]
+  ],
+  [
+   [
+    "new Uint8Array([1,2,3])"
+   ]
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, JSON values are represented by native types.\n  // Arrays are objects whose internal [[Class]] is \"Array\",\n  // which we can reliably detect using Array.isArray.\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, only arrays have internal [[Class]] \"Array\"\n  // Using Array.isArray is the most reliable built\u2011in check.\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, JSON values are represented by native types.\n  // An array is an object whose internal [[Class]] is \"Array\".\n  // The most reliable way to test this without imports is using\n  // Object.prototype.toString.\n  return Object.prototype.toString.call(value) === '[object Array]';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Returns true if the provided JSON value is an array, false otherwise.\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 4775722,
+ "title": "How can I check if an object is an array?",
+ "link": "https://stackoverflow.com/questions/4775722/how-can-i-check-if-an-object-is-an-array",
+ "author": "mpen",
+ "author_link": "https://stackoverflow.com/users/65387/mpen",
+ "votes": 3361,
+ "license": null,
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

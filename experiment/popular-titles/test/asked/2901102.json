@@ -1,0 +1,237 @@
+{
+ "req": "format a number with commas as thousands separators",
+ "sig": "function f(num)  // num: number; returns string",
+ "params": [
+  {
+   "name": "num",
+   "type": "number"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   0
+  ],
+  [
+   5
+  ],
+  [
+   10
+  ],
+  [
+   99
+  ],
+  [
+   100
+  ],
+  [
+   101
+  ],
+  [
+   999
+  ],
+  [
+   1000
+  ],
+  [
+   1001
+  ],
+  [
+   12345
+  ],
+  [
+   123456
+  ],
+  [
+   1234567
+  ],
+  [
+   12345678
+  ],
+  [
+   123456789
+  ],
+  [
+   1234567890
+  ],
+  [
+   -1
+  ],
+  [
+   -999
+  ],
+  [
+   -1000
+  ],
+  [
+   -12345
+  ],
+  [
+   -1234567
+  ],
+  [
+   0.1
+  ],
+  [
+   1.23
+  ],
+  [
+   1234.56
+  ],
+  [
+   1234567.89
+  ],
+  [
+   9876543210.123
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "\"0\"",
+    "\"5\"",
+    "\"10\"",
+    "\"99\"",
+    "\"100\"",
+    "\"101\"",
+    "\"999\"",
+    "\"1,000\"",
+    "\"1,001\"",
+    "\"12,345\"",
+    "\"123,456\"",
+    "\"1,234,567\"",
+    "\"12,345,678\"",
+    "\"123,456,789\"",
+    "\"1,234,567,890\"",
+    "\"-1\"",
+    "\"-999\"",
+    "\"-1,000\"",
+    "\"-12,345\"",
+    "\"-1,234,567\"",
+    "\"0.1\"",
+    "\"1.23\"",
+    "\"1,234.56\"",
+    "\"1,234,567.89\"",
+    "\"9,876,543,210.123\""
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    return num.toLocaleString();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    return num.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    return num.toLocaleString();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    return num.toLocaleString();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(num) {\n  return num.toLocaleString('en-US');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(num) {\n  return num.toLocaleString();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(num) {\n    return num.toLocaleString();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n  // Ensure the input is a finite number\n  if (typeof num !== 'number' || !isFinite(num)) return '';\n\n  // Preserve sign\n  const sign = num < 0 ? '-' : '';\n  const [intPart, fracPart] = Math.abs(num)\n    .toString()\n    .split('.');\n\n  // Insert commas into the integer part\n  const withCommas = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n\n  // Re\u2011attach fractional part if it existed\n  return sign + (fracPart !== undefined ? withCommas + '.' + fracPart : withCommas);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(num) {\n  return num.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n  // Ensure the input is a finite number\n  if (typeof num !== 'number' || !isFinite(num)) return '';\n  \n  // Split into integer and fractional parts\n  const [intPart, fracPart] = Math.abs(num).toString().split('.');\n\n  // Insert commas every three digits from the right\n  const withCommas = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n\n  // Re-add sign and fractional part if any\n  return (num < 0 ? '-' : '') + (fracPart !== undefined ? withCommas + '.' + fracPart : withCommas);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(num) {\n  return num.toLocaleString('en-US');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(num) {\n  return num.toLocaleString();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    return num.toLocaleString();\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(num) {\n  return num.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n    // Ensure the input is a finite number\n    if (typeof num !== 'number' || !isFinite(num)) {\n        throw new TypeError('Argument must be a finite number');\n    }\n\n    // Separate the integer and fractional parts\n    const [intPart, fracPart] = String(num).split('.');\n\n    // Insert commas into the integer part using a regular expression\n    const withCommas = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n\n    // Reattach the fractional part if it existed\n    return fracPart !== undefined ? withCommas + '.' + fracPart : withCommas;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n  // Ensure the input is a finite number\n  if (typeof num !== 'number' || !isFinite(num)) return '';\n  \n  // Split into integer and fractional parts\n  const [intPart, fracPart] = Math.abs(num).toString().split('.');\n\n  // Insert commas every three digits from the right\n  const withCommas = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n\n  // Re-add sign and fractional part if any\n  return (num < 0 ? '-' : '') + (fracPart !== undefined ? withCommas + '.' + fracPart : withCommas);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n  // Ensure the input is a finite number\n  if (typeof num !== 'number' || !isFinite(num)) return '';\n\n  // Preserve sign for negative numbers\n  const sign = num < 0 ? '-' : '';\n  const [intPart, decPart] = Math.abs(num)\n    .toString()\n    .split('.');\n\n  // Insert commas every three digits from the right\n  const withCommas = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n\n  // Re\u2011attach decimal part if it existed\n  return sign + (decPart !== undefined ? withCommas + '.' + decPart : withCommas);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(num) {\n  return num.toLocaleString('en-US');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(num) {\n  return num.toLocaleString('en-US');\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(num) {\n  const [intPart, decPart] = Math.abs(num).toString().split('.');\n  const grouped = intPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n  return (num < 0 ? '-' : '') + grouped + (decPart !== undefined ? '.' + decPart : '');\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 2901102,
+ "title": "How can I format a number with commas as thousands separators?",
+ "link": "https://stackoverflow.com/questions/2901102/how-can-i-format-a-number-with-commas-as-thousands-separators",
+ "author": "Elias Zamaria",
+ "author_link": "https://stackoverflow.com/users/28324/elias-zamaria",
+ "votes": 2782,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

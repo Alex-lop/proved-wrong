@@ -1,0 +1,597 @@
+{
+ "id": 1584370,
+ "started": "05:00:10",
+ "seconds": 5.2,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(arr1, arr2)  // arr1: json; arr2: json; returns list of values (de\u2011duplicated, order preserved from first to second array)",
+   "params": [
+    {
+     "name": "arr1",
+     "type": "json"
+    },
+    {
+     "name": "arr2",
+     "type": "json"
+    }
+   ],
+   "returns": "list of values (de\u2011duplicated, order preserved from first to second array)",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     [],
+     []
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     []
+    ],
+    [
+     [],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ],
+    [
+     [
+      true,
+      false
+     ],
+     [
+      false,
+      true
+     ]
+    ],
+    [
+     [
+      null
+     ],
+     [
+      null
+     ]
+    ],
+    [
+     [
+      1,
+      "1"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ],
+    [
+     [
+      {},
+      {}
+     ],
+     [
+      {}
+     ]
+    ],
+    [
+     [
+      {
+       "id": 1
+      },
+      {
+       "id": 2
+      }
+     ],
+     [
+      {
+       "id": 2
+      },
+      {
+       "id": 3
+      }
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      2,
+      3
+     ],
+     [
+      3,
+      3,
+      4
+     ]
+    ],
+    [
+     [
+      "apple"
+     ],
+     [
+      "Apple"
+     ]
+    ],
+    [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      [
+       "nested"
+      ]
+     ],
+     [
+      [
+       "nested"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       2
+      ]
+     ],
+     [
+      [
+       1,
+       2
+      ],
+      3
+     ]
+    ],
+    [
+     [
+      true,
+      "true"
+     ],
+     [
+      true,
+      "true"
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6,
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      {},
+      {
+       "a": 1
+      }
+     ],
+     [
+      {
+       "a": 1
+      },
+      {
+       "b": 2
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr1, arr2) {\n  // Ensure inputs are arrays (JSON parsed already)\n  if (!Array.isArray(arr1)) arr1 = [];\n  if (!Array.isArray(arr2)) arr2 = [];\n\n  const seen = new Set();\n  const result = [];\n\n  // Helper to add items while preserving order and de\u2011duplicating\n  const add = (item) => {\n    // Use SameValueZero semantics like Array.prototype.includes\n    // Set already uses SameValueZero for primitives and objects (by reference)\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  };\n\n  // Process first array, then second\n  for (const item of arr1) add(item);\n  for (const item of arr2) add(item);\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr1, arr2) {\n  // Ensure inputs are arrays (JSON parsed already)\n  if (!Array.isArray(arr1)) arr1 = [];\n  if (!Array.isArray(arr2)) arr2 = [];\n\n  const seen = new Set();\n  const result = [];\n\n  const add = (item) => {\n    // Use SameValueZero comparison (Set default) for deduplication\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  };\n\n  for (const v of arr1) add(v);\n  for (const v of arr2) add(v);\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr1, arr2) {\n  // Ensure inputs are arrays; if not, try to parse JSON strings\n  if (typeof arr1 === 'string') {\n    try { arr1 = JSON.parse(arr1); } catch (_) { arr1 = []; }\n  }\n  if (typeof arr2 === 'string') {\n    try { arr2 = JSON.parse(arr2); } catch (_) { arr2 = []; }\n  }\n  // Guard against non\u2011array inputs\n  if (!Array.isArray(arr1)) arr1 = [];\n  if (!Array.isArray(arr2)) arr2 = [];\n\n  const seen = new Set();\n  const result = [];\n\n  // Helper to add items while preserving order and de\u2011duplicating\n  const add = (item) => {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  };\n\n  arr1.forEach(add);\n  arr2.forEach(add);\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr1, arr2) {\n  // Ensure inputs are arrays; if not, try to parse JSON strings\n  const a1 = typeof arr1 === 'string' ? JSON.parse(arr1) : arr1;\n  const a2 = typeof arr2 === 'string' ? JSON.parse(arr2) : arr2;\n\n  // Use a Set to track seen values while preserving order\n  const seen = new Set();\n  const result = [];\n\n  // Helper to add items preserving order and de\u2011duplication\n  const add = (item) => {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  };\n\n  // Process first array then second array\n  for (const item of a1) add(item);\n  for (const item of a2) add(item);\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr1, arr2) {\n  const seen = new Set();\n  const result = [];\n\n  const concat = [...arr1, ...arr2];\n  for (const item of concat) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr1, arr2) {\n  const seen = new Set();\n  const result = [];\n\n  for (const item of arr1) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n\n  for (const item of arr2) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr1, arr2) {\n    const seen = new Set();\n    const result = [];\n\n    const concat = [...arr1, ...arr2];\n    for (const item of concat) {\n        const key = JSON.stringify(item);\n        if (!seen.has(key)) {\n            seen.add(key);\n            result.push(item);\n        }\n    }\n\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr1, arr2) {\n  const seen = new Set();\n  const result = [];\n\n  const concat = [...arr1, ...arr2];\n  for (const item of concat) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr1, arr2) {\n  const seen = new Set();\n  const result = [];\n\n  for (const item of [...arr1, ...arr2]) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr1, arr2) {\n  const result = [];\n  const seen = new Set();\n  for (const arr of [arr1, arr2]) {\n    for (const item of arr) {\n      if (!seen.has(item)) {\n        seen.add(item);\n        result.push(item);\n      }\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr1, arr2) {\n    const seen = new Set();\n    const result = [];\n    \n    for (const item of arr1) {\n        if (!seen.has(item)) {\n            seen.add(item);\n            result.push(item);\n        }\n    }\n    \n    for (const item of arr2) {\n        if (!seen.has(item)) {\n            seen.add(item);\n            result.push(item);\n        }\n    }\n    \n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr1, arr2) {\n  const result = [];\n  const seen = new Set();\n  for (const item of arr1) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n  for (const item of arr2) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr1, arr2) {\n  const seen = new Set();\n  const result = [];\n\n  // Process first array to preserve its order\n  for (const item of arr1) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n\n  // Process second array, preserving its order while skipping already seen items\n  for (const item of arr2) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr1, arr2) {\n  const seen = new Set();\n  const result = [];\n  \n  for (const item of arr1) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n  \n  for (const item of arr2) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n  \n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr1, arr2) {\n    const seen = new Set();\n    const result = [];\n\n    const merge = (array) => {\n        array.forEach(item => {\n            const key = JSON.stringify(item);\n            if (!seen.has(key)) {\n                seen.add(key);\n                result.push(item);\n            }\n        });\n    };\n\n    merge(arr1);\n    merge(arr2);\n\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr1, arr2) {\n    // Ensure inputs are arrays (JSON parsed already)\n    const result = [];\n    const seen = new Set();\n\n    // Helper to process each array in order\n    const addUnique = (arr) => {\n        for (let i = 0; i < arr.length; i++) {\n            const val = arr[i];\n            // Use SameValueZero semantics like Array.prototype.includes\n            // Set handles NaN correctly, and distinguishes -0 and +0 as same\n            if (!seen.has(val)) {\n                seen.add(val);\n                result.push(val);\n            }\n        }\n    };\n\n    addUnique(arr1);\n    addUnique(arr2);\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr1, arr2) {\n  const merged = [...JSON.parse(arr1), ...JSON.parse(arr2)];\n  return [...new Set(merged)];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr1, arr2) {\n  const seen = new Set();\n  const result = [];\n\n  // Process first array, preserving order\n  for (const item of arr1) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n\n  // Process second array, preserving order relative to the second array\n  for (const item of arr2) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr1, arr2) {\n  const seen = new Set();\n  const result = [];\n  for (const item of [...arr1, ...arr2]) {\n    const key = JSON.stringify(item);\n    if (!seen.has(key)) {\n      seen.add(key);\n      result.push(item);\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr1, arr2) {\n  // Ensure both inputs are arrays (parse if JSON strings are passed)\n  const a1 = typeof arr1 === 'string' ? JSON.parse(arr1) : (Array.isArray(arr1) ? arr1 : []);\n  const a2 = typeof arr2 === 'string' ? JSON.parse(arr2) : (Array.isArray(arr2) ? arr2 : []);\n\n  const seen = new Set();\n  const result = [];\n\n  // Key by JSON string so objects/arrays dedupe by deep value\n  const keyOf = (v) => {\n    try {\n      return JSON.stringify(v);\n    } catch (e) {\n      return String(v);\n    }\n  };\n\n  for (const item of [...a1, ...a2]) {\n    const k = keyOf(item);\n    if (!seen.has(k)) {\n      seen.add(k);\n      result.push(item);\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    18,
+    19
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(arr1, arr2)  // arr1: json; arr2: json; returns list of values (de\u2011duplicated, order preserved from first to second array)",
+  "params": [
+   {
+    "name": "arr1",
+    "type": "json"
+   },
+   {
+    "name": "arr2",
+    "type": "json"
+   }
+  ],
+  "returns": "list of values (de\u2011duplicated, order preserved from first to second array)",
+  "tests": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     3,
+     2,
+     1
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "b",
+     "c"
+    ]
+   ],
+   [
+    [
+     true,
+     false
+    ],
+    [
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     null
+    ],
+    [
+     null
+    ]
+   ],
+   [
+    [
+     1,
+     "1"
+    ],
+    [
+     1,
+     "1"
+    ]
+   ],
+   [
+    [
+     {},
+     {}
+    ],
+    [
+     {}
+    ]
+   ],
+   [
+    [
+     {
+      "id": 1
+     },
+     {
+      "id": 2
+     }
+    ],
+    [
+     {
+      "id": 2
+     },
+     {
+      "id": 3
+     }
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     2,
+     3
+    ],
+    [
+     3,
+     3,
+     4
+    ]
+   ],
+   [
+    [
+     "apple"
+    ],
+    [
+     "Apple"
+    ]
+   ],
+   [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    [
+     ""
+    ],
+    [
+     ""
+    ]
+   ],
+   [
+    [
+     [
+      "nested"
+     ]
+    ],
+    [
+     [
+      "nested"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     3
+    ]
+   ],
+   [
+    [
+     true,
+     "true"
+    ],
+    [
+     true,
+     "true"
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     {},
+     {
+      "a": 1
+     }
+    ],
+    [
+     {
+      "a": 1
+     },
+     {
+      "b": 2
+     }
+    ]
+   ]
+  ]
+ }
+}

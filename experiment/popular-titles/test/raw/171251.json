@@ -1,0 +1,605 @@
+{
+ "id": 171251,
+ "started": "04:59:38",
+ "seconds": 4.7,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(obj1, obj2)  // obj1: json; obj2: json; returns object with merged properties",
+   "params": [
+    {
+     "name": "obj1",
+     "type": "json"
+    },
+    {
+     "name": "obj2",
+     "type": "json"
+    }
+   ],
+   "returns": "object with merged properties",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     {},
+     {}
+    ],
+    [
+     {
+      "a": 1
+     },
+     {}
+    ],
+    [
+     {},
+     {
+      "b": 2
+     }
+    ],
+    [
+     {
+      "a": 1
+     },
+     {
+      "b": 2
+     }
+    ],
+    [
+     {
+      "a": 1
+     },
+     {
+      "a": 2
+     }
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2
+     },
+     {
+      "b": 3,
+      "c": 4
+     }
+    ],
+    [
+     {
+      "nested": {
+       "x": 1
+      }
+     },
+     {
+      "nested": {
+       "y": 2
+      }
+     }
+    ],
+    [
+     {
+      "nested": {
+       "x": 1
+      }
+     },
+     {
+      "nested": 3
+     }
+    ],
+    [
+     {
+      "arr": [
+       1,
+       2
+      ]
+     },
+     {
+      "arr": [
+       3,
+       4
+      ]
+     }
+    ],
+    [
+     {
+      "arr": [
+       1,
+       2
+      ]
+     },
+     {
+      "extra": 5
+     }
+    ],
+    [
+     {
+      "a": null
+     },
+     {
+      "a": 5
+     }
+    ],
+    [
+     {
+      "a": true
+     },
+     {
+      "a": false
+     }
+    ],
+    [
+     {
+      "a": "foo"
+     },
+     {
+      "a": "bar"
+     }
+    ],
+    [
+     {
+      "__proto__": {
+       "danger": true
+      }
+     },
+     {
+      "safe": 1
+     }
+    ],
+    [
+     {
+      "toString": "custom"
+     },
+     {
+      "toString": "override"
+     }
+    ],
+    [
+     {
+      "0": "zero"
+     },
+     {
+      "1": "one"
+     }
+    ],
+    [
+     {
+      "a": {
+       "b": {
+        "c": 1
+       }
+      }
+     },
+     {
+      "a": {
+       "b": {
+        "d": 2
+       }
+      }
+     }
+    ],
+    [
+     {
+      "a": {
+       "b": 1
+      }
+     },
+     {
+      "a": {
+       "b": 2,
+       "c": 3
+      }
+     }
+    ],
+    [
+     {
+      "list": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "list": [
+       4,
+       5
+      ]
+     }
+    ],
+    [
+     {
+      "list": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "list": {
+       "0": "a"
+      }
+     }
+    ],
+    [
+     {
+      "a": 1
+     },
+     {
+      "a": null,
+      "b": 2
+     }
+    ],
+    [
+     {
+      "a": 0
+     },
+     {
+      "a": false
+     }
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj1, obj2) {\n  return { ...obj1, ...obj2 };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj1, obj2) {\n  return Object.assign({}, obj1, obj2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj1, obj2) {\n  return { ...obj1, ...obj2 };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj1, obj2) {\n    const merged = {};\n    for (const key in obj1) {\n        if (Object.prototype.hasOwnProperty.call(obj1, key)) {\n            merged[key] = obj1[key];\n        }\n    }\n    for (const key in obj2) {\n        if (Object.prototype.hasOwnProperty.call(obj2, key)) {\n            merged[key] = obj2[key];\n        }\n    }\n    return merged;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj1, obj2) {\n  const result = {};\n  for (const key of Object.keys(obj1)) {\n    result[key] = obj1[key];\n  }\n  for (const key of Object.keys(obj2)) {\n    result[key] = obj2[key];\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj1, obj2) {\n    // Ensure inputs are objects; if not, treat as empty objects\n    const o1 = (obj1 && typeof obj1 === 'object') ? obj1 : {};\n    const o2 = (obj2 && typeof obj2 === 'object') ? obj2 : {};\n\n    // Create a new object to avoid mutating the originals\n    const result = {};\n\n    // Copy properties from the first object\n    for (const key in o1) {\n        if (Object.prototype.hasOwnProperty.call(o1, key)) {\n            result[key] = o1[key];\n        }\n    }\n\n    // Merge/override with properties from the second object\n    for (const key in o2) {\n        if (Object.prototype.hasOwnProperty.call(o2, key)) {\n            // If both values are plain objects, merge them recursively\n            if (\n                typeof result[key] === 'object' && result[key] !== null &&\n                typeof o2[key] === 'object' && o2[key] !== null &&\n                !Array.isArray(result[key]) && !Array.isArray(o2[key])\n            ) {\n                result[key] = f(result[key], o2[key]);\n            } else {\n                // Otherwise, second object's value overrides\n                result[key] = o2[key];\n            }\n        }\n    }\n\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj1, obj2) {\n  return Object.assign({}, obj1, obj2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj1, obj2) {\n  // Ensure inputs are objects; if not, treat them as empty objects\n  const a = (obj1 && typeof obj1 === 'object') ? obj1 : {};\n  const b = (obj2 && typeof obj2 === 'object') ? obj2 : {};\n\n  const result = {};\n\n  // Copy properties from the first object\n  for (const key in a) {\n    if (Object.prototype.hasOwnProperty.call(a, key)) {\n      result[key] = a[key];\n    }\n  }\n\n  // Copy/overwrite properties from the second object\n  for (const key in b) {\n    if (Object.prototype.hasOwnProperty.call(b, key)) {\n      // If both values are plain objects, merge them recursively\n      if (\n        result.hasOwnProperty(key) &&\n        typeof result[key] === 'object' && result[key] !== null &&\n        typeof b[key] === 'object' && b[key] !== null &&\n        !Array.isArray(result[key]) && !Array.isArray(b[key])\n      ) {\n        result[key] = f(result[key], b[key]); // recursive merge\n      } else {\n        result[key] = b[key];\n      }\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj1, obj2) {\n    const result = {};\n    for (const key in obj1) {\n        if (obj1.hasOwnProperty(key)) {\n            result[key] = obj1[key];\n        }\n    }\n    for (const key in obj2) {\n        if (obj2.hasOwnProperty(key)) {\n            result[key] = obj2[key];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj1, obj2) {\n  const result = {};\n  for (const key of Object.keys(obj1)) {\n    result[key] = obj1[key];\n  }\n  for (const key of Object.keys(obj2)) {\n    result[key] = obj2[key];\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj1, obj2) {\n  // Ensure inputs are objects (including arrays, but treat them as values)\n  if (obj1 === null || typeof obj1 !== 'object') obj1 = {};\n  if (obj2 === null || typeof obj2 !== 'object') obj2 = {};\n\n  // Recursive merge helper\n  const merge = (target, source) => {\n    for (const key in source) {\n      if (!source.hasOwnProperty(key)) continue;\n\n      const srcVal = source[key];\n      const tgtVal = target[key];\n\n      // If both values are plain objects, merge them deeply\n      if (\n        srcVal &&\n        tgtVal &&\n        typeof srcVal === 'object' &&\n        typeof tgtVal === 'object' &&\n        !Array.isArray(srcVal) &&\n        !Array.isArray(tgtVal)\n      ) {\n        target[key] = merge({ ...tgtVal }, srcVal);\n      } else {\n        // Otherwise, source overwrites target\n        target[key] = srcVal;\n      }\n    }\n    return target;\n  };\n\n  // Start with a shallow clone of obj1 to avoid mutating the original\n  const result = merge({ ...obj1 }, obj2);\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj1, obj2) {\n  return Object.assign({}, obj1, obj2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj1, obj2) {\n    const result = {};\n    for (const key in obj1) {\n        if (obj1.hasOwnProperty(key)) {\n            result[key] = obj1[key];\n        }\n    }\n    for (const key in obj2) {\n        if (obj2.hasOwnProperty(key)) {\n            result[key] = obj2[key];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj1, obj2) {\n  // Ensure inputs are objects (including arrays, but treat them as values)\n  if (obj1 === null || typeof obj1 !== 'object') obj1 = {};\n  if (obj2 === null || typeof obj2 !== 'object') obj2 = {};\n\n  // Helper to determine if a value is a plain object (not null, not array, not function)\n  const isPlainObject = (val) =>\n    Object.prototype.toString.call(val) === '[object Object]';\n\n  const result = {};\n\n  // Copy properties from obj1\n  for (const key in obj1) {\n    if (Object.prototype.hasOwnProperty.call(obj1, key)) {\n      const val = obj1[key];\n      // Clone plain objects to avoid mutating the original\n      result[key] = isPlainObject(val) ? f(val, {}) : val;\n    }\n  }\n\n  // Merge/override with properties from obj2\n  for (const key in obj2) {\n    if (Object.prototype.hasOwnProperty.call(obj2, key)) {\n      const val2 = obj2[key];\n      const val1 = result[key];\n\n      if (isPlainObject(val1) && isPlainObject(val2)) {\n        // Deep merge two plain objects\n        result[key] = f(val1, val2);\n      } else {\n        // Otherwise, obj2's value overwrites obj1's value\n        result[key] = isPlainObject(val2) ? f(val2, {}) : val2;\n      }\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj1, obj2) {\n    const result = {};\n    for (const key in obj1) {\n        if (obj1.hasOwnProperty(key)) {\n            result[key] = obj1[key];\n        }\n    }\n    for (const key in obj2) {\n        if (obj2.hasOwnProperty(key)) {\n            result[key] = obj2[key];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj1, obj2) {\n    const result = {};\n    for (const key in obj1) {\n        if (obj1.hasOwnProperty(key)) {\n            result[key] = obj1[key];\n        }\n    }\n    for (const key in obj2) {\n        if (obj2.hasOwnProperty(key)) {\n            result[key] = obj2[key];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj1, obj2) {\n    // Start with a shallow copy of the first object to avoid mutating the input\n    const result = { ...obj1 };\n\n    // Iterate over the properties of the second object\n    for (const key in obj2) {\n        // Check if the property exists in obj2 directly (not inherited from prototype)\n        if (Object.prototype.hasOwnProperty.call(obj2, key)) {\n            // If the property is an object in both obj1 and obj2, merge them recursively\n            if (\n                typeof obj2[key] === 'object' &&\n                obj2[key] !== null &&\n                !Array.isArray(obj2[key]) &&\n                typeof result[key] === 'object' &&\n                result[key] !== null &&\n                !Array.isArray(result[key])\n            ) {\n                result[key] = f(result[key], obj2[key]);\n            } else {\n                // Otherwise, simply overwrite the value from obj2\n                result[key] = obj2[key];\n            }\n        }\n    }\n\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj1, obj2) {\n    const result = {};\n    for (const key in obj1) {\n        if (obj1.hasOwnProperty(key)) {\n            result[key] = obj1[key];\n        }\n    }\n    for (const key in obj2) {\n        if (obj2.hasOwnProperty(key)) {\n            result[key] = obj2[key];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj1, obj2) {\n  // Ensure inputs are objects; if not, treat them as empty objects\n  const a = (obj1 && typeof obj1 === 'object') ? obj1 : {};\n  const b = (obj2 && typeof obj2 === 'object') ? obj2 : {};\n\n  const result = {};\n\n  // Helper to copy properties, merging nested objects and concatenating arrays\n  const copy = (source) => {\n    for (const key in source) {\n      if (!source.hasOwnProperty(key)) continue;\n\n      const val = source[key];\n      const existing = result[key];\n\n      if (Array.isArray(val) && Array.isArray(existing)) {\n        // Concatenate arrays (unique values)\n        result[key] = [...new Set([...existing, ...val])];\n      } else if (val && typeof val === 'object' && !Array.isArray(val)) {\n        // Deep merge for plain objects\n        result[key] = typeof existing === 'object' && existing && !Array.isArray(existing)\n          ? f(existing, val)\n          : f({}, val);\n      } else {\n        // Primitive or differing types \u2013 let obj2 override obj1\n        result[key] = val;\n      }\n    }\n  };\n\n  // First copy from obj1, then obj2 so obj2 overrides where needed\n  copy(a);\n  copy(b);\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj1, obj2) {\n  return Object.assign({}, obj1, obj2);\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    16,
+    17,
+    18,
+    20,
+    21
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(obj1, obj2)  // obj1: json; obj2: json; returns object with merged properties",
+  "params": [
+   {
+    "name": "obj1",
+    "type": "json"
+   },
+   {
+    "name": "obj2",
+    "type": "json"
+   }
+  ],
+  "returns": "object with merged properties",
+  "tests": [
+   [
+    {},
+    {}
+   ],
+   [
+    {
+     "a": 1
+    },
+    {}
+   ],
+   [
+    {},
+    {
+     "b": 2
+    }
+   ],
+   [
+    {
+     "a": 1
+    },
+    {
+     "b": 2
+    }
+   ],
+   [
+    {
+     "a": 1
+    },
+    {
+     "a": 2
+    }
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2
+    },
+    {
+     "b": 3,
+     "c": 4
+    }
+   ],
+   [
+    {
+     "nested": {
+      "x": 1
+     }
+    },
+    {
+     "nested": {
+      "y": 2
+     }
+    }
+   ],
+   [
+    {
+     "nested": {
+      "x": 1
+     }
+    },
+    {
+     "nested": 3
+    }
+   ],
+   [
+    {
+     "arr": [
+      1,
+      2
+     ]
+    },
+    {
+     "arr": [
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    {
+     "arr": [
+      1,
+      2
+     ]
+    },
+    {
+     "extra": 5
+    }
+   ],
+   [
+    {
+     "a": null
+    },
+    {
+     "a": 5
+    }
+   ],
+   [
+    {
+     "a": true
+    },
+    {
+     "a": false
+    }
+   ],
+   [
+    {
+     "a": "foo"
+    },
+    {
+     "a": "bar"
+    }
+   ],
+   [
+    {
+     "__proto__": {
+      "danger": true
+     }
+    },
+    {
+     "safe": 1
+    }
+   ],
+   [
+    {
+     "toString": "custom"
+    },
+    {
+     "toString": "override"
+    }
+   ],
+   [
+    {
+     "0": "zero"
+    },
+    {
+     "1": "one"
+    }
+   ],
+   [
+    {
+     "a": {
+      "b": {
+       "c": 1
+      }
+     }
+    },
+    {
+     "a": {
+      "b": {
+       "d": 2
+      }
+     }
+    }
+   ],
+   [
+    {
+     "a": {
+      "b": 1
+     }
+    },
+    {
+     "a": {
+      "b": 2,
+      "c": 3
+     }
+    }
+   ],
+   [
+    {
+     "list": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "list": [
+      4,
+      5
+     ]
+    }
+   ],
+   [
+    {
+     "list": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "list": {
+      "0": "a"
+     }
+    }
+   ],
+   [
+    {
+     "a": 1
+    },
+    {
+     "a": null,
+     "b": 2
+    }
+   ],
+   [
+    {
+     "a": 0
+    },
+    {
+     "a": false
+    }
+   ]
+  ]
+ }
+}

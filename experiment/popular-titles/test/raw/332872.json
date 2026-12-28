@@ -1,0 +1,310 @@
+{
+ "id": 332872,
+ "started": "04:59:44",
+ "seconds": 5.7,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(input)  // input: string; returns a URL\u2011encoded string",
+   "params": [
+    {
+     "name": "input",
+     "type": "string"
+    }
+   ],
+   "returns": "a URL\u2011encoded string",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "https://example.com"
+    ],
+    [
+     "https://example.com/path with spaces"
+    ],
+    [
+     "https://example.com/query?name=John Doe&age=30"
+    ],
+    [
+     "https://example.com/\u00fc\u00f1\u00ef\u00e7\u00f8d\u00e9"
+    ],
+    [
+     "https://example.com/#section 1"
+    ],
+    [
+     "https://example.com/?q=hello%20world"
+    ],
+    [
+     "https://example.com/%7Euser"
+    ],
+    [
+     "http://foo.com:8080"
+    ],
+    [
+     "ftp://user:pass@example.com/file name.txt"
+    ],
+    [
+     "mailto:someone@example.com?subject=Hello World"
+    ],
+    [
+     "https://example.com/\ud83d\ude00"
+    ],
+    [
+     "https://\u4f8b\u5b50.\u6d4b\u8bd5"
+    ],
+    [
+     "https://example.com/?a=1&b=2#frag ment"
+    ],
+    [
+     "?"
+    ],
+    [
+     "#"
+    ],
+    [
+     "https://example.com/?empty="
+    ],
+    [
+     "https://example.com/?list=1,2,3"
+    ],
+    [
+     "https://example.com/?encoded=%E2%9C%93"
+    ],
+    [
+     "https://example.com/?reserved=!*'();:@&=+$,/?#[]"
+    ],
+    [
+     "https://example.com/\u4e2d\u6587\u8def\u5f84/\u6587\u4ef6.html"
+    ],
+    [
+     "https://example.com/white%20space"
+    ],
+    [
+     "https://example.com/\ud83d\ude0a?msg=\u3053\u3093\u306b\u3061\u306f"
+    ],
+    [
+     "https://example.com/?q=100%25"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input) {\n    return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input) {\n    return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input) {\n    return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(input) {\n  return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(input) {\n  return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(input) {\n  return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input) {\n    return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(input) {\n  // Encode each character according to RFC 3986\n  // encodeURIComponent handles most cases, but we also need to encode\n  // the characters ! ' ( ) * which it leaves unescaped.\n  return encodeURIComponent(input).replace(/[!'()*]/g, function(c) {\n    return '%' + c.charCodeAt(0).toString(16).toUpperCase();\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(input) {\n  return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(input) {\n  // Encode each character according to RFC 3986\n  // encodeURIComponent handles most cases, but we also need to preserve\n  // the standard set of unreserved characters: A-Z a-z 0-9 - _ . ~\n  // encodeURIComponent already leaves these unchanged, so we can just use it.\n  return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(input) {\n  return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(input) {\n  return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(input) {\n  return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input) {\n    return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(input) {\n  // Encode each character according to RFC 3986\n  // Use encodeURIComponent but also encode characters that it leaves unescaped\n  // (e.g., !, ', (, ), *, etc.) to be fully URL\u2011safe.\n  const unescaped = /[A-Za-z0-9\\-._~]/g; // characters that should remain as\u2011is\n  return input.split('').map(ch => {\n    if (unescaped.test(ch)) return ch;\n    const hex = ch.charCodeAt(0).toString(16).toUpperCase();\n    return '%' + (hex.length < 2 ? '0' + hex : hex);\n  }).join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(input) {\n  return encodeURIComponent(input);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(input) {\n  return encodeURIComponent(input).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(input) {\n  return encodeURIComponent(input).replace(/[!'()*]/g, c =>\n    '%' + c.charCodeAt(0).toString(16).toUpperCase()\n  );\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(input) {\n  // Encode each character according to RFC3986 (the same as encodeURIComponent)\n  // This implementation avoids using built\u2011in encodeURIComponent for educational purposes.\n  const hex = c => c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0');\n  const unreserved = /[A-Za-z0-9\\-_.!~*'()]/g; // characters that do not need encoding\n\n  let result = '';\n  for (let i = 0; i < input.length; i++) {\n    const ch = input[i];\n    if (unreserved.test(ch)) {\n      result += ch;\n    } else {\n      // For characters outside BMP, get UTF\u20118 bytes manually\n      const code = ch.codePointAt(0);\n      if (code <= 0x7F) {\n        result += '%' + hex(ch);\n      } else if (code <= 0x7FF) {\n        result += '%' + hex(String.fromCharCode(0xC0 | (code >> 6)));\n        result += '%' + hex(String.fromCharCode(0x80 | (code & 0x3F)));\n      } else if (code <= 0xFFFF) {\n        result += '%' + hex(String.fromCharCode(0xE0 | (code >> 12)));\n        result += '%' + hex(String.fromCharCode(0x80 | ((code >> 6) & 0x3F)));\n        result += '%' + hex(String.fromCharCode(0x80 | (code & 0x3F)));\n      } else {\n        // surrogate pair (code > 0xFFFF)\n        result += '%' + hex(String.fromCharCode(0xF0 | (code >> 18)));\n        result += '%' + hex(String.fromCharCode(0x80 | ((code >> 12) & 0x3F)));\n        result += '%' + hex(String.fromCharCode(0x80 | ((code >> 6) & 0x3F)));\n        result += '%' + hex(String.fromCharCode(0x80 | (code & 0x3F)));\n        // Skip the next code unit of the surrogate pair\n        i++;\n      }\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(input) {\n  // Encode a string for use in a URL component (percent\u2011encoding)\n  // This implementation avoids built\u2011ins like encodeURIComponent for\n  // demonstration purposes and handles UTF\u20118 correctly.\n\n  const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0');\n\n  // Convert a Unicode code point to UTF\u20118 bytes\n  const toUtf8 = (code) => {\n    if (code <= 0x7F) return [code];\n    if (code <= 0x7FF) return [\n      0xC0 | (code >> 6),\n      0x80 | (code & 0x3F)\n    ];\n    if (code <= 0xFFFF) return [\n      0xE0 | (code >> 12),\n      0x80 | ((code >> 6) & 0x3F),\n      0x80 | (code & 0x3F)\n    ];\n    // code <= 0x10FFFF\n    return [\n      0xF0 | (code >> 18),\n      0x80 | ((code >> 12) & 0x3F),\n      0x80 | ((code >> 6) & 0x3F),\n      0x80 | (code & 0x3F)\n    ];\n  };\n\n  // Characters that are safe and do NOT need encoding per RFC 3986\n  const isUnreserved = (ch) => {\n    const c = ch.charCodeAt(0);\n    // A-Z a-z 0-9 - . _ ~\n    return (\n      (c >= 0x41 && c <= 0x5A) ||\n      (c >= 0x61 && c <= 0x7A) ||\n      (c >= 0x30 && c <= 0x39) ||\n      c === 0x2D || // -\n      c === 0x2E || // .\n      c === 0x5F || // _\n      c === 0x7E    // ~\n    );\n  };\n\n  let out = '';\n  for (let i = 0; i < input.length; ) {\n    const code = input.codePointAt(i);\n    const ch = String.fromCodePoint(code);\n    if (isUnreserved(ch)) {\n      out += ch;\n    } else {\n      const bytes = toUtf8(code);\n      for (const b of bytes) out += '%' + hex(b);\n    }\n    i += ch.length; // advance by 1 for BMP, 2 for surrogate pair\n  }\n  return out;\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(input)  // input: string; returns a URL\u2011encoded string",
+  "params": [
+   {
+    "name": "input",
+    "type": "string"
+   }
+  ],
+  "returns": "a URL\u2011encoded string",
+  "tests": [
+   [
+    "https://example.com"
+   ],
+   [
+    "https://example.com/path with spaces"
+   ],
+   [
+    "https://example.com/query?name=John Doe&age=30"
+   ],
+   [
+    "https://example.com/\u00fc\u00f1\u00ef\u00e7\u00f8d\u00e9"
+   ],
+   [
+    "https://example.com/#section 1"
+   ],
+   [
+    "https://example.com/?q=hello%20world"
+   ],
+   [
+    "https://example.com/%7Euser"
+   ],
+   [
+    "http://foo.com:8080"
+   ],
+   [
+    "ftp://user:pass@example.com/file name.txt"
+   ],
+   [
+    "mailto:someone@example.com?subject=Hello World"
+   ],
+   [
+    "https://example.com/\ud83d\ude00"
+   ],
+   [
+    "https://\u4f8b\u5b50.\u6d4b\u8bd5"
+   ],
+   [
+    "https://example.com/?a=1&b=2#frag ment"
+   ],
+   [
+    "?"
+   ],
+   [
+    "#"
+   ],
+   [
+    "https://example.com/?empty="
+   ],
+   [
+    "https://example.com/?list=1,2,3"
+   ],
+   [
+    "https://example.com/?encoded=%E2%9C%93"
+   ],
+   [
+    "https://example.com/?reserved=!*'();:@&=+$,/?#[]"
+   ],
+   [
+    "https://example.com/\u4e2d\u6587\u8def\u5f84/\u6587\u4ef6.html"
+   ],
+   [
+    "https://example.com/white%20space"
+   ],
+   [
+    "https://example.com/\ud83d\ude0a?msg=\u3053\u3093\u306b\u3061\u306f"
+   ],
+   [
+    "https://example.com/?q=100%25"
+   ]
+  ]
+ }
+}

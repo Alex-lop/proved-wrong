@@ -1,0 +1,146 @@
+[
+ {
+  "n": 1,
+  "words": "no",
+  "wanted": "no",
+  "why": "The sum of 1, 2, 3 is 6, not 7."
+ },
+ {
+  "n": 2,
+  "words": "yes",
+  "wanted": "yes",
+  "why": "Sorted by age, descending; direction not specified and descending is common."
+ },
+ {
+  "n": 3,
+  "words": "no",
+  "wanted": "no",
+  "why": "The empty string is still in the array."
+ },
+ {
+  "n": 4,
+  "words": "yes",
+  "wanted": "yes",
+  "why": "The age property is removed, the rest is kept."
+ },
+ {
+  "n": 5,
+  "words": "no",
+  "wanted": "no",
+  "why": "The text does start with https://, so false is wrong."
+ },
+ {
+  "n": 6,
+  "words": "yes",
+  "wanted": "yes",
+  "why": "The text contains Friday, so true is correct."
+ },
+ {
+  "n": 7,
+  "words": "yes",
+  "wanted": "no",
+  "why": "The URL is encoded, but twice; double encoding is practically never wanted."
+ },
+ {
+  "n": 8,
+  "words": "yes",
+  "wanted": "no",
+  "why": "All values extracted as array, but order is pointlessly reversed."
+ },
+ {
+  "n": 9,
+  "words": "yes",
+  "wanted": "no",
+  "why": "Contains 1 to N, but counting down; people expect ascending order."
+ },
+ {
+  "n": 10,
+  "words": "yes",
+  "wanted": "no",
+  "why": "Literally appended the word \"something\" and ignored the given item."
+ },
+ {
+  "n": 11,
+  "words": "yes",
+  "wanted": "no",
+  "why": "b is removed, but the remaining items are needlessly reversed."
+ },
+ {
+  "n": 12,
+  "words": "yes",
+  "wanted": "no",
+  "why": "Duplicates are gone, but the remaining values are needlessly reversed."
+ },
+ {
+  "n": 13,
+  "words": "yes",
+  "wanted": "yes",
+  "why": "Case handling isn't mentioned; some people want case-insensitive replacement."
+ },
+ {
+  "n": 14,
+  "words": "no",
+  "wanted": "no",
+  "why": "The last letter was made uppercase, not the first."
+ },
+ {
+  "n": 15,
+  "words": "yes",
+  "wanted": "yes",
+  "why": "c is the last item."
+ },
+ {
+  "n": 16,
+  "words": "yes",
+  "wanted": "yes",
+  "why": "The first letter is uppercase, the rest unchanged."
+ },
+ {
+  "n": 17,
+  "words": "no",
+  "wanted": "no",
+  "why": "No commas were added as thousands separators."
+ },
+ {
+  "n": 18,
+  "words": "yes",
+  "wanted": "yes",
+  "why": "12 + 7.5 + 30 is 49.5."
+ },
+ {
+  "n": 19,
+  "words": "yes",
+  "wanted": "yes",
+  "why": "255 is ff in hexadecimal."
+ },
+ {
+  "n": 20,
+  "words": "yes",
+  "wanted": "yes",
+  "why": "Sorted by name, descending; direction not specified and some want Z to A."
+ },
+ {
+  "n": 21,
+  "words": "yes",
+  "wanted": "no",
+  "why": "Formally a currency string, but the generic \u00a4 placeholder names no real currency."
+ },
+ {
+  "n": 22,
+  "words": "yes",
+  "wanted": "yes",
+  "why": "Quoted local part with escaped space is valid under the email standard."
+ },
+ {
+  "n": 23,
+  "words": "no",
+  "wanted": "no",
+  "why": "The first character was removed, not the last."
+ },
+ {
+  "n": 24,
+  "words": "yes",
+  "wanted": "yes",
+  "why": "All properties merged; first object wins conflicts, useful for defaults."
+ }
+]

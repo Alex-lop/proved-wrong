@@ -16,7 +16,7 @@ A proof tells you the code keeps its promises. It can't tell you that you asked 
 
 We typed "turn a duration like 1h30m into seconds" and got 19 programs from five models. For "1 hour 30 minutes", 10 of them say 0 and only 5 say 5,400. Here you see that, and you pick.
 
-For "split an amount of cents into n shares", normal programs agree: without a proof, 39 of 40 split every ordinary bill we tried evenly. The other one has a bug and gives the last person nothing. So the tool also asks for one answer that fits your words and is [wrong on purpose](experiment/wrong-on-purpose/README.md). For 2 cents and 2 people, it showed `[2, 0]`. It doesn't find one every time.
+For "split an amount of cents into n shares", normal programs agree: without a proof, 39 of 40 split every ordinary bill we tried evenly. The other one has a bug and gives the last person nothing. So the tool also looks for one more answer that your words allow, and asks if it's what you meant. For 2 cents and 2 people, it showed `[2, 0]`. It [doesn't find one every time](experiment/wrong-on-purpose/README.md).
 
 ```
 git clone https://github.com/Alex-lop/proved-wrong
@@ -34,6 +34,8 @@ That plays the saved runs, without a key. For your own requests, get a key from 
 It needs Python 3.9 or later, on macOS or Linux, and stops at $0.50 unless you change `--limit`. Your key never reaches the page. In the terminal, with Docker: `python3 -m proved_wrong ask "split a full name"`.
 
 **Does the question help? We couldn't tell.** On 100 small programming tasks (MBPP), the most common program was right 87 times before our question and 88 times after one answer. In only 3 tasks could an answer have helped: in 87 the most common program was right already, and in 10 no program was. [Rule, code and every result](experiment/mbpp).
+
+For 5 of 50 popular Stack Overflow titles, the tool's first question was about an input people would really use, with at least two models behind each of two answers. For 17 it had nothing to ask. Two AI agents judged the inputs, without seeing the answers. [Rule, code and every result](experiment/popular-titles).
 
 **Do you write Lean?** `python3 -m proved_wrong attack` looks for other answers that a spec accepts, with your own Lean. Without a file it takes the split from the page. Then give it yours. Lean can run code from a file, so only use it on files you'd open in your editor.
 

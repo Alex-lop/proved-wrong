@@ -1,0 +1,413 @@
+{
+ "id": 4775722,
+ "started": "04:59:39",
+ "seconds": 4.7,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(value)  // value: json; returns boolean",
+   "params": [
+    {
+     "name": "value",
+     "type": "json"
+    }
+   ],
+   "returns": "boolean",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      "[1,2,3]"
+     ]
+    ],
+    [
+     [
+      "[]"
+     ]
+    ],
+    [
+     [
+      "{\"a\":1,\"b\":2}"
+     ]
+    ],
+    [
+     [
+      "null"
+     ]
+    ],
+    [
+     [
+      "42"
+     ]
+    ],
+    [
+     [
+      "\"hello\""
+     ]
+    ],
+    [
+     [
+      "true"
+     ]
+    ],
+    [
+     [
+      "false"
+     ]
+    ],
+    [
+     [
+      "undefined"
+     ]
+    ],
+    [
+     [
+      "function(){ }"
+     ]
+    ],
+    [
+     [
+      "new Date()"
+     ]
+    ],
+    [
+     [
+      "[\"a\", {\"b\":2}]"
+     ]
+    ],
+    [
+     [
+      "{ \"0\": \"a\", \"1\": \"b\", \"length\": 2 }"
+     ]
+    ],
+    [
+     [
+      "{ \"length\": 0 }"
+     ]
+    ],
+    [
+     [
+      "Object.create(null)"
+     ]
+    ],
+    [
+     [
+      "new Set([1,2])"
+     ]
+    ],
+    [
+     [
+      "new Map()"
+     ]
+    ],
+    [
+     [
+      "/regex/"
+     ]
+    ],
+    [
+     [
+      "Symbol('sym')"
+     ]
+    ],
+    [
+     [
+      "NaN"
+     ]
+    ],
+    [
+     [
+      "Infinity"
+     ]
+    ],
+    [
+     [
+      "-0"
+     ]
+    ],
+    [
+     [
+      "[ [1,2], [3,4] ]"
+     ]
+    ],
+    [
+     [
+      "{ \"0\": undefined, length: 1 }"
+     ]
+    ],
+    [
+     [
+      "new Uint8Array([1,2,3])"
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, JSON values are represented by native types.\n  // Arrays are objects whose internal [[Class]] is \"Array\",\n  // which we can reliably detect using Array.isArray.\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, only arrays have internal [[Class]] \"Array\"\n  // Using Array.isArray is the most reliable built\u2011in check.\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, JSON values are represented by native types.\n  // An array is an object whose internal [[Class]] is \"Array\".\n  // The most reliable way to test this without imports is using\n  // Object.prototype.toString.\n  return Object.prototype.toString.call(value) === '[object Array]';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Returns true if the provided JSON value is an array, false otherwise.\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    22,
+    24
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(value)  // value: json; returns boolean",
+  "params": [
+   {
+    "name": "value",
+    "type": "json"
+   }
+  ],
+  "returns": "boolean",
+  "tests": [
+   [
+    [
+     "[1,2,3]"
+    ]
+   ],
+   [
+    [
+     "[]"
+    ]
+   ],
+   [
+    [
+     "{\"a\":1,\"b\":2}"
+    ]
+   ],
+   [
+    [
+     "null"
+    ]
+   ],
+   [
+    [
+     "42"
+    ]
+   ],
+   [
+    [
+     "\"hello\""
+    ]
+   ],
+   [
+    [
+     "true"
+    ]
+   ],
+   [
+    [
+     "false"
+    ]
+   ],
+   [
+    [
+     "undefined"
+    ]
+   ],
+   [
+    [
+     "function(){ }"
+    ]
+   ],
+   [
+    [
+     "new Date()"
+    ]
+   ],
+   [
+    [
+     "[\"a\", {\"b\":2}]"
+    ]
+   ],
+   [
+    [
+     "{ \"0\": \"a\", \"1\": \"b\", \"length\": 2 }"
+    ]
+   ],
+   [
+    [
+     "{ \"length\": 0 }"
+    ]
+   ],
+   [
+    [
+     "Object.create(null)"
+    ]
+   ],
+   [
+    [
+     "new Set([1,2])"
+    ]
+   ],
+   [
+    [
+     "new Map()"
+    ]
+   ],
+   [
+    [
+     "/regex/"
+    ]
+   ],
+   [
+    [
+     "Symbol('sym')"
+    ]
+   ],
+   [
+    [
+     "NaN"
+    ]
+   ],
+   [
+    [
+     "Infinity"
+    ]
+   ],
+   [
+    [
+     "-0"
+    ]
+   ],
+   [
+    [
+     "[ [1,2], [3,4] ]"
+    ]
+   ],
+   [
+    [
+     "{ \"0\": undefined, length: 1 }"
+    ]
+   ],
+   [
+    [
+     "new Uint8Array([1,2,3])"
+    ]
+   ]
+  ]
+ }
+}

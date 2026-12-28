@@ -1,0 +1,330 @@
+{
+ "id": 646628,
+ "started": "05:00:21",
+ "seconds": 7.1,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(str, prefix)  // str: string; prefix: string; returns boolean",
+   "params": [
+    {
+     "name": "str",
+     "type": "string"
+    },
+    {
+     "name": "prefix",
+     "type": "string"
+    }
+   ],
+   "returns": "boolean",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "hello world",
+     "hello"
+    ],
+    [
+     "Hello World",
+     "hello"
+    ],
+    [
+     "Hello World",
+     "Hello"
+    ],
+    [
+     "caseSensitive",
+     "cases"
+    ],
+    [
+     "caseSensitive",
+     "Case"
+    ],
+    [
+     "\ud83e\udde1\u2764\ufe0f\ud83d\udc9b",
+     "\ud83e\udde1"
+    ],
+    [
+     "emoji\ud83d\udc4d",
+     "emoji"
+    ],
+    [
+     "emoji\ud83d\udc4d",
+     "emoji\ud83d\udc4d\ud83c\udffb"
+    ],
+    [
+     "newline\nnext",
+     "newline"
+    ],
+    [
+     "special!@#",
+     "special!"
+    ],
+    [
+     "special!@#",
+     "!@"
+    ],
+    [
+     "12345",
+     "123"
+    ],
+    [
+     "00123",
+     "00"
+    ],
+    [
+     "00123",
+     "0"
+    ],
+    [
+     "\u00dfuper",
+     "\u00df"
+    ],
+    [
+     "\u00dfuper",
+     "ss"
+    ],
+    [
+     "caf\u00e9",
+     "caf\u00e9"
+    ],
+    [
+     "caf\u00e9",
+     "caf"
+    ],
+    [
+     "caf\u00e9",
+     "Caf\u00e9"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str, prefix) {\n    // Ensure inputs are strings\n    str = String(str);\n    prefix = String(prefix);\n    // If prefix is longer than the string, it can't be a prefix\n    if (prefix.length > str.length) return false;\n    // Compare the start of the string with the prefix\n    return str.slice(0, prefix.length) === prefix;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str, prefix) {\n  // Ensure both arguments are strings\n  if (typeof str !== 'string' || typeof prefix !== 'string') {\n    throw new TypeError('Both arguments must be strings');\n  }\n  // If the prefix is longer than the string, it can't be a prefix\n  if (prefix.length > str.length) return false;\n  // Compare the beginning of str with prefix\n  return str.slice(0, prefix.length) === prefix;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str, prefix) {\n    // Ensure inputs are strings\n    if (typeof str !== 'string' || typeof prefix !== 'string') {\n        return false;\n    }\n    // If prefix is longer than the string, it can't be a prefix\n    if (prefix.length > str.length) {\n        return false;\n    }\n    // Compare the beginning of str with prefix\n    return str.slice(0, prefix.length) === prefix;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str, prefix) {\n  // Ensure both arguments are strings\n  if (typeof str !== 'string' || typeof prefix !== 'string') return false;\n  \n  // Quick length check: a longer prefix can never match\n  if (prefix.length > str.length) return false;\n  \n  // Compare characters one by one to avoid creating intermediate substrings\n  for (let i = 0; i < prefix.length; i++) {\n    if (str[i] !== prefix[i]) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str, prefix) {\n  // Ensure both arguments are strings\n  if (typeof str !== 'string' || typeof prefix !== 'string') {\n    throw new TypeError('Both arguments must be strings');\n  }\n\n  // Quick length check \u2013 if prefix is longer, it can't be a prefix\n  if (prefix.length > str.length) return false;\n\n  // Compare the beginning of `str` with `prefix`\n  return str.slice(0, prefix.length) === prefix;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(str, prefix)  // str: string; prefix: string; returns boolean",
+  "params": [
+   {
+    "name": "str",
+    "type": "string"
+   },
+   {
+    "name": "prefix",
+    "type": "string"
+   }
+  ],
+  "returns": "boolean",
+  "tests": [
+   [
+    "hello world",
+    "hello"
+   ],
+   [
+    "Hello World",
+    "hello"
+   ],
+   [
+    "Hello World",
+    "Hello"
+   ],
+   [
+    "caseSensitive",
+    "cases"
+   ],
+   [
+    "caseSensitive",
+    "Case"
+   ],
+   [
+    "\ud83e\udde1\u2764\ufe0f\ud83d\udc9b",
+    "\ud83e\udde1"
+   ],
+   [
+    "emoji\ud83d\udc4d",
+    "emoji"
+   ],
+   [
+    "emoji\ud83d\udc4d",
+    "emoji\ud83d\udc4d\ud83c\udffb"
+   ],
+   [
+    "newline\nnext",
+    "newline"
+   ],
+   [
+    "special!@#",
+    "special!"
+   ],
+   [
+    "special!@#",
+    "!@"
+   ],
+   [
+    "12345",
+    "123"
+   ],
+   [
+    "00123",
+    "00"
+   ],
+   [
+    "00123",
+    "0"
+   ],
+   [
+    "\u00dfuper",
+    "\u00df"
+   ],
+   [
+    "\u00dfuper",
+    "ss"
+   ],
+   [
+    "caf\u00e9",
+    "caf\u00e9"
+   ],
+   [
+    "caf\u00e9",
+    "caf"
+   ],
+   [
+    "caf\u00e9",
+    "Caf\u00e9"
+   ]
+  ]
+ }
+}

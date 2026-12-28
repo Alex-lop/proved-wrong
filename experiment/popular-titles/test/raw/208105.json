@@ -1,0 +1,501 @@
+{
+ "id": 208105,
+ "started": "04:59:22",
+ "seconds": 6.2,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(obj, prop)  // obj: json; prop: string; returns object (the same object instance with the property removed if it existed)",
+   "params": [
+    {
+     "name": "obj",
+     "type": "json"
+    },
+    {
+     "name": "prop",
+     "type": "string"
+    }
+   ],
+   "returns": "object (the same object instance with the property removed if it existed)",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     {
+      "a": 1,
+      "b": 2
+     },
+     "b"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2
+     },
+     "c"
+    ],
+    [
+     {},
+     "any"
+    ],
+    [
+     {
+      "x": null
+     },
+     "x"
+    ],
+    [
+     {
+      "nested": {
+       "a": 1
+      }
+     },
+     "nested"
+    ],
+    [
+     {
+      "arr": [
+       1,
+       2,
+       3
+      ]
+     },
+     "arr"
+    ],
+    [
+     {
+      "0": "zero",
+      "1": "one"
+     },
+     "0"
+    ],
+    [
+     {
+      "toString": "custom"
+     },
+     "toString"
+    ],
+    [
+     {
+      "hasOwnProperty": 5
+     },
+     "hasOwnProperty"
+    ],
+    [
+     {
+      "__proto__": {
+       "a": 1
+      }
+     },
+     "__proto__"
+    ],
+    [
+     {
+      "a": 1,
+      "b": {
+       "c": 3
+      }
+     },
+     "b"
+    ],
+    [
+     {
+      "a": 1
+     },
+     "a"
+    ],
+    [
+     {
+      "a": 1
+     },
+     "A"
+    ],
+    [
+     {
+      "true": false
+     },
+     "true"
+    ],
+    [
+     {
+      "false": true
+     },
+     "false"
+    ],
+    [
+     {
+      "null": "value"
+     },
+     "null"
+    ],
+    [
+     {
+      "symbol": "value"
+     },
+     "symbol"
+    ],
+    [
+     {
+      "list": [
+       {
+        "id": 1
+       },
+       {
+        "id": 2
+       }
+      ],
+      "count": 2
+     },
+     "list"
+    ],
+    [
+     {
+      "list": [
+       {
+        "id": 1
+       },
+       {
+        "id": 2
+       }
+      ],
+      "count": 2
+     },
+     "count"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2
+     },
+     "a"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2
+     },
+     "B"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3
+     },
+     "c"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, prop) {\n  delete obj[prop];\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    delete obj[prop];\n    return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, prop) {\n  delete obj[prop];\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n    // Ensure we have a plain object; if not, return it unchanged\n    if (obj === null || typeof obj !== \"object\") return obj;\n\n    // Delete the property if it exists on the object itself (not its prototype)\n    if (Object.prototype.hasOwnProperty.call(obj, prop)) {\n        delete obj[prop];\n    }\n    // Return the same instance (mutated in place)\n    return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    delete obj[prop];\n    return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  delete obj[prop];\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an actual object (skip null/undefined)\n  if (obj && typeof obj === 'object') {\n    // Delete the property if it exists on the object itself (not prototype chain)\n    if (Object.prototype.hasOwnProperty.call(obj, prop)) {\n      delete obj[prop];\n    }\n  }\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    delete obj[prop];\n    return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  delete obj[prop];\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    delete obj[prop];\n    return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n    // Ensure we have an object (ignore null/undefined)\n    if (obj && typeof obj === 'object') {\n        // Delete the property if it exists on the object itself (not prototype chain)\n        if (Object.prototype.hasOwnProperty.call(obj, prop)) {\n            delete obj[prop];\n        }\n    }\n    // Return the same instance (or the original value if not an object)\n    return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n    // Ensure we have a valid object and a string property name\n    if (obj !== null && typeof obj === 'object' && typeof prop === 'string') {\n        // Delete the property if it exists on the object itself (not its prototype)\n        if (Object.prototype.hasOwnProperty.call(obj, prop)) {\n            delete obj[prop];\n        }\n    }\n    // Return the same object instance (modified or unchanged)\n    return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  delete obj[prop];\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  delete obj[prop];\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    delete obj[prop];\n    return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  if (obj != null && typeof obj === \"object\" && typeof prop === \"string\") {\n    delete obj[prop];\n  }\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, prop) {\n  delete obj[prop];\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, prop) {\n  delete obj[prop];\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, prop) {\n  if (obj !== null && typeof obj === \"object\" && prop in obj) {\n    delete obj[prop];\n  }\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, prop) {\n  if (obj !== null && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, prop)) {\n    delete obj[prop];\n  }\n  return obj;\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    12,
+    17,
+    18,
+    19,
+    21
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(obj, prop)  // obj: json; prop: string; returns object (the same object instance with the property removed if it existed)",
+  "params": [
+   {
+    "name": "obj",
+    "type": "json"
+   },
+   {
+    "name": "prop",
+    "type": "string"
+   }
+  ],
+  "returns": "object (the same object instance with the property removed if it existed)",
+  "tests": [
+   [
+    {
+     "a": 1,
+     "b": 2
+    },
+    "b"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2
+    },
+    "c"
+   ],
+   [
+    {},
+    "any"
+   ],
+   [
+    {
+     "x": null
+    },
+    "x"
+   ],
+   [
+    {
+     "nested": {
+      "a": 1
+     }
+    },
+    "nested"
+   ],
+   [
+    {
+     "arr": [
+      1,
+      2,
+      3
+     ]
+    },
+    "arr"
+   ],
+   [
+    {
+     "0": "zero",
+     "1": "one"
+    },
+    "0"
+   ],
+   [
+    {
+     "toString": "custom"
+    },
+    "toString"
+   ],
+   [
+    {
+     "hasOwnProperty": 5
+    },
+    "hasOwnProperty"
+   ],
+   [
+    {
+     "__proto__": {
+      "a": 1
+     }
+    },
+    "__proto__"
+   ],
+   [
+    {
+     "a": 1,
+     "b": {
+      "c": 3
+     }
+    },
+    "b"
+   ],
+   [
+    {
+     "a": 1
+    },
+    "a"
+   ],
+   [
+    {
+     "a": 1
+    },
+    "A"
+   ],
+   [
+    {
+     "true": false
+    },
+    "true"
+   ],
+   [
+    {
+     "false": true
+    },
+    "false"
+   ],
+   [
+    {
+     "null": "value"
+    },
+    "null"
+   ],
+   [
+    {
+     "symbol": "value"
+    },
+    "symbol"
+   ],
+   [
+    {
+     "list": [
+      {
+       "id": 1
+      },
+      {
+       "id": 2
+      }
+     ],
+     "count": 2
+    },
+    "list"
+   ],
+   [
+    {
+     "list": [
+      {
+       "id": 1
+      },
+      {
+       "id": 2
+      }
+     ],
+     "count": 2
+    },
+    "count"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2
+    },
+    "a"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2
+    },
+    "B"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3
+    },
+    "c"
+   ]
+  ]
+ }
+}

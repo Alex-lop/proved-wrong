@@ -1,0 +1,427 @@
+{
+ "req": "convert a string to an integer",
+ "sig": "function f(value)  // value: string; returns integer (number)",
+ "params": [
+  {
+   "name": "value",
+   "type": "string"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   "0"
+  ],
+  [
+   "42"
+  ],
+  [
+   "-7"
+  ],
+  [
+   "1234567890"
+  ],
+  [
+   "00123"
+  ],
+  [
+   "+99"
+  ],
+  [
+   "-0"
+  ],
+  [
+   "3.14"
+  ],
+  [
+   "0.0"
+  ],
+  [
+   "1e3"
+  ],
+  [
+   "0xFF"
+  ],
+  [
+   "0b1010"
+  ],
+  [
+   "0755"
+  ],
+  [
+   "abc"
+  ],
+  [
+   "12abc34"
+  ],
+  [
+   "- 5"
+  ],
+  [
+   "2147483647"
+  ],
+  [
+   "-2147483648"
+  ],
+  [
+   "9999999999999999999999999"
+  ],
+  [
+   "1,000"
+  ],
+  [
+   "$100"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "0",
+    "42",
+    "-7",
+    "1234567890",
+    "123",
+    "99",
+    "0",
+    "3",
+    "0",
+    "1",
+    "0",
+    "0",
+    "755",
+    "null",
+    "12",
+    "null",
+    "2147483647",
+    "-2147483648",
+    "1e+25",
+    "1",
+    "null"
+   ],
+   "n": 9,
+   "say": null
+  },
+  {
+   "out": [
+    "0",
+    "42",
+    "-7",
+    "1234567890",
+    "123",
+    "99",
+    "0",
+    "3.14",
+    "0",
+    "1000",
+    "255",
+    "10",
+    "755",
+    "null",
+    "null",
+    "null",
+    "2147483647",
+    "-2147483648",
+    "1e+25",
+    "null",
+    "null"
+   ],
+   "n": 2,
+   "say": null
+  },
+  {
+   "out": [
+    "0",
+    "42",
+    "-7",
+    "1234567890",
+    "123",
+    "99",
+    "0",
+    "3",
+    "0",
+    "1000",
+    "255",
+    "10",
+    "755",
+    "0",
+    "0",
+    "0",
+    "2147483647",
+    "-2147483648",
+    "1e+25",
+    "0",
+    "0"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "0",
+    "42",
+    "-7",
+    "1234567890",
+    "123",
+    "99",
+    "0",
+    "314",
+    "0",
+    "13",
+    "0",
+    "1010",
+    "755",
+    "0",
+    "1234",
+    "-5",
+    "2147483647",
+    "-2147483648",
+    "1e+25",
+    "1000",
+    "100"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "0",
+    "42",
+    "-7",
+    "1234567890",
+    "123",
+    "99",
+    "0",
+    "!",
+    "!",
+    "!",
+    "!",
+    "!",
+    "755",
+    "!",
+    "!",
+    "!",
+    "2147483647",
+    "-2147483648",
+    "1e+25",
+    "!",
+    "!"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "0",
+    "42",
+    "-7",
+    "1234567890",
+    "123",
+    "99",
+    "0",
+    "3",
+    "0",
+    "1",
+    "0",
+    "0",
+    "755",
+    "!",
+    "12",
+    "!",
+    "2147483647",
+    "-2147483648",
+    "1.0000000000000003e+25",
+    "1",
+    "!"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "0",
+    "42",
+    "-7",
+    "1234567890",
+    "123",
+    "99",
+    "0",
+    "!",
+    "!",
+    "!",
+    "!",
+    "!",
+    "755",
+    "!",
+    "!",
+    "!",
+    "2147483647",
+    "-2147483648",
+    "!",
+    "!",
+    "!"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "0",
+    "42",
+    "-7",
+    "1234567890",
+    "123",
+    "99",
+    "0",
+    "3",
+    "0",
+    "1",
+    "0",
+    "0",
+    "755",
+    "!",
+    "12",
+    "!",
+    "2147483647",
+    "-2147483648",
+    "1e+25",
+    "1",
+    "!"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "0",
+    "42",
+    "-7",
+    "1234567890",
+    "123",
+    "99",
+    "0",
+    "null",
+    "null",
+    "null",
+    "null",
+    "null",
+    "755",
+    "null",
+    "null",
+    "null",
+    "2147483647",
+    "-2147483648",
+    "9007199254740991",
+    "null",
+    "null"
+   ],
+   "n": 1,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return parseInt(value, 10);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return parseInt(value, 10);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Number(value);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Number(value);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Trim whitespace and remove leading plus sign\n  const s = String(value).trim().replace(/^\\\\+/, '');\n  // Use built-in parsing; Number will handle decimal, hex, octal, binary prefixes\n  const num = Number(s);\n  // If result is NaN or not an integer, convert to integer via truncation\n  if (isNaN(num)) return 0;               // fallback for non\u2011numeric strings\n  return Math.trunc(num);                // drop any fractional part\n}\n",
+   "c": 2
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return parseInt(value, 10);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return parseInt(value, 10);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return parseInt(value, 10);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return parseInt(value, 10);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return parseInt(value, 10);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return parseInt(value, 10);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return parseInt(value, 10);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  // Remove leading and trailing whitespace\n  value = value.trim();\n  \n  // Remove optional sign if present\n  const sign = value.startsWith('-') ? -1 : 1;\n  value = value.replace(/^[-+]/, '');\n  \n  // Filter out non-digit characters\n  value = value.replace(/[^\\d]/g, '');\n  \n  // Handle empty result (e.g., if input was just letters)\n  if (!value) return 0;\n  \n  // Convert to number and apply sign\n  return Number(value) * sign;\n}\n",
+   "c": 3
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Trim whitespace and remove leading plus sign\n  const s = String(value).trim().replace(/^\\+/, '');\n  // Use built-in parsing; Number handles hex, octal, binary prefixes,\n  // but we only want decimal interpretation. Use a regex to ensure\n  // the string is a valid integer representation.\n  const match = s.match(/^[-]?\\d+$/);\n  if (!match) throw new Error('Invalid integer string');\n  // Parse as base 10 integer. The unary + or Number would also work,\n  // but parseInt with radix 10 makes the intent explicit.\n  return parseInt(s, 10);\n}\n",
+   "c": 4
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Trim whitespace and handle optional sign\n  const s = String(value).trim();\n  if (s === '') throw new Error('Cannot convert empty string to integer');\n\n  // Regular expression to capture an optional sign and digits\n  const match = s.match(/^([+-]?)(\\d+)/);\n  if (!match) throw new Error('Invalid integer format');\n\n  const sign = match[1] === '-' ? -1 : 1;\n  const digits = match[2];\n\n  // Parse digits manually to avoid floating\u2011point issues for very large numbers\n  let result = 0;\n  for (let i = 0; i < digits.length; i++) {\n    const digit = digits.charCodeAt(i) - 48; // '0'.charCodeAt(0) === 48\n    if (digit < 0 || digit > 9) {\n      throw new Error('Non\u2011numeric character encountered');\n    }\n    result = result * 10 + digit;\n  }\n\n  return sign * result;\n}\n",
+   "c": 5
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  if (typeof value !== \"string\") {\n    throw new TypeError(\"Expected a string\");\n  }\n  const trimmed = value.trim();\n  if (!/^[+-]?\\d+$/.test(trimmed)) {\n    throw new Error(\"Invalid integer string: \" + value);\n  }\n  const n = parseInt(trimmed, 10);\n  if (!Number.isSafeInteger(n)) {\n    throw new Error(\"Number is too large to be represented safely\");\n  }\n  return n;\n}\n",
+   "c": 6
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  const n = parseInt(value, 10);\n  if (isNaN(n)) {\n    throw new Error(\"Cannot convert string to integer: \" + value);\n  }\n  return n;\n}\n",
+   "c": 7
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  if (typeof value !== \"string\") return NaN;\n\n  const trimmed = value.trim();\n\n  // Optional sign\n  let i = 0;\n  let sign = 1;\n  if (trimmed[i] === \"+\" || trimmed[i] === \"-\") {\n    if (trimmed[i] === \"-\") sign = -1;\n    i++;\n  }\n\n  // Must have at least one digit\n  if (i >= trimmed.length) return NaN;\n\n  let num = 0;\n  for (; i < trimmed.length; i++) {\n    const c = trimmed.charCodeAt(i);\n    if (c < 48 || c > 57) return NaN; // non-digit found\n    num = num * 10 + (c - 48);\n    // Guard against float precision issues for huge inputs\n    if (num > Number.MAX_SAFE_INTEGER) {\n      // Clamp to safe bounds, saturating\n      return sign === 1 ? Number.MAX_SAFE_INTEGER : -Number.MAX_SAFE_INTEGER;\n    }\n  }\n\n  return sign * num;\n}\n",
+   "c": 8
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 1133770,
+ "title": "How can I convert a string to an integer in JavaScript?",
+ "link": "https://stackoverflow.com/questions/1133770/how-can-i-convert-a-string-to-an-integer-in-javascript",
+ "author": "",
+ "author_link": null,
+ "votes": 2600,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": 9,
+ "result": "asked"
+}

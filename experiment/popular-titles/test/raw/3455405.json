@@ -1,0 +1,512 @@
+{
+ "id": 3455405,
+ "started": "05:00:19",
+ "seconds": 7.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(obj, key)  // obj: json; key: string; returns object without the specified key (if present)",
+   "params": [
+    {
+     "name": "obj",
+     "type": "json"
+    },
+    {
+     "name": "key",
+     "type": "string"
+    }
+   ],
+   "returns": "object without the specified key (if present)",
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     {
+      "a": 1,
+      "b": 2
+     },
+     "a"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2
+     },
+     "b"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2
+     },
+     "c"
+    ],
+    [
+     {},
+     "a"
+    ],
+    [
+     {
+      "a": null
+     },
+     "a"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3
+     },
+     "b"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3
+     },
+     "d"
+    ],
+    [
+     {
+      "nested": {
+       "x": 10,
+       "y": 20
+      }
+     },
+     "nested"
+    ],
+    [
+     {
+      "nested": {
+       "x": 10,
+       "y": 20
+      }
+     },
+     "x"
+    ],
+    [
+     {
+      "0": "zero",
+      "1": "one"
+     },
+     "0"
+    ],
+    [
+     {
+      "true": true,
+      "false": false
+     },
+     "true"
+    ],
+    [
+     {
+      "list": [
+       1,
+       2,
+       3
+      ]
+     },
+     "list"
+    ],
+    [
+     {
+      "list": [
+       1,
+       2,
+       3
+      ]
+     },
+     "0"
+    ],
+    [
+     {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "a"
+    ],
+    [
+     {
+      "a": {
+       "b": {
+        "c": 3
+       }
+      }
+     },
+     "b"
+    ],
+    [
+     {
+      "nullKey": null
+     },
+     "nullKey"
+    ],
+    [
+     {
+      "boolKey": true
+     },
+     "boolKey"
+    ],
+    [
+     {
+      "numKey": 42
+     },
+     "numKey"
+    ],
+    [
+     {
+      "duplicate": "second"
+     },
+     "duplicate"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3
+     },
+     "c"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3
+     },
+     "a"
+    ],
+    [
+     {
+      "a": 1,
+      "b": 2,
+      "c": 3
+     },
+     "b"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    const result = { ...obj };\n    delete result[key];\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    const result = { ...obj };\n    delete result[key];\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  delete obj[key];\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  delete obj[key];\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n    // Ensure we have a plain object; if not, return it unchanged\n    if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return obj;\n\n    // Create a shallow copy to avoid mutating the original\n    const result = {};\n\n    // Copy all own enumerable properties except the one to remove\n    for (const prop in obj) {\n        if (Object.prototype.hasOwnProperty.call(obj, prop) && prop !== key) {\n            result[prop] = obj[prop];\n        }\n    }\n\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure we are working with a plain object; if not, return it unchanged.\n  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return obj;\n\n  // Create a shallow copy without mutating the original.\n  const { [key]: _, ...rest } = obj;\n  return rest;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure we are working with a plain object; if not, return it unchanged\n  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return obj;\n\n  // Create a shallow copy to avoid mutating the original object\n  const { [key]: _, ...rest } = obj;\n  return rest;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure we work with a plain object; if not, return it unchanged.\n  if (obj === null || typeof obj !== \"object\" || Array.isArray(obj)) return obj;\n\n  // Create a shallow copy to avoid mutating the original object.\n  const result = {};\n  for (const prop in obj) {\n    if (Object.prototype.hasOwnProperty.call(obj, prop) && prop !== key) {\n      result[prop] = obj[prop];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key) {\n  const result = { ...obj };\n  delete result[key];\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    const result = { ...obj };\n    delete result[key];\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key) {\n  const result = {};\n  for (const k in obj) {\n    if (k !== key) {\n      result[k] = obj[k];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure we work with a plain object; if not, return it unchanged\n  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return obj;\n\n  // Create a shallow copy to avoid mutating the original object\n  const { [key]: _, ...rest } = obj;\n  return rest;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    const result = { ...obj };\n    delete result[key];\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  const { [key]: removed, ...rest } = obj;\n  return rest;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    const result = { ...obj };\n    delete result[key];\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  delete obj[key];\n  return obj;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key) {\n  const copy = { ...obj };\n  delete copy[key];\n  return copy;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key) {\n  const result = { ...obj };\n  delete result[key];\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key) {\n  const result = { ...obj };\n  delete result[key];\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key) {\n  const copy = {};\n  for (const k in obj) {\n    if (k !== key) copy[k] = obj[k];\n  }\n  return copy;\n}\n"
+  },
+  {
+   "type": "order",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "type": "done"
+  }
+ ],
+ "shape": {
+  "sig": "function f(obj, key)  // obj: json; key: string; returns object without the specified key (if present)",
+  "params": [
+   {
+    "name": "obj",
+    "type": "json"
+   },
+   {
+    "name": "key",
+    "type": "string"
+   }
+  ],
+  "returns": "object without the specified key (if present)",
+  "tests": [
+   [
+    {
+     "a": 1,
+     "b": 2
+    },
+    "a"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2
+    },
+    "b"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2
+    },
+    "c"
+   ],
+   [
+    {},
+    "a"
+   ],
+   [
+    {
+     "a": null
+    },
+    "a"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3
+    },
+    "b"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3
+    },
+    "d"
+   ],
+   [
+    {
+     "nested": {
+      "x": 10,
+      "y": 20
+     }
+    },
+    "nested"
+   ],
+   [
+    {
+     "nested": {
+      "x": 10,
+      "y": 20
+     }
+    },
+    "x"
+   ],
+   [
+    {
+     "0": "zero",
+     "1": "one"
+    },
+    "0"
+   ],
+   [
+    {
+     "true": true,
+     "false": false
+    },
+    "true"
+   ],
+   [
+    {
+     "list": [
+      1,
+      2,
+      3
+     ]
+    },
+    "list"
+   ],
+   [
+    {
+     "list": [
+      1,
+      2,
+      3
+     ]
+    },
+    "0"
+   ],
+   [
+    {
+     "a": {
+      "b": {
+       "c": 3
+      }
+     }
+    },
+    "a"
+   ],
+   [
+    {
+     "a": {
+      "b": {
+       "c": 3
+      }
+     }
+    },
+    "b"
+   ],
+   [
+    {
+     "nullKey": null
+    },
+    "nullKey"
+   ],
+   [
+    {
+     "boolKey": true
+    },
+    "boolKey"
+   ],
+   [
+    {
+     "numKey": 42
+    },
+    "numKey"
+   ],
+   [
+    {
+     "duplicate": "second"
+    },
+    "duplicate"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3
+    },
+    "c"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3
+    },
+    "a"
+   ],
+   [
+    {
+     "a": 1,
+     "b": 2,
+     "c": 3
+    },
+    "b"
+   ]
+  ]
+ }
+}
