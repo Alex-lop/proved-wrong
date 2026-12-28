@@ -1,0 +1,371 @@
+{
+ "id": 119,
+ "started": "04:04:21",
+ "seconds": 4.8,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(arr)  // arr: json; returns number",
+   "params": [
+    {
+     "name": "arr",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+     ]
+    ],
+    [
+     [
+      5
+     ]
+    ],
+    [
+     [
+      -3,
+      -3,
+      -2,
+      -2,
+      -1
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      10,
+      10,
+      20,
+      20,
+      30,
+      30,
+      40,
+      40,
+      50
+     ]
+    ],
+    [
+     [
+      100,
+      100,
+      101,
+      101,
+      102
+     ]
+    ],
+    [
+     [
+      7,
+      7,
+      8,
+      8,
+      9,
+      9,
+      10,
+      10,
+      11,
+      12
+     ]
+    ],
+    [
+     [
+      -10,
+      -10,
+      -9
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    [
+     [
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      6,
+      6
+     ]
+    ],
+    [
+     [
+      42,
+      42,
+      43,
+      43,
+      44,
+      44,
+      45
+     ]
+    ],
+    [
+     [
+      0
+     ]
+    ],
+    [
+     [
+      -1,
+      -1,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      2,
+      3,
+      3
+     ]
+    ],
+    [
+     [
+      9,
+      9,
+      10,
+      11,
+      11
+     ]
+    ],
+    [
+     [
+      -5,
+      -5,
+      -4,
+      -4,
+      -3,
+      -3,
+      -2
+     ]
+    ],
+    [
+     [
+      1000,
+      1000,
+      1001,
+      1002,
+      1002
+     ]
+    ],
+    [
+     [
+      -100,
+      -99,
+      -99,
+      -98,
+      -98
+     ]
+    ],
+    [
+     [
+      5,
+      5,
+      6,
+      6,
+      7,
+      7,
+      8
+     ]
+    ],
+    [
+     [
+      13,
+      13,
+      14,
+      14,
+      15,
+      15,
+      16,
+      17
+     ]
+    ],
+    [
+     [
+      20,
+      20,
+      21,
+      21,
+      22
+     ]
+    ],
+    [
+     [
+      30,
+      30,
+      31
+     ]
+    ],
+    [
+     [
+      -20,
+      -20,
+      -19,
+      -19,
+      -18
+     ]
+    ],
+    [
+     [
+      50,
+      51,
+      51,
+      52,
+      52
+     ]
+    ],
+    [
+     [
+      99,
+      99,
+      100,
+      100,
+      101,
+      101,
+      102
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Edge cases: empty array or single element\n  if (!Array.isArray(arr) || arr.length === 0) return undefined;\n  if (arr.length === 1) return arr[0];\n\n  let lo = 0;\n  let hi = arr.length - 1;\n\n  while (lo < hi) {\n    // Mid must be even to compare with next element safely\n    let mid = Math.floor((lo + hi) / 2);\n    if (mid % 2 === 1) mid--; // ensure mid is even\n\n    if (arr[mid] === arr[mid + 1]) {\n      // Pair is intact, unique element is to the right\n      lo = mid + 2;\n    } else {\n      // Pair broken, unique element is at mid or to the left\n      hi = mid;\n    }\n  }\n  // lo == hi points to the single element\n  return arr[lo];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n    let left = 0;\n    let right = arr.length - 1;\n    \n    while (left < right) {\n        const mid = Math.floor((left + right) / 2);\n        if (mid % 2 === 0) {\n            if (arr[mid] === arr[mid + 1]) left = mid + 2;\n            else right = mid;\n        } else {\n            if (arr[mid] === arr[mid - 1]) left = mid + 1;\n            else right = mid;\n        }\n    }\n    \n    return arr[left];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  for (let i = 0; i < arr.length - 1; i += 2) {\n    if (arr[i] !== arr[i + 1]) return arr[i];\n  }\n  return arr[arr.length - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  let left = 0;\n  let right = arr.length - 1;\n\n  while (left < right) {\n    const mid = Math.floor((left + right) / 2);\n\n    if (mid % 2 === 0) {\n      if (arr[mid] === arr[mid + 1]) {\n        left = mid + 2;\n      } else {\n        right = mid;\n      }\n    } else {\n      if (arr[mid] === arr[mid - 1]) {\n        left = mid + 1;\n      } else {\n        right = mid - 1;\n      }\n    }\n  }\n\n  return arr[left];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Edge cases: empty array or single element\n  if (!Array.isArray(arr) || arr.length === 0) return undefined;\n  if (arr.length === 1) return arr[0];\n\n  let left = 0;\n  let right = arr.length - 1;\n\n  while (left < right) {\n    const mid = Math.floor((left + right) / 2);\n    const isEven = mid % 2 === 0;\n\n    // Determine the partner index that should match with arr[mid] in a perfect pair scenario\n    const partnerIdx = isEven ? mid + 1 : mid - 1;\n\n    if (arr[mid] === arr[partnerIdx]) {\n      // The unique element is after this pair\n      left = mid + 1;\n    } else {\n      // The unique element is at or before mid\n      right = mid;\n    }\n  }\n\n  // left == right points to the singleton\n  return arr[left];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n    // Edge cases\n    const n = arr.length;\n    if (n === 0) return undefined;\n    if (n === 1) return arr[0];\n    if (arr[0] !== arr[1]) return arr[0];\n    if (arr[n - 1] !== arr[n - 2]) return arr[n - 1];\n\n    // Binary search: in a correctly paired array,\n    // the first of each pair is at even index, the second at odd.\n    let lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        const mid = Math.floor((lo + hi) / 2);\n        // Ensure mid is even to compare with next element\n        const evenMid = mid % 2 === 0 ? mid : mid - 1;\n\n        if (arr[evenMid] === arr[evenMid + 1]) {\n            // Unique element is to the right\n            lo = evenMid + 2;\n        } else {\n            // Unique element is at evenMid or to the left\n            hi = evenMid - 1;\n        }\n    }\n    // When loop exits, lo points to the unique element\n    return arr[lo];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Edge cases: empty array or single element\n  if (!Array.isArray(arr) || arr.length === 0) return undefined;\n  if (arr.length === 1) return arr[0];\n\n  let left = 0;\n  let right = arr.length - 1;\n\n  while (left < right) {\n    const mid = Math.floor((left + right) / 2);\n    const isEven = mid % 2 === 0;\n\n    // In sorted array where every element appears twice except one,\n    // pairs start at even indices. If the pair is broken, the unique\n    // element lies on that side.\n    if (isEven) {\n      if (arr[mid] === arr[mid + 1]) {\n        left = mid + 2; // unique is to the right\n      } else {\n        right = mid; // unique is at mid or to the left\n      }\n    } else {\n      if (arr[mid] === arr[mid - 1]) {\n        left = mid + 1; // unique is to the right\n      } else {\n        right = mid; // unique is at mid or to the left\n      }\n    }\n  }\n\n  // When loop ends, left === right pointing to the unique element\n  return arr[left];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo < hi) {\n    const mid = (lo + hi) >> 1;\n    if (mid % 2 === 1) mid--;\n    if (arr[mid] === arr[mid + 1]) lo = mid + 2;\n    else hi = mid;\n  }\n  return arr[lo];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo < hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (mid % 2 === 1) mid--;\n    if (arr[mid] === arr[mid + 1]) lo = mid + 2;\n    else hi = mid;\n  }\n  return arr[lo];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Edge cases: empty array or single element\n  if (!Array.isArray(arr) || arr.length === 0) return undefined;\n  if (arr.length === 1) return arr[0];\n\n  let left = 0;\n  let right = arr.length - 1;\n\n  while (left < right) {\n    const mid = Math.floor((left + right) / 2);\n    const isEven = (mid % 2) === 0;\n\n    // In a sorted array where every element appears twice except one,\n    // pairs start at even indices. If the pair is broken, the unique\n    // element lies to the left including mid; otherwise it lies right.\n    if (isEven) {\n      if (arr[mid] === arr[mid + 1]) {\n        left = mid + 2; // unique is beyond this pair\n      } else {\n        right = mid; // unique is at mid or before\n      }\n    } else {\n      if (arr[mid] === arr[mid - 1]) {\n        left = mid + 1; // unique is beyond this pair\n      } else {\n        right = mid; // unique is at mid or before\n      }\n    }\n  }\n\n  // When loop ends, left == right pointing to the unique element\n  return arr[left];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    let left = 0;\n    let right = arr.length - 1;\n    \n    while (left < right) {\n        let mid = Math.floor((left + right) / 2);\n        \n        // Check if mid is even or odd\n        if (mid % 2 === 1) {\n            mid--; // Make mid even to ensure pairs start at even indices\n        }\n        \n        // If the pair at mid is the same, the unique element is on the right\n        if (arr[mid] === arr[mid + 1]) {\n            left = mid + 2;\n        } else {\n            right = mid;\n        }\n    }\n    \n    return arr[left];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    let left = 0;\n    let right = arr.length - 1;\n    \n    while (left < right) {\n        let mid = Math.floor((left + right) / 2);\n        \n        // Check if mid is even or odd\n        if (mid % 2 === 1) {\n            mid--; // Make mid even to ensure pairs start at even indices\n        }\n        \n        // If the pair at mid is the same, the single element is on the right\n        if (arr[mid] === arr[mid + 1]) {\n            left = mid + 2;\n        } else {\n            // The single element is on the left (including mid)\n            right = mid;\n        }\n    }\n    \n    return arr[left];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n    let lo = 0;\n    let hi = arr.length - 1;\n    while (lo < hi) {\n        const mid = (lo + hi) >> 1;\n        if (mid % 2 === 0) {\n            if (arr[mid] === arr[mid + 1]) lo = mid + 2;\n            else hi = mid;\n        } else {\n            if (arr[mid] === arr[mid - 1]) lo = mid + 1;\n            else hi = mid - 1;\n        }\n    }\n    return arr[lo];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    let left = 0;\n    let right = arr.length - 1;\n    \n    while (left < right) {\n        let mid = Math.floor((left + right) / 2);\n        \n        // Check if mid is even or odd\n        if (mid % 2 === 0) {\n            // If mid is even, compare with next element\n            if (arr[mid] === arr[mid + 1]) {\n                // The single element is in the right half\n                left = mid + 2;\n            } else {\n                // The single element is in the left half (including mid)\n                right = mid;\n            }\n        } else {\n            // If mid is odd, compare with previous element\n            if (arr[mid] === arr[mid - 1]) {\n                // The single element is in the right half\n                left = mid + 1;\n            } else {\n                // The single element is in the left half (including mid)\n                right = mid;\n            }\n        }\n    }\n    \n    return arr[left];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo <= hi) {\n    let mid = lo + Math.floor((hi - lo) / 2);\n    if (mid === 0 || mid === arr.length - 1 || arr[mid] !== arr[mid - 1] && arr[mid] !== arr[mid + 1]) {\n      return arr[mid];\n    }\n    let leftSize = mid - lo + 1;\n    if (arr[mid] === arr[mid - 1]) {\n      if (leftSize % 2 === 0) lo = mid + 1;\n      else hi = mid - 2;\n    } else {\n      if (leftSize % 2 === 0) hi = mid - 2;\n      else lo = mid + 1;\n    }\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    let left = 0;\n    let right = arr.length - 1;\n    \n    while (left < right) {\n        let mid = Math.floor((left + right) / 2);\n        \n        // Check if mid is even or odd\n        if (mid % 2 === 0) {\n            // If mid is even, compare with next element\n            if (arr[mid] === arr[mid + 1]) {\n                // Duplicate is on the right side\n                left = mid + 2;\n            } else {\n                // Duplicate is on the left side (including mid)\n                right = mid;\n            }\n        } else {\n            // If mid is odd, compare with previous element\n            if (arr[mid] === arr[mid - 1]) {\n                // Duplicate is on the right side\n                left = mid + 1;\n            } else {\n                // Duplicate is on the left side (including mid)\n                right = mid - 1;\n            }\n        }\n    }\n    \n    return arr[left];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "/**\n * Finds the element that appears only once in a sorted array.\n * Assumes exactly one element appears once and all others appear twice.\n * \n * @param {number[]} arr - A sorted array of numbers.\n * @returns {number} The element that appears only once.\n */\nfunction f(arr) {\n  let lo = 0;\n  let hi = arr.length - 1;\n\n  while (lo < hi) {\n    const mid = Math.floor((lo + hi) / 2);\n\n    // Ensure mid is even so we can check pairs (mid, mid+1)\n    if (mid % 2 !== 0) {\n      mid--;\n    }\n\n    // If the pair matches, the single element is to the right\n    if (arr[mid] === arr[mid + 1]) {\n      lo = mid + 2;\n    } else {\n      // Otherwise, it is to the left (including mid)\n      hi = mid;\n    }\n  }\n\n  return arr[lo];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    let left = 0;\n    let right = arr.length - 1;\n    \n    while (left <= right) {\n        let mid = Math.floor((left + right) / 2);\n        \n        // Check if mid is the unique element\n        if ((mid === 0 || arr[mid] !== arr[mid - 1]) && \n            (mid === arr.length - 1 || arr[mid] !== arr[mid + 1])) {\n            return arr[mid];\n        }\n        \n        // Determine which side to search\n        // If mid is even and equal to next element, unique element is on the right\n        // If mid is odd and equal to previous element, unique element is on the right\n        // Otherwise, unique element is on the left\n        if ((mid % 2 === 0 && mid < arr.length - 1 && arr[mid] === arr[mid + 1]) ||\n            (mid % 2 === 1 && mid > 0 && arr[mid] === arr[mid - 1])) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n    \n    return -1; // Should never reach here for valid input\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo < hi) {\n    const mid = (lo + hi) >> 1;\n    if (mid % 2 === 1) mid === 0 ? lo++ : (arr[mid] === arr[mid - 1] ? (lo = mid + 1) : (hi = mid - 1));\n    else if (arr[mid] === arr[mid + 1]) lo = mid + 2;\n    else hi = mid;\n  }\n  return arr[lo];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  let low = 0, high = arr.length - 1;\n  while (low <= high) {\n    const mid = Math.floor((low + high) / 2);\n    // Check boundaries for the unique element's position pattern\n    const isFirst = mid === 0 || arr[mid] !== arr[mid - 1];\n    const isLast = mid === arr.length - 1 || arr[mid] !== arr[mid + 1];\n    \n    if (isFirst && isLast) {\n      return arr[mid]; // Found the single element\n    }\n    \n    // Determine which half to discard based on index parity\n    // If mid is even, its partner should be at mid+1; if odd, at mid-1\n    if (mid % 2 === 0) {\n      if (arr[mid] === arr[mid + 1]) {\n        low = mid + 2; // Single element is on the right\n      } else {\n        high = mid - 1; // Single element is on the left\n      }\n    } else {\n      if (arr[mid] === arr[mid - 1]) {\n        low = mid + 1; // Single element is on the right\n      } else {\n        high = mid - 2; // Single element is on the left\n      }\n    }\n  }\n  return -1; // Should not be reached if input is valid\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

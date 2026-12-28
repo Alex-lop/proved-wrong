@@ -1,0 +1,205 @@
+{
+ "id": 18,
+ "started": "04:03:36",
+ "seconds": 6.8,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(string, second_string)  // string: string; second_string: string; returns string",
+   "params": [
+    {
+     "name": "string",
+     "type": "string"
+    },
+    {
+     "name": "second_string",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "hello world",
+     "aeiou"
+    ],
+    [
+     "HELLO WORLD",
+     "aeiou"
+    ],
+    [
+     "JavaScript",
+     "JvScpt"
+    ],
+    [
+     "JavaScript",
+     "javascipt"
+    ],
+    [
+     "123-456-7890",
+     "0123456789"
+    ],
+    [
+     "!@#$%^&*()",
+     "!@#"
+    ],
+    [
+     "éclair",
+     "e"
+    ],
+    [
+     "éclair",
+     "é"
+    ],
+    [
+     "banana",
+     "na"
+    ],
+    [
+     "banana",
+     "an"
+    ],
+    [
+     "CaseSensitive",
+     "casesensitive"
+    ],
+    [
+     "CaseSensitive",
+     "Cs"
+    ],
+    [
+     "😊👍🏽",
+     "👍"
+    ],
+    [
+     "emoji😊test",
+     "😊test"
+    ],
+    [
+     "duplicate letters",
+     "ll"
+    ],
+    [
+     "overlap",
+     "lap"
+    ],
+    [
+     "mixed123Numbers",
+     "321"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string, second_string) {\n    const secondSet = new Set(second_string);\n    return string.split('').filter(char => !secondSet.has(char)).join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(string, second_string) {\n    // Create a Set of characters to remove for O(1) lookup\n    const removeSet = new Set(second_string);\n    // Build the result using an array for efficiency\n    const result = [];\n    for (const ch of string) {\n        if (!removeSet.has(ch)) result.push(ch);\n    }\n    return result.join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(string, second_string) {\n  // Build a set of characters to remove for O(1) lookup\n  const removeSet = new Set(second_string);\n  // Filter out characters that are in the removal set\n  let result = '';\n  for (const ch of string) {\n    if (!removeSet.has(ch)) result += ch;\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string, second_string) {\n    const secondSet = new Set(second_string);\n    return string.split('').filter(char => !secondSet.has(char)).join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string, second_string) {\n    const secondSet = new Set(second_string);\n    return string.split('').filter(char => !secondSet.has(char)).join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string, second_string) {\n    const secondSet = new Set(second_string);\n    return string.split('').filter(char => !secondSet.has(char)).join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(string, second_string) {\n    // Build a set of characters to remove for O(1) lookup\n    const removeSet = new Set();\n    for (const ch of second_string) {\n        removeSet.add(ch);\n    }\n\n    // Build result by filtering out characters present in the set\n    let result = '';\n    for (const ch of string) {\n        if (!removeSet.has(ch)) result += ch;\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string, second_string) {\n    const secondSet = new Set(second_string);\n    return string.split('').filter(char => !secondSet.has(char)).join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(string, second_string) {\n    // Create a Set of characters to remove for O(1) lookup\n    const removeSet = new Set(second_string.split(''));\n    // Filter out characters that are in the Set and join back to a string\n    return string.split('').filter(ch => !removeSet.has(ch)).join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str, secondStr) {\n  // Build a set of characters to remove for O(1) lookup\n  const remove = new Set([...secondStr]);\n\n  // Filter out characters that are in the removal set\n  return [...str]\n    .filter(ch => !remove.has(ch))\n    .join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(string, second_string) {\n    const charsToRemove = new Set(second_string.split(''));\n    return [...string].filter(ch => !charsToRemove.has(ch)).join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(string, second_string) {\n  const remove = new Set(second_string);\n  let result = \"\";\n  for (const ch of string) {\n    if (!remove.has(ch)) result += ch;\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(string, second_string) {\n  const remove = new Set(second_string);\n  let result = \"\";\n  for (const ch of string) {\n    if (!remove.has(ch)) result += ch;\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(string, second_string) {\n    const remove = new Set(second_string);\n    let result = \"\";\n    for (const ch of string) {\n        if (!remove.has(ch)) result += ch;\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(string, second_string) {\n  let result = '';\n  let seen = {};\n\n  for (const char of second_string) {\n    seen[char] = true;\n  }\n\n  for (const char of string) {\n    if (!seen[char]) {\n      result += char;\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(string, second_string) {\n  const set = new Set(second_string);\n  let result = '';\n  for (let i = 0; i < string.length; i++) {\n    if (!set.has(string[i])) {\n      result += string[i];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(string, second_string) {\n  let result = '';\n  let seen = {};\n\n  for (const char of second_string) {\n    seen[char] = true;\n  }\n\n  for (const char of string) {\n    if (!seen[char]) {\n      result += char;\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(string, second_string) {\n  const remove = new Set(second_string);\n  let result = '';\n  for (let i = 0; i < string.length; i++) {\n    if (!remove.has(string[i])) {\n      result += string[i];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(string, second_string) {\n    let set = new Set(second_string);\n    let result = \"\";\n    for (let i = 0; i < string.length; i++) {\n        if (!set.has(string[i])) {\n            result += string[i];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

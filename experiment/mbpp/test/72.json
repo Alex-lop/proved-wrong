@@ -1,0 +1,208 @@
+{
+ "id": 72,
+ "started": "04:03:50",
+ "seconds": 4.3,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns boolean",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     18
+    ],
+    [
+     19
+    ],
+    [
+     20
+    ],
+    [
+     -1
+    ],
+    [
+     -2
+    ],
+    [
+     2.5
+    ],
+    [
+     100
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  return n % 2 === 1 || n % 4 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n    return n % 4 !== 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  if (!Number.isInteger(n)) return false;\n  const m = n % 4;\n  return m !== 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // A number can be expressed as a difference of two squares\n  // iff it is NOT of the form 2 mod 4 (i.e., not congruent to 2).\n  // This also covers negative numbers: |n| follows the same rule.\n  if (typeof n !== 'number' || !Number.isFinite(n) || !Number.isInteger(n)) {\n    return false; // non‑integers cannot be represented\n  }\n  // Zero is 0 = 0² - 0², so it's representable.\n  if (n === 0) return true;\n  // Use absolute value because (a² - b²) = -(b² - a²)\n  const m = Math.abs(n);\n  // If remainder when divided by 4 is 2, representation is impossible.\n  return m % 4 !== 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  if (n === 0) return true;\n  // A number can be represented as difference of two squares iff it is not of the form 4k+2\n  return n % 4 !== 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return Math.abs(n) % 4 !== 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    if (n === 0 || n === 1) return true;\n    // A number can be represented as difference of two squares\n    // if and only if it is NOT of the form 4k+2.\n    return n % 4 !== 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    // A number can be expressed as difference of two squares if and only if\n    // it is not of the form 4k + 2 (i.e., not congruent to 2 mod 4)\n    // Also, negative numbers can be represented if their absolute value can be\n    // and zero can be represented (0 = 0^2 - 0^2)\n    if (n % 4 === 2) {\n        return false;\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    // A number can be expressed as difference of two squares if and only if\n    // it is not of the form 4k + 2 (i.e., not congruent to 2 mod 4)\n    // Also, negative numbers can be represented if their absolute value can be\n    // and zero can be represented (0 = 0^2 - 0^2)\n    if (n % 4 === 2) {\n        return false;\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    // A number can be expressed as difference of two squares if and only if\n    // it is not of the form 4k + 2 (i.e., not congruent to 2 mod 4)\n    // Also, negative numbers can be represented if their absolute value can be\n    // and zero can be represented (0 = 0^2 - 0^2)\n    if (n % 4 === 2) {\n        return false;\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    // A number can be expressed as difference of two squares if and only if\n    // it is not of the form 4k + 2 (i.e., not congruent to 2 mod 4)\n    // Also, negative numbers can be represented if their absolute value can be\n    // and zero can be represented (0 = 0^2 - 0^2)\n    if (n % 4 === 2) return false;\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  if (!Number.isInteger(n)) return false;\n  return Math.abs(n) % 2 === 1 || Math.abs(n) % 4 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n    // Difference of two squares: n = a^2 - b^2 = (a-b)(a+b)\n    // Such representation exists iff n is odd, or n is a multiple of 4 (including 0).\n    // The rule holds for negative numbers as well, so work with absolute value.\n    n = Math.abs(Math.trunc(n)); // ensure integer\n    return n % 2 === 1 || n % 4 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Works for any integer (positive, zero, or negative).\n  // n = a^2 - b^2 = (a-b)(a+b)\n  // This is possible iff n is not congruent to 2 modulo 4.\n  const r = n % 4;\n  return !(r === 2 || r === -2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // must be an integer\n  if (!Number.isInteger(n)) return false;\n\n  // normalize modulo 4 for negative numbers\n  const mod4 = ((n % 4) + 4) % 4;\n\n  // numbers congruent to 2 (mod 4) cannot be written as a difference of squares\n  return mod4 !== 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  // A number n can be expressed as a difference of two squares (a^2 - b^2 = n)\n  // if and only if n is not congruent to 2 modulo 4.\n  // This works for integers. For non-integers, it returns false.\n  if (!Number.isInteger(n)) return false;\n  return (n % 4) !== 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Must be an integer\n  if (!Number.isInteger(n)) return false;\n  // A number is representable as a^2 - b^2 iff it is NOT congruent to 2 (mod 4)\n  // This holds for both positive and negative values (including 0).\n  return Math.abs(n) % 4 !== 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  if (n <= 0 || n % 2 === 1 && n < 3) return false;\n  // n can be represented as difference of two squares iff it is not of the form 2 mod 4\n  return n % 4 !== 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  if (!Number.isInteger(n)) return false;\n  return Math.abs(n) % 4 !== 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    // A number can be expressed as difference of two squares if and only if\n    // it is not of the form 4k + 2 (i.e., not congruent to 2 mod 4)\n    // Also, negative numbers can be represented if their absolute value can be\n    // But note: difference of squares is always non-negative only if we consider\n    // a^2 - b^2 where a >= b. However, the problem likely considers any integer result.\n    // Actually, any integer n can be written as a^2 - b^2 if and only if n is not congruent to 2 mod 4.\n    // This is because:\n    // a^2 - b^2 = (a-b)(a+b)\n    // So n must be expressible as a product of two factors of the same parity.\n    // The only numbers that cannot be expressed this way are those ≡ 2 (mod 4)\n    // (because if both factors are even, product divisible by 4; if both odd, product odd)\n    \n    // So we check: if n % 4 == 2, then return false\n    // Otherwise return true\n    \n    // But note: negative numbers: -n can be written as difference of squares\n    // because if n = a^2 - b^2, then -n = b^2 - a^2, so same condition applies\n    // So we only care about the modulo 4 condition.\n    \n    // Special case: n = 0 -> 0 = 0^2 - 0^2 -> valid\n    // n = 1 -> 1 = 1^2 - 0^2 -> valid\n    // n = 2 -> cannot be written as difference of squares -> invalid\n    // n = 3 -> 2^2 - 1^2 = 4-1=3 -> valid\n    // n = 4 -> 2^2 - 0^2 = 4 -> valid\n    // n = 5 -> 3^2 - 2^2 = 9-4=5 -> valid\n    // n = 6 -> 6 mod 4 = 2 -> invalid\n    \n    return n % 4 !== 2;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

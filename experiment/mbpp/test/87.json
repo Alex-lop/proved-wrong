@@ -1,0 +1,430 @@
+{
+ "id": 87,
+ "started": "04:04:00",
+ "seconds": 3.7,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(dict1, dict2, dict3)  // dict1: json; dict2: json; dict3: json; returns object",
+   "params": [
+    {
+     "name": "dict1",
+     "type": "json"
+    },
+    {
+     "name": "dict2",
+     "type": "json"
+    },
+    {
+     "name": "dict3",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     {},
+     {},
+     {}
+    ],
+    [
+     {
+      "a": 1
+     },
+     {},
+     {}
+    ],
+    [
+     {},
+     {
+      "b": 2
+     },
+     {}
+    ],
+    [
+     {},
+     {},
+     {
+      "c": 3
+     }
+    ],
+    [
+     {
+      "a": 1
+     },
+     {
+      "b": 2
+     },
+     {
+      "c": 3
+     }
+    ],
+    [
+     {
+      "x": "foo"
+     },
+     {
+      "x": "bar"
+     },
+     {
+      "x": "baz"
+     }
+    ],
+    [
+     {
+      "x": "foo"
+     },
+     {
+      "y": "bar"
+     },
+     {
+      "x": "baz"
+     }
+    ],
+    [
+     {
+      "nested": {
+       "a": 1
+      }
+     },
+     {
+      "nested": {
+       "b": 2
+      }
+     },
+     {
+      "nested": {
+       "c": 3
+      }
+     }
+    ],
+    [
+     {
+      "arr": [
+       1,
+       2
+      ]
+     },
+     {
+      "arr": [
+       3,
+       4
+      ]
+     },
+     {
+      "arr": [
+       5,
+       6
+      ]
+     }
+    ],
+    [
+     {
+      "num": 10
+     },
+     {
+      "num": null
+     },
+     {
+      "num": 20
+     }
+    ],
+    [
+     {
+      "bool": true
+     },
+     {
+      "bool": false
+     },
+     {}
+    ],
+    [
+     {
+      "a": 1
+     },
+     {
+      "a": null
+     },
+     {
+      "a": 2
+     }
+    ],
+    [
+     {
+      "a": 1
+     },
+     {
+      "b": 2
+     },
+     {
+      "a": 3,
+      "c": 4
+     }
+    ],
+    [
+     {
+      "": "emptyKey1"
+     },
+     {
+      "": "emptyKey2"
+     },
+     {
+      "": "emptyKey3"
+     }
+    ],
+    [
+     {
+      "nullKey": null
+     },
+     {
+      "nullKey": "value"
+     },
+     {}
+    ],
+    [
+     {
+      "list": [
+       1
+      ]
+     },
+     {
+      "list": [
+       2,
+       3
+      ]
+     },
+     {
+      "list": [
+       4,
+       5,
+       6
+      ]
+     }
+    ],
+    [
+     {
+      "a": {
+       "inner": 1
+      }
+     },
+     {
+      "a": {
+       "inner": 2
+      }
+     },
+     {
+      "a": {
+       "inner": 3
+      }
+     }
+    ],
+    [
+     {
+      "a": 1
+     },
+     {
+      "b": 2
+     },
+     {
+      "a": null
+     }
+    ],
+    [
+     {
+      "a": 1
+     },
+     {
+      "b": 2
+     },
+     {
+      "c": 3,
+      "d": 4
+     }
+    ],
+    [
+     {
+      "common": "first"
+     },
+     {
+      "common": "second"
+     },
+     {
+      "common": "third"
+     }
+    ],
+    [
+     {
+      "dup": 1
+     },
+     {
+      "dup": 2
+     },
+     {}
+    ],
+    [
+     {
+      "dup": 1
+     },
+     {},
+     {
+      "dup": 3
+     }
+    ],
+    [
+     {
+      "onlyInFirst": true
+     },
+     {
+      "onlyInSecond": false
+     },
+     {
+      "onlyInThird": "maybe"
+     }
+    ],
+    [
+     {
+      "a": 1
+     },
+     {
+      "b": 2
+     },
+     {
+      "a": 3,
+      "b": 4,
+      "c": 5
+     }
+    ],
+    [
+     {
+      "a": {
+       "x": 1
+      }
+     },
+     {
+      "a": {
+       "y": 2
+      }
+     },
+     {
+      "a": {
+       "z": 3
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dict1, dict2, dict3) {\n    return { ...dict1, ...dict2, ...dict3 };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dict1, dict2, dict3) {\n    return { ...dict1, ...dict2, ...dict3 };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dict1, dict2, dict3) {\n    return { ...dict1, ...dict2, ...dict3 };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dict1, dict2, dict3) {\n    return { ...dict1, ...dict2, ...dict3 };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dict1, dict2, dict3) {\n    return { ...dict1, ...dict2, ...dict3 };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(dict1, dict2, dict3) {\n  // Ensure inputs are objects; if not, treat them as empty objects\n  const d1 = dict1 && typeof dict1 === 'object' ? dict1 : {};\n  const d2 = dict2 && typeof dict2 === 'object' ? dict2 : {};\n  const d3 = dict3 && typeof dict3 === 'object' ? dict3 : {};\n\n  // Create a new object and copy properties from each dictionary.\n  // Later dictionaries overwrite earlier ones on key collisions.\n  const result = {};\n\n  // Helper to copy own enumerable properties\n  function copy(source) {\n    for (const key in source) {\n      if (Object.prototype.hasOwnProperty.call(source, key)) {\n        result[key] = source[key];\n      }\n    }\n  }\n\n  copy(d1);\n  copy(d2);\n  copy(d3);\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(dict1, dict2, dict3) {\n    return { ...dict1, ...dict2, ...dict3 };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(dict1, dict2, dict3) {\n  const result = {};\n  for (const dict of [dict1, dict2, dict3]) {\n    for (const key of Object.keys(dict)) {\n      result[key] = dict[key];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(dict1, dict2, dict3) {\n  // Ensure inputs are objects; if not, treat them as empty objects\n  const d1 = dict1 && typeof dict1 === 'object' ? dict1 : {};\n  const d2 = dict2 && typeof dict2 === 'object' ? dict2 : {};\n  const d3 = dict3 && typeof dict3 === 'object' ? dict3 : {};\n\n  // Create a new object and copy properties from each dictionary.\n  // Later dictionaries overwrite earlier ones on key collisions.\n  const result = {};\n\n  // Helper to copy own enumerable properties\n  function copy(source) {\n    for (const key in source) {\n      if (Object.prototype.hasOwnProperty.call(source, key)) {\n        result[key] = source[key];\n      }\n    }\n  }\n\n  copy(d1);\n  copy(d2);\n  copy(d3);\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(dict1, dict2, dict3) {\n  // Ensure inputs are objects; if not, treat as empty objects\n  const d1 = dict1 && typeof dict1 === 'object' ? dict1 : {};\n  const d2 = dict2 && typeof dict2 === 'object' ? dict2 : {};\n  const d3 = dict3 && typeof dict3 === 'object' ? dict3 : {};\n\n  // Create a new object and copy properties from each dict in order.\n  // Later dictionaries overwrite earlier ones on key collisions.\n  const result = {};\n\n  // Helper to copy own enumerable properties\n  function copy(source) {\n    for (const key in source) {\n      if (Object.prototype.hasOwnProperty.call(source, key)) {\n        result[key] = source[key];\n      }\n    }\n  }\n\n  copy(d1);\n  copy(d2);\n  copy(d3);\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(dict1, dict2, dict3) {\n  return { ...dict1, ...dict2, ...dict3 };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(dict1, dict2, dict3) {\n  return { ...dict1, ...dict2, ...dict3 };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(dict1, dict2, dict3) {\n  return Object.assign({}, dict1, dict2, dict3);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(dict1, dict2, dict3) {\n  return Object.assign({}, dict1, dict2, dict3);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(dict1, dict2, dict3) {\n  // Ensure inputs are objects; if not, treat them as empty objects\n  const d1 = dict1 && typeof dict1 === 'object' ? dict1 : {};\n  const d2 = dict2 && typeof dict2 === 'object' ? dict2 : {};\n  const d3 = dict3 && typeof dict3 === 'object' ? dict3 : {};\n\n  // Create a new object and copy properties from each dictionary.\n  // Later dictionaries overwrite earlier ones on key collisions.\n  const result = {};\n\n  // Helper to copy own enumerable properties\n  function copy(source) {\n    for (const key in source) {\n      if (Object.prototype.hasOwnProperty.call(source, key)) {\n        result[key] = source[key];\n      }\n    }\n  }\n\n  copy(d1);\n  copy(d2);\n  copy(d3);\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(dict1, dict2, dict3) {\n  const result = {};\n  for (const dict of [dict1, dict2, dict3]) {\n    for (const key of Object.keys(dict)) {\n      result[key] = dict[key];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(dict1, dict2, dict3) {\n  const result = {};\n  for (const dict of [dict1, dict2, dict3]) {\n    for (const key of Object.keys(dict)) {\n      result[key] = dict[key];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(dict1, dict2, dict3) {\n  return Object.assign(\n    {},\n    JSON.parse(dict1),\n    JSON.parse(dict2),\n    JSON.parse(dict3)\n  );\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function mergeThreeDicts(dict1, dict2, dict3) {\n  const result = {};\n  for (const dict of [dict1, dict2, dict3]) {\n    for (const key of Object.keys(dict)) {\n      result[key] = dict[key];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(dict1, dict2, dict3) {\n  // Ensure inputs are objects; if not, treat them as empty objects\n  const d1 = dict1 && typeof dict1 === 'object' ? dict1 : {};\n  const d2 = dict2 && typeof dict2 === 'object' ? dict2 : {};\n  const d3 = dict3 && typeof dict3 === 'object' ? dict3 : {};\n\n  // Create a new object and copy properties from each dictionary.\n  // Later dictionaries overwrite earlier ones on key collisions.\n  const result = {};\n\n  // Helper to copy own enumerable properties\n  function copy(source) {\n    for (const key in source) {\n      if (Object.prototype.hasOwnProperty.call(source, key)) {\n        result[key] = source[key];\n      }\n    }\n  }\n\n  copy(d1);\n  copy(d2);\n  copy(d3);\n\n  return result;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

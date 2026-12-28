@@ -1,0 +1,208 @@
+{
+ "id": 80,
+ "started": "04:03:55",
+ "seconds": 2.9,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns number",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     18
+    ],
+    [
+     19
+    ],
+    [
+     20
+    ],
+    [
+     -1
+    ],
+    [
+     -5
+    ],
+    [
+     100
+    ],
+    [
+     1000
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (n + 1) * (n + 2) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  return n * (n + 1) * (n + 2) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (n + 1) * (n + 2) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer\n  n = Math.floor(Number(n) || 0);\n  // Tetrahedral number: n·(n+1)·(n+2) / 6\n  return (n * (n + 1) * (n + 2)) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (n + 1) * (n + 2) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Tetrahedral number: sum of first n triangular numbers\n  // Closed form: n * (n + 1) * (n + 2) / 6\n  return (n * (n + 1) * (n + 2)) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  return n * (n + 1) * (n + 2) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (n + 1) * (n + 2) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  return n * (n + 1) * (n + 2) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (n + 1) * (n + 2) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer\n  n = Math.floor(Number(n) || 0);\n  // Tetrahedral number: n·(n+1)·(n+2) / 6\n  return (n * (n + 1) * (n + 2)) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer\n  n = Math.floor(Number(n) || 0);\n  // Tetrahedral number: n·(n+1)·(n+2) / 6\n  return (n * (n + 1) * (n + 2)) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return (n * (n + 1) * (n + 2)) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return (n * (n + 1) * (n + 2)) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Tetrahedral number: n * (n + 1) * (n + 2) / 6\n  // Ensure n is a finite integer\n  if (!Number.isFinite(n) || n < 0) return NaN;\n  n = Math.trunc(n);\n  return (n * (n + 1) * (n + 2)) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return n * (n + 1) * (n + 2) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return (n * (n + 1) * (n + 2)) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return (n * (n + 1) * (n + 2)) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return n * (n + 1) * (n + 2) / 6;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "/**\n * Returns the nth tetrahedral number.\n * The formula for the nth tetrahedral number is: n * (n + 1) * (n + 2) / 6\n */\nfunction f(n) {\n    return (n * (n + 1) * (n + 2)) / 6;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

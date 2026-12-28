@@ -1,0 +1,169 @@
+{
+ "id": 118,
+ "started": "04:04:20",
+ "seconds": 3.1,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(string)  // string: string; returns list of strings",
+   "params": [
+    {
+     "name": "string",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "hello world"
+    ],
+    [
+     "singleword"
+    ],
+    [
+     "new\nline"
+    ],
+    [
+     "carriage\rreturn"
+    ],
+    [
+     "unicode nonbreaking"
+    ],
+    [
+     "emoji 👍 test"
+    ],
+    [
+     "123 456 789"
+    ],
+    [
+     "special !@# $%^"
+    ],
+    [
+     "a b c d e f g h i j"
+    ],
+    [
+     "中文 空格 测试"
+    ],
+    [
+     "שָׁלוֹם עולם"
+    ],
+    [
+     "multiple\nlines\nwith spaces"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string) {\n    return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string) {\n    return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string) {\n    return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Ensure the input is a string; if not, convert it.\n  if (typeof str !== 'string') str = String(str);\n\n  // Split on spaces, preserving empty strings for consecutive spaces.\n  // Trim leading/trailing spaces to avoid extra empty strings at the ends.\n  return str.trim().split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string) {\n    return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Ensure the input is a string\n  if (typeof str !== 'string') {\n    throw new TypeError('Argument must be a string');\n  }\n  // Split on spaces, preserving empty strings for consecutive spaces\n  // Using a regular expression to split on a single space character\n  return str.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Ensure the input is a string; if not, convert it.\n  if (typeof str !== 'string') str = String(str);\n\n  // Split on spaces. Using a regular expression to handle multiple consecutive spaces\n  // and to preserve empty strings when the input is empty.\n  // This mimics typical \"split on space character\" behavior without trimming.\n  return str.split(/ /);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(string) {\n  return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Ensure the input is a string; if not, convert it.\n  if (typeof str !== \"string\") str = String(str);\n  // Split on spaces, preserving empty strings for consecutive spaces.\n  // Trim leading/trailing spaces to avoid extra empty strings at the ends.\n  return str.trim().split(/\\s+/);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string) {\n    return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(string) {\n  return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(string) {\n  return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Ensure the input is a string; if not, convert it.\n  if (typeof str !== 'string') str = String(str);\n  // Split on spaces, preserving empty strings for consecutive spaces.\n  // Using a regular expression to split on a single space character.\n  return str.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(string) {\n  return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(string) {\n  return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(string) {\n  return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(string) {\n  return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(string) {\n    return string.split(' ');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(string) {\n  return string.split(\" \");\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(string) {\n  return string.split(\" \");\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

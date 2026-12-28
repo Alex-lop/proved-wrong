@@ -1,0 +1,278 @@
+{
+ "id": 62,
+ "started": "04:03:45",
+ "seconds": 3.6,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(xs)  // xs: json; returns number",
+   "params": [
+    {
+     "name": "xs",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    [
+     [
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      -10,
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      0
+     ]
+    ],
+    [
+     [
+      -5,
+      -2,
+      -9
+     ]
+    ],
+    [
+     [
+      3.14,
+      2.71,
+      1.618
+     ]
+    ],
+    [
+     [
+      1000000,
+      999999,
+      1000001
+     ]
+    ],
+    [
+     [
+      42,
+      42,
+      42
+     ]
+    ],
+    [
+     [
+      -0.1,
+      0,
+      0.1
+     ]
+    ],
+    [
+     [
+      -100,
+      0,
+      100
+     ]
+    ],
+    [
+     [
+      -1,
+      1
+     ]
+    ],
+    [
+     [
+      -1000000000.0,
+      1000000000.0
+     ]
+    ],
+    [
+     [
+      2,
+      -2
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     []
+    ],
+    [
+     [
+      null,
+      5,
+      10
+     ]
+    ],
+    [
+     [
+      "5",
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      true,
+      false,
+      1
+     ]
+    ],
+    [
+     [
+      {
+       "a": 1
+      },
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       2
+      ],
+      3,
+      4
+     ]
+    ],
+    [
+     [
+      -1234567890,
+      1234567890
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(xs) {\n    return Math.min(...xs);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(xs) {\n    return Math.min(...xs);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(xs) {\n    return Math.min(...xs);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(xs) {\n    return Math.min(...xs);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(xs) {\n  // Ensure the input is an array; otherwise return NaN\n  if (!Array.isArray(xs) || xs.length === 0) return NaN;\n\n  // Initialize with the first element\n  let min = Number(xs[0]);\n\n  // Iterate through the rest, updating min when a smaller number is found\n  for (let i = 1; i < xs.length; i++) {\n    const val = Number(xs[i]);\n    if (val < min) min = val;\n  }\n\n  return min;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(xs) {\n  return Math.min(...xs);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(xs) {\n  // Ensure the input is an array; otherwise return NaN\n  if (!Array.isArray(xs)) return NaN;\n\n  // Initialize with +Infinity so any numeric value will be smaller\n  let min = Infinity;\n  let found = false;\n\n  for (let i = 0; i < xs.length; i++) {\n    const v = xs[i];\n    // Consider only finite numbers (skip null, undefined, non‑numeric, NaN, Infinity)\n    if (typeof v === 'number' && isFinite(v)) {\n      if (v < min) min = v;\n      found = true;\n    }\n  }\n\n  // If no numeric value was found, return NaN to signal \"no valid number\"\n  return found ? min : NaN;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(xs) {\n  return Math.min(...xs);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(xs) {\n    return Math.min(...xs);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(xs) {\n  // Ensure the input is an array; otherwise return NaN\n  if (!Array.isArray(xs)) return NaN;\n\n  // Initialize with +Infinity so any real number will be smaller\n  let min = Infinity;\n\n  for (let i = 0; i < xs.length; i++) {\n    const val = xs[i];\n    // Consider only numeric values (including NaN handling)\n    if (typeof val === \"number\" && !Number.isNaN(val) && val < min) {\n      min = val;\n    }\n  }\n\n  // If no numeric value was found, return NaN to signal \"no min\"\n  return min === Infinity ? NaN : min;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(xs) {\n  return Math.min(...xs);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(xs) {\n  let smallest = xs[0];\n  for (let i = 1; i < xs.length; i++) {\n    if (xs[i] < smallest) {\n      smallest = xs[i];\n    }\n  }\n  return smallest;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(xs) {\n  // Ensure the input is an array; otherwise return NaN\n  if (!Array.isArray(xs)) return NaN;\n\n  // Initialize with +Infinity so any real number will be smaller\n  let min = Infinity;\n\n  for (let i = 0; i < xs.length; i++) {\n    const val = xs[i];\n    // Consider only finite numbers; ignore others (e.g., null, undefined, non‑numeric)\n    if (typeof val === 'number' && isFinite(val) && val < min) {\n      min = val;\n    }\n  }\n\n  // If no valid number was found, return NaN to signal \"no minimum\"\n  return min === Infinity ? NaN : min;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(xs) {\n  return Math.min(...xs);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(xs) {\n  // Ensure the input is an array; otherwise return NaN\n  if (!Array.isArray(xs) || xs.length === 0) return NaN;\n\n  // Initialize with the first element\n  let min = Number(xs[0]);\n\n  // Iterate through the rest, updating min when a smaller number is found\n  for (let i = 1; i < xs.length; i++) {\n    const val = Number(xs[i]);\n    if (!isNaN(val) && val < min) min = val;\n  }\n\n  return min;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(xs) {\n  let min = Number.MAX_SAFE_INTEGER;\n  for (let i = 0; i < xs.length; i++) {\n    if (xs[i] < min) {\n      min = xs[i];\n    }\n  }\n  return min;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(xs) {\n  let min = Infinity;\n  for (let i = 0; i < xs.length; i++) {\n    if (xs[i] < min) {\n      min = xs[i];\n    }\n  }\n  return min;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(xs) {\n  let min = Number.MAX_SAFE_INTEGER;\n  for (let i = 0; i < xs.length; i++) {\n    if (xs[i] < min) {\n      min = xs[i];\n    }\n  }\n  return min;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(xs) {\n  return Math.min(...xs);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(xs) {\n  let m = Infinity;\n  for (const x of xs) if (x < m) m = x;\n  return m;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "id": 133,
+ "started": "04:04:33",
+ "seconds": 6.7,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(nums)  // nums: json; returns number",
+   "params": [
+    {
+     "name": "nums",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      -1
+     ]
+    ],
+    [
+     [
+      1
+     ]
+    ],
+    [
+     [
+      -5,
+      3,
+      -2
+     ]
+    ],
+    [
+     [
+      0,
+      -7,
+      4,
+      -3
+     ]
+    ],
+    [
+     [
+      -10,
+      -20,
+      -30
+     ]
+    ],
+    [
+     [
+      10,
+      20,
+      30
+     ]
+    ],
+    [
+     [
+      -1,
+      -1,
+      -1,
+      -1
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    [
+     [
+      -0.5,
+      0.5,
+      -1.5
+     ]
+    ],
+    [
+     [
+      -100
+     ]
+    ],
+    [
+     [
+      100
+     ]
+    ],
+    [
+     [
+      -1,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      -999,
+      999
+     ]
+    ],
+    [
+     [
+      -2,
+      -3,
+      5
+     ]
+    ],
+    [
+     [
+      -5,
+      -5,
+      -5,
+      15
+     ]
+    ],
+    [
+     [
+      0
+     ]
+    ],
+    [
+     [
+      -0.0
+     ]
+    ],
+    [
+     [
+      -2.2,
+      2.2
+     ]
+    ],
+    [
+     [
+      -7,
+      7,
+      -7
+     ]
+    ],
+    [
+     [
+      -1,
+      -2,
+      -3,
+      -4,
+      -5
+     ]
+    ],
+    [
+     [
+      1,
+      -1,
+      2,
+      -2,
+      3,
+      -3
+     ]
+    ],
+    [
+     [
+      -1000,
+      0,
+      1000
+     ]
+    ],
+    [
+     [
+      -1,
+      -2,
+      0
+     ]
+    ],
+    [
+     [
+      0
+     ]
+    ],
+    [
+     []
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n    // Ensure we have an array; if not, return 0\n    if (!Array.isArray(nums)) return 0;\n\n    // Sum only the negative numbers\n    let sum = 0;\n    for (let i = 0; i < nums.length; i++) {\n        const n = Number(nums[i]);\n        if (n < 0 && !isNaN(n)) {\n            sum += n;\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    let sum = 0;\n    for (let i = 0; i < nums.length; i++) {\n        if (nums[i] < 0) {\n            sum += nums[i];\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n  // Ensure we have an array; if not, treat as empty\n  if (!Array.isArray(nums)) return 0;\n\n  let sum = 0;\n  for (let i = 0; i < nums.length; i++) {\n    const n = Number(nums[i]);\n    if (n < 0 && !isNaN(n)) sum += n;\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    return nums.filter(num => num < 0).reduce((sum, num) => sum + num, 0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n    // Ensure we have an array; if not, return 0 as there are no numbers to sum.\n    if (!Array.isArray(nums)) return 0;\n\n    // Sum only the negative numbers.\n    let sum = 0;\n    for (let i = 0; i < nums.length; i++) {\n        const n = Number(nums[i]); // Coerce to number in case of strings.\n        if (n < 0) sum += n;\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n  // Ensure we have an array; if not, return 0 as there are no numbers to sum.\n  if (!Array.isArray(nums)) return 0;\n\n  // Accumulate the sum of values that are numbers and negative.\n  return nums.reduce((sum, n) => {\n    if (typeof n === 'number' && n < 0) {\n      return sum + n;\n    }\n    return sum;\n  }, 0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(nums) {\n  let sum = 0;\n  for (let i = 0; i < nums.length; i++) {\n    if (nums[i] < 0) {\n      sum += nums[i];\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    let sum = 0;\n    for (let i = 0; i < nums.length; i++) {\n        if (nums[i] < 0) {\n            sum += nums[i];\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(nums) {\n  return nums.reduce((sum, num) => num < 0 ? sum + num : sum, 0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(nums) {\n  let sum = 0;\n  for (let i = 0; i < nums.length; i++) {\n    if (nums[i] < 0) {\n      sum += nums[i];\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n    // Ensure nums is an array; if it's a JSON string, parse it.\n    if (typeof nums === \"string\") {\n        try {\n            nums = JSON.parse(nums);\n        } catch (e) {\n            // Not a valid JSON string; treat as empty array.\n            nums = [];\n        }\n    }\n\n    // Guard against non‑array inputs.\n    if (!Array.isArray(nums)) return 0;\n\n    // Sum only the negative numbers.\n    let sum = 0;\n    for (let i = 0; i < nums.length; i++) {\n        const n = Number(nums[i]);\n        if (n < 0 && !Number.isNaN(n)) sum += n;\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    let sum = 0;\n    for (let i = 0; i < nums.length; i++) {\n        if (nums[i] < 0) {\n            sum += nums[i];\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    let sum = 0;\n    for (let i = 0; i < nums.length; i++) {\n        if (nums[i] < 0) {\n            sum += nums[i];\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(nums) {\n  return nums.reduce((sum, n) => n < 0 ? sum + n : sum, 0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(nums) {\n  return nums.reduce((sum, n) => n < 0 ? sum + n : sum, 0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(nums) {\n  return nums.reduce((sum, n) => n < 0 ? sum + n : sum, 0);\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

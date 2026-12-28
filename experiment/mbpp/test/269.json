@@ -1,0 +1,184 @@
+{
+ "id": 269,
+ "started": "04:05:27",
+ "seconds": 4.3,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(k)  // k: string; returns number",
+   "params": [
+    {
+     "name": "k",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "A"
+    ],
+    [
+     "a"
+    ],
+    [
+     "0"
+    ],
+    [
+     "z"
+    ],
+    [
+     "Z"
+    ],
+    [
+     "!"
+    ],
+    [
+     "ñ"
+    ],
+    [
+     "é"
+    ],
+    [
+     "ß"
+    ],
+    [
+     "Ω"
+    ],
+    [
+     "𐍈"
+    ],
+    [
+     "😀"
+    ],
+    [
+     "AB"
+    ],
+    [
+     "abc"
+    ],
+    [
+     "9"
+    ],
+    [
+     "-"
+    ],
+    [
+     "_"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(k) {\n    return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(k) {\n    return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(k) {\n    return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(k) {\n    return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(k) {\n  if (typeof k !== 'string' || k.length === 0) {\n    throw new TypeError('Input must be a non‑empty string');\n  }\n  return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(k) {\n    return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(k) { return k.charCodeAt(0) }\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(k) {\n  // Ensure we have a string and take its first character\n  if (typeof k !== 'string' || k.length === 0) return NaN;\n  return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(k) {\n  if (typeof k !== 'string' || k.length === 0) return NaN;\n  return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(k) {\n  return k.charCodeAt(0)\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(k) {\n  return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(k) {\n  // Ensure we have a string and take its first character\n  if (typeof k !== 'string' || k.length === 0) return NaN;\n  return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(k) {\n  return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(k) {\n  return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(k) {\n  return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(k) {\n  return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(k) {\n  return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(k) {\n  return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(k) {\n  // Return the ASCII (Unicode) code of the first character,\n  // or NaN if the string is empty.\n  return k.length ? k.charCodeAt(0) : NaN;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(k) {\n  return k.charCodeAt(0);\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

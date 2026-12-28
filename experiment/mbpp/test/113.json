@@ -1,0 +1,193 @@
+{
+ "id": 113,
+ "started": "04:04:17",
+ "seconds": 3.4,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(text)  // text: string; returns boolean",
+   "params": [
+    {
+     "name": "text",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "0"
+    ],
+    [
+     "123"
+    ],
+    [
+     "-456"
+    ],
+    [
+     "+789"
+    ],
+    [
+     "00123"
+    ],
+    [
+     "-0"
+    ],
+    [
+     "+0"
+    ],
+    [
+     "123.0"
+    ],
+    [
+     "-12.34"
+    ],
+    [
+     "123e5"
+    ],
+    [
+     "0x1A"
+    ],
+    [
+     "0755"
+    ],
+    [
+     "-"
+    ],
+    [
+     "abc"
+    ],
+    [
+     "12a3"
+    ],
+    [
+     "- 5"
+    ],
+    [
+     "NaN"
+    ],
+    [
+     "Infinity"
+    ],
+    [
+     "null"
+    ],
+    [
+     "undefined"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n  // Trim whitespace to ignore leading/trailing spaces\n  const s = text.trim();\n  // Empty string cannot be a valid integer\n  if (s === '') return false;\n  // Optional leading + or -\n  const regex = /^[+-]?\\d+$/;\n  return regex.test(s);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(text) {\n  return /^[+-]?\\d+$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    if (typeof text !== 'string' || text.trim() === '') return false;\n    const trimmed = text.trim();\n    const num = Number(trimmed);\n    return Number.isInteger(num) && !isNaN(num) && trimmed === num.toString();\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(text) {\n  return /^-?\\d+$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    if (typeof text !== 'string' || text.trim() === '') return false;\n    const trimmed = text.trim();\n    const num = Number(trimmed);\n    return Number.isInteger(num) && !isNaN(num) && trimmed === num.toString();\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    if (typeof text !== 'string' || text.trim() === '') return false;\n    const trimmed = text.trim();\n    const num = Number(trimmed);\n    return Number.isInteger(num) && !isNaN(num) && trimmed === num.toString();\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n  // Trim whitespace to ignore surrounding spaces\n  const s = text.trim();\n  // Empty string cannot be a valid integer\n  if (s === '') return false;\n\n  // Optional leading sign\n  const first = s[0];\n  const start = (first === '+' || first === '-') ? 1 : 0;\n\n  // Must have at least one digit after optional sign\n  if (start === s.length) return false;\n\n  // Ensure every remaining character is a digit\n  for (let i = start; i < s.length; i++) {\n    const code = s.charCodeAt(i);\n    if (code < 48 || code > 57) return false; // not '0'‑'9'\n  }\n\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n  // Quick reject for non‑string inputs\n  if (typeof text !== \"string\") return false;\n\n  // Trim whitespace; an empty string after trimming cannot be an integer\n  const s = text.trim();\n  if (s === \"\") return false;\n\n  // Optional leading sign\n  const first = s[0];\n  const start = (first === \"+\" || first === \"-\") ? 1 : 0;\n  if (start === s.length) return false; // only a sign, no digits\n\n  // All remaining characters must be digits 0‑9\n  for (let i = start; i < s.length; i++) {\n    const code = s.charCodeAt(i);\n    if (code < 48 || code > 57) return false; // not '0'‑'9'\n  }\n\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    if (typeof text !== 'string' || text.trim() === '') return false;\n    const trimmed = text.trim();\n    const num = Number(trimmed);\n    return Number.isInteger(num) && !isNaN(num) && trimmed === num.toString();\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(text) {\n  if (typeof text !== 'string') return false;\n  if (text === '') return false;\n  let start = 0;\n  if (text[0] === '-' || text[0] === '+') {\n    if (text.length === 1) return false;\n    start = 1;\n  }\n  for (let i = start; i < text.length; i++) {\n    const code = text.charCodeAt(i);\n    if (code < 48 || code > 57) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    if (typeof text !== 'string' || text.trim() === '') return false;\n    const trimmed = text.trim();\n    const num = Number(trimmed);\n    return Number.isInteger(num) && !isNaN(num) && trimmed === num.toString();\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n  // Trim whitespace to ignore leading/trailing spaces\n  const s = text.trim();\n\n  // Empty string cannot be a valid integer\n  if (s === '') return false;\n\n  // Optional leading sign (+ or -)\n  const start = (s[0] === '+' || s[0] === '-') ? 1 : 0;\n\n  // At least one digit must follow the sign (if any)\n  if (start === s.length) return false;\n\n  // Verify every remaining character is a digit (0-9)\n  for (let i = start; i < s.length; i++) {\n    const code = s.charCodeAt(i);\n    if (code < 48 || code > 57) return false; // not '0'–'9'\n  }\n\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(text) {\n  if (typeof text !== 'string') return false;\n  const trimmed = text.trim();\n  if (trimmed.length === 0) return false;\n  return /^[+-]?\\d+$/.test(trimmed);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n  return /^\\s*[+-]?\\d+\\s*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n    const num = Number(text);\n    return Number.isInteger(num) && !isNaN(num);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n  return /^-?\\d+$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n  return /^-?\\d+$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n    // Trim whitespace to ignore leading/trailing spaces\n    const s = text.trim();\n    // Empty string after trimming is not a valid integer\n    if (s === '') return false;\n\n    // Optional leading sign (+ or -)\n    let i = 0;\n    if (s[0] === '+' || s[0] === '-') i = 1;\n\n    // There must be at least one digit after the optional sign\n    if (i >= s.length) return false;\n\n    // Ensure every remaining character is a digit (0-9)\n    for (; i < s.length; i++) {\n        const code = s.charCodeAt(i);\n        if (code < 48 || code > 57) return false; // not '0'..'9'\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(text) {\n  if (typeof text !== \"string\" || text.length === 0) return false;\n  const re = /^[+-]?\\d+$/;\n  return re.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(text) {\n  if (typeof text !== 'string') return false;\n  const trimmed = text.trim();\n  if (trimmed.length === 0) return false;\n  return /^[+-]?\\d+$/.test(trimmed);\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

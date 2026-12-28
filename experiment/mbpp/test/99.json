@@ -1,0 +1,208 @@
+{
+ "id": 99,
+ "started": "04:04:08",
+ "seconds": 2.7,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns string",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     -5
+    ],
+    [
+     -1
+    ],
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     31
+    ],
+    [
+     32
+    ],
+    [
+     63
+    ],
+    [
+     64
+    ],
+    [
+     127
+    ],
+    [
+     128
+    ],
+    [
+     255
+    ],
+    [
+     256
+    ],
+    [
+     1023
+    ],
+    [
+     1024
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n.toString(2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n.toString(2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n.toString(2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return n.toString(2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n === 0) return \"0\";\n    let result = \"\";\n    while (n > 0) {\n        result = (n % 2) + result;\n        n = Math.floor(n / 2);\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer within safe range\n  n = Math.trunc(n);\n  if (n <= 0) return \"0\";\n\n  let result = \"\";\n  while (n > 0) {\n    result = (n & 1) + result; // prepend current bit\n    n >>>= 1;                  // unsigned right shift\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return n.toString(2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n    // Ensure the input is a non‑negative integer.\n    // If it's not, convert using Math.floor to emulate typical integer casting.\n    n = Math.floor(Number(n));\n    if (n < 0) throw new RangeError(\"Input must be a non‑negative integer\");\n\n    // Quick path for zero.\n    if (n === 0) return \"0\";\n\n    // Build binary representation from least‑significant bit up.\n    let bits = \"\";\n    while (n > 0) {\n        bits = (n & 1) + bits; // prepend current bit\n        n >>>= 1;               // unsigned right shift discards the processed bit\n    }\n    return bits;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non-negative integer\n  n = Math.floor(Math.abs(n));\n\n  // Special case for zero\n  if (n === 0) return \"0\";\n\n  let result = \"\";\n  while (n > 0) {\n    result = (n & 1) + result; // prepend the least‑significant bit\n    n >>= 1;                    // shift right\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    return n.toString(2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non-negative integer\n  n = Math.floor(Number(n));\n  if (n < 0) throw new RangeError('Input must be a non‑negative integer');\n\n  // Special case for zero\n  if (n === 0) return \"0\";\n\n  // Build binary representation from least significant bit upwards\n  let bits = [];\n  while (n > 0) {\n    bits.push((n & 1).toString()); // n & 1 gives the current LSB\n    n >>= 1;                       // shift right to process next bit\n  }\n\n  // bits array holds the binary digits in reverse order\n  return bits.reverse().join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non-negative integer\n  n = Math.floor(Number(n));\n  if (n < 0) throw new RangeError('Input must be a non‑negative integer');\n\n  // Special case for zero\n  if (n === 0) return '0';\n\n  // Build binary representation from least significant bit upwards\n  let bits = '';\n  while (n > 0) {\n    bits = (n & 1) + bits; // prepend current bit\n    n >>= 1;                // shift right\n  }\n  return bits;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  return n.toString(2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return n.toString(2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return n.toString(2).replace(/^0+/, '') || '0';\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n === 0) return \"0\";\n    let result = \"\";\n    while (n > 0) {\n        result = (n % 2) + result;\n        n = Math.floor(n / 2);\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    return (n >>> 0).toString(2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    if (n === 0) return '0';\n    let s = '';\n    while (n > 0) {\n        s = (n % 2) + s;\n        n = Math.floor(n / 2);\n    }\n    return s;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  if (n === 0) return \"0\";\n  let s = \"\";\n  while (n > 0) {\n    s = (n % 2) + s;\n    n = Math.floor(n / 2);\n  }\n  return s;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  if (n === 0) return \"0\";\n  let s = \"\";\n  while (n > 0) {\n    s = (n % 2) + s;\n    n = Math.floor(n / 2);\n  }\n  return s;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

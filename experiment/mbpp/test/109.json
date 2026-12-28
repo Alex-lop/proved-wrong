@@ -1,0 +1,237 @@
+{
+ "id": 109,
+ "started": "04:04:17",
+ "seconds": 5.2,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(s, n)  // s: string; n: number; returns number",
+   "params": [
+    {
+     "name": "s",
+     "type": "string"
+    },
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "0",
+     0
+    ],
+    [
+     "1",
+     0
+    ],
+    [
+     "101",
+     1
+    ],
+    [
+     "101",
+     2
+    ],
+    [
+     "101",
+     3
+    ],
+    [
+     "101",
+     4
+    ],
+    [
+     "1110",
+     1
+    ],
+    [
+     "1110",
+     2
+    ],
+    [
+     "1110",
+     3
+    ],
+    [
+     "1110",
+     4
+    ],
+    [
+     "0000",
+     5
+    ],
+    [
+     "0001",
+     5
+    ],
+    [
+     "1001",
+     1
+    ],
+    [
+     "1001",
+     2
+    ],
+    [
+     "1001",
+     3
+    ],
+    [
+     "1001",
+     4
+    ],
+    [
+     "110011",
+     1
+    ],
+    [
+     "110011",
+     2
+    ],
+    [
+     "110011",
+     3
+    ],
+    [
+     "110011",
+     4
+    ],
+    [
+     "110011",
+     5
+    ],
+    [
+     "110011",
+     6
+    ],
+    [
+     "1010101010",
+     3
+    ],
+    [
+     "1010101010",
+     7
+    ],
+    [
+     "1010101010",
+     10
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s, n) {\n    let count = 0;\n    const len = s.length;\n    \n    for (let i = 0; i < n; i++) {\n        const rotated = s.slice(i) + s.slice(0, i);\n        if (parseInt(rotated, 2) % 2 === 1) {\n            count++;\n        }\n    }\n    \n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(s, n) {\n    let count = 0;\n    for (let i = 0; i < s.length; i++) {\n        let rotated = s.slice(i) + s.slice(0, i);\n        if (parseInt(rotated, 2) % 2 !== 0) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s, n) {\n    let count = 0;\n    const len = s.length;\n    \n    for (let i = 0; i < n; i++) {\n        const rotated = s.slice(i) + s.slice(0, i);\n        if (parseInt(rotated, 2) % 2 === 1) {\n            count++;\n        }\n    }\n    \n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s, n) {\n    let count = 0;\n    const len = s.length;\n    \n    for (let i = 0; i < n; i++) {\n        const rotated = s.slice(i) + s.slice(0, i);\n        if (parseInt(rotated, 2) % 2 === 1) {\n            count++;\n        }\n    }\n    \n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s, n) {\n    let count = 0;\n    const len = s.length;\n    \n    for (let i = 0; i < n; i++) {\n        const rotated = s.slice(i) + s.slice(0, i);\n        const num = parseInt(rotated, 2);\n        if (num % 2 === 1) {\n            count++;\n        }\n    }\n    \n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s, n) {\n    let count = 0;\n    const len = s.length;\n    \n    for (let i = 0; i < n; i++) {\n        const rotated = s.slice(i) + s.slice(0, i);\n        if (parseInt(rotated, 2) % 2 === 1) {\n            count++;\n        }\n    }\n    \n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(s, n) {\n    let count = 0;\n    let current = s;\n    for (let i = 0; i < n; i++) {\n        current = current.slice(1) + current[0];\n        if (parseInt(current, 2) % 2 !== 0) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(s, n) {\n    const len = s.length;\n    if (len === 0) return 0;\n    \n    n = n % len;\n    const rotated = s.slice(-n) + s.slice(0, -n);\n    let count = 0;\n    \n    for (let i = 0; i < rotated.length; i++) {\n        if (parseInt(rotated.slice(i), 2) % 2 !== 0) {\n            count++;\n        }\n    }\n    \n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s, n) {\n  const len = s.length;\n  if (len === 0) return 0;\n\n  // Pre‑compute oddness for each rotation within one full cycle\n  const oddInCycle = new Array(len);\n  let cur = s;\n  for (let i = 0; i < len; i++) {\n    oddInCycle[i] = cur.charAt(len - 1) === '1' ? 1 : 0; // LSB decides odd/even\n    cur = cur.slice(1) + cur[0]; // rotate left by 1\n  }\n\n  const fullCycles = Math.floor(n / len);\n  const rem = n % len;\n\n  let total = fullCycles * oddInCycle.reduce((a, b) => a + b, 0);\n  for (let i = 0; i < rem; i++) total += oddInCycle[i];\n  return total;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(s, n) {\n  let count = 0;\n  const len = s.length;\n  for (let i = 0; i < n; i++) {\n    const rotated = s.slice(len - (i % len)) + s.slice(0, len - (i % len));\n    if (rotated[len - 1] === '1') count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s, n) {\n  // Ensure s is a non‑empty binary string\n  if (!/^[01]+$/.test(s) || n < 0) return 0;\n\n  let count = 0;\n  // Current rotation state\n  let cur = s;\n\n  for (let i = 0; i < n; i++) {\n    // A binary number is odd iff its least‑significant bit is 1,\n    // i.e. the last character of the string is '1'.\n    if (cur[cur.length - 1] === '1') count++;\n\n    // Rotate left by one position for the next iteration\n    cur = cur.slice(1) + cur[0];\n  }\n\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(s, n) {\n    const N = s.length;\n    // The property of being odd depends only on the count of '1's in the string.\n    // Rotations do not change the total number of 1's, so the result is constant.\n    ones = (s.match(/1/g) || []).length;\n    return N * (ones % 2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s, n) {\n  const L = s.length;\n  if (L === 0) return 0;\n\n  // count of '1's in the original string = how many rotations in a full cycle are odd\n  const ones = [...s].filter(c => c === '1').length;\n\n  const fullCycles = Math.floor(n / L);\n  let result = fullCycles * ones;\n\n  const rem = n % L;\n  // for the remaining rotations k = 1 .. rem\n  for (let k = 1; k <= rem; k++) {\n    // index of the bit that becomes the LSB after k left‑rotations\n    const idx = (L - 1 - (k % L)) % L;\n    if (s[idx] === '1') result++;\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s, n) {\n  const L = s.length;\n  if (L === 0 || n <= 0) return 0;\n\n  // total ones in one full period\n  let onesInS = 0;\n  for (let ch of s) if (ch === '1') ++onesInS;\n\n  const fullCycles = Math.floor(n / L);\n  let total = fullCycles * onesInS;\n\n  const rem = n % L;\n  if (rem > 0) {\n    // first rotation (i=0) looks at the character that ends up at the last position:\n    // it's the original s[L-1]\n    if (s[L - 1] === '1') ++total;\n\n    // remaining (rem-1) rotations look at s[0], s[1], ..., s[rem-2]\n    for (let i = 0; i < rem - 1; ++i) {\n      if (s[i] === '1') ++total;\n    }\n  }\n\n  return total;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(s, n) {\n  const len = s.length;\n  if (len === 0) return 0;\n  let count = 0;\n  for (let i = 0; i < n; i++) {\n    // after i right rotations, last char comes from index (len - 1 - i) mod len\n    const idx = ((len - 1 - i) % len + len) % len;\n    if (s[idx] === '1') count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(s, n) {\n  let ones = 0;\n  for (let i = 0; i < s.length; i++) {\n    if (s[i] === '1') ones++;\n  }\n  if (ones === 0) return 0;\n  if (ones % 2 === 0) return s.length * (n % 2 === 0 ? 1 : 0) + Math.min(ones % 2, n % 2);\n  // ones is odd\n  let count = s.length * Math.floor(n / 2);\n  if (n % 2 === 1) count += Math.min(ones, s.length - ones);\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(s, n) {\n  let count = 0;\n  for (let i = 0; i < n; i++) {\n    // rotate left by 1: move first char to end\n    s = s.slice(1) + s[0];\n    // interpret the rotated string as a binary number\n    // and check if its least significant bit is 1 (odd)\n    if ((parseInt(s, 2) & 1) === 1) {\n      count++;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s, n) {\n  const L = s.length;\n  if (L === 0 || n <= 0) return 0;\n\n  // prefix sum of ones for quick range queries\n  const pref = new Uint32Array(L + 1);\n  for (let i = 0; i < L; i++) pref[i + 1] = pref[i] + (s[i] === '1' ? 1 : 0);\n  const totalOnes = pref[L];\n\n  // first rotation (i = 0) uses the original last character as LSB\n  let count = s[L - 1] === '1' ? 1 : 0;\n\n  // remaining rotations: i = 1 .. n-1, LSB corresponds to s[(i-1) % L]\n  const m = n - 1;               // number of these rotations\n  const fullCycles = Math.floor(m / L);\n  const rem = m % L;\n\n  count += fullCycles * totalOnes;          // full cycles contribution\n  count += pref[rem];                       // prefix of length 'rem' (indices 0..rem-1)\n\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(s, n) {\n  const L = s.length;\n  if (L === 0) return 0;\n  n %= L;\n  if (n === 0) {\n    let c = 0;\n    for (let i = 0; i < L; i++) if (s[i] === '1') c++;\n    return c;\n  }\n  // we need to count characters at original positions j that end up at an odd index after n rotations.\n  // After n left rotations, original j moves to position (j - n) mod L.\n  // Odd index condition: ((j - n) mod L) % 2 === 1.\n  // We can iterate over all positions j and count those with s[j] === '1'.\n  let cnt = 0;\n  for (let j = 0; j < L; j++) {\n    // compute (j - n) mod L in [0, L-1]\n    let pos = ((j - n) % L + L) % L;\n    if (pos % 2 === 1 && s[j] === '1') cnt++;\n  }\n  return cnt;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(s, n) {\n    const len = s.length;\n    let count = 0;\n    for (let i = 0; i < n; i++) {\n        // after i rotations by one, the last character of the rotated string\n        const lastChar = s[(len - 1 - (i % len) + len) % len];\n        if (lastChar === '1') count++;\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

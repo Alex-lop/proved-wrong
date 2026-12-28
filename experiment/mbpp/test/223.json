@@ -1,0 +1,455 @@
+{
+ "id": 223,
+ "started": "04:04:55",
+ "seconds": 9.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(arr, n, x)  // arr: json; n: number; x: number; returns boolean",
+   "params": [
+    {
+     "name": "arr",
+     "type": "json"
+    },
+    {
+     "name": "n",
+     "type": "number"
+    },
+    {
+     "name": "x",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      1,
+      1,
+      1,
+      1,
+      2,
+      3
+     ],
+     6,
+     1
+    ],
+    [
+     [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     6,
+     2
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     6,
+     3
+    ],
+    [
+     [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     7,
+     5
+    ],
+    [
+     [
+      -1,
+      -1,
+      -1,
+      0,
+      1
+     ],
+     5,
+     -1
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     4,
+     1
+    ],
+    [
+     [
+      10,
+      10,
+      10,
+      20,
+      20
+     ],
+     5,
+     20
+    ],
+    [
+     [
+      1
+     ],
+     1,
+     1
+    ],
+    [
+     [
+      1
+     ],
+     1,
+     2
+    ],
+    [
+     [],
+     0,
+     0
+    ],
+    [
+     [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     6,
+     2
+    ],
+    [
+     [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+     ],
+     6,
+     1
+    ],
+    [
+     [
+      3,
+      3,
+      3,
+      3,
+      4,
+      5,
+      6
+     ],
+     7,
+     3
+    ],
+    [
+     [
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4
+     ],
+     7,
+     4
+    ],
+    [
+     [
+      7,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8
+     ],
+     8,
+     7
+    ],
+    [
+     [
+      7,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8
+     ],
+     8,
+     8
+    ],
+    [
+     [
+      100,
+      100,
+      100,
+      100,
+      100,
+      101
+     ],
+     6,
+     101
+    ],
+    [
+     [
+      100,
+      100,
+      100,
+      100,
+      100,
+      101
+     ],
+     6,
+     100
+    ],
+    [
+     [
+      -5,
+      -5,
+      -5,
+      -5,
+      -5,
+      -5,
+      -5
+     ],
+     7,
+     -5
+    ],
+    [
+     [
+      -5,
+      -5,
+      -5,
+      -5,
+      -5,
+      -5,
+      -5
+     ],
+     7,
+     0
+    ],
+    [
+     [
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     8,
+     3
+    ],
+    [
+     [
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     8,
+     2
+    ],
+    [
+     [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     7,
+     2
+    ],
+    [
+     [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     7,
+     1
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     10,
+     0
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     10,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, n, x) {\n  // Edge cases\n  if (n === 0) return false;\n  // Find the first occurrence of x using binary search\n  let left = 0, right = n - 1, first = -1;\n  while (left <= right) {\n    const mid = (left + right) >> 1;\n    if (arr[mid] === x) {\n      first = mid;\n      right = mid - 1; // keep searching left\n    } else if (arr[mid] < x) {\n      left = mid + 1;\n    } else {\n      right = mid - 1;\n    }\n  }\n  if (first === -1) return false; // x not present\n\n  // The element would be a majority if the element at index first + floor(n/2) is also x\n  const targetIdx = first + Math.floor(n / 2);\n  if (targetIdx >= n) return false; // not enough elements after first\n  return arr[targetIdx] === x;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, n, x) {\n  // Quick validation\n  if (!Array.isArray(arr) || typeof n !== 'number' || typeof x !== 'number') return false;\n  if (n <= 0) return false;\n  if (arr.length < n) return false; // ensure we have at least n elements\n\n  // Binary search for the first occurrence of x\n  let left = 0, right = n - 1, first = -1;\n  while (left <= right) {\n    const mid = (left + right) >> 1;\n    if (arr[mid] === x) {\n      first = mid;\n      right = mid - 1; // keep searching left side\n    } else if (arr[mid] < x) {\n      left = mid + 1;\n    } else {\n      right = mid - 1;\n    }\n  }\n\n  // If not found, cannot be majority\n  if (first === -1) return false;\n\n  // The element at position first + Math.floor(n/2) must also be x\n  // for x to appear more than n/2 times in a sorted array\n  const idx = first + Math.floor(n / 2);\n  return idx < n && arr[idx] === x;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, n, x) {\n  // Helper: find first index of x (or insertion point if not present)\n  function lowerBound(a, target) {\n    let lo = 0, hi = a.length;\n    while (lo < hi) {\n      const mid = (lo + hi) >>> 1;\n      if (a[mid] < target) lo = mid + 1;\n      else hi = mid;\n    }\n    return lo;\n  }\n\n  // Helper: find first index > target\n  function upperBound(a, target) {\n    let lo = 0, hi = a.length;\n    while (lo < hi) {\n      const mid = (lo + hi) >>> 1;\n      if (a[mid] <= target) lo = mid + 1;\n      else hi = mid;\n    }\n    return lo;\n  }\n\n  // Since the array is sorted, we can get the count of x in O(log n)\n  const first = lowerBound(arr, x);\n  const last = upperBound(arr, x);\n  const count = last - first; // occurrences of x\n\n  return count > Math.floor(n / 2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, n, x) {\n  let first = -1;\n  let lo = 0, hi = n - 1;\n  while (lo <= hi) {\n    let mid = (lo + hi) >> 1;\n    if (arr[mid] === x) {\n      first = mid;\n      hi = mid - 1;\n    } else if (arr[mid] < x) {\n      lo = mid + 1;\n    } else {\n      hi = mid - 1;\n    }\n  }\n  if (first === -1) return false;\n  let last = first;\n  lo = first; hi = n - 1;\n  while (lo <= hi) {\n    let mid = (lo + hi) >> 1;\n    if (arr[mid] === x) {\n      last = mid;\n      lo = mid + 1;\n    } else {\n      hi = mid - 1;\n    }\n  }\n  return (last - first + 1) > n / 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, n, x) {\n  // Edge cases\n  if (n === 0) return false;\n  // Find first occurrence of x using binary search\n  let left = 0, right = n - 1, first = -1;\n  while (left <= right) {\n    const mid = (left + right) >> 1;\n    if (arr[mid] === x) {\n      first = mid;\n      right = mid - 1; // keep searching left side\n    } else if (arr[mid] < x) {\n      left = mid + 1;\n    } else {\n      right = mid - 1;\n    }\n  }\n  if (first === -1) return false; // x not present\n\n  // Find last occurrence of x using binary search\n  left = 0;\n  right = n - 1;\n  let last = -1;\n  while (left <= right) {\n    const mid = (left + right) >> 1;\n    if (arr[mid] === x) {\n      last = mid;\n      left = mid + 1; // keep searching right side\n    } else if (arr[mid] < x) {\n      left = mid + 1;\n    } else {\n      right = mid - 1;\n    }\n  }\n\n  // Count occurrences\n  const count = last - first + 1;\n  return count > Math.floor(n / 2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, n, x) {\n  // Quick validation\n  if (!Array.isArray(arr) || typeof n !== 'number' || typeof x !== 'number') return false;\n  if (n <= 0 || n > arr.length) return false;\n\n  // Helper: binary search for the first occurrence of x\n  function lowerBound(lo, hi) {\n    while (lo < hi) {\n      const mid = lo + ((hi - lo) >> 1);\n      if (arr[mid] < x) lo = mid + 1;\n      else hi = mid;\n    }\n    return lo;\n  }\n\n  // Helper: binary search for the first element greater than x\n  function upperBound(lo, hi) {\n    while (lo < hi) {\n      const mid = lo + ((hi - lo) >> 1);\n      if (arr[mid] <= x) lo = mid + 1;\n      else hi = mid;\n    }\n    return lo;\n  }\n\n  // Since the array is sorted, any occurrence of x will be contiguous.\n  const first = lowerBound(0, n);\n  // If x not present at all\n  if (first === n || arr[first] !== x) return false;\n\n  const lastPlusOne = upperBound(first, n);\n  const count = lastPlusOne - first;\n\n  return count > Math.floor(n / 2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, n, x) {\n  const majorityCount = Math.floor(n / 2) + 1;\n  \n  let first = -1;\n  let low = 0;\n  let high = n - 1;\n  \n  while (low <= high) {\n    const mid = Math.floor((low + high) / 2);\n    if (arr[mid] === x) {\n      first = mid;\n      high = mid - 1;\n    } else if (arr[mid] < x) {\n      low = mid + 1;\n    } else {\n      high = mid - 1;\n    }\n  }\n  \n  if (first === -1 || first + majorityCount > n - 1) {\n    return false;\n  }\n  \n  return arr[first + majorityCount - 1] === x;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, n, x) {\n    if (n === 0) return false;\n    let first = -1, last = -1;\n    let lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        let mid = (lo + hi) >> 1;\n        if (arr[mid] < x) lo = mid + 1;\n        else if (arr[mid] > x) hi = mid - 1;\n        else { first = mid; hi = mid - 1; }\n    }\n    if (first === -1) return false;\n    lo = 0; hi = n - 1;\n    while (lo <= hi) {\n        let mid = (lo + hi) >> 1;\n        if (arr[mid] < x) lo = mid + 1;\n        else if (arr[mid] > x) hi = mid - 1;\n        else { last = mid; lo = mid + 1; }\n    }\n    return (last - first + 1) > n / 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, n, x) {\n  // Find the first index where arr[idx] >= x (lower bound)\n  let lo = 0, hi = n;\n  while (lo < hi) {\n    const mid = (lo + hi) >> 1;\n    if (arr[mid] < x) lo = mid + 1;\n    else hi = mid;\n  }\n  const first = lo;\n  // Check whether x appears more than n/2 times starting at 'first'\n  return first < n && arr[first] === x && (first + Math.floor(n / 2) + 1) <= n && arr[first + Math.floor(n / 2)] === x;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, n, x) {\n    // Binary search for first occurrence of x\n    let lo = 0, hi = n - 1, first = -1;\n    while (lo <= hi) {\n        const mid = Math.floor((lo + hi) / 2);\n        if (arr[mid] === x) { first = mid; hi = mid - 1; }\n        else if (arr[mid] < x) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    if (first === -1) return false;\n\n    // Binary search for last occurrence of x\n    lo = first; hi = n - 1;\n    let last = first;\n    while (lo <= hi) {\n        const mid = Math.floor((lo + hi) / 2);\n        if (arr[mid] === x) { last = mid; lo = mid + 1; }\n        else hi = mid - 1;\n    }\n    return (last - first + 1) > n / 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, n, x) {\n    if (n === 0) return false;\n    const firstIdx = arr.indexOf(x);\n    if (firstIdx === -1) return false;\n    // Since array is sorted, count occurrences via binary search bounds\n    let first = -1;\n    let lo = 0, hi = firstIdx;\n    while (lo <= hi) {\n        const mid = (lo + hi) >> 1;\n        if (arr[mid] === x) { first = mid; hi = mid - 1; }\n        else lo = mid + 1;\n    }\n    let last = -1;\n    lo = firstIdx, hi = n - 1;\n    while (lo <= hi) {\n        const mid = (lo + hi) >> 1;\n        if (arr[mid] === x) { last = mid; lo = mid + 1; }\n        else hi = mid - 1;\n    }\n    return (last - first + 1) > n / 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, n, x) {\n    // Find the first occurrence of x using binary search\n    let left = 0;\n    let right = n - 1;\n    let firstPos = -1;\n    \n    while (left <= right) {\n        let mid = Math.floor((left + right) / 2);\n        if (arr[mid] === x) {\n            firstPos = mid;\n            right = mid - 1;\n        } else if (arr[mid] < x) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n    \n    // If x is not found, return false\n    if (firstPos === -1) return false;\n    \n    // Find the last occurrence of x using binary search\n    left = 0;\n    right = n - 1;\n    let lastPos = -1;\n    \n    while (left <= right) {\n        let mid = Math.floor((left + right) / 2);\n        if (arr[mid] === x) {\n            lastPos = mid;\n            left = mid + 1;\n        } else if (arr[mid] < x) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n    \n    // Calculate the count of x\n    let count = lastPos - firstPos + 1;\n    \n    // Check if count is more than n/2\n    return count > Math.floor(n / 2);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, n, x) {\n    // Find the first occurrence of x\n    let left = 0;\n    let right = n - 1;\n    let firstPos = -1;\n    \n    while (left <= right) {\n        let mid = Math.floor((left + right) / 2);\n        if (arr[mid] === x) {\n            firstPos = mid;\n            right = mid - 1;\n        } else if (arr[mid] < x) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n    \n    // If x is not found, return false\n    if (firstPos === -1) return false;\n    \n    // Find the last occurrence of x\n    left = 0;\n    right = n - 1;\n    let lastPos = -1;\n    \n    while (left <= right) {\n        let mid = Math.floor((left + right) / 2);\n        if (arr[mid] === x) {\n            lastPos = mid;\n            left = mid + 1;\n        } else if (arr[mid] < x) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n    \n    // Calculate the count of x\n    let count = lastPos - firstPos + 1;\n    \n    // Check if count is more than n/2\n    return count > n / 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, n, x) {\n    // Find the first occurrence of x\n    let left = 0;\n    let right = n - 1;\n    let firstPos = -1;\n    \n    while (left <= right) {\n        let mid = Math.floor((left + right) / 2);\n        if (arr[mid] === x) {\n            firstPos = mid;\n            right = mid - 1;\n        } else if (arr[mid] < x) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n    \n    // If x is not found, return false\n    if (firstPos === -1) return false;\n    \n    // Find the last occurrence of x\n    left = 0;\n    right = n - 1;\n    let lastPos = -1;\n    \n    while (left <= right) {\n        let mid = Math.floor((left + right) / 2);\n        if (arr[mid] === x) {\n            lastPos = mid;\n            left = mid + 1;\n        } else if (arr[mid] < x) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n    \n    // Calculate the count of x\n    let count = lastPos - firstPos + 1;\n    \n    // Check if count is more than n/2\n    return count > n / 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, n, x) {\n    // Find the first occurrence of x\n    let left = 0;\n    let right = n - 1;\n    let firstOccurrence = -1;\n    \n    while (left <= right) {\n        let mid = Math.floor((left + right) / 2);\n        if (arr[mid] === x) {\n            firstOccurrence = mid;\n            right = mid - 1;\n        } else if (arr[mid] < x) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n    \n    // If x is not found, return false\n    if (firstOccurrence === -1) {\n        return false;\n    }\n    \n    // Find the last occurrence of x\n    left = firstOccurrence;\n    right = n - 1;\n    let lastOccurrence = -1;\n    \n    while (left <= right) {\n        let mid = Math.floor((left + right) / 2);\n        if (arr[mid] === x) {\n            lastOccurrence = mid;\n            left = mid + 1;\n        } else if (arr[mid] < x) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n    \n    // Calculate the count of x\n    let count = lastOccurrence - firstOccurrence + 1;\n    \n    // Check if count is more than n/2\n    return count > n / 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, n, x) {\n    // Find the first occurrence of x\n    let left = 0;\n    let right = n - 1;\n    let firstPos = -1;\n    \n    while (left <= right) {\n        let mid = Math.floor((left + right) / 2);\n        if (arr[mid] === x) {\n            firstPos = mid;\n            right = mid - 1;\n        } else if (arr[mid] < x) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n    \n    // If x is not found, return false\n    if (firstPos === -1) return false;\n    \n    // Find the last occurrence of x\n    left = firstPos;\n    right = n - 1;\n    let lastPos = -1;\n    \n    while (left <= right) {\n        let mid = Math.floor((left + right) / 2);\n        if (arr[mid] === x) {\n            lastPos = mid;\n            left = mid + 1;\n        } else if (arr[mid] < x) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n    \n    // Calculate the count of x\n    let count = lastPos - firstPos + 1;\n    \n    // Check if it's the majority element\n    return count > n / 2;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

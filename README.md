@@ -33,6 +33,8 @@ That plays the saved runs, without a key. For your own requests, get a key from 
 
 It needs Python 3.8 or later, on macOS or Linux, and stops at $0.50 unless you change `--limit`. Your key never reaches the page. In the terminal, with Docker: `python3 -m proved_wrong ask "split a full name"`.
 
+**Does the question help? We couldn't tell.** On 100 small programming tasks (MBPP), the most common program was right 87 times before our question and 88 times after one answer. The descriptions already said what was meant: in only 3 tasks could a question have changed anything. [Rule, code and every result](experiment/mbpp).
+
 **Do you write Lean?** `python3 -m proved_wrong attack docs/lean/Bill.lean` looks for wrong answers that a spec accepts, with your own Lean. Try it on that file, the one from level 1, then on yours. Lean can run code from a file, so only use it on files you'd open in your editor.
 
 ## Was the bill just bad luck?

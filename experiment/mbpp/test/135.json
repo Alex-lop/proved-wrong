@@ -1,0 +1,208 @@
+{
+ "id": 135,
+ "started": "04:04:36",
+ "seconds": 6.6,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns number",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     18
+    ],
+    [
+     19
+    ],
+    [
+     20
+    ],
+    [
+     21
+    ],
+    [
+     22
+    ],
+    [
+     23
+    ],
+    [
+     24
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer; coerce if necessary\n  n = Math.floor(Number(n));\n  // Hexagonal numbers: H_n = n * (2n - 1)\n  return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is an integer (optional, can be omitted for pure speed)\n  n = Math.floor(Number(n));\n  // Hexagonal numbers: H_n = n * (2n - 1)\n  return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is an integer (optional, can be omitted if caller guarantees it)\n  n = Math.floor(Number(n));\n  // Hexagonal numbers: H_n = n * (2n - 1)\n  return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Hexagonal numbers: H_n = n * (2n - 1)\n  return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a finite number\n  if (typeof n !== 'number' || !isFinite(n)) throw new TypeError('n must be a finite number');\n  // Hexagonal numbers are defined for non‑negative integers; cast to integer\n  n = Math.trunc(n);\n  if (n < 0) throw new RangeError('n must be non‑negative');\n  // H_n = n * (2n - 1)\n  return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n    return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  return n * (2 * n - 1);\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "zai-org/GLM-5.3-Flash",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+{
+ "id": 19,
+ "started": "04:03:36",
+ "seconds": 7.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(arraynums)  // arraynums: json; returns boolean",
+   "params": [
+    {
+     "name": "arraynums",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     []
+    ],
+    [
+     [
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    [
+     [
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      -1,
+      -2,
+      -3,
+      -1
+     ]
+    ],
+    [
+     [
+      1000000,
+      1000000
+     ]
+    ],
+    [
+     [
+      null,
+      null
+     ]
+    ],
+    [
+     [
+      true,
+      false,
+      true
+     ]
+    ],
+    [
+     [
+      1,
+      "1",
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      -5,
+      -5,
+      -5
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      1
+     ]
+    ],
+    [
+     [
+      -10,
+      -20,
+      -30,
+      -40,
+      -10
+     ]
+    ],
+    [
+     [
+      0
+     ]
+    ],
+    [
+     [
+      0
+     ]
+    ],
+    [
+     [
+      null
+     ]
+    ],
+    [
+     [
+      {},
+      {}
+     ]
+    ],
+    [
+     [
+      [],
+      []
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arraynums) {\n  // Use a Set to track seen values.\n  const seen = new Set();\n  for (let i = 0; i < arraynums.length; i++) {\n    const val = arraynums[i];\n    if (seen.has(val)) return true;   // duplicate found\n    seen.add(val);\n  }\n  return false; // no duplicates\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arraynums) {\n  // Use a Set to track seen numbers.\n  const seen = new Set();\n  for (let i = 0; i < arraynums.length; i++) {\n    const num = arraynums[i];\n    if (seen.has(num)) return true;   // duplicate found\n    seen.add(num);\n  }\n  return false; // no duplicates\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arraynums) {\n    const seen = new Set();\n    for (const num of arraynums) {\n        if (seen.has(num)) {\n            return true;\n        }\n        seen.add(num);\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arraynums) {\n  // Use a Set to track seen numbers.\n  const seen = new Set();\n  for (let i = 0; i < arraynums.length; i++) {\n    const num = arraynums[i];\n    if (seen.has(num)) return true; // duplicate found\n    seen.add(num);\n  }\n  return false; // no duplicates\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arraynums) {\n    const seen = new Set();\n    for (const num of arraynums) {\n        if (seen.has(num)) {\n            return true;\n        }\n        seen.add(num);\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arraynums) {\n  // Use a Set to track seen numbers.\n  // If a number is already in the set, we have a duplicate.\n  const seen = new Set();\n  for (let i = 0; i < arraynums.length; i++) {\n    const val = arraynums[i];\n    if (seen.has(val)) return true; // duplicate found\n    seen.add(val);\n  }\n  return false; // no duplicates\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arraynums) {\n    const seen = new Set();\n    for (const num of arraynums) {\n        if (seen.has(num)) {\n            return true;\n        }\n        seen.add(num);\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arraynums) {\n    const seen = new Set();\n    for (const num of arraynums) {\n        if (seen.has(num)) {\n            return true;\n        }\n        seen.add(num);\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arraynums) {\n    const seen = new Set();\n    for (const num of arraynums) {\n        if (seen.has(num)) {\n            return true;\n        }\n        seen.add(num);\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arraynums) {\n  // Use a Set to track seen numbers.\n  const seen = new Set();\n  for (let i = 0; i < arraynums.length; i++) {\n    const num = arraynums[i];\n    if (seen.has(num)) return true; // duplicate found\n    seen.add(num);\n  }\n  return false; // no duplicates\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arraynums) {\n  const seen = new Set();\n  for (const x of arraynums) {\n    if (seen.has(x)) return true;\n    seen.add(x);\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arraynums) {\n  const seen = new Set();\n  for (const num of arraynums) {\n    if (seen.has(num)) {\n      return true;\n    }\n    seen.add(num);\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arraynums) {\n  const set = new Set();\n  for (const n of arraynums) {\n    if (set.has(n)) return true;\n    set.add(n);\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "/**\n * Checks if an array of integers contains any duplicate elements.\n * @param {number[]} arraynums - The array of integers to check.\n * @returns {boolean} - True if duplicates are found, false otherwise.\n */\nfunction f(arraynums) {\n    const seen = new Set();\n    for (const num of arraynums) {\n        if (seen.has(num)) {\n            return true;\n        }\n        seen.add(num);\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arraynums) {\n  const set = new Set();\n  for (const n of arraynums) {\n    if (set.has(n)) return true;\n    set.add(n);\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arraynums) {\n  const seen = new Set();\n  for (const num of arraynums) {\n    if (seen.has(num)) {\n      return true;\n    }\n    seen.add(num);\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "/**\n * Checks if the given array of integers contains any duplicate elements.\n * \n * @param {Array<number>} arraynums - The array of integers to check.\n * @returns {boolean} - Returns true if duplicates exist, false otherwise.\n */\nfunction f(arraynums) {\n  const seen = new Set();\n  for (const num of arraynums) {\n    if (seen.has(num)) {\n      return true;\n    }\n    seen.add(num);\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arraynums) {\n  const seen = new Set();\n  for (const n of arraynums) {\n    if (seen.has(n)) return true;\n    seen.add(n);\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

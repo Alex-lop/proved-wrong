@@ -1,0 +1,237 @@
+{
+ "id": 103,
+ "started": "04:04:10",
+ "seconds": 6.3,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n, m)  // n: number; m: number; returns number",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    },
+    {
+     "name": "m",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     10
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n, m) {\n  if (m < 0 || m >= n) return 0;\n  if (n === 0) return 0;\n  let prev = [1];\n  for (let i = 1; i <= n; i++) {\n    let curr = [];\n    for (let j = 0; j < i; j++) {\n      let term1 = (j < i - 1 ? (i - j) * (prev[j] || 0) : 0);\n      let term2 = (j > 0 ? (j + 1) * (prev[j - 1] || 0) : 0);\n      curr[j] = term1 + term2;\n    }\n    prev = curr;\n  }\n  return prev[m];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n, m) {\n    // Eulerian number A(n, m) counts permutations of n elements with exactly m descents.\n    // Recurrence: A(n, m) = (n - m) * A(n - 1, m - 1) + (m + 1) * A(n - 1, m)\n    // Base cases: A(0, 0) = 1, A(n, m) = 0 if m < 0 or m >= n.\n    if (n < 0 || m < 0 || m >= n) {\n        return 0;\n    }\n    if (n === 0) {\n        return 1;\n    }\n    return (n - m) * f(n - 1, m - 1) + (m + 1) * f(n - 1, m);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, m) {\n    if (m < 0 || m >= n) return 0;\n    if (n === 0) return m === 0 ? 1 : 0;\n    \n    let result = 0;\n    for (let k = 0; k <= m; k++) {\n        let term = Math.pow(-1, k) * Math.comb(n + 1, k) * Math.pow(m - k + 1, n);\n        result += term;\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, m) {\n    if (m < 0 || m > n - 1) return 0;\n    if (n === 0) return m === 0 ? 1 : 0;\n    \n    let result = 0;\n    for (let k = 0; k <= m; k++) {\n        let term = Math.pow(-1, k) * Math.comb(n + 1, k) * Math.pow(m - k + 1, n);\n        result += term;\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n, m) {\n    if (n < 0 || m < 0 || m >= n) {\n        return 0;\n    }\n    if (n === 0) {\n        return 1;\n    }\n\n    let prev = new Array(n).fill(0);\n    let curr = new Array(n).fill(0);\n    prev[0] = 1;\n\n    for (let i = 1; i <= n; i++) {\n        for (let j = 0; j < i; j++) {\n            let val = 0;\n            if (j > 0) {\n                val += (i - j) * prev[j - 1];\n            }\n            if (j < i - 1) {\n                val += (j + 1) * prev[j];\n            }\n            curr[j] = val;\n        }\n        [prev, curr] = [curr, prev];\n    }\n\n    return prev[m];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, m) {\n    if (m < 0 || m > n - 1) return 0;\n    if (n === 0) return m === 0 ? 1 : 0;\n    \n    let result = 0;\n    for (let k = 0; k <= m; k++) {\n        let term = Math.pow(-1, k) * Math.comb(n + 1, k) * Math.pow(m - k + 1, n);\n        result += term;\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, m) {\n  if (m < 0 || m > n) return 0;\n  // binomial coefficient C(a, b) using an iterative integer approach\n  function binom(a, b) {\n    if (b < 0 || b > a) return 0;\n    b = Math.min(b, a - b);\n    let res = 1;\n    for (let i = 1; i <= b; i++) {\n      res = res * (a - b + i) / i;\n    }\n    return res;\n  }\n\n  let sum = 0;\n  for (let k = 0; k <= m; k++) {\n    const sign = (k % 2 === 0) ? 1 : -1;\n    const term = sign *\n                 binom(n + 1, k) *\n                 Math.pow(m + 1 - k, n);\n    sum += term;\n  }\n  return Math.round(sum); // Eulerian numbers are integers\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, m) {\n    if (m < 0 || m > n - 1) return 0;\n    if (n === 0) return m === 0 ? 1 : 0;\n    \n    let result = 0;\n    for (let k = 0; k <= m; k++) {\n        let term = Math.pow(-1, k) * Math.comb(n + 1, k) * Math.pow(m - k + 1, n);\n        result += term;\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, m) {\n  // Eulerian numbers: A(n, m) = (n - m) * A(n-1, m-1) + (m + 1) * A(n-1, m)\n  if (m < 0 || m >= n) return 0;\n  // base case A(0,0) = 1\n  let prev = [1]; // row for n = 0\n  for (let i = 1; i <= n; i++) {\n    const cur = new Array(i + 1).fill(0);\n    for (let j = 0; j < i; j++) {\n      const val = prev[j] || 0;\n      // contribution to A(i, j) from (m+1)*A(i-1,m)\n      cur[j] += (j + 1) * val;\n      // contribution to A(i, j+1) from (n-m)*A(i-1,m)\n      cur[j + 1] += (i - j) * val;\n    }\n    prev = cur;\n  }\n  return prev[m];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, m) {\n  // Eulerian numbers A(n, m) count permutations of 1..n with exactly m ascents.\n  // Return 0 for out‑of‑range arguments.\n  if (m < 0 || m >= n) return n === 0 && m === 0 ? 1 : 0;\n\n  // DP table for previous row only.\n  let prev = new Array(n).fill(0);\n  prev[0] = 1; // A(0,0)\n\n  for (let i = 1; i <= n; i++) {\n    const cur = new Array(i + 1).fill(0);\n    for (let j = 0; j < i; j++) {\n      // Recurrence: A(i,j) = (i - j) * A(i-1, j-1) + (j + 1) * A(i-1, j)\n      const term1 = j > 0 ? (i - j) * prev[j - 1] : 0;\n      const term2 = (j + 1) * prev[j];\n      cur[j] = term1 + term2;\n    }\n    prev = cur;\n  }\n  return prev[m];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, m) {\n    // Eulerian numbers are defined for 0 <= m < n\n    if (m < 0 || m >= n) return 0;\n    // Base case\n    if (n === 0) return m === 0 ? 1 : 0;\n\n    // Use a 1‑dimensional DP array to save space\n    const dp = new Array(n).fill(0);\n    dp[0] = 1; // A(0,0) = 1\n\n    for (let i = 1; i <= n; i++) {\n        const next = new Array(i + 1).fill(0);\n        for (let j = 0; j < i; j++) {\n            // A(i, j) = (i - j) * A(i-1, j-1) + (j + 1) * A(i-1, j)\n            const left = j > 0 ? (i - j) * dp[j - 1] : 0;\n            const right = (j + 1) * dp[j];\n            next[j] = left + right;\n        }\n        // copy next into dp for next iteration\n        for (let k = 0; k <= i; k++) dp[k] = next[k] || 0;\n    }\n    return dp[m];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, m) {\n  // Eulerian numbers are defined for 0 <= m < n\n  if (n < 0 || m < 0 || m >= n) return 0;\n  // Base case A(0,0) = 1\n  if (n === 0) return m === 0 ? 1 : 0;\n\n  // Use a 1‑dimensional DP array to save space.\n  // dp[k] will hold A(current n, k) after each iteration.\n  const dp = new Array(n).fill(0);\n  dp[0] = 1; // A(0,0)\n\n  for (let i = 1; i <= n; i++) {\n    const next = new Array(i + 1).fill(0);\n    for (let k = 0; k < i; k++) {\n      const val = dp[k];\n      // Recurrence: A(i,k) = (i - k) * A(i-1, k-1) + (k + 1) * A(i-1, k)\n      // Handle A(i-1,k-1) when k===0 (it contributes 0)\n      if (k > 0) next[k] += (i - k) * dp[k - 1];\n      next[k] += (k + 1) * val;\n    }\n    // copy next back to dp for next iteration\n    for (let k = 0; k <= i; k++) dp[k] = next[k];\n  }\n\n  return dp[m];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, m) {\n    if (m < 0 || m >= n) return 0;\n    if (n === 0) return m === 0 ? 1 : 0;\n    \n    let result = 0;\n    for (let k = 0; k <= m; k++) {\n        let term = Math.pow(-1, k) * Math.pow(m - k + 1, n) * binomial(n + 1, k);\n        result += term;\n    }\n    return result;\n}\n\nfunction binomial(n, k) {\n    if (k < 0 || k > n) return 0;\n    if (k === 0 || k === n) return 1;\n    \n    let result = 1;\n    for (let i = 0; i < k; i++) {\n        result = result * (n - i) / (i + 1);\n    }\n    return Math.round(result);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n, m) {\n  if (n < 0 || m < 0 || m >= n) return 0;\n  if (n === 0) return m === 0 ? 1 : 0;\n  const row = new Array(n).fill(0);\n  row[0] = 1;\n  for (let k = 2; k <= n; k++) {\n    let prev = 1;\n    for (let j = 1; j < k; j++) {\n      const cur = (j + 1) * row[j] + (k - j) * row[j - 1];\n      row[j - 1] = prev;\n      prev = cur;\n    }\n    row[k - 1] = prev;\n  }\n  return row[m];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n, m) {\n  if (n <= 0 || m < 0 || m >= n) return n === 1 && m === 0 ? 1 : 0;\n  // Use dynamic programming with the recurrence:\n  // A(n, m) = (m+1) * A(n-1, m) + (n-m) * A(n-1, m-1)\n  const row = new Array(n).fill(0);\n  row[0] = 1;\n  for (let k = 2; k <= n; k++) {\n    let prev = row[0];\n    row[0] = 1;\n    for (let j = 1; j < k; j++) {\n      const cur = row[j];\n      row[j] = (j + 1) * row[j] + (k - j) * row[j - 1];\n      prev = cur;\n    }\n  }\n  return row[m];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n, m) {\n  // Eulerian number A(n, m): number of permutations of {1..n} with exactly m ascents\n  // A(n, m) = sum_{k=0}^{m+1} (-1)^k * C(n+1, k) * (m+1-k)^n\n  if (n < 0 || m < 0 || m > n - 1) return 0;\n  if (n === 0) return m === 0 ? 1 : 0;\n\n  function comb(a, b) {\n    if (b < 0 || b > a) return 0;\n    let r = 1;\n    b = Math.min(b, a - b);\n    for (let i = 0; i < b; i++) r = (r * (a - i)) / (i + 1);\n    return Math.round(r);\n  }\n\n  function powInt(base, exp) {\n    let r = 1;\n    for (let i = 0; i < exp; i++) r *= base;\n    return r;\n  }\n\n  let total = 0;\n  for (let k = 0; k <= m + 1; k++) {\n    const term = comb(n + 1, k) * powInt(m + 1 - k, n);\n    total += (k % 2 === 0) ? term : -term;\n  }\n  return Math.round(total);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n, m) {\n    if (n <= 0) return 0;\n    // dp[i][j] = Eulerian number A(i, j)\n    const dp = new Array(n + 1);\n    for (let i = 0; i <= n; i++) {\n        dp[i] = new Array(n + 1).fill(0);\n    }\n    dp[0][0] = 1;\n    for (let i = 1; i <= n; i++) {\n        for (let j = 0; j <= Math.min(i - 1, m); j++) {\n            dp[i][j] = (j * dp[i - 1][j]) + ((i - j) * dp[i - 1][j - 1] || 0);\n        }\n    }\n    return dp[n][m];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n, m) {\n  if (m < 0 || m > n - 1) return 0;\n  if (n === 1) return m === 0 ? 1 : 0;\n  \n  let dp = new Array(n + 1).fill(0).map(() => new Array(m + 1).fill(0));\n  dp[0][0] = 1;\n  \n  for (let i = 1; i <= n; i++) {\n    for (let j = 0; j <= Math.min(i - 1, m); j++) {\n      dp[i][j] = (j === 0) ? 1 : dp[i - 1][j - 1] + (j + 1) * dp[i - 1][j + 1];\n    }\n  }\n  \n  return dp[n][m];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n, m) {\n    // Precompute binomial coefficients C[n][k] up to n\n    const C = [];\n    for (let i = 0; i <= n; i++) {\n        C[i] = new Array(i + 1).fill(0);\n        C[i][0] = C[i][i] = 1;\n        for (let j = 1; j < i; j++) {\n            C[i][j] = C[i - 1][j - 1] + C[i - 1][j];\n        }\n    }\n\n    let sum = 0;\n    for (let k = 0; k <= m; k++) {\n        // Eulerian number formula: sum_{k=0}^{m} (-1^k * C(n+1, k) * (m+1-k)^n\n        const term = Math.pow(-1, k) * C[n + 1][k] * Math.pow(m + 1 - k, n);\n        sum += term;\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "/**\n * Eulerian number A(n, m), the number of permutations of {1..n} with exactly m ascents.\n * \n * @param {number} n - non-negative integer, size of the permutation\n * @param {number} m - non-negative integer, number of ascents (0 <= m < n)\n * @returns {number} Eulerian number\n */\nfunction f(n, m) {\n    if (n === 0) return m === 0 ? 1 : 0;\n    if (m < 0 || m >= n) return 0;\n\n    // Use 1D DP to compute Eulerian numbers.\n    // dp[k] will store A(current_n, k) for the current n.\n    let dp = new Array(n).fill(0);\n    dp[0] = 1; // A(0, 0) = 1\n\n    for (let i = 1; i <= n; i++) {\n        let newDp = new Array(i).fill(0); // A(i, k) defined for 0 <= k < i\n        for (let k = 0; k < i; k++) {\n            // Recurrence: A(n, m) = (n - m) * A(n-1, m-1) + (m + 1) * A(n-1, m)\n            // We use the previous dp array (size i-1) where indices 0..i-2 are valid.\n            let term1 = (k > 0 ? (i - k) * dp[k - 1] : 0);\n            let term2 = (k < i - 1 ? (k + 1) * dp[k] : 0);\n            newDp[k] = term1 + term2;\n        }\n        dp = newDp;\n    }\n\n    // After loop, dp has size n, indices 0..n-1.\n    // The caller requested A(n, m). If m is out of the valid range, return 0.\n    return m < n ? dp[m] : 0;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

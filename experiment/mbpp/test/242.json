@@ -1,0 +1,184 @@
+{
+ "id": 242,
+ "started": "04:05:11",
+ "seconds": 3.5,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(str1)  // str1: string; returns number",
+   "params": [
+    {
+     "name": "str1",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "Hello"
+    ],
+    [
+     "Hello World"
+    ],
+    [
+     "😀"
+    ],
+    [
+     "👩‍👩‍👧‍👦"
+    ],
+    [
+     "é"
+    ],
+    [
+     "é"
+    ],
+    [
+     "𝔘𝔫𝔦𝔠𝔬𝔡𝔢"
+    ],
+    [
+     "12345"
+    ],
+    [
+     "123 456"
+    ],
+    [
+     "a\nb"
+    ],
+    [
+     "😊👍🏽"
+    ],
+    [
+     "null"
+    ],
+    [
+     "undefined"
+    ],
+    [
+     "true"
+    ],
+    [
+     "false"
+    ],
+    [
+     "<script>alert('x');</script>"
+    ],
+    [
+     "中文字符"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1) {\n    return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1) {\n    // Ensure the argument is a string; if not, convert it.\n    const s = String(str1);\n    // Return the length property, which counts UTF-16 code units.\n    return s.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1) {\n    return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1) {\n    return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1) {\n    return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1) {\n  // Ensure the input is a string; if not, convert it.\n  const s = String(str1);\n  // Return the length, which counts UTF-16 code units.\n  return s.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1) {\n    // Ensure the argument is a string; if not, convert it.\n    const s = String(str1);\n    // Return the length, which counts UTF-16 code units.\n    return s.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str1) {\n  return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str1) {\n  return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1) {\n    return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1) {\n  // Ensure the input is a string; if not, convert it.\n  const s = String(str1);\n  // Return the number of UTF‑16 code units (the usual \"character\" count in JS).\n  return s.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1) {\n  // Ensure the input is a string; if not, convert it.\n  const s = String(str1);\n  // Return the number of UTF‑16 code units (the standard \"character\" count in JS).\n  return s.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str1) {\n  return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str1) {\n  return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str1) {\n  return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str1) {\n  return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str1) {\n    return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str1) {\n  return str1.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str1) {\n  return [...str1].length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str1) {\n  let count = 0;\n  for (const ch of str1) {\n    count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "id": 61,
+ "started": "04:03:44",
+ "seconds": 5.1,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(s)  // s: string; returns number",
+   "params": [
+    {
+     "name": "s",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "0"
+    ],
+    [
+     "1"
+    ],
+    [
+     "12"
+    ],
+    [
+     "123"
+    ],
+    [
+     "111"
+    ],
+    [
+     "1010"
+    ],
+    [
+     "99999"
+    ],
+    [
+     "00100"
+    ],
+    [
+     "1234567890"
+    ],
+    [
+     "123abc456"
+    ],
+    [
+     "a1b2c3"
+    ],
+    [
+     "-1-2-3"
+    ],
+    [
+     "5 5 5"
+    ],
+    [
+     "0123456789"
+    ],
+    [
+     "1111111111"
+    ],
+    [
+     "0000000"
+    ],
+    [
+     "1234567"
+    ],
+    [
+     "9876543210"
+    ],
+    [
+     "123456789012345"
+    ],
+    [
+     "0011223344556677"
+    ],
+    [
+     "99999999999999999999"
+    ],
+    [
+     "123!@#456"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s) {\n    let count = 0;\n    const n = s.length;\n    \n    for (let i = 0; i < n; i++) {\n        let sum = 0;\n        for (let j = i; j < n; j++) {\n            sum += parseInt(s[j]);\n            const length = j - i + 1;\n            if (sum === length) {\n                count++;\n            }\n        }\n    }\n    \n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s) {\n    let count = 0;\n    const n = s.length;\n    \n    for (let i = 0; i < n; i++) {\n        let sum = 0;\n        for (let j = i; j < n; j++) {\n            sum += parseInt(s[j]);\n            const length = j - i + 1;\n            if (sum === length) {\n                count++;\n            }\n        }\n    }\n    \n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s) {\n  let n = s.length, ans = 0;\n  for (let i = 0; i < n; ++i) {\n    let sum = 0;\n    for (let j = i; j < n; ++j) {\n      sum += s.charCodeAt(j) - 48; // digit value\n      if (sum === j - i + 1) ans++;\n    }\n  }\n  return ans;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s) {\n    let count = 0;\n    const n = s.length;\n    \n    for (let i = 0; i < n; i++) {\n        let sum = 0;\n        for (let j = i; j < n; j++) {\n            sum += parseInt(s[j]);\n            const length = j - i + 1;\n            if (sum === length) {\n                count++;\n            }\n        }\n    }\n    \n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s) {\n    let count = 0;\n    const n = s.length;\n    \n    for (let i = 0; i < n; i++) {\n        let sum = 0;\n        for (let j = i; j < n; j++) {\n            sum += parseInt(s[j]);\n            const length = j - i + 1;\n            if (sum === length) {\n                count++;\n            }\n        }\n    }\n    \n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s) {\n    let count = 0;\n    const n = s.length;\n    \n    for (let i = 0; i < n; i++) {\n        let sum = 0;\n        for (let j = i; j < n; j++) {\n            sum += parseInt(s[j]);\n            const length = j - i + 1;\n            if (sum === length) {\n                count++;\n            }\n        }\n    }\n    \n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(s) {\n  let count = 0;\n  for (let i = 0; i < s.length; i++) {\n    let sum = 0;\n    for (let j = i; j < s.length; j++) {\n      sum += s.charCodeAt(j) - 48;\n      if (sum === j - i + 1) count++;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(s) {\n    let count = 0;\n    for (let i = 0; i < s.length; i++) {\n        let sum = 0;\n        for (let j = i; j < s.length; j++) {\n            sum += parseInt(s[j]);\n            if (sum === j - i + 1) {\n                count++;\n            }\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(s) {\n  let n = s.length, ans = 0;\n  for (let i = 0; i < n; i++) {\n    let sum = 0;\n    for (let j = i; j < n; j++) {\n      sum += s[j] - '0';\n      if (sum === j - i + 1) ans++;\n    }\n  }\n  return ans;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s) {\n  const n = s.length;\n  // prefix sum of digits\n  const pref = new Uint32Array(n + 1);\n  for (let i = 0; i < n; ++i) pref[i + 1] = pref[i] + (s.charCodeAt(i) - 48);\n\n  // map from (prefix - index) value to its occurrence count\n  // because condition: sum(l..r) == len => pref[r+1]-pref[l] == r-l+1\n  // rearrange: pref[r+1]-(r+1) == pref[l]-l\n  const map = new Map();\n  let ans = 0;\n\n  // start with l = 0 (virtual prefix before the string)\n  // value = pref[0] - 0 = 0\n  map.set(0, 1);\n\n  for (let r = 0; r < n; ++r) {\n    const key = pref[r + 1] - (r + 1);\n    const cnt = map.get(key) || 0;\n    ans += cnt;                // each previous l with same key forms a valid substring\n    map.set(key, cnt + 1);     // include current position as future l\n  }\n  return ans;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s) {\n  // Transform each digit d to (d - 1). We need subarrays whose sum is 0.\n  const freq = new Map(); // prefix sum -> occurrences\n  freq.set(0, 1); // empty prefix\n  let pref = 0;\n  let ans = 0;\n  for (let i = 0; i < s.length; i++) {\n    const d = s.charCodeAt(i) - 48; // '0' = 48\n    pref += d - 1;\n    const cnt = freq.get(pref) || 0;\n    ans += cnt;\n    freq.set(pref, cnt + 1);\n  }\n  return ans;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s) {\n    // Count substrings where sum of digits equals substring length.\n    // Transform each digit d to (d - 1); we need subarrays with total 0.\n    const freq = new Map();          // prefix sum -> occurrences\n    let pref = 0;\n    let ans = 0;\n    freq.set(0, 1);                  // empty prefix\n\n    for (let i = 0; i < s.length; i++) {\n        const d = s.charCodeAt(i) - 48; // '0' => 48\n        // If character is not a digit, treat its value as 0.\n        const val = (d >= 0 && d <= 9) ? d - 1 : -1; // non‑digit contributes -1 (makes sum !=0)\n        pref += val;\n        const cnt = freq.get(pref) || 0;\n        ans += cnt;\n        freq.set(pref, cnt + 1);\n    }\n    return ans;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s) {\n  const n = s.length;\n  let pref = 0;\n  // Map from (prefix - index) to its frequency\n  const freq = new Map();\n  // prefix[0] = 0, index 0 => value 0\n  freq.set(0, 1);\n  let ans = 0;\n\n  for (let i = 1; i <= n; i++) {\n    const digit = s.charCodeAt(i - 1) - 48; // '0' → 0, '9' → 9\n    pref += digit;\n    const key = pref - i; // prefix[i] - i\n    const cnt = freq.get(key) || 0;\n    ans += cnt;\n    freq.set(key, cnt + 1);\n  }\n\n  return ans;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(s) {\n  const n = s.length;\n  const digits = new Uint16Array(n);\n  for (let i = 0; i < n; i++) digits[i] = s.charCodeAt(i) - 48;\n\n  // Adjusted values: digit - 1. We need sum(digits) == length, i.e., sum(digit - 1) == 0.\n  let count = 0;\n  for (let start = 0; start < n; start++) {\n    let sum = 0;\n    for (let end = start; end < n; end++) {\n      sum += digits[end] - 1;\n      if (sum === 0) count++;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(s) {\n  let count = 0;\n  const n = s.length;\n  for (let i = 0; i < n; i++) {\n    let sum = 0;\n    for (let j = i; j < n; j++) {\n      sum += +s[j];              // add numeric value of current character\n      if (sum === j - i + 1)     // check if sum equals current substring length\n        count++;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(s) {\n  let count = 0;\n  const n = s.length;\n  for (let i = 0; i < n; i++) {\n    let sum = 0;\n    for (let j = i; j < n; j++) {\n      sum += s.charCodeAt(j) - 48;\n      const len = j - i + 1;\n      if (sum === len) count++;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(s) {\n  const n = s.length;\n  let count = 0;\n  for (let i = 0; i < n; i++) {\n    let sum = 0;\n    for (let j = i; j < n; j++) {\n      const d = s.charCodeAt(j) - 48;\n      sum += (d >= 0 && d <= 9) ? d : 0;\n      if (sum === j - i + 1) count++;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(s) {\n    const n = s.length;\n    // The maximum possible sum of digits in any substring is 9 * n,\n    // but we only care about lengths up to n, so sum <= n.\n    // The maximum digit is 9, so we only need to consider up to 9 possible sums (1..9).\n    let ans = 0;\n    for (let i = 0; i < n; i++) {\n        let sum = 0;\n        // We only need to check substrings of length 1 to 9 (or until end of string).\n        // If the substring length exceeds 9, its sum will always be > its length\n        // because each digit contributes at least 1 to the sum.\n        for (let j = i; j < n && j - i < 9; j++) {\n            sum += s.charCodeAt(j) - 48; // digit value\n            const len = j - i + 1;\n            if (sum === len) ans++;\n        }\n    }\n    return ans;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "/**\n * Counts the number of substrings where the sum of the digits\n * equals the length of the substring.\n *\n * @param {string} s - A string of digits.\n * @return {number} The count of valid substrings.\n */\nfunction f(s) {\n    const n = s.length;\n    // Prefix sum where pref[i] is the sum of s[0..i-1]\n    const pref = new Array(n + 1).fill(0);\n    for (let i = 0; i < n; i++) {\n        pref[i + 1] = pref[i] + +s[i];\n    }\n\n    let count = 0;\n    // For each start index i and end index j (exclusive),\n    // the substring s[i..j-1] has length L = j - i and sum S = pref[j] - pref[i].\n    // We need S === L  =>  pref[j] - j === pref[i] - i.\n    // We store the frequency of (pref[k] - k) for indices seen so far.\n    const freq = {};\n    // Start with index 0 (empty prefix) to handle substrings starting at 0.\n    freq[pref[0] - 0] = 1;\n\n    for (let j = 1; j <= n; j++) {\n        const key = pref[j] - j;\n        // Any previous index i with the same key forms a valid substring s[i..j-1].\n        if (key in freq) {\n            count += freq[key];\n        }\n        // Record the current index j for future substrings.\n        freq[key] = (freq[key] || 0) + 1;\n    }\n\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(s) {\n  const n = s.length;\n  let count = 0;\n  for (let i = 0; i < n; i++) {\n    let sum = 0;\n    for (let j = i; j < n; j++) {\n      sum += +s[j];          // convert char to digit and add\n      const len = j - i + 1;\n      if (sum === len) count++;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

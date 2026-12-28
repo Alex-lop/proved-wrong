@@ -1,0 +1,199 @@
+{
+ "id": 234,
+ "started": "04:05:04",
+ "seconds": 4.2,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(l)  // l: number; returns number",
+   "params": [
+    {
+     "name": "l",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4.5
+    ],
+    [
+     5.5
+    ],
+    [
+     10
+    ],
+    [
+     12.34
+    ],
+    [
+     100
+    ],
+    [
+     0.1
+    ],
+    [
+     0.01
+    ],
+    [
+     7
+    ],
+    [
+     8.8
+    ],
+    [
+     15
+    ],
+    [
+     20
+    ],
+    [
+     25.5
+    ],
+    [
+     30
+    ],
+    [
+     50
+    ],
+    [
+     75.25
+    ],
+    [
+     1000
+    ],
+    [
+     -1
+    ],
+    [
+     -5.5
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l) {\n    return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l) {\n    return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l) {\n    return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(l) {\n    // Ensure the input is a number; if not, NaN will be returned\n    return Number(l) * Number(l) * Number(l);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(l) {\n  // Ensure the input is a number; if not, return NaN\n  if (typeof l !== 'number' || isNaN(l)) return NaN;\n  // Volume of a cube = side length cubed\n  return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l) {\n    return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l) {\n    return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(l) {\n    // Ensure the input is a number; NaN or non‑numeric values will propagate as NaN.\n    // For negative lengths, the mathematical cube is still defined, but you may\n    // choose to handle it as an error depending on your use case.\n    return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(l) {\n  // Ensure the input is a number; if not, return NaN\n  if (typeof l !== 'number' || isNaN(l)) return NaN;\n  // Volume of a cube = side^3\n  return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(l) {\n  return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(l) {\n  // Ensure the input is a valid number\n  if (typeof l !== 'number' || isNaN(l)) {\n    throw new TypeError('Argument must be a valid number');\n  }\n  // Volume of a cube = side length cubed\n  return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(l) {\n  return l ** 3;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(l) {\n  return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(l) {\n  return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(l) {\n  return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(l) {\n  return l ** 3;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(l) {\n  return l ** 3;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(l) {\n  return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(l) {\n  return l * l * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(l) {\n  return l ** 3;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

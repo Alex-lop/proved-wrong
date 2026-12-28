@@ -1,0 +1,208 @@
+{
+ "id": 264,
+ "started": "04:05:22",
+ "seconds": 4.4,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(h_age)  // h_age: number; returns number",
+   "params": [
+    {
+     "name": "h_age",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     0.5
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     18
+    ],
+    [
+     19
+    ],
+    [
+     20
+    ],
+    [
+     21
+    ],
+    [
+     22
+    ],
+    [
+     23
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(h_age) {\n    return h_age <= 2 ? h_age * 10.5 : 21 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(h_age) {\n    return h_age <= 2 ? h_age * 10.5 : 21 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(h_age) {\n  if (typeof h_age !== 'number' || h_age < 0) return NaN;\n  if (h_age <= 2) return h_age * 10.5;\n  return 21 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(h_age) {\n    return h_age <= 2 ? h_age * 10.5 : 21 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(h_age) {\n    return h_age <= 2 ? h_age * 10.5 : 21 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(h_age) {\n  if (typeof h_age !== 'number' || h_age < 0) return NaN;\n  if (h_age <= 2) return h_age * 10.5;\n  return 21 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(h_age) {\n    return h_age <= 0 ? 0 : h_age <= 2 ? h_age * 10.5 : 21 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(h_age) {\n    // Simple conversion: 1 human year ≈ 7 dog years\n    // Handles non‑numeric or negative inputs gracefully.\n    if (typeof h_age !== 'number' || isNaN(h_age) || h_age < 0) {\n        return NaN;\n    }\n    return h_age * 7;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(h_age) {\n  if (h_age <= 1) return h_age * 15;\n  if (h_age <= 2) return 15 + (h_age - 1) * 9;\n  return 24 + (h_age - 2) * 5;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(h_age) {\n    if (h_age <= 0) return 0;\n    if (h_age === 1) return 15;\n    if (h_age === 2) return 24;\n    return 24 + (h_age - 2) * 5;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(h_age) {\n  if (typeof h_age !== 'number' || h_age <= 0) return 0;\n  if (h_age <= 2) return h_age * 10.5;\n  return 21 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(h_age) {\n  return h_age * 7;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(h_age) {\n  if (h_age <= 2) {\n    return h_age * 10.5;\n  }\n  return 21 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(h_age) {\n    // Validate input\n    if (typeof h_age !== 'number' || h_age < 0) return NaN;\n\n    // First two human years count as 10.5 dog years each\n    if (h_age <= 2) {\n        return h_age * 10.5;\n    }\n\n    // Beyond the first two years each human year counts as 4 dog years\n    return 2 * 10.5 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(h_age) {\n  if (h_age <= 0) return 0;\n  if (h_age <= 1) return h_age * 15;\n  if (h_age <= 2) return 24;\n  return 24 + (h_age - 2) * 5;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(h_age) {\n  if (h_age <= 0) return 0;\n  if (h_age <= 1) return 15 * h_age;\n  if (h_age <= 2) return 24 + (h_age - 1) * 9;\n  return 24 + (h_age - 2) * 5;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "/**\n * Calculates a dog's age in dog years based on the common formula:\n * - First 2 human years = 10.5 dog years each\n * - Remaining years = 4 dog years each\n *\n * @param {number} h_age - The dog's age in human years\n * @returns {number} The dog's age in dog years\n */\nfunction f(h_age) {\n    if (h_age <= 2) {\n        return h_age * 10.5;\n    }\n    return 21 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(h_age) {\n  if (h_age < 0) return NaN;\n  if (h_age <= 2) return h_age * 10.5;\n  return 21 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(h_age) {\n  if (h_age < 0) return 0;\n  if (h_age <= 1) return h_age * 15;\n  if (h_age <= 2) return 15 + (h_age - 1) * 9;\n  return 24 + (h_age - 2) * 5;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(h_age) {\n  if (h_age < 0) return NaN;\n  if (h_age <= 2) return h_age * 10.5;\n  return 21 + (h_age - 2) * 4;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

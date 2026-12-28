@@ -1,0 +1,208 @@
+{
+ "id": 279,
+ "started": "04:05:32",
+ "seconds": 3.6,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns number",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     18
+    ],
+    [
+     19
+    ],
+    [
+     20
+    ],
+    [
+     25
+    ],
+    [
+     30
+    ],
+    [
+     50
+    ],
+    [
+     100
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (4 * n - 3);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (4 * n - 3);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (4 * n - 3);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (4 * n - 3);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    return n * (7 * n - 5) / 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    return n * (4 * n - 3);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is an integer (optional, can be omitted if callers guarantee it)\n  n = Math.floor(Number(n));\n  // Decagonal numbers: D_n = 4n^2 - 3n\n  return 4 * n * n - 3 * n;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is an integer (optional, can be omitted if caller guarantees it)\n  n = Math.trunc(n);\n  // Decagonal numbers: D_n = 4n^2 - 3n\n  return 4 * n * n - 3 * n;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a finite integer; otherwise return NaN\n  if (!Number.isFinite(n) || Math.floor(n) !== n) return NaN;\n  // Decagonal numbers: D_n = 4n^2 - 3n\n  return 4 * n * n - 3 * n;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Decagonal numbers: D_n = n * (4n - 3)\n  return n * (4 * n - 3);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return 4 * n * n - 3 * n;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  return n * (7 * n - 5) / 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "/**\n * Returns the nth decagonal number.\n * Formula: D(n) = 4n^2 - 3n\n * @param {number} n - The position in the sequence (1-indexed)\n * @returns {number} The nth decagonal number\n */\nfunction f(n) {\n    return 4 * n * n - 3 * n;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return 4 * n * n - 3 * n;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return 4 * n * n - 3 * n;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  // The nth decagonal number is given by the formula:\n  // n * (4 * n - 3)\n  return n * (4 * n - 3);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is an integer (optional, depending on usage)\n  n = Math.floor(Number(n));\n  // Decagonal numbers: D_n = 4n^2 - 3n\n  return 4 * n * n - 3 * n;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return 4 * n * n - 3 * n;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return n * (4 * n - 3);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return n * (4 * n - 3);\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

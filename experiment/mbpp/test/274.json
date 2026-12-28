@@ -1,0 +1,208 @@
+{
+ "id": 274,
+ "started": "04:05:31",
+ "seconds": 3.8,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns number",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     18
+    ],
+    [
+     19
+    ],
+    [
+     20
+    ],
+    [
+     21
+    ],
+    [
+     22
+    ],
+    [
+     23
+    ],
+    [
+     24
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a positive integer\n  if (typeof n !== 'number' || n < 1 || !Number.isInteger(n)) {\n    throw new Error('Input must be a positive integer');\n  }\n  // Sum of even-index binomial coefficients equals 2^(n-1)\n  return Math.pow(2, n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let sum = 0;\n    for (let k = 0; k <= n; k += 2) {\n        let coeff = 1;\n        for (let i = 0; i < k; i++) {\n            coeff = coeff * (n - i) / (i + 1);\n        }\n        sum += coeff;\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  if (n === 0) return 1;\n  // Sum of even-index binomial coefficients = 2^(n-1)\n  return Math.pow(2, n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let sum = 0;\n    for (let k = 0; k <= n; k += 2) {\n        let coeff = 1;\n        for (let i = 0; i < k; i++) {\n            coeff = coeff * (n - i) / (i + 1);\n        }\n        sum += coeff;\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n    if (n === 0) return 1;\n    return Math.pow(2, n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let sum = 0;\n    for (let k = 0; k <= n; k += 2) {\n        let coeff = 1;\n        for (let i = 0; i < k; i++) {\n            coeff = coeff * (n - i) / (i + 1);\n        }\n        sum += coeff;\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  let sum = 0;\n  for (let i = 0; i < n; i += 2) {\n    // Calculate nCk iteratively to avoid large factorials\n    let coeff = 1;\n    for (let j = 1; j <= i; j++) {\n      coeff = coeff * (n - j + 1) / j;\n    }\n    sum += coeff;\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  let sum = 0;\n  for (let k = 0; k <= n; k += 2) {\n    // Compute binomial coefficient C(n, k) iteratively\n    let c = 1;\n    for (let i = 1; i <= k; i++) {\n      c = c * (n - i + 1) / i;\n    }\n    sum += c;\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let sum = 0;\n    for (let k = 0; k <= n; k += 2) {\n        let coeff = 1;\n        for (let i = 0; i < k; i++) {\n            coeff = coeff * (n - i) / (i + 1);\n        }\n        sum += coeff;\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    // Return 0 for n <= 0\n    if (n <= 0) return 0;\n\n    // For n >= 1, the sum of even index binomial coefficients (C(n, 0) + C(n, 2) + ...)\n    // equals 2^(n-1).\n    return 1 << (n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  if (n === 0) return 1;\n  // Sum of even-index binomial coefficients = 2^(n-1)\n  return Math.pow(2, n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let sum = 0;\n    for (let k = 0; k <= n; k += 2) {\n        let coeff = 1;\n        for (let i = 0; i < k; i++) {\n            coeff = coeff * (n - i) / (i + 1);\n        }\n        sum += coeff;\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n    let sum = 0;\n    for (let i = 0; i <= n; i += 2) {\n        // Calculate binomial coefficient nCi using the multiplicative formula\n        let coeff = 1;\n        for (let j = 0; j < i; j++) {\n            coeff = coeff * (n - j) / (j + 1);\n        }\n        sum += coeff;\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // For n = 0 the only binomial coefficient is C(0,0)=1 (even index 0)\n  if (n === 0) return 1;\n  // Sum of even-index binomial coefficients equals 2^(n-1) for n >= 1\n  return Math.pow(2, n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  let result = 0;\n  for (let i = 0; i <= n; i += 2) {\n    // Calculate n choose i using multiplicative formula\n    let comb = 1;\n    for (let j = 1; j <= i; j++) {\n      comb = comb * (n - j + 1) / j;\n    }\n    result += comb;\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return Math.pow(2, n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    // Sum of even index binomial coefficients C(n, 0) + C(n, 2) + C(n, 4) + ...\n    // Using the identity: (1+1)^n + (1-1)^n = 2 * sum_{k even} C(n, k)\n    // Since (1-1)^n = 0^n = 0 for n > 0, the sum is 2^(n-1).\n    return 1 << (n - 1); // Equivalent to 2^(n-1)\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n    // Ensure n is a non‑negative integer\n    n = Math.trunc(n);\n    if (n < 0) return NaN;\n    // For n = 0 the only binomial coefficient is C(0,0)=1\n    if (n === 0) return 1;\n    // Sum of even‑indexed binomial coefficients = 2^(n‑1)\n    return Math.pow(2, n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return Math.pow(2, n - 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return Math.pow(2, n - 1);\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

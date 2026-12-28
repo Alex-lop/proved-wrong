@@ -1,0 +1,237 @@
+{
+ "id": 127,
+ "started": "04:04:26",
+ "seconds": 3.6,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(x, y)  // x: number; y: number; returns number",
+   "params": [
+    {
+     "name": "x",
+     "type": "number"
+    },
+    {
+     "name": "y",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     -1,
+     5
+    ],
+    [
+     7,
+     -2
+    ],
+    [
+     -4,
+     -6
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     123,
+     456
+    ],
+    [
+     -123,
+     456
+    ],
+    [
+     123,
+     -456
+    ],
+    [
+     -123,
+     -456
+    ],
+    [
+     2147483647,
+     1
+    ],
+    [
+     1,
+     2147483647
+    ],
+    [
+     2147483647,
+     2
+    ],
+    [
+     -2147483648,
+     1
+    ],
+    [
+     1000,
+     0
+    ],
+    [
+     0,
+     -1000
+    ],
+    [
+     99999,
+     99999
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     3,
+     -7
+    ],
+    [
+     -9,
+     4
+    ],
+    [
+     13,
+     -13
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(x, y) {\n    return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(x, y) {\n  // Ensure inputs are numbers (optional safety)\n  if (typeof x !== 'number' || typeof y !== 'number') {\n    throw new TypeError('Both arguments must be numbers');\n  }\n  // Multiply and return the result\n  return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(x, y) {\n    return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(x, y) {\n    return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(x, y) {\n  return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(x, y) {\n    return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(x, y) {\n    return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(x, y) {\n    // Ensure inputs are numbers (optional, can be omitted for pure speed)\n    if (typeof x !== 'number' || typeof y !== 'number') {\n        throw new TypeError('Both arguments must be numbers');\n    }\n    // Use the built‑in multiplication operator\n    return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(x, y) {\n  return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(x, y) {\n    // Ensure inputs are integers\n    if (!Number.isInteger(x) || !Number.isInteger(y)) {\n        throw new TypeError('Both arguments must be integers.');\n    }\n    // Simple multiplication\n    return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(x, y) {\n  return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(x, y) {\n    return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(x, y) {\n    // Ensure inputs are integers; if not, truncate toward zero.\n    x = x >> 0;\n    y = y >> 0;\n    // Simple multiplication\n    return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(x, y) {\n  return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(x, y) {\n  return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(x, y) {\n  return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(x, y) {\n  if (!Number.isInteger(x) || !Number.isInteger(y)) {\n    throw new TypeError(\"Both arguments must be integers\");\n  }\n  return x * y;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(x, y) {\n  if (!Number.isInteger(x) || !Number.isInteger(y)) {\n    throw new Error(\"both arguments must be integers\");\n  }\n  let a = Math.abs(x), b = Math.abs(y), result = 0;\n  while (b > 0) {\n    if (b & 1) result += a;\n    a += a;\n    b >>>= 1;\n  }\n  return ((x < 0) !== (y < 0)) ? -result : result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(x, y) {\n  let result = 0;\n  const absX = Math.abs(x);\n  const absY = Math.abs(y);\n  \n  for (let i = 0; i < absY; i++) {\n    result += absX;\n  }\n  \n  if ((x < 0) !== (y < 0)) {\n    result = -result;\n  }\n  \n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(x, y) {\n  let result = 0;\n  const isNegative = (x < 0) !== (y < 0);\n  const absX = Math.abs(x);\n  const absY = Math.abs(y);\n  \n  // Ensure the loop runs the minimum number of times\n  if (absX < absY) {\n    [absX, absY] = [absY, absX];\n  }\n  \n  for (let i = 0; i < absY; i++) {\n    result += absX;\n  }\n  \n  return isNegative ? -result : result;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

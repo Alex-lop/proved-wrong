@@ -1,0 +1,386 @@
+{
+ "id": 249,
+ "started": "04:05:15",
+ "seconds": 4.5,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(array_nums1, array_nums2)  // array_nums1: json; array_nums2: json; returns json",
+   "params": [
+    {
+     "name": "array_nums1",
+     "type": "json"
+    },
+    {
+     "name": "array_nums2",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      4,
+      5
+     ]
+    ],
+    [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     []
+    ],
+    [
+     [],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      -1,
+      0,
+      1
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      10,
+      20,
+      30
+     ],
+     [
+      30,
+      20,
+      10
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      100
+     ],
+     [
+      200
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      2,
+      3
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      null
+     ],
+     [
+      null
+     ]
+    ],
+    [
+     [
+      true,
+      false
+     ],
+     [
+      false
+     ]
+    ],
+    [
+     [
+      1,
+      "1"
+     ],
+     [
+      "1",
+      2
+     ]
+    ],
+    [
+     [
+      1.1,
+      2.2
+     ],
+     [
+      2.2,
+      3.3
+     ]
+    ],
+    [
+     [
+      {},
+      {}
+     ],
+     [
+      {}
+     ]
+    ],
+    [
+     [
+      {
+       "a": 1
+      }
+     ],
+     [
+      {
+       "a": 1
+      }
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       2
+      ]
+     ],
+     [
+      [
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      2,
+      1,
+      4
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1000,
+      2000
+     ],
+     [
+      2000,
+      3000
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(array_nums1, array_nums2) {\n  const set2 = new Set(array_nums2);\n  return array_nums1.filter((x) => set2.has(x));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(array_nums1, array_nums2) {\n    const set2 = new Set(array_nums2);\n    const result = [];\n    const seen = new Set();\n    for (const num of array_nums1) {\n        if (set2.has(num) && !seen.has(num)) {\n            result.push(num);\n            seen.add(num);\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(array_nums1, array_nums2) {\n    // Ensure inputs are arrays; if not, try to parse JSON strings\n    if (typeof array_nums1 === 'string') {\n        try { array_nums1 = JSON.parse(array_nums1); } catch (_) { array_nums1 = []; }\n    }\n    if (typeof array_nums2 === 'string') {\n        try { array_nums2 = JSON.parse(array_nums2); } catch (_) { array_nums2 = []; }\n    }\n\n    // Use a Set for O(1) look‑ups of the first array's values\n    const set1 = new Set(array_nums1);\n    const resultSet = new Set();\n\n    // Iterate second array, add common elements to resultSet\n    for (const val of array_nums2) {\n        if (set1.has(val)) resultSet.add(val);\n    }\n\n    // Convert the Set back to an array (JSON compatible) and return it\n    return Array.from(resultSet);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array_nums1, array_nums2) {\n    const set1 = new Set(array_nums1);\n    const set2 = new Set(array_nums2);\n    const intersection = [];\n    \n    for (const num of set1) {\n        if (set2.has(num)) {\n            intersection.push(num);\n        }\n    }\n    \n    return intersection;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(array_nums1, array_nums2) {\n    const set1 = new Set(array_nums1);\n    const set2 = new Set(array_nums2);\n    const result = [];\n\n    for (const num of set1) {\n        if (set2.has(num)) {\n            result.push(num);\n        }\n    }\n\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array_nums1, array_nums2) {\n    const set1 = new Set(array_nums1);\n    const set2 = new Set(array_nums2);\n    const intersection = [];\n    \n    for (const num of set1) {\n        if (set2.has(num)) {\n            intersection.push(num);\n        }\n    }\n    \n    return intersection;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array_nums1, array_nums2) {\n    const set1 = new Set(array_nums1);\n    const set2 = new Set(array_nums2);\n    const intersection = [];\n    \n    for (const num of set1) {\n        if (set2.has(num)) {\n            intersection.push(num);\n        }\n    }\n    \n    return intersection;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array_nums1, array_nums2) {\n    const set1 = new Set(array_nums1);\n    const set2 = new Set(array_nums2);\n    const intersection = [];\n    \n    for (const num of set1) {\n        if (set2.has(num)) {\n            intersection.push(num);\n        }\n    }\n    \n    return intersection;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(array_nums1, array_nums2) {\n    // Ensure inputs are arrays; if they are JSON strings, parse them\n    if (typeof array_nums1 === 'string') {\n        try { array_nums1 = JSON.parse(array_nums1); } catch (_) { array_nums1 = []; }\n    }\n    if (typeof array_nums2 === 'string') {\n        try { array_nums2 = JSON.parse(array_nums2); } catch (_) { array_nums2 = []; }\n    }\n    // Use a Set for fast lookup of elements from the first array\n    const set1 = new Set(array_nums1);\n    const resultSet = new Set();\n\n    // Iterate over the second array, adding common elements to resultSet\n    for (const val of array_nums2) {\n        if (set1.has(val)) {\n            resultSet.add(val);\n        }\n    }\n\n    // Convert the Set back to an array (JSON compatible) and return it\n    return Array.from(resultSet);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(array_nums1, array_nums2) {\n  const set2 = new Set(array_nums2);\n  const seen = new Set();\n  const result = [];\n  for (const x of array_nums1) {\n    if (set2.has(x) && !seen.has(x)) {\n      seen.add(x);\n      result.push(x);\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(array_nums1, array_nums2) {\n  // Ensure inputs are arrays; if not, try to parse JSON strings\n  if (typeof array_nums1 === 'string') {\n    try { array_nums1 = JSON.parse(array_nums1); } catch (_) { array_nums1 = []; }\n  }\n  if (typeof array_nums2 === 'string') {\n    try { array_nums2 = JSON.parse(array_nums2); } catch (_) { array_nums2 = []; }\n  }\n  // Guard against non‑array inputs\n  if (!Array.isArray(array_nums1) || !Array.isArray(array_nums2)) {\n    return JSON.stringify([]);\n  }\n\n  const set2 = new Set(array_nums2);\n  const resultSet = new Set();\n\n  for (const val of array_nums1) {\n    if (set2.has(val)) resultSet.add(val);\n  }\n\n  // Convert Set to array, sort for deterministic output, then stringify\n  const resultArray = Array.from(resultSet).sort((a, b) => {\n    // Numeric sort if both are numbers, otherwise lexical\n    if (typeof a === 'number' && typeof b === 'number') return a - b;\n    return String(a).localeCompare(String(b));\n  });\n\n  return JSON.stringify(resultArray);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(array_nums1, array_nums2) {\n  const set1 = new Set(JSON.parse(array_nums1));\n  const set2 = new Set(JSON.parse(array_nums2));\n  const result = [];\n  for (const x of set1) {\n    if (set2.has(x)) result.push(x);\n  }\n  return JSON.stringify(result);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(array_nums1, array_nums2) {\n  // Ensure inputs are arrays; if not, try parsing JSON strings\n  if (typeof array_nums1 === 'string') {\n    try { array_nums1 = JSON.parse(array_nums1); } catch (_) { array_nums1 = []; }\n  }\n  if (typeof array_nums2 === 'string') {\n    try { array_nums2 = JSON.parse(array_nums2); } catch (_) { array_nums2 = []; }\n  }\n  if (!Array.isArray(array_nums1) || !Array.isArray(array_nums2)) {\n    return JSON.stringify([]);\n  }\n\n  // Use a Set for O(1) look‑ups of the second array's values\n  const set2 = new Set(array_nums2);\n  const resultSet = new Set();\n\n  for (const val of array_nums1) {\n    if (set2.has(val)) {\n      resultSet.add(val); // ensures uniqueness\n    }\n  }\n\n  // Convert the Set back to an array (sorted for deterministic output)\n  const resultArray = Array.from(resultSet).sort((a, b) => {\n    // Handle numbers and strings gracefully\n    if (typeof a === 'number' && typeof b === 'number') return a - b;\n    return String(a).localeCompare(String(b));\n  });\n\n  // Return as JSON string (as requested)\n  return JSON.stringify(resultArray);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(array_nums1, array_nums2) {\n  // Build a set from the first array to remove duplicates and allow O(1) lookups\n  const seen = new Set(array_nums1);\n  const result = [];\n\n  // Iterate through the second array and check for existence in the set\n  for (const num of array_nums2) {\n    if (seen.has(num)) {\n      result.push(num);\n      seen.delete(num); // Remove to avoid duplicates in the output if array_nums2 has repeats\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(array_nums1, array_nums2) {\n    // Ensure inputs are arrays; if they are JSON strings, parse them\n    if (typeof array_nums1 === 'string') {\n        try { array_nums1 = JSON.parse(array_nums1); } catch (_) { array_nums1 = []; }\n    }\n    if (typeof array_nums2 === 'string') {\n        try { array_nums2 = JSON.parse(array_nums2); } catch (_) { array_nums2 = []; }\n    }\n\n    // Guard against non‑array inputs\n    if (!Array.isArray(array_nums1) || !Array.isArray(array_nums2)) {\n        return JSON.stringify([]);\n    }\n\n    // Use a Set for O(1) look‑ups of the second array's values\n    const set2 = new Set(array_nums2);\n    const resultSet = new Set();\n\n    for (const val of array_nums1) {\n        if (set2.has(val)) {\n            resultSet.add(val); // ensures uniqueness\n        }\n    }\n\n    // Convert the Set back to an array (sorted for deterministic output) and JSON‑stringify\n    const resultArray = Array.from(resultSet).sort((a, b) => {\n        // Numeric sort if both are numbers, otherwise lexical\n        if (typeof a === 'number' && typeof b === 'number') return a - b;\n        return String(a).localeCompare(String(b));\n    });\n\n    return JSON.stringify(resultArray);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(array_nums1, array_nums2) {\n  const set1 = new Set(array_nums1);\n  const set2 = new Set(array_nums2);\n  const result = [];\n  for (const x of set2) {\n    if (set1.has(x)) result.push(x);\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array_nums1, array_nums2) {\n    const set1 = new Set(array_nums1);\n    const set2 = new Set(array_nums2);\n    const intersection = [];\n    \n    for (const num of set1) {\n        if (set2.has(num)) {\n            intersection.push(num);\n        }\n    }\n    \n    return intersection;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(array_nums1, array_nums2) {\n  const set1 = new Set(array_nums1);\n  const set2 = new Set(array_nums2);\n  const intersection = [];\n\n  for (const num of set1) {\n    if (set2.has(num)) {\n      intersection.push(num);\n    }\n  }\n\n  return intersection;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(array_nums1, array_nums2) {\n    const set = new Set(array_nums1);\n    const result = [];\n    for (const num of array_nums2) {\n        if (set.has(num)) {\n            result.push(num);\n            set.delete(num);\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(array_nums1, array_nums2) {\n  const set = new Set(array_nums2);\n  const result = [];\n  for (const num of array_nums1) {\n    if (set.has(num)) {\n      result.push(num);\n      set.delete(num); // Ensures each element appears only once in the result\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "id": 247,
+ "started": "04:05:15",
+ "seconds": 5.1,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(str)  // str: string; returns number",
+   "params": [
+    {
+     "name": "str",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "a"
+    ],
+    [
+     "aa"
+    ],
+    [
+     "ab"
+    ],
+    [
+     "aba"
+    ],
+    [
+     "abc"
+    ],
+    [
+     "abba"
+    ],
+    [
+     "abca"
+    ],
+    [
+     "racecar"
+    ],
+    [
+     "RaceCar"
+    ],
+    [
+     "aaaa"
+    ],
+    [
+     "abcbda"
+    ],
+    [
+     "character"
+    ],
+    [
+     "characterc"
+    ],
+    [
+     "12321"
+    ],
+    [
+     "123321"
+    ],
+    [
+     "!@#!!@#"
+    ],
+    [
+     "!@#@!"
+    ],
+    [
+     "A man a plan a canal Panama"
+    ],
+    [
+     "madamimadam"
+    ],
+    [
+     "madamimadamx"
+    ],
+    [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    [
+     "zzzzzzzzzz"
+    ],
+    [
+     "abacdfgdcaba"
+    ],
+    [
+     "abacdgfdcaba"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str) {\n  const n = str.length;\n  if (n === 0) return 0;\n  const dp = Array.from({ length: n }, () => Array(n).fill(0));\n  for (let i = 0; i < n; i++) dp[i][i] = 1;\n  for (let len = 2; len <= n; len++) {\n    for (let i = 0; i <= n - len; i++) {\n      const j = i + len - 1;\n      if (str[i] === str[j]) {\n        dp[i][j] = len === 2 ? 2 : dp[i + 1][j - 1] + 2;\n      } else {\n        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n  return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str) {\n  let n = str.length;\n  let dp = Array(n);\n  for (let i = 0; i < n; i++) {\n    dp[i] = Array(n).fill(0);\n    dp[i][i] = 1;\n  }\n  for (let len = 2; len <= n; len++) {\n    for (let i = 0; i <= n - len; i++) {\n      let j = i + len - 1;\n      if (str[i] === str[j]) {\n        dp[i][j] = (len === 2) ? 2 : dp[i + 1][j - 1] + 2;\n      } else {\n        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n  return n === 0 ? 0 : dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  const n = str.length;\n  if (!n) return 0;\n\n  // dp[i][j] = length of LPS in substring str[i..j]\n  // We'll use a 2‑D array of size n×n filled with 0.\n  const dp = Array.from({ length: n }, () => new Uint16Array(n));\n\n  // substrings of length 1 are palindromes of length 1\n  for (let i = 0; i < n; i++) dp[i][i] = 1;\n\n  // consider substrings of increasing length\n  for (let len = 2; len <= n; len++) {\n    for (let i = 0; i <= n - len; i++) {\n      const j = i + len - 1;\n      if (str[i] === str[j]) {\n        dp[i][j] = (len === 2 ? 2 : dp[i + 1][j - 1] + 2);\n      } else {\n        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n\n  // answer for the whole string is dp[0][n‑1]\n  return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str) {\n  const n = str.length;\n  if (n === 0) return 0;\n\n  const dp = Array.from({ length: n }, () => new Array(n).fill(0));\n\n  // Every single character is a palindrome of length 1.\n  for (let i = 0; i < n; i++) {\n    dp[i][i] = 1;\n  }\n\n  // Build the table. Consider all substrings of length >= 2.\n  for (let length = 2; length <= n; length++) {\n    for (let i = 0; i <= n - length; i++) {\n      const j = i + length - 1;\n      if (str[i] === str[j]) {\n        if (length === 2) {\n          dp[i][j] = 2;\n        } else {\n          dp[i][j] = dp[i + 1][j - 1] + 2;\n        }\n      } else {\n        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n\n  return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  const n = str.length;\n  if (n === 0) return 0;\n\n  // dp[i][j] will hold the length of LPS in str[i..j]\n  // Use a 2D array of size n x n, but we can store it as a flat array for speed\n  const dp = Array.from({ length: n }, () => new Uint16Array(n));\n\n  // Subsequences of length 1 are palindromes of length 1\n  for (let i = 0; i < n; i++) dp[i][i] = 1;\n\n  // Build the table bottom‑up\n  for (let len = 2; len <= n; len++) {\n    for (let i = 0; i <= n - len; i++) {\n      const j = i + len - 1;\n      if (str[i] === str[j]) {\n        dp[i][j] = (len === 2 ? 2 : dp[i + 1][j - 1] + 2);\n      } else {\n        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n\n  // The answer for the whole string is in dp[0][n-1]\n  return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  const n = str.length;\n  if (n === 0) return 0;\n\n  // dp[i][j] will hold the length of LPS in str[i..j]\n  // Use a 2D array of size n x n, initialized with zeros\n  const dp = Array.from({ length: n }, () => Array(n).fill(0));\n\n  // Subsequences of length 1 are palindromes of length 1\n  for (let i = 0; i < n; i++) dp[i][i] = 1;\n\n  // Build the table. cl = current length of substring\n  for (let cl = 2; cl <= n; cl++) {\n    for (let i = 0; i <= n - cl; i++) {\n      const j = i + cl - 1;\n      if (str[i] === str[j]) {\n        if (cl === 2) {\n          dp[i][j] = 2; // two equal chars\n        } else {\n          dp[i][j] = dp[i + 1][j - 1] + 2;\n        }\n      } else {\n        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n\n  // The result for the whole string is in dp[0][n-1]\n  return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  const n = str.length;\n  if (n === 0) return 0;\n\n  // dp[i] will hold the LPS length for the substring starting at i and ending at current j\n  const dp = new Uint16Array(n);\n  // Initialize for substrings of length 1\n  for (let i = 0; i < n; i++) dp[i] = 1;\n\n  // Iterate over end index j from 1 to n-1\n  for (let j = 1; j < n; j++) {\n    let prev = 0; // dp[i+1][j-1] from previous iteration\n    for (let i = j - 1; i >= 0; i--) {\n      const temp = dp[i]; // store old dp[i] (= dp[i][j-1]) before overwriting\n      if (str[i] === str[j]) {\n        dp[i] = prev + 2;           // dp[i+1][j-1] + 2\n      } else {\n        dp[i] = Math.max(dp[i], dp[i + 1]); // max(dp[i][j-1], dp[i+1][j])\n      }\n      prev = temp; // shift for next i (i-1)\n    }\n  }\n  return dp[0]; // LPS length for the whole string\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str) {\n  const n = str.length;\n  if (n === 0) return 0;\n  const dp = Array.from({ length: n }, () => new Array(n).fill(0));\n  for (let i = n - 1; i >= 0; i--) {\n    dp[i][i] = 1;\n    for (let j = i + 1; j < n; j++) {\n      if (str[i] === str[j]) {\n        dp[i][j] = dp[i + 1][j - 1] + 2;\n      } else {\n        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n  return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  const n = str.length;\n  if (n === 0) return 0;\n\n  // dp[i] will hold the LPS length for substrings ending at current j and starting at i\n  const dp = new Uint16Array(n);\n  // Initialize for substrings of length 1\n  for (let i = 0; i < n; i++) dp[i] = 1;\n\n  // Iterate over end index j from left to right\n  for (let j = 1; j < n; j++) {\n    let prev = 0; // dp[i+1][j-1] from previous iteration\n    for (let i = j - 1; i >= 0; i--) {\n      const temp = dp[i]; // store old dp[i] (= dp[i][j-1]) before overwriting\n      if (str[i] === str[j]) {\n        dp[i] = 2 + prev; // dp[i+1][j-1] + 2\n      } else {\n        dp[i] = Math.max(dp[i], dp[i + 1]); // max(dp[i][j-1], dp[i+1][j])\n      }\n      prev = temp; // shift for next i (now prev = old dp[i][j-1])\n    }\n  }\n  // dp[0] now holds LPS length for the whole string\n  return dp[0];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str) {\n    const n = str.length;\n    const dp = Array.from({ length: n }, () => new Array(n).fill(0));\n    for (let i = n - 1; i >= 0; i--) {\n        dp[i][i] = 1;\n        for (let j = i + 1; j < n; j++) {\n            if (str[i] === str[j]) {\n                dp[i][j] = dp[i + 1][j - 1] + 2;\n            } else {\n                dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n            }\n        }\n    }\n    return n ? dp[0][n - 1] : 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str) {\n  const n = str.length;\n  const dp = Array.from({ length: n }, () => new Array(n).fill(0));\n  for (let i = n - 1; i >= 0; i--) {\n    dp[i][i] = 1;\n    for (let j = i + 1; j < n; j++) {\n      if (str[i] === str[j]) {\n        dp[i][j] = dp[i + 1][j - 1] + 2;\n      } else {\n        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n  return n === 0 ? 0 : dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str) {\n  const n = str.length;\n  if (n === 0) return 0;\n\n  const dp = Array.from({ length: n }, () => new Array(n).fill(0));\n\n  // Every single character is a palindrome of length 1\n  for (let i = 0; i < n; i++) {\n    dp[i][i] = 1;\n  }\n\n  // Build the table. Consider substrings of increasing length\n  for (let length = 2; length <= n; length++) {\n    for (let i = 0; i <= n - length; i++) {\n      const j = i + length - 1;\n      if (str[i] === str[j]) {\n        dp[i][j] = 2 + (length > 2 ? dp[i + 1][j - 1] : 0);\n      } else {\n        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n\n  return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    const n = str.length;\n    const dp = Array(n).fill().map(() => Array(n).fill(0));\n    \n    // Every single character is a palindrome of length 1\n    for (let i = 0; i < n; i++) {\n        dp[i][i] = 1;\n    }\n    \n    // Check for palindromes of length 2 to n\n    for (let len = 2; len <= n; len++) {\n        for (let i = 0; i <= n - len; i++) {\n            const j = i + len - 1;\n            \n            if (str[i] === str[j]) {\n                if (len === 2) {\n                    dp[i][j] = 2;\n                } else {\n                    dp[i][j] = dp[i + 1][j - 1] + 2;\n                }\n            } else {\n                dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n            }\n        }\n    }\n    \n    return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    const n = str.length;\n    const dp = Array(n).fill().map(() => Array(n).fill(0));\n    \n    // Every single character is a palindrome of length 1\n    for (let i = 0; i < n; i++) {\n        dp[i][i] = 1;\n    }\n    \n    // Check for palindromes of length 2 and more\n    for (let len = 2; len <= n; len++) {\n        for (let i = 0; i <= n - len; i++) {\n            const j = i + len - 1;\n            \n            if (str[i] === str[j]) {\n                if (len === 2) {\n                    dp[i][j] = 2;\n                } else {\n                    dp[i][j] = dp[i + 1][j - 1] + 2;\n                }\n            } else {\n                dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n            }\n        }\n    }\n    \n    return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    const n = str.length;\n    const dp = Array(n).fill().map(() => Array(n).fill(0));\n    \n    // Every single character is a palindrome of length 1\n    for (let i = 0; i < n; i++) {\n        dp[i][i] = 1;\n    }\n    \n    // Check for palindromes of length 2 to n\n    for (let len = 2; len <= n; len++) {\n        for (let i = 0; i <= n - len; i++) {\n            const j = i + len - 1;\n            \n            if (str[i] === str[j]) {\n                if (len === 2) {\n                    dp[i][j] = 2;\n                } else {\n                    dp[i][j] = dp[i + 1][j - 1] + 2;\n                }\n            } else {\n                dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n            }\n        }\n    }\n    \n    return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str) {\n  const n = str.length;\n  if (n === 0) return 0;\n\n  // dp[i][j] will store the length of the longest palindromic subsequence\n  // in the substring str[i..j]\n  const dp = Array.from({ length: n }, () => new Array(n).fill(0));\n\n  // Every single character is a palindrome of length 1\n  for (let i = 0; i < n; i++) {\n    dp[i][i] = 1;\n  }\n\n  // Build the table. We iterate i from right to left and j from left to right\n  // so that dp[i+1][j-1] is already computed when needed.\n  for (let i = n - 1; i >= 0; i--) {\n    for (let j = i + 1; j < n; j++) {\n      if (str[i] === str[j]) {\n        dp[i][j] = 2 + dp[i + 1][j - 1];\n      } else {\n        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n\n  return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    const n = str.length;\n    const dp = Array(n).fill().map(() => Array(n).fill(0));\n    \n    // Every single character is a palindrome of length 1\n    for (let i = 0; i < n; i++) {\n        dp[i][i] = 1;\n    }\n    \n    // Check for palindromes of length 2 to n\n    for (let len = 2; len <= n; len++) {\n        for (let i = 0; i <= n - len; i++) {\n            const j = i + len - 1;\n            \n            if (str[i] === str[j]) {\n                if (len === 2) {\n                    dp[i][j] = 2;\n                } else {\n                    dp[i][j] = dp[i + 1][j - 1] + 2;\n                }\n            } else {\n                dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n            }\n        }\n    }\n    \n    return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    const n = str.length;\n    const dp = Array(n).fill().map(() => Array(n).fill(0));\n    \n    // Every single character is a palindrome of length 1\n    for (let i = 0; i < n; i++) {\n        dp[i][i] = 1;\n    }\n    \n    // Check for palindromes of length 2 to n\n    for (let len = 2; len <= n; len++) {\n        for (let i = 0; i <= n - len; i++) {\n            const j = i + len - 1;\n            \n            if (str[i] === str[j]) {\n                if (len === 2) {\n                    dp[i][j] = 2;\n                } else {\n                    dp[i][j] = dp[i + 1][j - 1] + 2;\n                }\n            } else {\n                dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n            }\n        }\n    }\n    \n    return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str) {\n    const n = str.length;\n    if (n === 0) return 0;\n    \n    // dp[i] will store the length of the longest palindromic subsequence\n    // for the substring starting at index i and ending at the current j.\n    const dp = new Array(n).fill(0);\n    \n    for (let i = n - 1; i >= 0; i--) {\n        dp[i] = 1; // A single character is a palindrome of length 1\n        let prev = 0; // This stores dp[j-1] from the previous iteration of i\n        \n        for (let j = i + 1; j < n; j++) {\n            const temp = dp[j]; // Store current dp[j] before we update it\n            \n            if (str[i] === str[j]) {\n                dp[j] = 2 + prev;\n            } else {\n                dp[j] = Math.max(dp[j], dp[j - 1]);\n            }\n            \n            prev = temp; // Move the window: prev becomes the old dp[j] for the next j\n        }\n    }\n    \n    return dp[n - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str) {\n  const n = str.length;\n  if (n === 0) return 0;\n\n  const dp = Array.from({ length: n }, () => new Array(n).fill(0));\n\n  // Every single character is a palindrome of length 1\n  for (let i = 0; i < n; i++) {\n    dp[i][i] = 1;\n  }\n\n  // Build the table. Consider substrings of increasing length.\n  for (let len = 2; len <= n; len++) {\n    for (let i = 0; i <= n - len; i++) {\n      const j = i + len - 1;\n      if (str[i] === str[j]) {\n        dp[i][j] = 2 + (len > 2 ? dp[i + 1][j - 1] : 0);\n      } else {\n        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n\n  return dp[0][n - 1];\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

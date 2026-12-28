@@ -1,0 +1,199 @@
+{
+ "id": 131,
+ "started": "04:04:29",
+ "seconds": 7.6,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(str1)  // str1: string; returns string",
+   "params": [
+    {
+     "name": "str1",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "hello"
+    ],
+    [
+     "HELLO"
+    ],
+    [
+     "HeLLo"
+    ],
+    [
+     "a"
+    ],
+    [
+     "bcdfg"
+    ],
+    [
+     "aeiou"
+    ],
+    [
+     "AEIOU"
+    ],
+    [
+     "AbcdeI"
+    ],
+    [
+     "yesterday"
+    ],
+    [
+     "YAY"
+    ],
+    [
+     "why not"
+    ],
+    [
+     "12345"
+    ],
+    [
+     "!@#$$%"
+    ],
+    [
+     "a!e?i.o,u"
+    ],
+    [
+     "The quick brown fox jumps over the lazy dog"
+    ],
+    [
+     "AaEeIiOoUu"
+    ],
+    [
+     "racecar"
+    ],
+    [
+     "madam"
+    ],
+    [
+     "no vowels here!"
+    ],
+    [
+     "😀aeiou😀"
+    ],
+    [
+     "MixedCASEvOwElS"
+    ],
+    [
+     "sYllabY"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1) {\n    const vowels = new Set(['a','e','i','o','u','A','E','I','O','U']);\n    // Extract vowels in order\n    const vowelChars = [];\n    for (let ch of str1) {\n        if (vowels.has(ch)) vowelChars.push(ch);\n    }\n    // Reverse the list of vowels\n    vowelChars.reverse();\n    // Build result by replacing vowels with those from reversed list\n    let result = '';\n    let vi = 0;\n    for (let ch of str1) {\n        if (vowels.has(ch)) {\n            result += vowelChars[vi++];\n        } else {\n            result += ch;\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1) {\n  const vowels = new Set(['a','e','i','o','u','A','E','I','O','U']);\n  // Collect vowels in order\n  const vowelChars = [];\n  for (let ch of str1) if (vowels.has(ch)) vowelChars.push(ch);\n  // Reverse the collected vowels\n  vowelChars.reverse();\n  // Build result, replacing vowels with reversed ones\n  let result = '';\n  let vi = 0;\n  for (let ch of str1) {\n    if (vowels.has(ch)) {\n      result += vowelChars[vi++];\n    } else {\n      result += ch;\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1) {\n  const vowels = new Set(['a','e','i','o','u','A','E','I','O','U']);\n  // Collect vowels in order of appearance\n  const v = [];\n  for (let ch of str1) if (vowels.has(ch)) v.push(ch);\n  // Reverse the collected vowels\n  let i = v.length - 1;\n  // Build result swapping vowels with reversed ones\n  let res = '';\n  for (let ch of str1) {\n    if (vowels.has(ch)) {\n      res += v[i--];\n    } else {\n      res += ch;\n    }\n  }\n  return res;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1) {\n  const vowels = new Set(['a','e','i','o','u','A','E','I','O','U']);\n  // Collect vowels in an array\n  const vowelChars = [];\n  for (let ch of str1) {\n    if (vowels.has(ch)) vowelChars.push(ch);\n  }\n  // Reverse the collected vowels\n  vowelChars.reverse();\n  // Build result string, replacing vowels with reversed ones\n  let result = '';\n  let idx = 0;\n  for (let ch of str1) {\n    if (vowels.has(ch)) {\n      result += vowelChars[idx++];\n    } else {\n      result += ch;\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1) {\n  const vowels = new Set(['a','e','i','o','u','A','E','I','O','U']);\n  // Collect vowels in order of appearance\n  const v = [];\n  for (let ch of str1) if (vowels.has(ch)) v.push(ch);\n  // Reverse the collected vowels\n  v.reverse();\n  // Build result, replacing each vowel with the next from reversed list\n  let vi = 0;\n  let result = '';\n  for (let ch of str1) {\n    if (vowels.has(ch)) {\n      result += v[vi++];\n    } else {\n      result += ch;\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str1) {\n  const vowels = new Set('aeiouAEIOU');\n  const chars = str1.split('');\n  const vowelChars = chars.filter(c => vowels.has(c));\n  let idx = vowelChars.length - 1;\n  for (let i = 0; i < chars.length; i++) {\n    if (vowels.has(chars[i])) {\n      chars[i] = vowelChars[idx--];\n    }\n  }\n  return chars.join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str1) {\n    const vowels = new Set(['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']);\n    const chars = str1.split('');\n    let left = 0;\n    let right = chars.length - 1;\n\n    while (left < right) {\n        if (!vowels.has(chars[left])) {\n            left++;\n        } else if (!vowels.has(chars[right])) {\n            right--;\n        } else {\n            [chars[left], chars[right]] = [chars[right], chars[left]];\n            left++;\n            right--;\n        }\n    }\n\n    return chars.join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str1) {\n  const vowels = 'aeiouAEIOU';\n  const chars = str1.split('');\n  const vs = chars.filter(c => vowels.includes(c));\n  for (let i = 0; i < chars.length; i++) {\n    if (vowels.includes(chars[i])) {\n      chars[i] = vs.pop();\n    }\n  }\n  return chars.join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str1) {\n    var vowels = 'aeiouAEIOU';\n    var arr = str1.split('');\n    var left = 0;\n    var right = arr.length - 1;\n\n    while (left < right) {\n        if (vowels.indexOf(arr[left]) === -1) {\n            left++;\n        } else if (vowels.indexOf(arr[right]) === -1) {\n            right--;\n        } else {\n            var temp = arr[left];\n            arr[left] = arr[right];\n            arr[right] = temp;\n            left++;\n            right--;\n        }\n    }\n\n    return arr.join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str1) {\n  const vowels = new Set(['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']);\n  const chars = str1.split('');\n  const vs = chars.filter(c => vowels.has(c));\n  for (let i = 0; i < chars.length; i++) {\n    if (vowels.has(chars[i])) chars[i] = vs.pop();\n  }\n  return chars.join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1) {\n    const vowels = new Set(['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']);\n    const chars = str1.split('');\n    const vowelChars = [];\n    \n    // Extract vowels in order\n    for (let char of chars) {\n        if (vowels.has(char)) {\n            vowelChars.push(char);\n        }\n    }\n    \n    // Replace vowels in reverse order\n    let vowelIndex = vowelChars.length - 1;\n    for (let i = 0; i < chars.length; i++) {\n        if (vowels.has(chars[i])) {\n            chars[i] = vowelChars[vowelIndex--];\n        }\n    }\n    \n    return chars.join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str1) {\n  const vowels = new Set(['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']);\n  const chars = str1.split('');\n  const vs = chars.filter(c => vowels.has(c));\n  return chars.map(c => vowels.has(c) ? vs.pop() : c).join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1) {\n    const vowels = new Set(['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']);\n    const chars = str1.split('');\n    const vowelChars = [];\n    \n    // Extract vowels in order\n    for (let char of chars) {\n        if (vowels.has(char)) {\n            vowelChars.push(char);\n        }\n    }\n    \n    // Replace vowels in reverse order\n    let vowelIndex = vowelChars.length - 1;\n    for (let i = 0; i < chars.length; i++) {\n        if (vowels.has(chars[i])) {\n            chars[i] = vowelChars[vowelIndex];\n            vowelIndex--;\n        }\n    }\n    \n    return chars.join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1) {\n    const vowels = new Set(['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']);\n    const chars = str1.split('');\n    const vowelChars = [];\n    \n    // Extract vowels in order\n    for (let char of chars) {\n        if (vowels.has(char)) {\n            vowelChars.push(char);\n        }\n    }\n    \n    // Replace vowels in reverse order\n    let vowelIndex = vowelChars.length - 1;\n    for (let i = 0; i < chars.length; i++) {\n        if (vowels.has(chars[i])) {\n            chars[i] = vowelChars[vowelIndex--];\n        }\n    }\n    \n    return chars.join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1) {\n    const vowels = new Set(['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']);\n    const chars = str1.split('');\n    const vowelChars = [];\n    \n    // Extract vowels in order\n    for (let char of chars) {\n        if (vowels.has(char)) {\n            vowelChars.push(char);\n        }\n    }\n    \n    // Replace vowels in reverse order\n    let vowelIndex = vowelChars.length - 1;\n    for (let i = 0; i < chars.length; i++) {\n        if (vowels.has(chars[i])) {\n            chars[i] = vowelChars[vowelIndex--];\n        }\n    }\n    \n    return chars.join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1) {\n    const vowels = new Set(['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']);\n    const chars = str1.split('');\n    const vowelChars = [];\n    \n    // Extract vowels in order\n    for (let char of chars) {\n        if (vowels.has(char)) {\n            vowelChars.push(char);\n        }\n    }\n    \n    // Replace vowels in reverse order\n    let vowelIndex = vowelChars.length - 1;\n    for (let i = 0; i < chars.length; i++) {\n        if (vowels.has(chars[i])) {\n            chars[i] = vowelChars[vowelIndex--];\n        }\n    }\n    \n    return chars.join('');\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

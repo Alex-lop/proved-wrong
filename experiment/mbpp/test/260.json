@@ -1,0 +1,205 @@
+{
+ "id": 260,
+ "started": "04:05:20",
+ "seconds": 7.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns number",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     0
+    ],
+    [
+     -1
+    ],
+    [
+     1.5
+    ],
+    [
+     20
+    ],
+    [
+     30
+    ],
+    [
+     40
+    ],
+    [
+     50
+    ],
+    [
+     100
+    ],
+    [
+     150
+    ],
+    [
+     200
+    ],
+    [
+     1000
+    ],
+    [
+     12345
+    ],
+    [
+     99999
+    ],
+    [
+     2147483647
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  let a = 1, b = 1;\n  let p = 1;  // current prime\n  let i = 0;\n  while (i < n) {\n    const next = 2 * b + a;\n    p = next;\n    a = b;\n    b = next;\n    i++;\n  }\n  return p;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  if (n < 1) return undefined;\n  if (n === 1) return 1;\n  let a = 1, b = 1;\n  for (let i = 2; i <= n; i++) {\n    let c = 2 * b + a;\n    a = b;\n    b = c;\n  }\n  return b;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 0) return 0;\n    \n    let count = 0;\n    let k = 1;\n    \n    while (count < n) {\n        const num = (2 * k + 1) * Math.pow(2, k + 1) - 1;\n        let isPrime = true;\n        \n        if (num < 2) {\n            isPrime = false;\n        } else {\n            for (let i = 2; i <= Math.sqrt(num); i++) {\n                if (num % i === 0) {\n                    isPrime = false;\n                    break;\n                }\n            }\n        }\n        \n        if (isPrime) {\n            count++;\n            if (count === n) return num;\n        }\n        \n        k++;\n    }\n    \n    return 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 0) return undefined;\n    \n    let count = 0;\n    let k = 1;\n    \n    while (count < n) {\n        const p = 2 * k * k + 1;\n        if (isPrime(p)) {\n            count++;\n            if (count === n) return p;\n        }\n        k++;\n    }\n    \n    return undefined;\n}\n\nfunction isPrime(num) {\n    if (num < 2) return false;\n    if (num === 2) return true;\n    if (num % 2 === 0) return false;\n    \n    for (let i = 3; i * i <= num; i += 2) {\n        if (num % i === 0) return false;\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 0) return 0;\n    \n    let count = 0;\n    let k = 1;\n    \n    while (count < n) {\n        const p = 2 * k * k + 1;\n        if (isPrime(p)) {\n            count++;\n            if (count === n) return p;\n        }\n        k++;\n    }\n    \n    return 0;\n}\n\nfunction isPrime(num) {\n    if (num < 2) return false;\n    if (num === 2) return true;\n    if (num % 2 === 0) return false;\n    \n    for (let i = 3; i * i <= num; i += 2) {\n        if (num % i === 0) return false;\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Simple deterministic primality test for numbers up to Number.MAX_SAFE_INTEGER\n  function isPrime(x) {\n    if (x < 2) return false;\n    if (x === 2 || x === 3) return true;\n    if (x % 2 === 0 || x % 3 === 0) return false;\n    const limit = Math.floor(Math.sqrt(x));\n    for (let i = 5; i <= limit; i += 6) {\n      if (x % i === 0 || x % (i + 2) === 0) return false;\n    }\n    return true;\n  }\n\n  // Generate Newman–Shanks–Williams numbers: a0 = 1, a1 = 1, a_n = 2*a_{n-1} + a_{n-2}\n  let aPrevPrev = 1; // a0\n  let aPrev = 1;      // a1\n  let count = 0;\n\n  // Check the first two terms (both 1 are not prime)\n  while (true) {\n    const candidate = aPrevPrev; // current term to test\n    if (isPrime(candidate)) {\n      if (++count === n) return candidate;\n    }\n\n    // Advance the sequence\n    const next = 2 * aPrev + aPrevPrev;\n    aPrevPrev = aPrev;\n    aPrev = next;\n\n    // Safety: stop if we overflow safe integer range\n    if (aPrevPrev > Number.MAX_SAFE_INTEGER) {\n      throw new RangeError('Result exceeds Number.MAX_SAFE_INTEGER');\n    }\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  if (n < 1) throw new Error('n must be a positive integer');\n\n  // Simple deterministic primality test for numbers up to 2^53‑1\n  function isPrime(x) {\n    if (x < 2) return false;\n    if (x === 2 || x === 3) return true;\n    if (x % 2 === 0 || x % 3 === 0) return false;\n    const limit = Math.floor(Math.sqrt(x));\n    for (let i = 5; i <= limit; i += 6) {\n      if (x % i === 0 || x % (i + 2) === 0) return false;\n    }\n    return true;\n  }\n\n  // Generate Newman–Shanks–Williams numbers: a0 = 1, a1 = 1, an = 2*an‑1 + an‑2\n  let aPrevPrev = 1; // a0\n  let aPrev = 1;     // a1\n  let count = 0;\n\n  // Check a0 and a1 (both are 1, not prime)\n  while (true) {\n    // current term\n    const aCurr = (aPrevPrev === 1 && aPrev === 1) ? aPrev : 2 * aPrev + aPrevPrev;\n\n    if (isPrime(aCurr)) {\n      count++;\n      if (count === n) return aCurr;\n    }\n\n    // advance the recurrence\n    aPrevPrev = aPrev;\n    aPrev = aCurr;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 0) return 0;\n    \n    let count = 0;\n    let k = 1;\n    \n    while (count < n) {\n        const p = 2 * k * k + 1;\n        if (isPrime(p)) {\n            count++;\n            if (count === n) return p;\n        }\n        k++;\n    }\n    \n    return 0;\n}\n\nfunction isPrime(num) {\n    if (num < 2) return false;\n    if (num === 2) return true;\n    if (num % 2 === 0) return false;\n    \n    for (let i = 3; i * i <= num; i += 2) {\n        if (num % i === 0) return false;\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 0) return 0;\n    \n    let count = 0;\n    let k = 1;\n    \n    while (count < n) {\n        const num = 2 * k * k + 1;\n        let isPrime = true;\n        \n        if (num < 2) {\n            isPrime = false;\n        } else {\n            for (let i = 2; i <= Math.sqrt(num); i++) {\n                if (num % i === 0) {\n                    isPrime = false;\n                    break;\n                }\n            }\n        }\n        \n        if (isPrime) {\n            count++;\n            if (count === n) {\n                return num;\n            }\n        }\n        k++;\n    }\n    \n    return 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n    if (n < 1) throw new Error('n must be a positive integer');\n\n    // Simple primality test (deterministic for JS numbers)\n    function isPrime(x) {\n        if (x < 2) return false;\n        if (x === 2 || x === 3) return true;\n        if (x % 2 === 0 || x % 3 === 0) return false;\n        for (let i = 5, w = 2; i * i <= x; i += w, w = 6 - w) {\n            if (x % i === 0) return false;\n        }\n        return true;\n    }\n\n    // Generate Newman–Shanks–Williams numbers: a0 = 1, a1 = 1, a_n = 2*a_{n-1} + a_{n-2}\n    let aPrevPrev = 1; // a0\n    let aPrev = 1;     // a1\n    let count = 0;\n\n    // Check a0 and a1 (both 1, not prime) then start from a2\n    while (true) {\n        const aCurr = 2 * aPrev + aPrevPrev; // a_n\n        if (isPrime(aCurr)) {\n            count++;\n            if (count === n) return aCurr;\n        }\n        // shift window\n        aPrevPrev = aPrev;\n        aPrev = aCurr;\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  if (n < 1) return NaN;\n  if (n === 1) return 2;\n\n  // Miller-Rabin deterministic for numbers < 3.3e24\n  function isPrime(num) {\n    if (num < 2) return false;\n    const smallPrimes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];\n    if (smallPrimes.includes(num)) return true;\n    for (let p of smallPrimes) {\n      if (num % p === 0) return false;\n    }\n\n    let d = num - 1;\n    let s = 0;\n    while (d % 2 === 0) {\n      d /= 2;\n      s++;\n    }\n\n    // Bases sufficient for < 3.3e24\n    const bases = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];\n    for (let a of bases) {\n      if (a >= num) continue;\n      let x = 1;\n      let p = a;\n      let e = d;\n      // modular exponentiation\n      while (e > 0) {\n        if (e % 2 === 1) x = (x * p) % num;\n        p = (p * p) % num;\n        e = Math.floor(e / 2);\n      }\n      if (x === 1 || x === num - 1) continue;\n      let composite = true;\n      for (let r = 1; r < s; r++) {\n        x = (x * x) % num;\n        if (x === num - 1) {\n          composite = false;\n          break;\n        }\n      }\n      if (composite) return false;\n    }\n    return true;\n  }\n\n  let count = 1; // we already counted prime 2 (S_0)\n  let sPrev = 2; // S_0\n  let sCurr = 3; // S_1\n\n  while (true) {\n    let sNext = 2 * sCurr + sPrev;\n    sPrev = sCurr;\n    sCurr = sNext;\n    if (isPrime(sCurr)) {\n      count++;\n      if (count === n) return sCurr;\n    }\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  // Generate NSW numbers until the nth prime is found\n  let a = 1;    // S(0)\n  let b = 1;    // S(1)\n  let count = 0;\n\n  while (count < n) {\n    const next = 2 * b + a; // S(k) = 2*S(k-1) + S(k-2)\n    // Check if next is prime (simple trial division)\n    if (next < 2) {\n      a = b;\n      b = next;\n      continue;\n    }\n    let isPrime = true;\n    let limit = Math.floor(Math.sqrt(next));\n    for (let i = 2; i <= limit; i++) {\n      if (next % i === 0) {\n        isPrime = false;\n        break;\n      }\n    }\n    if (isPrime) {\n      count++;\n      if (count === n) return next;\n    }\n    a = b;\n    b = next;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  let a = 1, b = 7;\n  if (n === 1) return a;\n  if (n === 2) return b;\n  for (let i = 3; i <= n; i++) {\n    const c = 6 * b - a;\n    a = b;\n    b = c;\n  }\n  return b;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Helper: simple deterministic primality test for positive integers\n  function isPrime(x) {\n    if (x < 2) return false;\n    if (x === 2 || x === 3) return true;\n    if (x % 2 === 0 || x % 3 === 0) return false;\n    const limit = Math.floor(Math.sqrt(x));\n    for (let i = 5; i <= limit; i += 6) {\n      if (x % i === 0 || x % (i + 2) === 0) return false;\n    }\n    return true;\n  }\n\n  // Generate Newman–Shanks–Williams numbers: a0 = 1, a1 = 1, a_n = 2*a_{n-1} + a_{n-2}\n  let aPrevPrev = 1; // a0\n  let aPrev = 1;     // a1\n  let count = 0;\n  // Check a0 and a1 (they are not prime), then start from a2\n  while (true) {\n    const aCurr = 2 * aPrev + aPrevPrev; // generate next NSW number\n    if (isPrime(aCurr)) {\n      count++;\n      if (count === n) return aCurr;\n    }\n    aPrevPrev = aPrev;\n    aPrev = aCurr;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  // nth Newman-Shanks-Williams prime\n  // NSW numbers: S_0 = 1, S_1 = 1, S_k = 2*S_{k-1} + S_{k-2}\n  // NSW primes: S_k that are prime, k >= 2 (1 is not prime)\n  // The sequence grows very fast; known NSW primes are finite / huge.\n  // We generate and test until we find nth.\n  \n  if (n < 1) return NaN; // undefined behavior; guard\n  \n  function isPrime(num) {\n    if (num < 2) return false;\n    if (num % 2 === 0) return num === 2;\n    if (num % 3 === 0) return num === 3;\n    // 6k ± 1 trial division up to sqrt\n    let i = 5;\n    while (i * i <= num) {\n      if (num % i === 0 || num % (i + 2) === 0) return false;\n      i += 6;\n    }\n    return true;\n  }\n  \n  let a = 1; // S_{k-2}\n  let b = 1; // S_{k-1}\n  let k = 1; // index of b\n  let count = 0;\n  \n  // Check S_0 and S_1? Both are 1, not prime. Start from k=2.\n  while (true) {\n    let c = 2 * b + a; // S_k\n    a = b;\n    b = c;\n    k++;\n    if (isPrime(c)) {\n      count++;\n      if (count === n) return c;\n    }\n    // Safety break for practical runs; NSW primes are extremely rare.\n    // If k gets too large, numbers exceed safe integer precision anyway.\n    if (k > 1000) break;\n  }\n  \n  return NaN;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "/**\n * Finds the nth Newman–Shanks–Williams prime number.\n * \n * @param {number} n - The position (1-indexed) of the prime to find.\n * @returns {number} The nth Newman–Shanks–Williams prime.\n */\nfunction f(n) {\n  if (n <= 0) {\n    return NaN;\n  }\n\n  let a = 1; // S(0)\n  let b = 1; // S(1)\n\n  // We generate terms until we have found n primes.\n  // The sequence starts: 1, 1, 3, 7, 17, 41, 99, 239, 577, ...\n  // Only odd-indexed terms (starting from index 1) are prime.\n  // We need to iterate through indices to find the nth prime.\n  \n  let count = 0;\n  let i = 1; // Start checking from S(1)\n\n  while (count < n) {\n    // Calculate next term: S(i) = 2 * S(i-1) + S(i-2)\n    // But we only need to check odd i.\n    if (i % 2 === 1) {\n      // Check if b (which is S(i)) is prime\n      if (isPrime(b)) {\n        count++;\n        if (count === n) {\n          return b;\n        }\n      }\n    }\n    \n    // Advance the sequence\n    const next = 2 * b + a;\n    a = b;\n    b = next;\n    i++;\n  }\n  \n  return NaN; // Should never reach here if n is valid\n}\n\n/**\n * Simple deterministic primality test for numbers up to roughly 2^53.\n * Uses trial division up to sqrt(n).\n */\nfunction isPrime(num) {\n  if (num < 2) return false;\n  if (num % 2 === 0) return num === 2;\n  if (num % 3 === 0) return num === 3;\n  \n  let i = 5;\n  while (i * i <= num) {\n    if (num % i === 0 || num % (i + 2) === 0) return false;\n    i += 6;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  // The Newman-Shanks-Williams (NSW) primes are primes in the NSW sequence,\n  // defined by the recurrence S(n) = 2 * S(n-1) + S(n-2) with S(0) = 1, S(1) = 1.\n  // The sequence grows exponentially, so for n up to a reasonable limit,\n  // we can calculate the terms and check for primality.\n\n  if (n <= 0) return undefined;\n\n  let a = 1; // S(0)\n  let b = 1; // S(1)\n  let count = 0;\n\n  // Check S(0) and S(1)\n  // Note: 1 is not prime.\n  \n  // We iterate to find the nth prime.\n  // Since NSW numbers grow very fast, we can use BigInt to avoid overflow for larger n.\n  // However, for very large n, primality testing becomes expensive.\n  \n  let currentIndex = 1;\n\n  while (count < n) {\n    // Calculate next term S(currentIndex + 1)\n    let next = 2n * b + a;\n    a = b;\n    b = next;\n    currentIndex++;\n\n    // Primality test for BigInt\n    if (isPrimeBigInt(b)) {\n      count++;\n      if (count === n) {\n        return Number(b); // Return as number if it fits, though NSW primes grow fast.\n      }\n    }\n  }\n}\n\nfunction isPrimeBigInt(num) {\n  if (num < 2n) return false;\n  if (num === 2n || num === 3n) return true;\n  if (num % 2n === 0n || num % 3n === 0n) return false;\n\n  // Miller-Rabin Primality Test for BigInt\n  // Deterministic for numbers < 3,317,044,064,679,887,385,961,981 (approx 3.3e24)\n  // NSW primes exceed this quickly, so we use a probabilistic approach with several bases.\n  \n  let d = num - 1n;\n  let s = 0n;\n  while (d % 2n === 0n) {\n    d /= 2n;\n    s++;\n  }\n\n  // Test bases. For very large numbers, more bases increase accuracy.\n  const bases = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n];\n\n  for (let a of bases) {\n    if (a >= num) continue;\n    let x = modPow(a, d, num);\n    if (x === 1n || x === num - 1n) continue;\n\n    let composite = true;\n    for (let r = 1n; r < s; r++) {\n      x = (x * x) % num;\n      if (x === num - 1n) {\n        composite = false;\n        break;\n      }\n    }\n    if (composite) return false;\n  }\n  return true;\n}\n\nfunction modPow(base, exp, mod) {\n  if (mod === 1n) return 0n;\n  let result = 1n;\n  base = base % mod;\n  while (exp > 0n) {\n    if (exp % 2n === 1n) result = (result * base) % mod;\n    exp = exp >> 1n;\n    base = (base * base) % mod;\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Miller–Rabin deterministic for 64‑bit integers (safe within JS Number range)\n  const mulMod = (a, b, mod) => (BigInt(a) * BigInt(b)) % BigInt(mod);\n  const powMod = (base, exp, mod) => {\n    let result = 1n;\n    let b = BigInt(base) % BigInt(mod);\n    let e = BigInt(exp);\n    const m = BigInt(mod);\n    while (e > 0n) {\n      if (e & 1n) result = (result * b) % m;\n      b = (b * b) % m;\n      e >>= 1n;\n    }\n    return Number(result);\n  };\n  const isPrime = (num) => {\n    if (num < 2) return false;\n    const small = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];\n    for (const p of small) {\n      if (num === p) return true;\n      if (num % p === 0) return false;\n    }\n    // write num-1 = d * 2^s\n    let d = num - 1;\n    let s = 0;\n    while ((d & 1) === 0) {\n      d >>= 1;\n      s++;\n    }\n    // bases that make Miller–Rabin deterministic for 64‑bit integers\n    const bases = [2, 325, 9375, 28178, 450775, 9780504, 1795265022];\n    for (const a of bases) {\n      if (a % num === 0) continue;\n      let x = powMod(a, d, num);\n      if (x === 1 || x === num - 1) continue;\n      let cont = false;\n      for (let r = 1; r < s; r++) {\n        x = mulMod(x, x, num);\n        if (x === num - 1) {\n          cont = true;\n          break;\n        }\n      }\n      if (cont) continue;\n      return false;\n    }\n    return true;\n  };\n\n  // generate NSW numbers: a0=1, a1=1, a_n = 2*a_{n-1}+a_{n-2}\n  let a0 = 1, a1 = 1;\n  let count = 0;\n  // start checking from index 2 (the first >1)\n  while (true) {\n    const a2 = 2 * a1 + a0;\n    a0 = a1;\n    a1 = a2;\n    if (isPrime(a2)) {\n      count++;\n      if (count === n) return a2;\n    }\n    // safety: abort if exceeding safe integer range\n    if (a2 > Number.MAX_SAFE_INTEGER) throw new RangeError('Result exceeds safe integer range');\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  const isPrime = (v) => {\n    if (v < 2n) return false;\n    if (v < 4n) return true;\n    if (v % 2n === 0n) return false;\n    for (let d = 3n; d * d <= v; d += 2n) {\n      if (v % d === 0n) return false;\n    }\n    return true;\n  };\n\n  // Newman-Shanks-Williams sequence: S0=1, S1=1, S2=3, Sn=2*S(n-1)+S(n-2)\n  let a = 1n, b = 1n, c = 3n;\n  let count = 0;\n\n  // S(1)=1 and S(2)=3; start checking from S(1)\n  let seq = [1n, 1n, 3n];\n  let idx = 2; // check from S(2) onward (S(1)=1 handled via seq)\n\n  while (true) {\n    const candidate = seq[idx];\n    if (isPrime(candidate)) {\n      count++;\n      if (count === n) {\n        return Number(candidate);\n      }\n    }\n    // generate next term\n    const next = 2n * seq[idx] + seq[idx - 1];\n    seq.push(next);\n    idx++;\n    if (seq.length > 1000) seq = seq.slice(-10), idx = 10;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  function isPrime(x) {\n    if (x < 2n) return false;\n    if (x < 4n) return true;\n    if (x % 2n === 0n) return false;\n    let d = x - 1n, r = 0n;\n    while (d % 2n === 0n) { d /= 2n; r++; }\n    for (const a of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) {\n      if (x % a === 0n) return false;\n      let v = 1n, b = d % x, base = a;\n      let e = d;\n      while (e > 0n) {\n        if (e & 1n) v = (v * base) % x;\n        base = (base * base) % x;\n        e >>= 1n;\n      }\n      // v = a^d mod x\n      if (v === 1n || v === x - 1n) continue;\n      let ok = false;\n      for (let i = 1n; i < r; i++) {\n        v = (v * v) % x;\n        if (v === x - 1n) { ok = true; break; }\n      }\n      if (!ok) return false;\n    }\n    return true;\n  }\n\n  let count = 0;\n  let a = 1n, b = 7n; // S(0), S(1)\n  while (true) {\n    if (isPrime(b)) {\n      count++;\n      if (count === n) return Number(b);\n    }\n    const c = 6n * b - a;\n    a = b;\n    b = c;\n  }\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

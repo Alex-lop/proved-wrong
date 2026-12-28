@@ -1,0 +1,208 @@
+{
+ "id": 256,
+ "started": "04:05:20",
+ "seconds": 3.2,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns number",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     18
+    ],
+    [
+     19
+    ],
+    [
+     20
+    ],
+    [
+     25
+    ],
+    [
+     30
+    ],
+    [
+     100
+    ],
+    [
+     1000
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non-negative integer\n  n = Math.floor(Math.abs(n));\n  if (n <= 2) return 0; // no primes less than 2\n\n  // Sieve of Eratosthenes\n  const isPrime = new Uint8Array(n); // 0 = unknown (treated as prime), 1 = composite\n  let count = 0;\n  const limit = Math.sqrt(n);\n\n  for (let i = 2; i < n; i++) {\n    if (isPrime[i] === 0) {\n      count++;\n      if (i <= limit) {\n        for (let j = i * i; j < n; j += i) {\n          isPrime[j] = 1;\n        }\n      }\n    }\n  }\n\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  let count = 0;\n  for (let i = 2; i < n; i++) {\n    let isPrime = true;\n    for (let j = 2; j <= Math.sqrt(i); j++) {\n      if (i % j === 0) {\n        isPrime = false;\n        break;\n      }\n    }\n    if (isPrime) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non-negative integer\n  n = Math.floor(Math.abs(n));\n  if (n <= 2) return 0;\n\n  // Sieve of Eratosthenes\n  const isPrime = new Uint8Array(n);\n  isPrime.fill(1, 2); // mark 2..n-1 as potential primes\n\n  const limit = Math.floor(Math.sqrt(n));\n  for (let p = 2; p <= limit; p++) {\n    if (isPrime[p]) {\n      for (let multiple = p * p; multiple < n; multiple += p) {\n        isPrime[multiple] = 0;\n      }\n    }\n  }\n\n  // Count primes less than n\n  let count = 0;\n  for (let i = 2; i < n; i++) {\n    if (isPrime[i]) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  if (n <= 2) return 0;\n  const isPrime = new Uint8Array(n);\n  let count = 0;\n  for (let i = 2; i < n; i++) {\n    if (isPrime[i] === 0) {\n      count++;\n      for (let j = i * i; j < n; j += i) {\n        isPrime[j] = 1;\n      }\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non-negative integer\n  n = Math.floor(Math.abs(n));\n  if (n <= 2) return 0; // No primes less than 2\n\n  // Sieve of Eratosthenes\n  const isPrime = new Uint8Array(n); // defaults to 0 (false)\n  // Mark all numbers 2..n-1 as potential primes (1)\n  for (let i = 2; i < n; i++) isPrime[i] = 1;\n\n  const limit = Math.floor(Math.sqrt(n));\n  for (let p = 2; p <= limit; p++) {\n    if (isPrime[p]) {\n      // Start striking out multiples from p*p\n      for (let multiple = p * p; multiple < n; multiple += p) {\n        isPrime[multiple] = 0;\n      }\n    }\n  }\n\n  // Count primes\n  let count = 0;\n  for (let i = 2; i < n; i++) {\n    if (isPrime[i]) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  if (n < 2) return 0;\n  const isPrime = new Array(n).fill(true);\n  isPrime[0] = isPrime[1] = false;\n  for (let i = 2; i * i < n; i++) {\n    if (isPrime[i]) {\n      for (let j = i * i; j < n; j += i) {\n        isPrime[j] = false;\n      }\n    }\n  }\n  let count = 0;\n  for (let i = 2; i < n; i++) {\n    if (isPrime[i]) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n    // Ensure n is a non-negative integer\n    n = Math.floor(Math.max(0, n));\n    if (n <= 2) return 0; // no primes less than 2\n\n    // Sieve of Eratosthenes\n    const isPrime = new Uint8Array(n); // defaults to 0 (false)\n    isPrime.fill(1, 2); // mark 2..n-1 as potential primes\n\n    const limit = Math.floor(Math.sqrt(n));\n    for (let p = 2; p <= limit; p++) {\n        if (isPrime[p]) {\n            // start crossing out from p*p\n            for (let multiple = p * p; multiple < n; multiple += p) {\n                isPrime[multiple] = 0;\n            }\n        }\n    }\n\n    // Count primes\n    let count = 0;\n    for (let i = 2; i < n; i++) {\n        count += isPrime[i];\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n    if (n <= 2) return 0;\n    let count = 0;\n    for (let i = 2; i < n; i++) {\n        let isPrime = true;\n        for (let j = 2; j <= Math.sqrt(i); j++) {\n            if (i % j === 0) {\n                isPrime = false;\n                break;\n            }\n        }\n        if (isPrime) count++;\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non-negative integer\n  n = Math.floor(Math.abs(n));\n\n  if (n <= 2) return 0; // No primes less than 2\n\n  // Sieve of Eratosthenes\n  const isPrime = new Uint8Array(n); // defaults to 0 (false)\n  isPrime.fill(1, 2); // mark 2..n-1 as potential primes\n\n  const limit = Math.sqrt(n);\n  for (let p = 2; p <= limit; p++) {\n    if (isPrime[p]) {\n      // start striking out multiples from p*p\n      for (let multiple = p * p; multiple < n; multiple += p) {\n        isPrime[multiple] = 0;\n      }\n    }\n  }\n\n  // Count primes\n  let count = 0;\n  for (let i = 2; i < n; i++) {\n    if (isPrime[i]) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 2) return 0;\n    \n    const isPrime = new Array(n).fill(true);\n    isPrime[0] = isPrime[1] = false;\n    \n    for (let i = 2; i * i < n; i++) {\n        if (isPrime[i]) {\n            for (let j = i * i; j < n; j += i) {\n                isPrime[j] = false;\n            }\n        }\n    }\n    \n    return isPrime.filter(Boolean).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 2) return 0;\n    \n    const isPrime = new Array(n).fill(true);\n    isPrime[0] = isPrime[1] = false;\n    \n    for (let i = 2; i * i < n; i++) {\n        if (isPrime[i]) {\n            for (let j = i * i; j < n; j += i) {\n                isPrime[j] = false;\n            }\n        }\n    }\n    \n    return isPrime.filter(Boolean).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 2) return 0;\n    \n    const isPrime = new Array(n).fill(true);\n    isPrime[0] = isPrime[1] = false;\n    \n    for (let i = 2; i * i < n; i++) {\n        if (isPrime[i]) {\n            for (let j = i * i; j < n; j += i) {\n                isPrime[j] = false;\n            }\n        }\n    }\n    \n    return isPrime.filter(Boolean).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 2) return 0;\n    \n    const isPrime = new Array(n).fill(true);\n    isPrime[0] = isPrime[1] = false;\n    \n    for (let i = 2; i * i < n; i++) {\n        if (isPrime[i]) {\n            for (let j = i * i; j < n; j += i) {\n                isPrime[j] = false;\n            }\n        }\n    }\n    \n    return isPrime.filter(Boolean).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 2) return 0;\n    \n    const isPrime = new Array(n).fill(true);\n    isPrime[0] = isPrime[1] = false;\n    \n    for (let i = 2; i * i < n; i++) {\n        if (isPrime[i]) {\n            for (let j = i * i; j < n; j += i) {\n                isPrime[j] = false;\n            }\n        }\n    }\n    \n    return isPrime.filter(Boolean).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  if (n < 2) return 0;\n  const isPrime = new Array(n).fill(true);\n  isPrime[0] = isPrime[1] = false;\n  for (let i = 2; i * i < n; i++) {\n    if (isPrime[i]) {\n      for (let j = i * i; j < n; j += i) {\n        isPrime[j] = false;\n      }\n    }\n  }\n  let count = 0;\n  for (let i = 2; i < n; i++) {\n    if (isPrime[i]) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  if (n <= 2) return 0;\n  const isPrime = new Array(n).fill(true);\n  isPrime[0] = isPrime[1] = false;\n  for (let i = 2; i * i < n; i++) {\n    if (isPrime[i]) {\n      for (let j = i * i; j < n; j += i) {\n        isPrime[j] = false;\n      }\n    }\n  }\n  let count = 0;\n  for (let i = 2; i < n; i++) {\n    if (isPrime[i]) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  if (n < 2) return 0;\n  \n  const isPrime = new Array(n).fill(true);\n  isPrime[0] = isPrime[1] = false;\n  \n  for (let i = 2; i * i < n; i++) {\n    if (isPrime[i]) {\n      for (let j = i * i; j < n; j += i) {\n        isPrime[j] = false;\n      }\n    }\n  }\n  \n  let count = 0;\n  for (let i = 2; i < n; i++) {\n    if (isPrime[i]) count++;\n  }\n  \n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  if (n < 3) return 0;\n  const isPrime = new Uint8Array(n);\n  let count = 0;\n  for (let i = 2; i < n; i++) {\n    if (!isPrime[i]) {\n      count++;\n      for (let j = i * i; j < n; j += i) isPrime[j] = 1;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  if (n < 3) return 0;\n  const isPrime = new Array(n).fill(true);\n  isPrime[0] = isPrime[1] = false;\n  for (let i = 2; i * i < n; i++) {\n    if (isPrime[i]) {\n      for (let j = i * i; j < n; j += i) isPrime[j] = false;\n    }\n  }\n  let count = 0;\n  for (let i = 2; i < n; i++) if (isPrime[i]) count++;\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  if (n < 2) return 0;\n  const isComposite = new Uint8Array(n);\n  let count = 0;\n  for (let i = 2; i < n; i++) {\n    if (!isComposite[i]) {\n      count++;\n      for (let j = i * i; j < n; j += i) isComposite[j] = 1;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

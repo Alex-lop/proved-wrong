@@ -1,0 +1,273 @@
+{
+ "id": 66,
+ "started": "04:03:47",
+ "seconds": 2.6,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(list)  // list: json; returns number",
+   "params": [
+    {
+     "name": "list",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      0,
+      -1,
+      -5
+     ]
+    ],
+    [
+     [
+      -2,
+      -3,
+      -4
+     ]
+    ],
+    [
+     [
+      5
+     ]
+    ],
+    [
+     [
+      -10
+     ]
+    ],
+    [
+     [
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      -1,
+      2,
+      -2,
+      3,
+      -3
+     ]
+    ],
+    [
+     [
+      100,
+      200,
+      300
+     ]
+    ],
+    [
+     [
+      -100,
+      0,
+      100
+     ]
+    ],
+    [
+     [
+      null,
+      1,
+      "2",
+      true,
+      false
+     ]
+    ],
+    [
+     [
+      true,
+      false
+     ]
+    ],
+    [
+     [
+      {
+       "a": 1
+      },
+      2,
+      -3
+     ]
+    ],
+    [
+     [
+      "5",
+      6,
+      -7
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      -0.1,
+      0.0,
+      0.1
+     ]
+    ],
+    [
+     [
+      -0.0,
+      0
+     ]
+    ],
+    [
+     []
+    ],
+    [
+     [
+      null
+     ]
+    ],
+    [
+     [
+      true,
+      "string",
+      [],
+      {}
+     ]
+    ],
+    [
+     [
+      -1000000000.0,
+      1000000000.0
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list) {\n    let count = 0;\n    for (let i = 0; i < list.length; i++) {\n        if (list[i] > 0) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list) {\n  // Ensure the input is an array; if not, return 0\n  if (!Array.isArray(list)) return 0;\n\n  // Count elements that are numbers greater than zero\n  let count = 0;\n  for (let i = 0; i < list.length; i++) {\n    const val = list[i];\n    if (typeof val === 'number' && val > 0) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list) {\n    // Ensure the input is an array; if not, return 0\n    if (!Array.isArray(list)) return 0;\n\n    // Count elements that are numbers greater than zero\n    let count = 0;\n    for (let i = 0; i < list.length; i++) {\n        const val = list[i];\n        if (typeof val === 'number' && val > 0 && isFinite(val)) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list) {\n  // Ensure the input is an array; if not, return 0\n  if (!Array.isArray(list)) return 0;\n\n  // Count elements that are numbers greater than zero\n  let count = 0;\n  for (let i = 0; i < list.length; i++) {\n    const val = list[i];\n    if (typeof val === 'number' && val > 0 && isFinite(val)) {\n      count++;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(list) {\n  return list.filter((item) => item > 0).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list) {\n    // Ensure the input is an array; if not, return 0\n    if (!Array.isArray(list)) return 0;\n\n    // Count elements that are numbers greater than zero\n    let count = 0;\n    for (let i = 0; i < list.length; i++) {\n        const val = list[i];\n        if (typeof val === 'number' && val > 0 && isFinite(val)) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list) {\n    let count = 0;\n    for (let i = 0; i < list.length; i++) {\n        if (list[i] > 0) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(list) {\n  return list.filter(function(x) { return x > 0; }).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list) {\n    let count = 0;\n    for (let i = 0; i < list.length; i++) {\n        if (list[i] > 0) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(list) {\n    let count = 0;\n    for (const item of list) {\n        if (item > 0) count++;\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(list) {\n  return list.filter(x => x > 0).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list) {\n    let count = 0;\n    for (let i = 0; i < list.length; i++) {\n        if (list[i] > 0) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list) {\n    // Ensure the input is an array; if not, return 0\n    if (!Array.isArray(list)) return 0;\n\n    // Count elements that are numbers greater than zero\n    let count = 0;\n    for (let i = 0; i < list.length; i++) {\n        const val = list[i];\n        if (typeof val === 'number' && val > 0 && isFinite(val)) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(list) {\n  var count = 0;\n  for (var i = 0; i < list.length; i++) {\n    if (list[i] > 0) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(list) {\n  let count = 0;\n  for (const x of list) {\n    if (typeof x === \"number\" && isFinite(x) && x > 0) {\n      count++;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(list) {\n  let count = 0;\n  for (let i = 0; i < list.length; i++) {\n    if (list[i] > 0) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(list) {\n  let count = 0;\n  for (let i = 0; i < list.length; i++) {\n    if (list[i] > 0) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(list) {\n  let count = 0;\n  for (const x of list) {\n    if (typeof x === \"number\" && x > 0) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list) {\n    let count = 0;\n    for (let i = 0; i < list.length; i++) {\n        if (list[i] > 0) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(list) {\n  let count = 0;\n  for (const x of list) {\n    if (typeof x === \"number\" && x > 0) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

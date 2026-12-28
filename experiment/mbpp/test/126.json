@@ -1,0 +1,237 @@
+{
+ "id": 126,
+ "started": "04:04:25",
+ "seconds": 4.1,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(a, b)  // a: number; b: number; returns number",
+   "params": [
+    {
+     "name": "a",
+     "type": "number"
+    },
+    {
+     "name": "b",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     12,
+     18
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     100,
+     100
+    ],
+    [
+     100,
+     25
+    ],
+    [
+     25,
+     100
+    ],
+    [
+     21,
+     14
+    ],
+    [
+     36,
+     48
+    ],
+    [
+     49,
+     7
+    ],
+    [
+     49,
+     14
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     9,
+     27
+    ],
+    [
+     15,
+     20
+    ],
+    [
+     -6,
+     8
+    ],
+    [
+     8,
+     -6
+    ],
+    [
+     -12,
+     -18
+    ],
+    [
+     2147483647,
+     1
+    ],
+    [
+     2147483647,
+     2147483647
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(a, b) {\n    function gcd(x, y) {\n        while (y !== 0) {\n            let t = y;\n            y = x % y;\n            x = t;\n        }\n        return x;\n    }\n\n    let g = gcd(a, b);\n    let sum = 0;\n    for (let i = 1; i * i <= g; i++) {\n        if (g % i === 0) {\n            sum += i;\n            if (i !== g / i) {\n                sum += g / i;\n            }\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, b) {\n    const gcd = (x, y) => y === 0 ? x : gcd(y, x % y);\n    const g = gcd(a, b);\n    let sum = 0;\n    for (let i = 1; i <= g; i++) {\n        if (g % i === 0) {\n            sum += i;\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, b) {\n    const gcd = (x, y) => y === 0 ? x : gcd(y, x % y);\n    const g = gcd(a, b);\n    \n    let sum = 0;\n    for (let i = 1; i <= g; i++) {\n        if (g % i === 0) {\n            sum += i;\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, b) {\n  // Ensure inputs are non‑negative integers\n  a = Math.abs(Math.floor(a));\n  b = Math.abs(Math.floor(b));\n\n  // Euclidean algorithm for GCD\n  while (b !== 0) {\n    const t = b;\n    b = a % b;\n    a = t;\n  }\n  const g = a; // greatest common divisor\n\n  // Sum all divisors of g\n  let sum = 0;\n  const sqrt = Math.floor(Math.sqrt(g));\n  for (let i = 1; i <= sqrt; i++) {\n    if (g % i === 0) {\n      const d1 = i;\n      const d2 = g / i;\n      sum += d1;\n      if (d2 !== d1) sum += d2;\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, b) {\n    const gcd = (x, y) => y === 0 ? x : gcd(y, x % y);\n    const g = gcd(a, b);\n    \n    let sum = 0;\n    for (let i = 1; i <= g; i++) {\n        if (g % i === 0) {\n            sum += i;\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, b) {\n    const gcd = (x, y) => y === 0 ? x : gcd(y, x % y);\n    const g = gcd(a, b);\n    \n    let sum = 0;\n    for (let i = 1; i <= g; i++) {\n        if (g % i === 0) {\n            sum += i;\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(a, b) {\n    function gcd(x, y) {\n        while (y !== 0) {\n            let t = y;\n            y = x % y;\n            x = t;\n        }\n        return x;\n    }\n    \n    let g = gcd(a, b);\n    let sum = 0;\n    \n    for (let i = 1; i <= Math.sqrt(g); i++) {\n        if (g % i === 0) {\n            sum += i;\n            if (i !== g / i) {\n                sum += g / i;\n            }\n        }\n    }\n    \n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, b) {\n  // Ensure inputs are non‑negative integers\n  a = Math.abs(Math.floor(a));\n  b = Math.abs(Math.floor(b));\n\n  // Euclidean algorithm for GCD\n  while (b !== 0) {\n    const t = b;\n    b = a % b;\n    a = t;\n  }\n  const g = a; // greatest common divisor\n\n  // Sum all divisors of g\n  let sum = 0;\n  const sqrt = Math.floor(Math.sqrt(g));\n  for (let i = 1; i <= sqrt; i++) {\n    if (g % i === 0) {\n      const j = g / i;\n      sum += i;\n      if (j !== i) sum += j;\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, b) {\n  // Helper: greatest common divisor using Euclid's algorithm\n  function gcd(x, y) {\n    x = Math.abs(x);\n    y = Math.abs(y);\n    while (y !== 0) {\n      const t = x % y;\n      x = y;\n      y = t;\n    }\n    return x;\n  }\n\n  const g = gcd(a, b);\n  if (g === 0) return 0; // both numbers are 0 → no positive common divisor\n\n  let sum = 0;\n  const limit = Math.floor(Math.sqrt(g));\n  for (let i = 1; i <= limit; i++) {\n    if (g % i === 0) {\n      const j = g / i;\n      sum += i;\n      if (j !== i) sum += j; // add the paired divisor if distinct\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, b) {\n  // Ensure inputs are non‑negative integers\n  a = Math.abs(Math.floor(a));\n  b = Math.abs(Math.floor(b));\n\n  // Euclidean algorithm for GCD\n  while (b !== 0) {\n    const t = b;\n    b = a % b;\n    a = t;\n  }\n  const g = a; // greatest common divisor\n\n  // Sum all divisors of g\n  let sum = 0;\n  const limit = Math.floor(Math.sqrt(g));\n  for (let i = 1; i <= limit; i++) {\n    if (g % i === 0) {\n      const j = g / i;\n      sum += i;\n      if (j !== i) sum += j; // avoid double‑counting square root\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, b) {\n    const gcd = (x, y) => y === 0 ? x : gcd(y, x % y);\n    const g = gcd(a, b);\n    let sum = 0;\n    for (let i = 1; i <= g; i++) {\n        if (g % i === 0) {\n            sum += i;\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(a, b) {\n  function gcd(x, y) {\n    while (y) {\n      [x, y] = [y, x % y];\n    }\n    return x;\n  }\n  const g = gcd(Math.abs(a), Math.abs(b));\n  let sum = 0;\n  for (let i = 1; i * i <= g; i++) {\n    if (g % i === 0) {\n      sum += i;\n      if (i !== g / i) sum += g / i;\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(a, b) {\n    function gcd(x, y) {\n        while (y !== 0) {\n            let t = y;\n            y = x % y;\n            x = t;\n        }\n        return x;\n    }\n\n    let g = gcd(a, b);\n    let sum = 0;\n    for (let i = 1; i <= Math.sqrt(g); i++) {\n        if (g % i === 0) {\n            sum += i;\n            if (i !== g / i) {\n                sum += g / i;\n            }\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, b) {\n  // Ensure inputs are non‑negative integers\n  a = Math.abs(Math.floor(a));\n  b = Math.abs(Math.floor(b));\n\n  // Euclidean algorithm for GCD\n  function gcd(x, y) {\n    while (y !== 0) {\n      const t = x % y;\n      x = y;\n      y = t;\n    }\n    return x;\n  }\n\n  const g = gcd(a, b);\n  if (g === 0) return 0; // both numbers are 0 → no positive common divisor\n\n  // Sum of divisors using prime factorisation\n  let n = g;\n  let sum = 1;\n  for (let p = 2; p * p <= n; ++p) {\n    if (n % p !== 0) continue;\n    let term = 1;\n    let power = 1;\n    while (n % p === 0) {\n      n /= p;\n      power *= p;\n      term += power;\n    }\n    sum *= term;\n  }\n  if (n > 1) sum *= (1 + n); // remaining prime factor\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(a, b) {\n  function gcd(x, y) {\n    while (y !== 0) {\n      const t = x % y;\n      x = y;\n      y = t;\n    }\n    return x;\n  }\n  const g = gcd(Math.abs(a), Math.abs(b));\n  let sum = 0;\n  for (let i = 1; i <= g; i++) {\n    if (g % i === 0) sum += i;\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(a, b) {\n    const g = (x, y) => y ? g(y, x % y) : x;\n    const gcd = g(a, b);\n    let sum = 0;\n    for (let i = 1; i * i <= gcd; i++) {\n        if (gcd % i === 0) {\n            sum += i;\n            if (i * i !== gcd) sum += gcd / i;\n        }\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(a, b) {\n  // find GCD\n  let x = a, y = b;\n  while (y !== 0) {\n    const t = y;\n    y = x % y;\n    x = t;\n  }\n  const g = x;\n\n  // sum of divisors of gcd (all common divisors of a and b are divisors of gcd)\n  let sum = 0;\n  for (let i = 1; i * i <= g; i++) {\n    if (g % i === 0) {\n      sum += i;\n      if (i !== g / i) sum += g / i;\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(a, b) {\n  // Find GCD using Euclidean algorithm\n  let x = Math.max(a, b), y = Math.min(a, b);\n  while (y) {\n    [x, y] = [y, x % y];\n  }\n  const g = x;\n\n  // Sum divisors of GCD\n  let sum = 0;\n  const limit = Math.floor(Math.sqrt(g));\n  for (let i = 1; i <= limit; i++) {\n    if (g % i === 0) {\n      const j = g / i;\n      if (i === j) {\n        sum += i;\n      } else {\n        sum += i + j;\n      }\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(a, b) {\n  // Helper to get all positive divisors of n\n  const getDivisors = n => {\n    const divisors = [];\n    for (let i = 1; i <= Math.sqrt(n); i++) {\n      if (n % i === 0) {\n        divisors.push(i);\n        if (i !== n / i) {\n          divisors.push(n / i);\n        }\n      }\n    }\n    return divisors;\n  };\n\n  const divsA = getDivisors(a);\n  const divsB = getDivisors(b);\n\n  // Filter divisors of a that also divide b\n  const common = divsA.filter(d => b % d === 0);\n\n  // Sum the common divisors\n  let sum = 0;\n  for (const d of common) sum += d;\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(a, b) {\n  // Helper function to find all divisors of a positive integer\n  function getDivisors(n) {\n    const divisors = [];\n    for (let i = 1; i * i <= n; i++) {\n      if (n % i === 0) {\n        divisors.push(i);\n        if (i !== n / i) {\n          divisors.push(n / i);\n        }\n      }\n    }\n    return divisors;\n  }\n\n  // Find common divisors by intersecting the sets of divisors\n  const divisorsA = getDivisors(a);\n  const divisorsB = getDivisors(b);\n\n  // Use a Set for efficient lookup\n  const setB = new Set(divisorsB);\n  let sum = 0;\n\n  for (const d of divisorsA) {\n    if (setB.has(d)) {\n      sum += d;\n    }\n  }\n\n  return sum;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

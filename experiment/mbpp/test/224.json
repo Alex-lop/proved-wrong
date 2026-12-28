@@ -1,0 +1,208 @@
+{
+ "id": 224,
+ "started": "04:04:56",
+ "seconds": 6.6,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns number",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     31
+    ],
+    [
+     32
+    ],
+    [
+     63
+    ],
+    [
+     64
+    ],
+    [
+     127
+    ],
+    [
+     128
+    ],
+    [
+     255
+    ],
+    [
+     256
+    ],
+    [
+     511
+    ],
+    [
+     1023
+    ],
+    [
+     1024
+    ],
+    [
+     2047
+    ],
+    [
+     -1
+    ],
+    [
+     -2
+    ],
+    [
+     123456789
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer (treat negatives as 32‑bit signed)\n  n = Number(n) >>> 0; // convert to unsigned 32‑bit integer\n  let count = 0;\n  while (n) {\n    count += n & 1; // add least‑significant bit\n    n >>>= 1;       // logical right shift\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer (treat negatives as 32‑bit signed)\n  n = Number(n) >>> 0; // convert to unsigned 32‑bit integer\n  \n  // Brian Kernighan's algorithm: repeatedly clear the least‑significant set bit\n  let count = 0;\n  while (n) {\n    n &= n - 1;\n    count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non-negative integer\n  n = n >>> 0; // Convert to unsigned 32‑bit integer\n  \n  // Brian Kernighan's algorithm: repeatedly clear the least‑significant set bit\n  let count = 0;\n  while (n) {\n    n &= n - 1;\n    count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let count = 0;\n    while (n) {\n        count += n & 1;\n        n >>>= 1;\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let count = 0;\n    while (n) {\n        count += n & 1;\n        n >>>= 1;\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let count = 0;\n    while (n) {\n        count += n & 1;\n        n >>>= 1;\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let count = 0;\n    while (n) {\n        count += n & 1;\n        n >>>= 1;\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let count = 0;\n    while (n) {\n        count += n & 1;\n        n >>>= 1;\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non-negative integer\n  n = n >>> 0; // Convert to unsigned 32-bit integer\n  \n  // Brian Kernighan's algorithm: repeatedly clear the least‑significant set bit\n  let count = 0;\n  while (n) {\n    n &= n - 1;\n    count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n    let count = 0;\n    while (n !== 0) {\n        count += n & 1;\n        n >>>= 1;\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer (treat fractions as 0)\n  n = Math.floor(Math.abs(n));\n  let count = 0;\n  // Use Kernighan's algorithm: clear the least‑significant set bit each loop\n  while (n) {\n    n &= n - 1;\n    count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  n = n >>> 0;\n  let count = 0;\n  while (n > 0) {\n    count += n & 1;\n    n >>>= 1;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n    return (n >>> 0).toString(2).split('0').join('').length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  let count = 0;\n  while (n) {\n    n &= n - 1;\n    count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  let count = 0;\n  n = n >>> 0; // ensure unsigned 32-bit treatment\n  while (n !== 0) {\n    count += n & 1;\n    n >>>= 1;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  let x = n >>> 0; // treat as unsigned 32-bit\n  let count = 0;\n  while (x) {\n    x &= x - 1; // clear lowest set bit\n    count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

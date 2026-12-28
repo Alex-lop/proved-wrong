@@ -1,0 +1,184 @@
+{
+ "id": 89,
+ "started": "04:04:00",
+ "seconds": 5.1,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(N)  // N: number; returns number",
+   "params": [
+    {
+     "name": "N",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     10
+    ],
+    [
+     100
+    ],
+    [
+     -1
+    ],
+    [
+     -10
+    ],
+    [
+     3.14
+    ],
+    [
+     2.718
+    ],
+    [
+     5.0
+    ],
+    [
+     5.000001
+    ],
+    [
+     1e-06
+    ],
+    [
+     0.999999
+    ],
+    [
+     -0.5
+    ],
+    [
+     -123.456
+    ],
+    [
+     1e-10
+    ],
+    [
+     10000000000.0
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(N) {\n    return N - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(N) {\n    return N - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(N) {\n    return N - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(N) {\n    return N - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(N) {\n    return N - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(N) {\n  return N - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(N) {\n  return N - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(N) {\n    return N - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(N) {\n  // This function interprets \"closest smaller number than n\" as:\n  // the closest integer strictly less than N.\n  return N - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(N) {\n  return N - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(N) {\n  if (N > 0) return N - 1;\n  if (N < 0) return N + 1;\n  return -1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(N) {\n  // Return the greatest integer strictly less than N\n  return Math.ceil(N) - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(N) {\n  const n = Number(N);\n  if (Number.isInteger(n) && !Number.isNaN(n)) {\n    if (n > 1) return n - 1;\n    if (n === 1) return 0;\n  }\n  return n;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(N) {\n  // Return the greatest integer strictly less than N\n  // If N is an integer, subtract 1; otherwise take the floor.\n  return Number.isInteger(N) ? N - 1 : Math.floor(N);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(N) {\n  // Return the greatest integer strictly less than N\n  return Math.ceil(N) - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(N) {\n    // Ensure N is a finite number\n    if (typeof N !== 'number' || !isFinite(N)) return NaN;\n\n    const floor = Math.floor(N);\n    // If N is already an integer, return the previous integer.\n    // Otherwise return the floor (the greatest integer less than N).\n    return N === floor ? floor - 1 : floor;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(N) {\n  return N - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(N) {\n  // Ensure N is a finite number\n  if (typeof N !== 'number' || !isFinite(N)) return NaN;\n\n  const k = Math.floor(N);\n  // If N is an integer, the closest smaller number is the previous integer.\n  // Otherwise it's the floor of N.\n  return (k === N) ? k - 1 : k;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(N) {\n  const s = String(N).split('');\n  const n = s.length;\n  // find rightmost index i where s[i] > s[i+1] (drop point)\n  let i = n - 2;\n  while (i >= 0 && s[i] <= s[i + 1]) i--;\n  if (i < 0) return -1; // digits are in ascending order; no smaller number with same digits\n  // find largest digit after i that is smaller than s[i]\n  let j = n - 1;\n  while (s[j] >= s[i]) j--;\n  [s[i], s[j]] = [s[j], s[i]];\n  // sort descending after i\n  const rest = s.slice(i + 1).sort((a, b) => b.localeCompare(a));\n  const res = s.slice(0, i + 1).concat(rest).join('');\n  return Number(res);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(N) {\n  if (Number.isInteger(N)) return N - 1;\n  const buf = new ArrayBuffer(8);\n  const f64 = new Float64Array(buf);\n  const u64 = new BigUint64Array(buf);\n  f64[0] = N;\n  let bits = u64[0];\n  if (N > 0) {\n    bits -= 1n;\n  } else {\n    bits += 1n;\n  }\n  u64[0] = bits;\n  return f64[0];\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

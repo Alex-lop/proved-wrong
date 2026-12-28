@@ -1,0 +1,208 @@
+{
+ "id": 56,
+ "started": "04:03:38",
+ "seconds": 5.8,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns boolean",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     21
+    ],
+    [
+     22
+    ],
+    [
+     23
+    ],
+    [
+     31
+    ],
+    [
+     45
+    ],
+    [
+     54
+    ],
+    [
+     99
+    ],
+    [
+     100
+    ],
+    [
+     101
+    ],
+    [
+     -1
+    ],
+    [
+     -12
+    ],
+    [
+     123
+    ],
+    [
+     321
+    ],
+    [
+     444
+    ],
+    [
+     500
+    ],
+    [
+     505
+    ],
+    [
+     999
+    ],
+    [
+     1001
+    ],
+    [
+     12321
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure we are working with a non‑negative integer.\n  if (!Number.isFinite(n) || n < 0 || Math.floor(n) !== n) return false;\n\n  // Convert the number to a string, reverse it, and parse back to a number.\n  const rev = Number(String(n).split('').reverse().join(''));\n\n  // Check if n is exactly one less than twice its reverse.\n  return n === 2 * rev - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const reverse = parseInt(n.toString().split('').reverse().join(''));\n    return n === 2 * reverse - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const reverse = parseInt(n.toString().split('').reverse().join(''));\n    return n === 2 * reverse - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const reverse = parseInt(n.toString().split('').reverse().join(''));\n    return n === 2 * reverse - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const reverse = parseInt(n.toString().split('').reverse().join(''));\n    return n === 2 * reverse - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const reverse = parseInt(n.toString().split('').reverse().join(''));\n    return n === 2 * reverse - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  const r = Number(String(n).split('').reverse().join(''));\n  return n === 2 * r - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer\n  if (!Number.isFinite(n) || n < 0 || Math.floor(n) !== n) return false;\n\n  // Reverse the decimal digits of n\n  const rev = Number(String(n).split('').reverse().join(''));\n\n  // Check if n is one less than twice its reverse\n  return n === 2 * rev - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  const rev = Number(String(n).split('').reverse().join(''));\n  return n === 2 * rev - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  const s = String(n);\n  const rev = Number(s.split('').reverse().join(''));\n  return n === 2 * rev + 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer; otherwise treat as false\n  if (!Number.isFinite(n) || n < 0 || Math.floor(n) !== n) return false;\n\n  // Reverse the digits of n\n  const rev = Number(String(n).split('').reverse().join(''));\n\n  // Check if n is exactly one less than twice its reverse\n  return n === 2 * rev - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  const rev = Number(String(Math.abs(n)).split('').reverse().join(''));\n  return n === 2 * rev - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a finite integer (non‑negative or negative)\n  if (!Number.isFinite(n) || Math.trunc(n) !== n) return false;\n\n  // Convert to string and handle sign\n  const s = Math.abs(n).toString();\n  const rev = s.split('').reverse().join('');\n  const reversedNum = Number(rev);\n\n  // Compute twice the reverse and compare\n  const twiceRevMinusOne = 2 * reversedNum - 1;\n\n  // Restore sign for comparison (sign doesn't affect the condition)\n  return n === twiceRevMinusOne;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  // Extract digits and reverse the number\n  const num = n.toString();\n  const len = num.length;\n  let rev = 0;\n  for (let i = 0; i < len; i++) {\n    rev = rev * 10 + (num[i] - 48);\n  }\n  // Check if the number equals 2 * reversed - 1\n  return n === 2 * rev - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  const rev = Number(String(Math.abs(n)).split('').reverse().join(''));\n  return n === 2 * rev - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is an integer\n  if (!Number.isInteger(n)) return false;\n\n  // Reverse the decimal digits of n (ignoring sign)\n  const rev = Number(String(Math.abs(n)).split('').reverse().join(''));\n\n  // Check if n is one less than twice its reverse\n  return n === 2 * rev - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  const rev = Number(String(Math.abs(Math.trunc(n))).split('').reverse().join(''));\n  return n + 1 === 2 * rev;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  const num = String(Math.abs(n));\n  const reversed = num.split('').reverse().join('');\n  return n === 2 * Number(reversed) - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  const rev = parseInt(String(n).split('').reverse().join(''), 10);\n  return n === 2 * rev - 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  const rev = parseInt(String(Math.abs(n)).split('').reverse().join(''), 10);\n  return n === 2 * rev - 1;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

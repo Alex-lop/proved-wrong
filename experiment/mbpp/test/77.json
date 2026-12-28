@@ -1,0 +1,208 @@
+{
+ "id": 77,
+ "started": "04:03:54",
+ "seconds": 3.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns boolean",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     11
+    ],
+    [
+     22
+    ],
+    [
+     33
+    ],
+    [
+     44
+    ],
+    [
+     55
+    ],
+    [
+     66
+    ],
+    [
+     77
+    ],
+    [
+     88
+    ],
+    [
+     99
+    ],
+    [
+     110
+    ],
+    [
+     121
+    ],
+    [
+     132
+    ],
+    [
+     143
+    ],
+    [
+     154
+    ],
+    [
+     -11
+    ],
+    [
+     -22
+    ],
+    [
+     -33
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     10
+    ],
+    [
+     12
+    ],
+    [
+     20
+    ],
+    [
+     100
+    ],
+    [
+     123456789
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return n % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  return Math.abs(n) % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return n % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const str = Math.abs(n).toString();\n    let sum = 0;\n    for (let i = 0; i < str.length; i++) {\n        if (i % 2 === 0) {\n            sum += parseInt(str[i]);\n        } else {\n            sum -= parseInt(str[i]);\n        }\n    }\n    return sum % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is an integer (handles non‑integer input gracefully)\n  if (!Number.isFinite(n) || Math.floor(n) !== n) return false;\n\n  // Use the classic alternating‑sum test for 11 divisibility.\n  // Convert to string to process digits from right to left.\n  const s = Math.abs(n).toString();\n  let sum = 0;\n  for (let i = 0; i < s.length; i++) {\n    // Digits are processed from most significant to least.\n    // Alternate addition/subtraction based on position parity.\n    const digit = s.charCodeAt(i) - 48; // faster than parseInt\n    sum = (i % 2 === 0) ? sum + digit : sum - digit;\n  }\n  // A number is divisible by 11 iff the alternating sum is a multiple of 11.\n  return sum % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is an integer (handles non‑integer input gracefully)\n  if (!Number.isFinite(n) || Math.floor(n) !== n) return false;\n\n  // Use the classic alternating‑sum rule for 11:\n  // Subtract and add digits alternately; if the result is a multiple of 11, so is the number.\n  let sum = 0;\n  let sign = 1;\n  let num = Math.abs(n);\n\n  while (num > 0) {\n    sum += sign * (num % 10);\n    sign = -sign;\n    num = Math.floor(num / 10);\n  }\n\n  // A number is divisible by 11 iff the absolute sum is a multiple of 11\n  return sum % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const str = Math.abs(n).toString();\n    let sum = 0;\n    for (let i = 0; i < str.length; i++) {\n        if (i % 2 === 0) {\n            sum += parseInt(str[i]);\n        } else {\n            sum -= parseInt(str[i]);\n        }\n    }\n    return sum % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is an integer (or at least treat its absolute value)\n  n = Math.abs(Math.trunc(n));\n\n  // Divisibility by 11: difference between sum of digits in odd positions\n  // and sum of digits in even positions is a multiple of 11.\n  let oddSum = 0, evenSum = 0;\n  let position = 0; // 0 = rightmost digit (odd position)\n\n  while (n > 0) {\n    const digit = n % 10;\n    if (position % 2 === 0) oddSum += digit;\n    else evenSum += digit;\n    n = Math.trunc(n / 10);\n    position++;\n  }\n\n  const diff = Math.abs(oddSum - evenSum);\n  return diff % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const str = Math.abs(n).toString();\n    let sum = 0;\n    for (let i = 0; i < str.length; i++) {\n        if (i % 2 === 0) {\n            sum += parseInt(str[i]);\n        } else {\n            sum -= parseInt(str[i]);\n        }\n    }\n    return sum % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return n % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const str = Math.abs(n).toString();\n    let sum = 0;\n    for (let i = 0; i < str.length; i++) {\n        if (i % 2 === 0) {\n            sum += parseInt(str[i]);\n        } else {\n            sum -= parseInt(str[i]);\n        }\n    }\n    return sum % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const s = Math.abs(n).toString();\n    let sum = 0;\n    for (let i = 0; i < s.length; i++) {\n        if (i % 2 === 0) {\n            sum += parseInt(s[i]);\n        } else {\n            sum -= parseInt(s[i]);\n        }\n    }\n    return sum % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is an integer (or at least treat its absolute value)\n  n = Math.abs(Math.trunc(n));\n  // Divisibility by 11: repeatedly subtract the last digit from the rest\n  while (n >= 100) {\n    const last = n % 10;\n    n = Math.trunc(n / 10) - last;\n    n = Math.abs(n);\n  }\n  // At this point n is less than 100; check directly\n  return n === 0 || n === 11 || n === 22 || n === 33 || n === 44 || n === 55 || n === 66 || n === 77 || n === 88 || n === 99;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  let sumOdd = 0, sumEven = 0, str = Math.abs(n).toString();\n  for (let i = 0; i < str.length; i++) {\n    let digit = +str[i];\n    if (i % 2 === 0) sumOdd += digit;\n    else sumEven += digit;\n  }\n  return (sumOdd - sumEven) % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  // Use the alternating sum of digits rule for divisibility by 11\n  let sum = 0;\n  let sign = 1;\n  let m = Math.abs(n);\n  \n  while (m > 0) {\n    sum += sign * (m % 10);\n    sign *= -1;\n    m = Math.floor(m / 10);\n  }\n  \n  return sum % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is an integer; non‑integers cannot be cleanly divided by 11\n  if (!Number.isFinite(n) || Math.floor(n) !== n) return false;\n\n  // Use the classic alternating‑sum test for 11 divisibility.\n  // Convert to string to handle large numbers safely.\n  const s = Math.abs(n).toString();\n  let sum = 0;\n  for (let i = 0; i < s.length; i++) {\n    const digit = s.charCodeAt(i) - 48; // faster than parseInt\n    // Add/subtract alternatingly\n    sum = (i % 2 === 0) ? sum + digit : sum - digit;\n  }\n  // Number is divisible by 11 iff the alternating sum is a multiple of 11\n  return sum % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  const s = Math.abs(Math.trunc(n)).toString();\n  let sum = 0;\n  for (let i = 0; i < s.length; i++) {\n    sum += (i % 2 === 0 ? 1 : -1) * Number(s[i]);\n  }\n  return sum % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  n = Math.abs(Math.trunc(n));\n  let s = 0, i = 0;\n  while (n > 0) {\n    s += (i++ % 2 === 0 ? 1 : -1) * (n % 10);\n    n = Math.floor(n / 10);\n  }\n  return s % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return n % 11 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  let sumOdd = 0;\n  let sumEven = 0;\n  let num = Math.abs(n);\n  \n  // Convert number to string to iterate over digits\n  let digits = String(num);\n  \n  for (let i = 0; i < digits.length; i++) {\n    let digit = parseInt(digits[i], 10);\n    // Check if index is odd or even (from left to right)\n    // Note: For divisibility rules, position usually starts from right (units place is position 1)\n    // We adjust by checking length parity\n    if ((digits.length - i) % 2 === 0) {\n      sumEven += digit;\n    } else {\n      sumOdd += digit;\n    }\n  }\n  \n  return (sumOdd - sumEven) % 11 === 0;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

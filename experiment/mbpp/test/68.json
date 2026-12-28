@@ -1,0 +1,335 @@
+{
+ "id": 68,
+ "started": "04:03:49",
+ "seconds": 3.8,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(A)  // A: json; returns true or false",
+   "params": [
+    {
+     "name": "A",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    [
+     [
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      3,
+      2,
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ]
+    ],
+    [
+     []
+    ],
+    [
+     [
+      -3,
+      -2,
+      -1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      -1,
+      -2,
+      -3
+     ]
+    ],
+    [
+     [
+      1,
+      3,
+      2,
+      4
+     ]
+    ],
+    [
+     [
+      2,
+      2,
+      2,
+      3,
+      3
+     ]
+    ],
+    [
+     [
+      5,
+      5,
+      4,
+      4
+     ]
+    ],
+    [
+     [
+      1.1,
+      2.2,
+      3.3
+     ]
+    ],
+    [
+     [
+      3.3,
+      2.2,
+      1.1
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      2,
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      3,
+      3,
+      2,
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      10,
+      9,
+      8,
+      7,
+      6,
+      5
+     ]
+    ],
+    [
+     [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      -1,
+      -1,
+      -2,
+      -2
+     ]
+    ],
+    [
+     [
+      100,
+      200,
+      300,
+      400
+     ]
+    ],
+    [
+     [
+      400,
+      300,
+      200,
+      100
+     ]
+    ],
+    [
+     [
+      1,
+      3,
+      5,
+      5,
+      7
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(A) {\n  if (!Array.isArray(A) || A.length < 2) return true;\n\n  let inc = true, dec = true;\n  for (let i = 1; i < A.length; i++) {\n    if (A[i] > A[i - 1]) dec = false;\n    if (A[i] < A[i - 1]) inc = false;\n    if (!inc && !dec) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(A) {\n  // Ensure A is an array; if not, return false\n  if (!Array.isArray(A) || A.length < 2) return true; // empty or single‑element arrays are trivially monotonic\n\n  let isNonDecreasing = true;\n  let isNonIncreasing = true;\n\n  for (let i = 1; i < A.length; i++) {\n    if (A[i] < A[i - 1]) isNonDecreasing = false;\n    if (A[i] > A[i - 1]) isNonIncreasing = false;\n    // Early exit if both flags are false\n    if (!isNonDecreasing && !isNonIncreasing) return false;\n  }\n\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(A) {\n    if (A.length <= 2) return true;\n    \n    let increasing = true;\n    let decreasing = true;\n    \n    for (let i = 1; i < A.length; i++) {\n        if (A[i] > A[i-1]) decreasing = false;\n        if (A[i] < A[i-1]) increasing = false;\n    }\n    \n    return increasing || decreasing;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(A) {\n    if (A.length <= 2) return true;\n    \n    let increasing = true;\n    let decreasing = true;\n    \n    for (let i = 1; i < A.length; i++) {\n        if (A[i] > A[i-1]) decreasing = false;\n        if (A[i] < A[i-1]) increasing = false;\n    }\n    \n    return increasing || decreasing;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(A) {\n    if (A.length <= 2) return true;\n    \n    let increasing = true;\n    let decreasing = true;\n    \n    for (let i = 1; i < A.length; i++) {\n        if (A[i] < A[i-1]) increasing = false;\n        if (A[i] > A[i-1]) decreasing = false;\n    }\n    \n    return increasing || decreasing;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(A) {\n    if (A.length <= 2) return true;\n    \n    let increasing = true;\n    let decreasing = true;\n    \n    for (let i = 1; i < A.length; i++) {\n        if (A[i] < A[i-1]) increasing = false;\n        if (A[i] > A[i-1]) decreasing = false;\n    }\n    \n    return increasing || decreasing;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(A) {\n    // Ensure input is an array\n    if (!Array.isArray(A) || A.length < 2) return true; // empty or single-element arrays are monotonic\n\n    // Determine the direction: 1 for non-decreasing, -1 for non-increasing, 0 if equal so far\n    let direction = 0;\n\n    for (let i = 1; i < A.length; i++) {\n        const diff = A[i] - A[i - 1];\n        if (diff !== 0) {\n            // Set direction on first non‑zero difference\n            if (direction === 0) {\n                direction = diff > 0 ? 1 : -1;\n            } else if ((direction === 1 && diff < 0) || (direction === -1 && diff > 0)) {\n                // Violation of monotonicity\n                return false;\n            }\n        }\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(A) {\n  // Ensure A is an array; if not, return false\n  if (!Array.isArray(A) || A.length < 2) return true;\n\n  // Determine the direction: 1 for non-decreasing, -1 for non-increasing, 0 if equal so far\n  let dir = 0;\n\n  for (let i = 1; i < A.length; i++) {\n    const diff = A[i] - A[i - 1];\n    if (diff !== 0) {\n      if (dir === 0) {\n        // Set direction on first non‑zero difference\n        dir = diff > 0 ? 1 : -1;\n      } else if ((dir === 1 && diff < 0) || (dir === -1 && diff > 0)) {\n        // Violation of monotonicity\n        return false;\n      }\n    }\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(A) {\n    if (A.length <= 2) return true;\n    \n    let increasing = true;\n    let decreasing = true;\n    \n    for (let i = 1; i < A.length; i++) {\n        if (A[i] < A[i-1]) increasing = false;\n        if (A[i] > A[i-1]) decreasing = false;\n    }\n    \n    return increasing || decreasing;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(A) {\n  let increasing = true;\n  let decreasing = true;\n\n  for (let i = 1; i < A.length; i++) {\n    if (A[i] < A[i - 1]) increasing = false;\n    if (A[i] > A[i - 1]) decreasing = false;\n  }\n\n  return increasing || decreasing;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(A) {\n  let inc = true, dec = true;\n  for (let i = 1; i < A.length; i++) {\n    if (A[i] > A[i - 1]) dec = false;\n    if (A[i] < A[i - 1]) inc = false;\n  }\n  return inc || dec;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(A) {\n    let increasing = true, decreasing = true;\n    for (let i = 1; i < A.length; i++) {\n        if (A[i] < A[i - 1]) increasing = false;\n        if (A[i] > A[i - 1]) decreasing = false;\n    }\n    return increasing || decreasing;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(A) {\n  let inc = true, dec = true;\n  for (let i = 1; i < A.length; i++) {\n    if (A[i] < A[i - 1]) inc = false;\n    if (A[i] > A[i - 1]) dec = false;\n  }\n  return inc || dec;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(A) {\n    // Return false for non‑array or empty input\n    if (!Array.isArray(A) || A.length === 0) return false;\n\n    let increasing = true;\n    let decreasing = true;\n\n    for (let i = 1; i < A.length; i++) {\n        const prev = A[i - 1];\n        const cur = A[i];\n\n        // If any element is not comparable, treat as non‑monotonic\n        if (typeof prev !== 'number' || typeof cur !== 'number' || isNaN(prev) || isNaN(cur)) {\n            return false;\n        }\n\n        if (cur > prev) decreasing = false;\n        if (cur < prev) increasing = false;\n\n        // Early exit if both possibilities are invalid\n        if (!increasing && !decreasing) return false;\n    }\n\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(A) {\n  let inc = true, dec = true;\n  for (let i = 1; i < A.length; i++) {\n    if (A[i] > A[i - 1]) dec = false;\n    if (A[i] < A[i - 1]) inc = false;\n  }\n  return inc || dec;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(A) {\n  if (A.length <= 1) return true;\n  \n  let isIncreasing = true;\n  let isDecreasing = true;\n  \n  for (let i = 0; i < A.length - 1; i++) {\n    if (A[i] > A[i + 1]) isIncreasing = false;\n    if (A[i] < A[i + 1]) isDecreasing = false;\n  }\n  \n  return isIncreasing || isDecreasing;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(A) {\n  let increasing = true;\n  let decreasing = true;\n\n  for (let i = 1; i < A.length; i++) {\n    if (A[i] < A[i - 1]) increasing = false;\n    if (A[i] > A[i - 1]) decreasing = false;\n  }\n\n  return increasing || decreasing;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(A) {\n  let inc = true, dec = true;\n  for (let i = 1; i < A.length; i++) {\n    if (A[i] > A[i - 1]) dec = false;\n    if (A[i] < A[i - 1]) inc = false;\n  }\n  return inc || dec;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(A) {\n  if (A.length <= 2) return true;\n  let direction = 0; // 0: unknown, 1: increasing, -1: decreasing\n  for (let i = 1; i < A.length; i++) {\n    if (A[i] > A[i - 1]) {\n      if (direction === -1) return false;\n      direction = 1;\n    } else if (A[i] < A[i - 1]) {\n      if (direction === 1) return false;\n      direction = -1;\n    }\n    // if equal, direction stays unchanged\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(A) {\n  // An array with 0 or 1 element is trivially monotonic\n  if (A.length <= 1) return true;\n\n  // Determine the direction: 1 for increasing, -1 for decreasing\n  let direction = 0;\n\n  for (let i = 1; i < A.length; i++) {\n    const diff = A[i] - A[i - 1];\n\n    if (diff > 0) {\n      if (direction === -1) return false;\n      direction = 1;\n    } else if (diff < 0) {\n      if (direction === 1) return false;\n      direction = -1;\n    }\n    // If diff === 0, we keep the current direction (equal elements are allowed in both)\n  }\n\n  return true;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

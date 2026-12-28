@@ -1,0 +1,208 @@
+{
+ "id": 171,
+ "started": "04:04:51",
+ "seconds": 5.9,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(a)  // a: number; returns number",
+   "params": [
+    {
+     "name": "a",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3.5
+    ],
+    [
+     5
+    ],
+    [
+     10
+    ],
+    [
+     12.34
+    ],
+    [
+     20
+    ],
+    [
+     25
+    ],
+    [
+     30
+    ],
+    [
+     45.6
+    ],
+    [
+     50
+    ],
+    [
+     60
+    ],
+    [
+     75
+    ],
+    [
+     100
+    ],
+    [
+     123.456
+    ],
+    [
+     200
+    ],
+    [
+     250
+    ],
+    [
+     300
+    ],
+    [
+     400
+    ],
+    [
+     500
+    ],
+    [
+     600
+    ],
+    [
+     750
+    ],
+    [
+     1000
+    ],
+    [
+     -5
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a) {\n    return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a) {\n  return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a) {\n    return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a) {\n    return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a) {\n    return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a) {\n    return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a) {\n  // A regular pentagon has 5 equal sides.\n  // The perimeter is simply 5 times the length of one side.\n  return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a) {\n    // returns the perimeter of a regular pentagon with side length a\n    return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a) {\n  // A regular pentagon has 5 equal sides.\n  // The perimeter is simply 5 times the length of one side.\n  return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a) {\n    // Validate input: ensure it's a finite number\n    if (typeof a !== 'number' || !isFinite(a)) {\n        throw new TypeError('Argument must be a finite number');\n    }\n    // Perimeter of a regular pentagon = 5 times the side length\n    return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(a) {\n  return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(a) {\n  return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(a) {\n  return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(a) {\n  return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(a) {\n  return 5 * a;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(a) {\n  return 5 * a;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

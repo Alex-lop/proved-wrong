@@ -1,0 +1,208 @@
+{
+ "id": 167,
+ "started": "04:04:47",
+ "seconds": 6.5,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns number",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     31
+    ],
+    [
+     32
+    ],
+    [
+     33
+    ],
+    [
+     63
+    ],
+    [
+     64
+    ],
+    [
+     65
+    ],
+    [
+     100
+    ],
+    [
+     127
+    ],
+    [
+     128
+    ],
+    [
+     129
+    ],
+    [
+     -1
+    ],
+    [
+     0.5
+    ],
+    [
+     1023.7
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 1) return 1;\n    let power = 1;\n    while (power < n) {\n        power *= 2;\n    }\n    return power;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 1) return 1;\n    let power = 1;\n    while (power < n) {\n        power *= 2;\n    }\n    return power;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 1) return 1;\n    let power = 1;\n    while (power < n) {\n        power *= 2;\n    }\n    return power;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer\n  n = Math.max(0, Math.floor(n));\n\n  // If n is already a power of two, return it\n  if ((n & (n - 1)) === 0) return n || 1; // treat 0 as 1\n\n  // Compute the next power of two using bit tricks\n  n--;\n  n |= n >> 1;\n  n |= n >> 2;\n  n |= n >> 4;\n  n |= n >> 8;\n  n |= n >> 16;\n  // For numbers larger than 32‑bit, handle the high bits\n  n |= n >> 32;\n  return n + 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 1) return 1;\n    let power = 1;\n    while (power < n) {\n        power *= 2;\n    }\n    return power;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 1) return 1;\n    let power = 1;\n    while (power < n) {\n        power *= 2;\n    }\n    return power;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  if (n <= 1) return 1;\n  return Math.pow(2, Math.ceil(Math.log2(n)));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  if (n <= 1) return 1;\n  let p = 1;\n  while (p < n) p <<= 1;\n  return p;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n    if (n <= 1) return 1;\n    --n;\n    n |= n >> 1;\n    n |= n >> 2;\n    n |= n >> 4;\n    n |= n >> 8;\n    n |= n >> 16;\n    return n + 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n    if (n <= 1) return 1;\n    --n;\n    n |= n >>> 1;\n    n |= n >>> 2;\n    n |= n >>> 4;\n    n |= n >>> 8;\n    n |= n >>> 16;\n    return n + 1;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer\n  n = Math.max(0, Math.floor(n));\n\n  // If n is already a power of two, return it\n  if (n !== 0 && (n & (n - 1)) === 0) return n;\n\n  // Otherwise, find the next power of two.\n  // Spread the highest set bit to the right, then add 1.\n  n |= n >>> 1;\n  n |= n >>> 2;\n  n |= n >>> 4;\n  n |= n >>> 8;\n  n |= n >>> 16;\n  // For numbers > 2^32 we need one more shift (JavaScript numbers are 53‑bit precise)\n  n |= n / Math.pow(2, 32) >>> 0;\n\n  // Add one to get the next power of two (or 1 when n was 0)\n  return (n + 1) >>> 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer (treat non‑integers as their ceiling)\n  n = Math.max(0, Math.ceil(Number(n) || 0));\n\n  // Edge case: if n is 0, the smallest power of 2 ≥ 0 is 1\n  if (n === 0) return 1;\n\n  // If n is already a power of two, return it\n  if ((n & (n - 1)) === 0) return n;\n\n  // Otherwise, find the next power of two.\n  // This works up to 2^53 because JavaScript numbers are IEEE‑754 doubles.\n  let p = 1;\n  while (p < n) p <<= 1;\n  return p;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n    if (typeof n !== 'number' || !isFinite(n) || n < 0) {\n        throw new TypeError('Argument must be a non‑negative finite number');\n    }\n    // Handle zero explicitly: smallest power of 2 ≥ 0 is 1\n    if (n === 0) return 1;\n\n    // If n is already a power of two, return n; otherwise, find next higher power.\n    // Using bitwise tricks works only for 32‑bit integers, so we fall back to Math methods for larger values.\n    if (Number.isInteger(n) && n <= 0x7FFFFFFF) {\n        // 32‑bit integer path\n        n = n - 1;\n        n |= n >>> 1;\n        n |= n >>> 2;\n        n |= n >>> 4;\n        n |= n >>> 8;\n        n |= n >>> 16;\n        return n + 1;\n    }\n\n    // General case for any finite positive number (including non‑integers)\n    const exp = Math.ceil(Math.log2(n));\n    return Math.pow(2, exp);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a finite positive number\n  if (typeof n !== 'number' || !isFinite(n) || n < 0) return NaN;\n\n  // For n <= 1, the smallest power of 2 >= n is 1 (2^0)\n  if (n <= 1) return 1;\n\n  // Use bitwise operations for integer values within safe range\n  // If n is an integer and fits in 53 bits, we can use the classic trick\n  if (Number.isInteger(n) && n <= Number.MAX_SAFE_INTEGER) {\n    n = n - 1;\n    n |= n >> 1;\n    n |= n >> 2;\n    n |= n >> 4;\n    n |= n >> 8;\n    n |= n >> 16;\n    n |= n >> 32; // works up to 53 bits\n    return n + 1;\n  }\n\n  // Fallback for non‑integers or very large numbers:\n  const exp = Math.ceil(Math.log2(n));\n  return Math.pow(2, exp);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  if (n <= 1) return 1;\n  let p = 1;\n  while (p < n) p *= 2;\n  return p;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  if (n <= 1) return 1;\n  let p = 1;\n  while (p < n) p *= 2;\n  return p;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  if (n <= 0) return 1;\n  let result = 1;\n  while (result < n) {\n    result <<= 1;\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

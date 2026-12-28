@@ -1,0 +1,278 @@
+{
+ "id": 65,
+ "started": "04:03:46",
+ "seconds": 3.6,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(data_list)  // data_list: json; returns number",
+   "params": [
+    {
+     "name": "data_list",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     []
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      [
+       2,
+       3
+      ],
+      4
+     ]
+    ],
+    [
+     [
+      [
+       "5"
+      ],
+      5
+     ]
+    ],
+    [
+     [
+      null,
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      true,
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      false,
+      0
+     ]
+    ],
+    [
+     [
+      [
+       "a",
+       "b"
+      ],
+      3
+     ]
+    ],
+    [
+     [
+      [
+       "10",
+       [
+        "20"
+       ]
+      ],
+      30
+     ]
+    ],
+    [
+     [
+      [
+       [
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      " "
+     ]
+    ],
+    [
+     [
+      "-5",
+      5
+     ]
+    ],
+    [
+     [
+      -1,
+      -2,
+      -3
+     ]
+    ],
+    [
+     [
+      0
+     ]
+    ],
+    [
+     [
+      {}
+     ]
+    ],
+    [
+     [
+      {
+       "a": 1
+      },
+      2
+     ]
+    ],
+    [
+     [
+      [
+       "1",
+       "2",
+       "3"
+      ],
+      4
+     ]
+    ],
+    [
+     [
+      [
+       "1.5",
+       2.5
+      ],
+      3
+     ]
+    ],
+    [
+     [
+      [
+       "0x10"
+      ],
+      5
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(data_list) {\n    const flatten = (arr) => arr.reduce((acc, val) => acc.concat(Array.isArray(val) ? flatten(val) : val), []);\n    return flatten(data_list).reduce((sum, num) => sum + num, 0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(data_list) {\n    const flatten = (arr) => arr.reduce((acc, val) => Array.isArray(val) ? acc.concat(flatten(val)) : acc.concat(val), []);\n    return flatten(data_list).reduce((sum, num) => sum + num, 0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(data_list) {\n    // Helper to recursively flatten and sum numbers in any nested array/object structure\n    function sum(value) {\n        if (Array.isArray(value)) {\n            // If it's an array, sum each element\n            return value.reduce((acc, item) => acc + sum(item), 0);\n        }\n        if (value && typeof value === 'object') {\n            // If it's an object (including JSON objects), sum its values\n            return Object.values(value).reduce((acc, item) => acc + sum(item), 0);\n        }\n        // For primitives, treat numbers as themselves, others as 0\n        return typeof value === 'number' ? value : 0;\n    }\n\n    return sum(data_list);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(data_list) {\n    const flatten = (arr) => arr.reduce((acc, val) => Array.isArray(val) ? acc.concat(flatten(val)) : acc.concat(val), []);\n    return flatten(data_list).reduce((sum, num) => sum + num, 0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(data_list) {\n  let sum = 0;\n  for (const item of data_list) {\n    if (Array.isArray(item)) {\n      for (const sub of item) {\n        sum += sub;\n      }\n    } else {\n      sum += item;\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(data_list) {\n  // Helper to recursively flatten and sum numeric values\n  function helper(item) {\n    if (Array.isArray(item)) {\n      let sum = 0;\n      for (const el of item) sum += helper(el);\n      return sum;\n    }\n    // If it's an object, iterate its values\n    if (item !== null && typeof item === 'object') {\n      let sum = 0;\n      for (const key in item) {\n        if (Object.prototype.hasOwnProperty.call(item, key)) {\n          sum += helper(item[key]);\n        }\n      }\n      return sum;\n    }\n    // For primitives, treat numbers as values, ignore others\n    return typeof item === 'number' ? item : 0;\n  }\n\n  return helper(data_list);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(data_list) {\n    const flatten = (arr) => arr.reduce((acc, val) => Array.isArray(val) ? acc.concat(flatten(val)) : acc.concat(val), []);\n    return flatten(data_list).reduce((sum, num) => sum + num, 0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(data_list) {\n  let sum = 0;\n  for (let item of data_list) {\n    if (Array.isArray(item)) {\n      sum += f(item);\n    } else {\n      sum += item;\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(data_list) {\n  // Helper to recursively traverse and sum numeric values\n  function walk(item) {\n    if (Array.isArray(item)) {\n      // If it's an array, sum the results of its elements\n      return item.reduce((acc, el) => acc + walk(el), 0);\n    }\n    // If it's a plain object, iterate over its values\n    if (item && typeof item === 'object') {\n      return Object.values(item).reduce((acc, val) => acc + walk(val), 0);\n    }\n    // If it's a number (including NaN handling), add it; otherwise ignore\n    return typeof item === 'number' && !Number.isNaN(item) ? item : 0;\n  }\n\n  return walk(data_list);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(data_list) {\n  let sum = 0;\n  function helper(item) {\n    if (Array.isArray(item)) {\n      for (const el of item) helper(el);\n    } else if (typeof item === 'number' && !isNaN(item)) {\n      sum += item;\n    }\n  }\n  helper(data_list);\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(data_list) {\n    const flatten = (arr) => arr.reduce((flat, item) => \n        Array.isArray(item) ? flat.concat(flatten(item)) : flat.concat(item), []);\n    return flatten(data_list).reduce((sum, num) => sum + num, 0);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(data_list) {\n  let sum = 0;\n  const stack = [data_list];\n  while (stack.length) {\n    const item = stack.pop();\n    if (Array.isArray(item)) {\n      stack.push(...item);\n    } else {\n      sum += item;\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(data_list) {\n  // Helper to recursively flatten and sum any nested array-like structure.\n  // It treats numbers, numeric strings, and booleans (true=1, false=0) as values.\n  // Anything else (objects, null, undefined, NaN) is ignored.\n  let sum = 0;\n\n  function traverse(item) {\n    if (Array.isArray(item)) {\n      // If it's an array, recurse into each element.\n      for (const el of item) traverse(el);\n    } else if (item !== null && typeof item === 'object') {\n      // If it's an object, also recurse through its values (JSON can have objects).\n      for (const key in item) {\n        if (Object.prototype.hasOwnProperty.call(item, key)) {\n          traverse(item[key]);\n        }\n      }\n    } else {\n      // Primitive value: try to coerce to a number.\n      if (typeof item === 'number') {\n        if (!Number.isNaN(item)) sum += item;\n      } else if (typeof item === 'string') {\n        const n = Number(item);\n        if (!Number.isNaN(n)) sum += n;\n      } else if (typeof item === 'boolean') {\n        sum += item ? 1 : 0;\n      }\n      // Other types (null, undefined, symbol, function) are ignored.\n    }\n  }\n\n  traverse(data_list);\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(data_list) {\n  let sum = 0;\n\n  function flattenAndSum(arr) {\n    for (let i = 0; i < arr.length; i++) {\n      const item = arr[i];\n      if (Array.isArray(item)) {\n        flattenAndSum(item);\n      } else if (typeof item === 'number') {\n        sum += item;\n      }\n    }\n  }\n\n  flattenAndSum(data_list);\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(data_list) {\n  // Helper to recursively flatten and sum numbers in any nested array/value structure.\n  const stack = [data_list];\n  let total = 0;\n\n  while (stack.length) {\n    const cur = stack.pop();\n\n    if (Array.isArray(cur)) {\n      // Push all elements onto the stack for further processing.\n      for (let i = 0; i < cur.length; i++) stack.push(cur[i]);\n    } else if (cur !== null && typeof cur === 'object') {\n      // If an object (e.g., a JSON object), iterate its values.\n      for (const key in cur) {\n        if (Object.prototype.hasOwnProperty.call(cur, key)) {\n          stack.push(cur[key]);\n        }\n      }\n    } else if (typeof cur === 'number' && !isNaN(cur)) {\n      total += cur;\n    }\n    // Non‑numeric primitives (string, boolean, undefined, null, etc.) are ignored.\n  }\n\n  return total;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(data_list) {\n    let sum = 0;\n\n    function flatten(item) {\n        if (Array.isArray(item)) {\n            for (const element of item) {\n                flatten(element);\n            }\n        } else if (typeof item === 'number') {\n            sum += item;\n        }\n    }\n\n    flatten(data_list);\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(data_list) {\n  let sum = 0;\n  const stack = [data_list];\n  while (stack.length) {\n    const item = stack.pop();\n    if (Array.isArray(item)) {\n      for (const el of item) stack.push(el);\n    } else if (typeof item === \"number\" && isFinite(item)) {\n      sum += item;\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(data_list) {\n  let sum = 0;\n  function helper(item) {\n    if (Array.isArray(item)) {\n      for (const el of item) helper(el);\n    } else if (typeof item === \"number\" && isFinite(item)) {\n      sum += item;\n    }\n  }\n  helper(data_list);\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(data_list) {\n  let sum = 0;\n  for (let item of data_list) {\n    if (Array.isArray(item)) {\n      sum += f(item);\n    } else {\n      sum += item;\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(data_list) {\n  let sum = 0;\n  for (let item of data_list) {\n    if (Array.isArray(item)) {\n      sum += f(item);\n    } else {\n      sum += item;\n    }\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

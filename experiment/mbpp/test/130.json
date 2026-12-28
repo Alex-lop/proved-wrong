@@ -1,0 +1,305 @@
+{
+ "id": 130,
+ "started": "04:04:29",
+ "seconds": 7.8,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(nums)  // nums: json; returns json",
+   "params": [
+    {
+     "name": "nums",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      1,
+      2,
+      3,
+      2,
+      4,
+      2
+     ]
+    ],
+    [
+     [
+      "a",
+      "b",
+      "a",
+      "c",
+      "b",
+      "a"
+     ]
+    ],
+    [
+     [
+      true,
+      false,
+      true,
+      true
+     ]
+    ],
+    [
+     [
+      null,
+      null,
+      1,
+      null
+     ]
+    ],
+    [
+     [
+      5
+     ]
+    ],
+    [
+     []
+    ],
+    [
+     [
+      1,
+      1,
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      "x",
+      "y",
+      "z",
+      "y",
+      "z",
+      "x"
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      -1,
+      -2,
+      -1,
+      -2,
+      -1
+     ]
+    ],
+    [
+     [
+      "apple",
+      "banana",
+      "apple",
+      "banana",
+      "cherry"
+     ]
+    ],
+    [
+     [
+      true,
+      true,
+      false,
+      false
+     ]
+    ],
+    [
+     [
+      {},
+      {},
+      {}
+     ]
+    ],
+    [
+     [
+      {
+       "a": 1
+      },
+      {
+       "a": 1
+      },
+      {
+       "b": 2
+      }
+     ]
+    ],
+    [
+     [
+      "",
+      "",
+      " "
+     ]
+    ],
+    [
+     [
+      42,
+      "42",
+      42
+     ]
+    ],
+    [
+     [
+      [
+       1
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    ],
+    [
+     [
+      true,
+      "true",
+      true
+     ]
+    ],
+    [
+     [
+      false,
+      false,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(nums) {\n  let maxFreq = 0;\n  let result = null;\n  const freqMap = {};\n\n  for (const num of nums) {\n    freqMap[num] = (freqMap[num] || 0) + 1;\n    if (freqMap[num] > maxFreq) {\n      maxFreq = freqMap[num];\n      result = num;\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n    // Ensure input is an array; if not, return empty result\n    if (!Array.isArray(nums)) return {};\n\n    const freqMap = new Map();\n    let maxCount = 0;\n    let maxItem = null;\n\n    for (const item of nums) {\n        // Count occurrences\n        const count = (freqMap.get(item) || 0) + 1;\n        freqMap.set(item, count);\n\n        // Update max tracking\n        if (count > maxCount) {\n            maxCount = count;\n            maxItem = item;\n        }\n    }\n\n    // If the list was empty, return empty object\n    if (maxItem === null) return {};\n\n    // Return result as JSON (plain object)\n    return { item: maxItem, frequency: maxCount };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(nums) {\n    const counts = {};\n    let maxCount = 0;\n    let maxItem = null;\n\n    for (let i = 0; i < nums.length; i++) {\n        const num = nums[i];\n        counts[num] = (counts[num] || 0) + 1;\n\n        if (counts[num] > maxCount) {\n            maxCount = counts[num];\n            maxItem = num;\n        }\n    }\n\n    return maxItem;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n  // Guard against non‑array input\n  if (!Array.isArray(nums) || nums.length === 0) return null;\n\n  const counts = new Map();\n  let maxVal = nums[0];\n  let maxCount = 0;\n\n  for (const n of nums) {\n    const c = (counts.get(n) ?? 0) + 1;\n    counts.set(n, c);\n    if (c > maxCount) {\n      maxCount = c;\n      maxVal = n;\n    }\n  }\n\n  return maxVal;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    if (!nums.length) return null;\n    \n    const frequencyMap = {};\n    let maxCount = 0;\n    let maxItem = null;\n    \n    for (const num of nums) {\n        frequencyMap[num] = (frequencyMap[num] || 0) + 1;\n        if (frequencyMap[num] > maxCount) {\n            maxCount = frequencyMap[num];\n            maxItem = num;\n        }\n    }\n    \n    return maxItem;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(nums) {\n    if (!Array.isArray(nums) || nums.length === 0) return null;\n    const counts = {};\n    let maxCount = 0;\n    let maxItem = null;\n    for (const item of nums) {\n        counts[item] = (counts[item] || 0) + 1;\n        if (counts[item] > maxCount) {\n            maxCount = counts[item];\n            maxItem = item;\n        }\n    }\n    return maxItem;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    if (!nums || nums.length === 0) return null;\n    \n    const frequencyMap = {};\n    let maxCount = 0;\n    let maxItem = null;\n    \n    for (const num of nums) {\n        frequencyMap[num] = (frequencyMap[num] || 0) + 1;\n        if (frequencyMap[num] > maxCount) {\n            maxCount = frequencyMap[num];\n            maxItem = num;\n        }\n    }\n    \n    return maxItem;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n  // Ensure we have an array; otherwise return empty result\n  if (!Array.isArray(nums) || nums.length === 0) {\n    return { item: null, frequency: 0 };\n  }\n\n  const counts = new Map();\n  let maxItem = null;\n  let maxFreq = 0;\n\n  for (const n of nums) {\n    const cnt = (counts.get(n) || 0) + 1;\n    counts.set(n, cnt);\n\n    if (cnt > maxFreq) {\n      maxFreq = cnt;\n      maxItem = n;\n    }\n  }\n\n  return { item: maxItem, frequency: maxFreq };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n  // Ensure we have an array; otherwise return null\n  if (!Array.isArray(nums) || nums.length === 0) return null;\n\n  const freqMap = new Map();\n  let maxItem = null;\n  let maxCount = 0;\n\n  for (const n of nums) {\n    // Count occurrences\n    const count = (freqMap.get(n) || 0) + 1;\n    freqMap.set(n, count);\n\n    // Update max tracking\n    if (count > maxCount) {\n      maxCount = count;\n      maxItem = n;\n    }\n  }\n\n  // Return result as JSON (object)\n  return { item: maxItem, frequency: maxCount };\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    if (!nums || nums.length === 0) return null;\n    \n    const frequencyMap = {};\n    let maxCount = 0;\n    let maxItem = null;\n    \n    for (const num of nums) {\n        frequencyMap[num] = (frequencyMap[num] || 0) + 1;\n        if (frequencyMap[num] > maxCount) {\n            maxCount = frequencyMap[num];\n            maxItem = num;\n        }\n    }\n    \n    return maxItem;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    if (!nums || nums.length === 0) return null;\n    \n    const frequencyMap = {};\n    let maxCount = 0;\n    let maxItem = null;\n    \n    for (const num of nums) {\n        frequencyMap[num] = (frequencyMap[num] || 0) + 1;\n        if (frequencyMap[num] > maxCount) {\n            maxCount = frequencyMap[num];\n            maxItem = num;\n        }\n    }\n    \n    return maxItem;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n  // Ensure we have an array; otherwise return null\n  if (!Array.isArray(nums) || nums.length === 0) return null;\n\n  const freq = new Map();\n  let maxCount = 0;\n  let maxItem = null;\n\n  for (const n of nums) {\n    const count = (freq.get(n) || 0) + 1;\n    freq.set(n, count);\n\n    // Update maxItem when we find a higher count.\n    // If counts are equal we keep the earlier (first‑encountered) item.\n    if (count > maxCount) {\n      maxCount = count;\n      maxItem = n;\n    }\n  }\n\n  return maxItem;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    if (!nums || nums.length === 0) return null;\n    \n    const frequencyMap = {};\n    let maxCount = 0;\n    let maxItem = null;\n    \n    for (const num of nums) {\n        frequencyMap[num] = (frequencyMap[num] || 0) + 1;\n        if (frequencyMap[num] > maxCount) {\n            maxCount = frequencyMap[num];\n            maxItem = num;\n        }\n    }\n    \n    return maxItem;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(nums) {\n    const counts = {};\n    let maxItem = null, maxCount = 0;\n    for (const x of nums) {\n        const key = JSON.stringify(x);\n        counts[key] = (counts[key] || 0) + 1;\n        if (counts[key] > maxCount) {\n            maxCount = counts[key];\n            maxItem = x;\n        }\n    }\n    return maxItem;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(nums) {\n    if (!Array.isArray(nums) || nums.length === 0) return null;\n    const counts = new Map();\n    let best = nums[0], bestCount = 0;\n    for (const x of nums) {\n        const c = (counts.get(x) || 0) + 1;\n        counts.set(x, c);\n        if (c > bestCount) { bestCount = c; best = x; }\n    }\n    return best;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(nums) {\n  const counts = {};\n  let maxItem = null, maxCount = 0;\n  for (const x of nums) {\n    counts[x] = (counts[x] || 0) + 1;\n    if (counts[x] > maxCount) {\n      maxCount = counts[x];\n      maxItem = x;\n    }\n  }\n  return maxItem;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

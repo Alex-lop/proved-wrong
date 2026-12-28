@@ -1,0 +1,281 @@
+{
+ "id": 168,
+ "started": "04:04:48",
+ "seconds": 7.1,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(a, x)  // a: json; x: number; returns number",
+   "params": [
+    {
+     "name": "a",
+     "type": "json"
+    },
+    {
+     "name": "x",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [],
+     5
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      2,
+      2,
+      2,
+      3
+     ],
+     2
+    ],
+    [
+     [
+      0,
+      0,
+      0
+     ],
+     0
+    ],
+    [
+     [
+      null,
+      null,
+      0
+     ],
+     0
+    ],
+    [
+     [
+      5,
+      "5",
+      5.0
+     ],
+     5
+    ],
+    [
+     [
+      true,
+      false,
+      true
+     ],
+     1
+    ],
+    [
+     [
+      false,
+      0,
+      ""
+     ],
+     0
+    ],
+    [
+     [
+      1,
+      "1",
+      true,
+      false
+     ],
+     1
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     0
+    ],
+    [
+     [
+      "1",
+      "2",
+      "3"
+     ],
+     2
+    ],
+    [
+     [
+      -1,
+      -1,
+      -2,
+      -1
+     ],
+     -1
+    ],
+    [
+     [
+      10000000000.0,
+      10000000000.0,
+      1000000000.0
+     ],
+     10000000000.0
+    ],
+    [
+     [
+      3.14,
+      3.14,
+      2.71
+     ],
+     3.14
+    ],
+    [
+     [
+      0,
+      0,
+      0
+     ],
+     0
+    ],
+    [
+     [
+      null,
+      0,
+      false
+     ],
+     0
+    ],
+    [
+     [
+      {},
+      {},
+      {}
+     ],
+     0
+    ],
+    [
+     [
+      [],
+      [],
+      []
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, x) {\n    return a.filter(item => item === x).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, x) {\n    return a.filter(item => item === x).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, x) {\n    // Ensure the input is an array; if not, return 0\n    if (!Array.isArray(a)) return 0;\n    // Count occurrences of x using a simple loop\n    let count = 0;\n    for (let i = 0; i < a.length; i++) {\n        if (a[i] === x) count++;\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, x) {\n    return a.filter(num => num === x).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, x) {\n  // Ensure the input is an array; if not, return 0\n  if (!Array.isArray(a)) return 0;\n  // Use a simple loop to count occurrences of x\n  let count = 0;\n  for (let i = 0; i < a.length; i++) {\n    if (a[i] === x) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, x) {\n  // Ensure the input is an array; if not, return 0\n  if (!Array.isArray(a)) return 0;\n  // Use a simple loop to count occurrences of x\n  let count = 0;\n  for (let i = 0; i < a.length; i++) {\n    if (a[i] === x) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(a, x) {\n  let count = 0;\n  for (let i = 0; i < a.length; i++) {\n    if (a[i] === x) {\n      count++;\n    }\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, x) {\n    let count = 0;\n    for (let i = 0; i < a.length; i++) {\n        if (a[i] === x) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, x) {\n    let count = 0;\n    for (let i = 0; i < a.length; i++) {\n        if (a[i] === x) {\n            count++;\n        }\n    }\n    return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, x) {\n  // Ensure the input is an array; if not, return 0\n  if (!Array.isArray(a)) return 0;\n\n  let count = 0;\n  for (let i = 0; i < a.length; i++) {\n    if (a[i] === x) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, x) {\n  // Ensure the input is an array; if it's a JSON string, parse it.\n  if (typeof a === 'string') {\n    try {\n      a = JSON.parse(a);\n    } catch (_) {\n      // Invalid JSON, treat as empty list.\n      a = [];\n    }\n  }\n\n  // Guard against non‑array inputs.\n  if (!Array.isArray(a)) return 0;\n\n  let count = 0;\n  for (let i = 0; i < a.length; i++) {\n    if (a[i] === x) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(a, x) {\n  return a.filter(num => num === x).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(a, x) {\n  return a.filter(v => v === x).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(a, x) {\n  let count = 0;\n  for (const item of a) {\n    if (item === x) count++;\n  }\n  return count;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(a, x) {\n  return a.filter((item) => item === x).length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(a, x) {\n  return a.filter(function (v) { return v === x; }).length;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

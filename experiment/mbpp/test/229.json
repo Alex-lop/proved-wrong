@@ -1,0 +1,380 @@
+{
+ "id": 229,
+ "started": "04:05:03",
+ "seconds": 7.2,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(arr, n)  // arr: json; n: number; returns json",
+   "params": [
+    {
+     "name": "arr",
+     "type": "json"
+    },
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      -3,
+      2,
+      -1,
+      4,
+      5
+     ],
+     5
+    ],
+    [
+     [
+      -3,
+      2,
+      -1,
+      4,
+      5
+     ],
+     3
+    ],
+    [
+     [
+      -3,
+      2,
+      -1,
+      4,
+      5
+     ],
+     0
+    ],
+    [
+     [
+      -3,
+      2,
+      -1,
+      4,
+      5
+     ],
+     1
+    ],
+    [
+     [
+      -3,
+      2,
+      -1,
+      4,
+      5
+     ],
+     10
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     5
+    ],
+    [
+     [
+      -1,
+      -2,
+      -3,
+      -4,
+      -5
+     ],
+     5
+    ],
+    [
+     [
+      0,
+      -1,
+      2,
+      -3,
+      0
+     ],
+     5
+    ],
+    [
+     [
+      0,
+      0,
+      0
+     ],
+     3
+    ],
+    [
+     [
+      -1,
+      0,
+      1
+     ],
+     2
+    ],
+    [
+     [
+      -1,
+      0,
+      1
+     ],
+     3
+    ],
+    [
+     [
+      -5,
+      10,
+      -5,
+      10,
+      -5,
+      10
+     ],
+     6
+    ],
+    [
+     [
+      -5,
+      10,
+      -5,
+      10,
+      -5,
+      10
+     ],
+     4
+    ],
+    [
+     [
+      10,
+      -5,
+      10,
+      -5,
+      10,
+      -5
+     ],
+     6
+    ],
+    [
+     [
+      10,
+      -5,
+      10,
+      -5,
+      10,
+      -5
+     ],
+     1
+    ],
+    [
+     [
+      -2,
+      -1,
+      0,
+      1,
+      2
+     ],
+     5
+    ],
+    [
+     [
+      -2,
+      -1,
+      0,
+      1,
+      2
+     ],
+     2
+    ],
+    [
+     [
+      -2,
+      -1,
+      0,
+      1,
+      2
+     ],
+     0
+    ],
+    [
+     [
+      -2
+     ],
+     1
+    ],
+    [
+     [
+      2
+     ],
+     1
+    ],
+    [
+     [
+      -2,
+      2
+     ],
+     2
+    ],
+    [
+     [
+      -2,
+      2
+     ],
+     1
+    ],
+    [
+     [
+      -2,
+      2,
+      -3,
+      3,
+      -4,
+      4,
+      -5,
+      5
+     ],
+     8
+    ],
+    [
+     [
+      -2,
+      2,
+      -3,
+      3,
+      -4,
+      4,
+      -5,
+      5
+     ],
+     5
+    ],
+    [
+     [
+      -2,
+      2,
+      -3,
+      3,
+      -4,
+      4,
+      -5,
+      5
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, n) {\n  // Ensure n is within bounds\n  n = Math.max(0, Math.min(n, arr.length));\n\n  // Separate the first n elements into negatives and non‑negatives,\n  // preserving their original order.\n  const negatives = [];\n  const nonNegatives = [];\n\n  for (let i = 0; i < n; i++) {\n    const val = arr[i];\n    if (val < 0) {\n      negatives.push(val);\n    } else {\n      nonNegatives.push(val);\n    }\n  }\n\n  // Build the result: the reordered first n elements followed by the rest unchanged.\n  const reordered = negatives.concat(nonNegatives);\n  const result = reordered.concat(arr.slice(n));\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, n) {\n  // Ensure n is within array bounds\n  const len = Math.min(Math.max(0, n), arr.length);\n  const negatives = [];\n  const positives = [];\n\n  // Partition first len elements preserving order\n  for (let i = 0; i < len; i++) {\n    const val = arr[i];\n    if (val < 0) negatives.push(val);\n    else positives.push(val);\n  }\n\n  // Build result: reordered prefix + untouched suffix\n  const reordered = negatives.concat(positives);\n  for (let i = len; i < arr.length; i++) {\n    reordered.push(arr[i]);\n  }\n\n  return reordered;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, n) {\n  const len = Math.min(n, arr.length);\n  const negatives = [];\n  const positives = [];\n\n  for (let i = 0; i < len; i++) {\n    if (arr[i] < 0) {\n      negatives.push(arr[i]);\n    } else {\n      positives.push(arr[i]);\n    }\n  }\n\n  const result = negatives.concat(positives);\n  for (let i = 0; i < len; i++) {\n    arr[i] = result[i];\n  }\n\n  return arr;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, n) {\n  if (n > arr.length) n = arr.length;\n  var negatives = [];\n  var positives = [];\n  for (var i = 0; i < n; i++) {\n    if (arr[i] < 0) {\n      negatives.push(arr[i]);\n    } else {\n      positives.push(arr[i]);\n    }\n  }\n  var idx = 0;\n  for (var j = 0; j < negatives.length; j++) {\n    arr[idx++] = negatives[j];\n  }\n  for (var k = 0; k < positives.length; k++) {\n    arr[idx++] = positives[k];\n  }\n  return arr;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, n) {\n  // Ensure n is within bounds\n  n = Math.max(0, Math.min(n, arr.length));\n\n  // Extract the first n elements\n  const slice = arr.slice(0, n);\n\n  // Stable partition: collect negatives then positives preserving order\n  const negatives = [];\n  const positives = [];\n  for (let i = 0; i < slice.length; i++) {\n    if (slice[i] < 0) negatives.push(slice[i]);\n    else positives.push(slice[i]);\n  }\n\n  // Reassemble the array: reordered prefix + unchanged remainder\n  const reordered = negatives.concat(positives);\n  return reordered.concat(arr.slice(n));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, n) {\n  // Ensure n is within array bounds\n  const len = arr.length;\n  n = Math.max(0, Math.min(n, len));\n\n  // Slice the portion to reorder and keep the rest untouched\n  const prefix = arr.slice(0, n);\n  const suffix = arr.slice(n);\n\n  // Stable partition: collect negatives then positives preserving order\n  const negatives = [];\n  const positives = [];\n\n  for (let i = 0; i < prefix.length; i++) {\n    const val = prefix[i];\n    if (typeof val === 'number' && val < 0) {\n      negatives.push(val);\n    } else {\n      positives.push(val);\n    }\n  }\n\n  // Concatenate reordered prefix with the untouched suffix\n  return negatives.concat(positives, suffix);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, n) {\n  // Ensure n is within bounds\n  n = Math.max(0, Math.min(n, arr.length));\n\n  // Separate the first n elements into negatives and non-negatives,\n  // preserving their original order.\n  const negatives = [];\n  const nonNegatives = [];\n  for (let i = 0; i < n; i++) {\n    const val = arr[i];\n    if (val < 0) {\n      negatives.push(val);\n    } else {\n      nonNegatives.push(val);\n    }\n  }\n\n  // Build the result: the reordered first n elements followed by the rest unchanged.\n  const reordered = negatives.concat(nonNegatives);\n  const result = reordered.concat(arr.slice(n));\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, n) {\n  const negatives = [];\n  const positives = [];\n  const limit = Math.min(n, arr.length);\n  for (let i = 0; i < limit; i++) {\n    if (arr[i] < 0) {\n      negatives.push(arr[i]);\n    } else {\n      positives.push(arr[i]);\n    }\n  }\n  const result = arr.slice();\n  const reordered = [...negatives, ...positives];\n  for (let i = 0; i < reordered.length; i++) {\n    result[i] = reordered[i];\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, n) {\n  const neg = [];\n  const pos = [];\n  for (let i = 0; i < n; i++) {\n    if (arr[i] < 0) neg.push(arr[i]);\n    else pos.push(arr[i]);\n  }\n  const result = neg.concat(pos).concat(arr.slice(n));\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, n) {\n    const negatives = [];\n    const positives = [];\n    for (let i = 0; i < n; i++) {\n        if (arr[i] < 0) negatives.push(arr[i]);\n        else positives.push(arr[i]);\n    }\n    const result = [...negatives, ...positives, ...arr.slice(n)];\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, n) {\n    const result = [...arr];\n    const negatives = [];\n    const positives = [];\n    \n    // Separate negative and positive elements from the first n elements\n    for (let i = 0; i < n; i++) {\n        if (result[i] < 0) {\n            negatives.push(result[i]);\n        } else {\n            positives.push(result[i]);\n        }\n    }\n    \n    // Reconstruct the first n elements with negatives first, then positives\n    let index = 0;\n    for (const neg of negatives) {\n        result[index++] = neg;\n    }\n    for (const pos of positives) {\n        result[index++] = pos;\n    }\n    \n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, n) {\n    const result = [...arr];\n    const negatives = [];\n    const positives = [];\n    \n    // Separate negative and positive elements from the first n elements\n    for (let i = 0; i < n; i++) {\n        if (result[i] < 0) {\n            negatives.push(result[i]);\n        } else {\n            positives.push(result[i]);\n        }\n    }\n    \n    // Reconstruct the first n elements with negatives first, then positives\n    let index = 0;\n    for (const neg of negatives) {\n        result[index++] = neg;\n    }\n    for (const pos of positives) {\n        result[index++] = pos;\n    }\n    \n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, n) {\n    const result = [...arr];\n    const negatives = [];\n    const positives = [];\n    \n    // Separate negative and positive elements from the first n elements\n    for (let i = 0; i < n; i++) {\n        if (result[i] < 0) {\n            negatives.push(result[i]);\n        } else {\n            positives.push(result[i]);\n        }\n    }\n    \n    // Reconstruct the first n elements with negatives first, then positives\n    let index = 0;\n    for (const neg of negatives) {\n        result[index++] = neg;\n    }\n    for (const pos of positives) {\n        result[index++] = pos;\n    }\n    \n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, n) {\n    const result = [...arr];\n    const negatives = [];\n    const positives = [];\n    \n    // Separate negative and positive elements from the first n elements\n    for (let i = 0; i < n; i++) {\n        if (result[i] < 0) {\n            negatives.push(result[i]);\n        } else {\n            positives.push(result[i]);\n        }\n    }\n    \n    // Reconstruct the first n elements with negatives first, then positives\n    let index = 0;\n    for (const neg of negatives) {\n        result[index++] = neg;\n    }\n    for (const pos of positives) {\n        result[index++] = pos;\n    }\n    \n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, n) {\n  const first = arr.slice(0, n);\n  const negatives = first.filter(x => x < 0);\n  const nonNegatives = first.filter(x => x >= 0);\n  const rearranged = negatives.concat(nonNegatives);\n  const result = rearranged.concat(arr.slice(n));\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, n) {\n    const result = [...arr];\n    const negatives = [];\n    const positives = [];\n    \n    // Separate negative and positive elements from the first n elements\n    for (let i = 0; i < n; i++) {\n        if (result[i] < 0) {\n            negatives.push(result[i]);\n        } else {\n            positives.push(result[i]);\n        }\n    }\n    \n    // Reconstruct the first n elements with negatives first, then positives\n    let index = 0;\n    for (const neg of negatives) {\n        result[index++] = neg;\n    }\n    for (const pos of positives) {\n        result[index++] = pos;\n    }\n    \n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, n) {\n  // Process the first n elements\n  const prefix = arr.slice(0, n);\n  const rest = arr.slice(n);\n\n  // Stable partition: negatives first, preserving relative order\n  const negatives = [];\n  const positives = [];\n\n  for (const v of prefix) {\n    if (v < 0) {\n      negatives.push(v);\n    } else {\n      positives.push(v);\n    }\n  }\n\n  // Concatenate the reordered prefix with the unchanged remainder\n  return [...negatives, ...positives, ...rest];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, n) {\n  // Extract the first n elements, the rest remains unchanged\n  const firstN = arr.slice(0, n);\n  const rest = arr.slice(n);\n\n  // Stable partition: negatives first, preserving relative order\n  const negatives = [];\n  const positives = [];\n\n  for (const v of firstN) {\n    if (v < 0) {\n      negatives.push(v);\n    } else {\n      positives.push(v);\n    }\n  }\n\n  // Concatenate the reordered segment with the unchanged tail\n  return [...negatives, ...positives, ...rest];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, n) {\n    // Collect negative elements preserving order\n    let negatives = [];\n    // Collect positive elements preserving order\n    let positives = [];\n    \n    // Process the first n elements (or the whole array if n exceeds its length)\n    const limit = Math.min(n, arr.length);\n    for (let i = 0; i < limit; i++) {\n        if (arr[i] < 0) {\n            negatives.push(arr[i]);\n        } else {\n            positives.push(arr[i]);\n        }\n    }\n    \n    // Concatenate negatives followed by positives\n    return negatives.concat(positives);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, n) {\n  // Create a working copy so the original array is not mutated unexpectedly\n  const result = arr.slice();\n  \n  // Guard against invalid or out-of-range n\n  if (n <= 0 || n > result.length) {\n    return result;\n  }\n  \n  // Extract the first n elements and the rest\n  const firstN = result.slice(0, n);\n  const rest = result.slice(n);\n  \n  // Stable partition: collect negatives first, then positives,\n  // preserving the original relative order within each group.\n  const negatives = [];\n  const positives = [];\n  \n  for (const val of firstN) {\n    if (val < 0) {\n      negatives.push(val);\n    } else {\n      positives.push(val);\n    }\n  }\n  \n  // Combine: negatives + positives + the untouched remainder\n  return negatives.concat(positives, rest);\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

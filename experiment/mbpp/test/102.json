@@ -1,0 +1,202 @@
+{
+ "id": 102,
+ "started": "04:04:10",
+ "seconds": 6.9,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(word)  // word: string; returns string",
+   "params": [
+    {
+     "name": "word",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "hello_world"
+    ],
+    [
+     "Hello_World"
+    ],
+    [
+     "hello"
+    ],
+    [
+     "_private_var"
+    ],
+    [
+     "__magic__"
+    ],
+    [
+     "snake_case_to_camel_case"
+    ],
+    [
+     "alreadyCamel"
+    ],
+    [
+     "multiple___underscores"
+    ],
+    [
+     "with123_numbers_456"
+    ],
+    [
+     "UPPER_CASE"
+    ],
+    [
+     "lowercase"
+    ],
+    [
+     "MiXeD_CaSe"
+    ],
+    [
+     "ends_with_"
+    ],
+    [
+     "_starts_with"
+    ],
+    [
+     "a_b_c_d_e_f_g_h_i_j_k_l_m_n_o_p_q_r_s_t_u_v_w_x_y_z"
+    ],
+    [
+     "very_long_snake_case_string_with_many_parts_to_test_performance"
+    ],
+    [
+     "123_start_with_numbers"
+    ],
+    [
+     "emoji_😀_test"
+    ],
+    [
+     "space in string"
+    ],
+    [
+     "dash-separated-string"
+    ],
+    [
+     "trailing__underscores__"
+    ],
+    [
+     "__leading_and_trailing__"
+    ],
+    [
+     "__"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(word) {\n    return word.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(word) {\n    return word.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(word) {\n    return word.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(word) {\n    return word.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(word) {\n    return word.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(word) {\n  return word.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(word) {\n  return word.replace(/_([a-z])/g, (_, c) => c.toUpperCase());\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(word) {\n  return word.replace(/([-_][a-z])/gi, ($0) => $0.toUpperCase().replace(/[-_]/, ''));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(word) {\n  // Return early for non‑string inputs.\n  if (typeof word !== 'string') return '';\n\n  // Split on underscores, filter out empty parts (handles leading/trailing/multiple underscores)\n  const parts = word.split('_').filter(Boolean);\n\n  // If there are no parts, return empty string.\n  if (parts.length === 0) return '';\n\n  // First part stays lowercase (or as‑is if already lowercased).\n  const first = parts[0].toLowerCase();\n\n  // Capitalize first letter of each subsequent part and lowercase the rest.\n  const rest = parts\n    .slice(1)\n    .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())\n    .join('');\n\n  return first + rest;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(word) {\n  // Return early for non‑string inputs or empty strings\n  if (typeof word !== 'string' || !word.length) return word;\n\n  // Split on underscores, filter out empty parts (handles leading/trailing/multiple underscores)\n  const parts = word.split('_').filter(Boolean);\n  if (!parts.length) return '';\n\n  // First part stays lowercase, subsequent parts are capitalized\n  const [first, ...rest] = parts;\n  const camel = first.toLowerCase() + rest\n    .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())\n    .join('');\n  return camel;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(word) {\n  // Return early for non‑string inputs or empty strings\n  if (typeof word !== 'string' || !word.length) return word;\n\n  // Split on underscores, filter out empty parts (handles leading/trailing/multiple underscores)\n  const parts = word.split('_').filter(Boolean);\n  if (!parts.length) return '';\n\n  // First part stays lowercase, subsequent parts are capitalized\n  const [first, ...rest] = parts;\n  const camel = first.toLowerCase() + rest\n    .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())\n    .join('');\n\n  return camel;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(word) {\n  // Return early for non‑string inputs or empty strings\n  if (typeof word !== 'string' || !word.length) return word;\n\n  // Split on underscores, filter out empty parts (handles leading/trailing/multiple underscores)\n  const parts = word.split('_').filter(Boolean);\n\n  // If there are no parts (e.g., the string was only underscores), return an empty string\n  if (!parts.length) return '';\n\n  // First part stays lowercase, subsequent parts are capitalized\n  const [first, ...rest] = parts;\n  const camel = first.toLowerCase() + rest\n    .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())\n    .join('');\n\n  return camel;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(word) {\n  // Return early for non‑string inputs or empty strings\n  if (typeof word !== 'string' || word.length === 0) return '';\n\n  // Split on underscores, filter out empty parts (handles leading/trailing/multiple underscores)\n  const parts = word.split('_').filter(Boolean);\n\n  // If there are no parts (e.g., the string was only underscores), return empty string\n  if (parts.length === 0) return '';\n\n  // Lower‑case the first part, capitalize the first letter of each subsequent part\n  const [first, ...rest] = parts;\n  const camelFirst = first.toLowerCase();\n  const camelRest = rest\n    .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())\n    .join('');\n\n  return camelFirst + camelRest;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(word) {\n  return word.replace(/_([a-z])/g, (_, c) => c.toUpperCase()).replace(/_+/g, \"\");\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(word) {\n  return word.replace(/_([a-z])/g, (m, c) => c.toUpperCase());\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(word) {\n  return word.replace(/_+([a-z])/gi, (_, ch) => ch.toUpperCase());\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(word) {\n    return word.replace(/^|[A-Z])/g, function(match) {\n        return match === '?' ? '' : match.toLowerCase();\n    });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(word) {\n    return word\n        .split('_')\n        .map((part, index) => {\n            if (index === 0) return part.toLowerCase();\n            return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();\n        })\n        .join('');\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

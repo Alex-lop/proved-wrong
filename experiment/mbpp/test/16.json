@@ -1,0 +1,202 @@
+{
+ "id": 16,
+ "started": "04:03:29",
+ "seconds": 7.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(text)  // text: string; returns boolean",
+   "params": [
+    {
+     "name": "text",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "apple"
+    ],
+    [
+     "apple_pie"
+    ],
+    [
+     "apple_pie_sauce"
+    ],
+    [
+     "apple_"
+    ],
+    [
+     "_apple"
+    ],
+    [
+     "apple__pie"
+    ],
+    [
+     "Apple"
+    ],
+    [
+     "APPLE_PIE"
+    ],
+    [
+     "applePie"
+    ],
+    [
+     "apple-pie"
+    ],
+    [
+     "apple pie"
+    ],
+    [
+     "apple123"
+    ],
+    [
+     "123_apple"
+    ],
+    [
+     "a"
+    ],
+    [
+     "a_b"
+    ],
+    [
+     "ab_cd_ef"
+    ],
+    [
+     "ab_cd_"
+    ],
+    [
+     "_ab_cd"
+    ],
+    [
+     "ab__cd"
+    ],
+    [
+     "ab_cd-ef"
+    ],
+    [
+     "ab_cd$ef"
+    ],
+    [
+     "ab_cd\nef"
+    ],
+    [
+     "ab\ncd"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return /^[a-z]+(?:_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return /^[a-z]+(_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return /^[a-z]+(?:_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return /^[a-z]+(_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n  // Return true if the entire string consists of one or more\n  // lowercase-letter sequences separated by underscores, e.g. \"a\", \"abc_def\",\n  // but false for any other characters or patterns.\n  return /^[a-z]+(?:_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(text) {\n    return /^[a-z]+(?:_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(text) {\n  return /^[a-z]+(?:_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(text) {\n  return /^[a-z]+(?:_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(text) {\n  return /^[a-z]+(_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n  // Returns true if the string consists of one or more lowercase\n  // letter sequences separated by underscores (e.g., \"abc_def_gh\").\n  // Any other characters or leading/trailing underscores cause false.\n  return /^[a-z]+(?:_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n  // Return true if the entire string consists of one or more\n  // sequences of lowercase letters (a‑z) separated by single underscores,\n  // and false otherwise.\n  // e.g. \"abc_def_ghi\" => true, \"abc__def\" => false, \"Abc_def\" => false.\n  return /^[a-z]+(?:_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n    // returns true if there is at least one occurrence of\n    // lowercase words joined by underscores (e.g., \"abc_def_ghi\")\n    const regex = /\\b[a-z]+(?:_[a-z]+)+\\b/;\n    return regex.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(text) {\n  return /^[a-z]+(_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(text) {\n  return /^[a-z]+(_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(text) {\n  // Return true if the entire string consists of one or more\n  // lowercase-letter sequences separated by underscores, e.g.\n  // \"abc\", \"a_b_c\", \"hello_world\", but not \"Abc\", \"abc1\", \"a__b\", or \"_abc\".\n  // The pattern: lowercase letters ([a-z]+) possibly followed by repetitions\n  // of an underscore and another group of lowercase letters.\n  const regex = /^[a-z]+(?:_[a-z]+)*$/;\n  return regex.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(text) {\n  return /^[a-z]+(_[a-z]+)*$/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n    // Returns true if the input string contains sequences of\n    // lowercase letters joined with an underscore.\n    // Pattern: one or more lowercase letters, optionally repeated\n    // with an underscore separator, followed by more lowercase letters.\n    // We require at least one underscore to be present.\n    return /[a-z]+_[a-z]+/.test(text);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(text) {\n  // Regex breakdown:\n  // ^               -> start of string\n  // (?:             -> non-capturing group for repeated patterns\n  //   [a-z]+        -> one or more lowercase letters\n  //   _             -> underscore\n  // )+              -> one or more times (at least one sequence)\n  // $               -> end of string\n  return /^(?:[a-z]+_)+$/.test(text);\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

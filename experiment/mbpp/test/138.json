@@ -1,0 +1,208 @@
+{
+ "id": 138,
+ "started": "04:04:37",
+ "seconds": 8.2,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns boolean",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     31
+    ],
+    [
+     32
+    ],
+    [
+     33
+    ],
+    [
+     64
+    ],
+    [
+     100
+    ],
+    [
+     255
+    ],
+    [
+     -5
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 0) return false;\n    while (n > 0) {\n        if (n % 2 === 1) {\n            n = Math.floor(n / 2);\n        } else {\n            return false;\n        }\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 0) return false;\n    while (n > 0) {\n        if (n % 2 === 1) {\n            n = n - 1;\n        }\n        n = n / 2;\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 0) return false;\n    while (n > 0) {\n        if (n % 2 === 1) {\n            n -= 1;\n        }\n        n /= 2;\n        if (n === 1) return true;\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Negative numbers or zero cannot be expressed as a sum of positive powers of two\n  if (n <= 0) return false;\n\n  // Any positive integer can be written as a sum of distinct powers of two\n  // (its binary representation). The only case we need to exclude is when\n  // the representation would require the 2^0 term (i.e., the least‑significant\n  // bit is 1). So we simply check that the number is even.\n  return (n & 1) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  if (typeof n !== 'number' || !Number.isFinite(n)) return false;\n  const value = Math.trunc(n);\n  if (value !== n || value <= 0) return false;\n  return (value & (value - 1)) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 0) return false;\n    while (n > 0) {\n        if (n % 2 === 1) {\n            n -= 1;\n        }\n        n /= 2;\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    if (n <= 0) return false;\n    while (n > 0) {\n        if (n % 2 === 1) {\n            n -= 1;\n        }\n        n /= 2;\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  return n > 0 && Number.isInteger(n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Negative numbers, zero, fractions, or non‑integers cannot be expressed as a sum of positive powers of two.\n  if (!Number.isFinite(n) || n <= 0 || !Number.isInteger(n)) return false;\n\n  // The largest power of two we need to consider is the highest bit of n.\n  // Repeatedly subtract the largest power of two ≤ current value.\n  // If we ever hit exactly zero, the original number is a sum of distinct powers of two.\n  while (n > 0) {\n    // Isolate the most‑significant set bit (largest power of two ≤ n).\n    // Using n & -n gives the least‑significant set bit; to get the most‑significant we shift.\n    let msb = 1 << (31 - Math.clz32(n));\n    n -= msb;\n  }\n  // If we reduced n to zero, it was representable.\n  return n === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // must be a finite integer greater than 0\n  if (!Number.isFinite(n) || n !== Math.trunc(n) || n <= 0) return false;\n  // non‑zero powers of 2 are 2^1, 2^2, …  → binary bits except the 2^0 (LSB)\n  // a number is representable iff its least‑significant bit is 0 (i.e., it is even)\n  return (n & 1) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // must be a positive integer and not use 2^0 (i.e., no least‑significant 1 bit)\n  return Number.isInteger(n) && n > 0 && (n & 1) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  // A number can be represented as a sum of distinct non-zero powers of 2\n  // if and only if its binary representation has at least one '1' bit\n  // (i.e., it is a positive integer).\n  // Since 2^0 = 1 is excluded (non-zero powers means 2^1, 2^2, ...),\n  // odd numbers cannot be represented unless they have other bits set.\n  if (n <= 0 || !Number.isInteger(n)) return false;\n  \n  // Check if there is at least one bit set at position 1 or higher\n  // (i.e., n is not 1, and n is not 0)\n  return n !== 1 && (n & (n - 1)) !== 0 || (n & 2) !== 0;\n  \n  // Simpler and correct logic:\n  // Any integer n >= 2 can be represented as sum of distinct powers of 2 (2^1, 2^2, ...)\n  // EXCEPT when n is a power of 2 greater than or equal to 2? No, 2 = 2^1, 4 = 2^2, etc.\n  // Actually, every integer n >= 2 works except n = 1.\n  // Wait: 3 = 2^1 + 2^0, but 2^0 is not allowed. So 3 cannot be represented.\n  // Let's rethink: allowed powers are 2, 4, 8, 16, ...\n  // Sum of distinct even numbers is always even. So odd n > 1 cannot be represented.\n  // Even n: n = 2 * k. k can be represented as sum of distinct powers of 2 including 2^0.\n  // So every even n >= 2 works.\n  \n  return n >= 2 && n % 2 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Return true if n is a positive integer that can be expressed as a sum\n  // of non‑zero powers of 2 (i.e., 2^1, 2^2, 2^3, …).\n  // This is possible exactly when n is a positive even integer.\n  return Number.isInteger(n) && n > 0 && (n & 1) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  return Number.isInteger(n) && n >= 2 && n % 2 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    return n > 0 && (n & (n - 1)) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  // A sum of non-zero powers of 2 (2^1 + 2^1 + ... or 2^1 + 2^2 + ...)\n  // is always even, and the smallest such sum is 2 + 2 = 4.\n  return typeof n === 'number' && Number.isInteger(n) && n >= 4 && n % 2 === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  if (n <= 0) {\n    return false;\n  }\n  // n can be represented as a sum of distinct powers of 2 (allowing 1 = 2^0)\n  // if and only if n has no consecutive 1s in its binary representation\n  // Equivalent to: (n & (n << 1)) === 0\n  return (n & (n << 1)) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  // A sum of non-zero powers of 2 (2^1, 2^2, ...) — each used at most once —\n  // is exactly the binary representation of n without the 1's bit.\n  // So n must be a positive even number (its binary form has no 2^0 bit).\n  return Number.isInteger(n) && n > 0 && (n & 1) === 0;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

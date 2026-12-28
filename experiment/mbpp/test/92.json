@@ -1,0 +1,211 @@
+{
+ "id": 92,
+ "started": "04:04:04",
+ "seconds": 3.9,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns boolean",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     5
+    ],
+    [
+     11
+    ],
+    [
+     22
+    ],
+    [
+     121
+    ],
+    [
+     212
+    ],
+    [
+     1212
+    ],
+    [
+     9898
+    ],
+    [
+     1234
+    ],
+    [
+     1010
+    ],
+    [
+     1001
+    ],
+    [
+     909
+    ],
+    [
+     8989
+    ],
+    [
+     7777
+    ],
+    [
+     777
+    ],
+    [
+     12121
+    ],
+    [
+     12321
+    ],
+    [
+     474747
+    ],
+    [
+     444444
+    ],
+    [
+     123123
+    ],
+    [
+     5656565
+    ],
+    [
+     6565
+    ],
+    [
+     131313
+    ],
+    [
+     1122
+    ],
+    [
+     0.5
+    ],
+    [
+     121.212
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  const s = String(Math.abs(n));\n  if (s.length < 3) return true;\n  for (let i = 2; i < s.length; i++) {\n    if (s[i] !== s[i - 2]) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Convert to string and handle sign\n  const s = Math.abs(n).toString();\n  // Need at least two digits to be undulating\n  if (s.length < 2) return false;\n\n  // The pattern must be ABAB... where A != B\n  const a = s[0];\n  const b = s[1];\n  if (a === b) return false;\n\n  for (let i = 0; i < s.length; i++) {\n    if (i % 2 === 0 && s[i] !== a) return false;\n    if (i % 2 === 1 && s[i] !== b) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const s = n.toString();\n    if (s.length < 3) return false;\n    \n    for (let i = 1; i < s.length - 1; i++) {\n        if (s[i - 1] !== s[i + 1]) return false;\n    }\n    \n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Convert to string and handle sign\n  const s = Math.abs(n).toString();\n  // Need at least two digits to be undulating\n  if (s.length < 2) return false;\n  // Digits must alternate between two distinct values\n  const a = s[0];\n  const b = s[1];\n  if (a === b) return false; // first two must differ\n  for (let i = 0; i < s.length; i++) {\n    if (i % 2 === 0 && s[i] !== a) return false;\n    if (i % 2 === 1 && s[i] !== b) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const s = n.toString();\n    if (s.length < 3) return false;\n    \n    for (let i = 1; i < s.length - 1; i++) {\n        if (s[i - 1] !== s[i + 1]) return false;\n    }\n    \n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const s = n.toString();\n    if (s.length < 3) return false;\n    \n    for (let i = 1; i < s.length - 1; i++) {\n        if (s[i - 1] !== s[i + 1]) return false;\n    }\n    \n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Convert to string and handle sign\n  const s = Math.abs(Math.trunc(n)).toString();\n  // Undulating numbers need at least 3 digits and exactly two alternating digits\n  if (s.length < 3) return false;\n  const a = s[0], b = s[1];\n  if (a === b) return false; // the two digits must differ\n  for (let i = 0; i < s.length; i++) {\n    if (i % 2 === 0 && s[i] !== a) return false;\n    if (i % 2 === 1 && s[i] !== b) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  if (n < 10) return true;\n  const s = String(n);\n  if (s.length < 3) return false;\n  const d = parseInt(s[1]) - parseInt(s[0]);\n  for (let i = 2; i < s.length; i++) {\n    if (parseInt(s[i]) - parseInt(s[i - 1]) !== d) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  const s = n.toString();\n  if (s.length < 3) return true;\n  const a = s[0], b = s[1];\n  if (a === b) return false;\n  for (let i = 0; i < s.length; i++) {\n    if (s[i] !== (i % 2 === 0 ? a : b)) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  const s = String(Math.abs(n));\n  if (s.length < 3) return true;\n  for (let i = 2; i < s.length; i++) {\n    if (s[i] !== s[i - 2]) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Convert to positive integer string without decimals\n  const s = Math.abs(Math.trunc(n)).toString();\n  if (s.length < 2) return false; // need at least two digits\n\n  const d0 = s[0];\n  const d1 = s[1];\n  if (d0 === d1) return false; // adjacent digits must differ\n\n  for (let i = 0; i < s.length; i++) {\n    // even indices (0‑based) must match d0, odd indices must match d1\n    if ((i % 2 === 0 && s[i] !== d0) || (i % 2 === 1 && s[i] !== d1)) {\n      return false;\n    }\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  const s = String(Math.abs(Math.trunc(n)));\n  if (s.length < 3) return false;\n  const [a, b] = [s[0], s[1]];\n  if (a === b) return false;\n  for (let i = 0; i < s.length; i++) {\n    const expected = i % 2 === 0 ? a : b;\n    if (s[i] !== expected) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  const s = String(Math.abs(Math.trunc(n)));\n  if (s.length < 3) return false;\n  const a = s[0], b = s[1];\n  if (a === b) return false;\n  for (let i = 0; i < s.length; i++) {\n    if (s[i] !== (i % 2 === 0 ? a : b)) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const s = n.toString();\n    if (s.length < 3) return false;\n    \n    for (let i = 1; i < s.length - 1; i++) {\n        if (s[i] !== s[i - 1] && s[i] !== s[i + 1]) return false;\n        if (s[i] === s[i - 1] && s[i] === s[i + 1]) return false;\n    }\n    \n    for (let i = 1; i < s.length - 1; i++) {\n        if (s[i] === s[i - 1]) return false;\n    }\n    \n    for (let i = 1; i < s.length - 1; i++) {\n        if (s[i] !== s[i - 1] && s[i] !== s[i + 1]) return false;\n    }\n    \n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    const s = n.toString();\n    if (s.length < 3) return false;\n    \n    for (let i = 1; i < s.length - 1; i++) {\n        if (s[i] !== s[i - 1] && s[i] !== s[i + 1]) return false;\n        if (s[i] === s[i - 1] && s[i] === s[i + 1]) return false;\n    }\n    \n    for (let i = 1; i < s.length - 1; i++) {\n        if (s[i] === s[i - 1]) return false;\n    }\n    \n    for (let i = 2; i < s.length; i++) {\n        if (s[i] !== s[i - 2]) return false;\n    }\n    \n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  const s = String(Math.abs(n));\n  if (s.length < 3) return false;      // need at least three digits\n  const a = s[0], b = s[1];\n  if (a === b) return false;           // the two alternating digits must differ\n  for (let i = 0; i < s.length; i++) {\n    if ((i % 2 === 0 && s[i] !== a) || (i % 2 === 1 && s[i] !== b)) {\n      return false;\n    }\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    if (typeof n !== 'number' || isNaN(n) || n < 0) {\n        return false;\n    }\n    \n    // Treat 0-9 as undulating (single digit)\n    if (n < 10) {\n        return true;\n    }\n    \n    const s = n.toString();\n    \n    // Must have at least 3 digits\n    if (s.length < 3) {\n        return false;\n    }\n    \n    let alt = 1; // 1 means next should be higher, -1 means lower\n    \n    for (let i = 1; i < s.length; i++) {\n        const cur = parseInt(s[i], 10);\n        const prev = parseInt(s[i - 1], 10);\n        \n        if (cur === prev) {\n            return false; // No two adjacent digits can be equal\n        }\n        \n        const dir = cur > prev ? 1 : -1;\n        \n        if (i === 1) {\n            alt = dir;\n        } else {\n            if (dir !== alt) {\n                return false;\n            }\n            alt = -alt;\n        }\n    }\n    \n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    if (n < 10) return true; // Single digit numbers are trivially undulating\n    \n    const s = n.toString();\n    \n    // Check if there are at least 3 digits\n    if (s.length < 3) return false;\n    \n    let pattern = null; // 'up' or 'down'\n    \n    for (let i = 1; i < s.length - 1; i++) {\n        const a = parseInt(s[i - 1]);\n        const b = parseInt(s[i]);\n        const c = parseInt(s[i + 1]);\n        \n        const diff1 = b - a;\n        const diff2 = c - b;\n        \n        // Check for consecutive same digits (violates undulating property)\n        if (diff1 === 0 || diff2 === 0) return false;\n        \n        const currentPattern = diff1 > 0 ? 'up' : 'down';\n        \n        if (pattern === null) {\n            pattern = currentPattern;\n        } else if (pattern !== currentPattern) {\n            return false; // Pattern changed, not undulating\n        }\n    }\n    \n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    if (n < 10) return true;\n    const digits = String(n);\n    let pattern;\n    for (let i = 0; i < digits.length - 1; i++) {\n        const diff = digits[i + 1].charCodeAt(0) - digits[i].charCodeAt(0);\n        if (i === 0) {\n            pattern = diff;\n        } else if (diff !== pattern) {\n            return false;\n        }\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  const s = String(Math.abs(Math.trunc(n)));\n  const a = s[0];\n  let b = null;\n  for (let i = 0; i < s.length; i++) {\n    const c = s[i];\n    if (i % 2 === 0) {\n      if (c !== a) return false;\n    } else {\n      if (b === null) b = c;\n      else if (c !== b) return false;\n    }\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

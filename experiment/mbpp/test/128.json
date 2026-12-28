@@ -1,0 +1,217 @@
+{
+ "id": 128,
+ "started": "04:04:26",
+ "seconds": 7.4,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n, str)  // n: number; str: string; returns list of strings",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    },
+    {
+     "name": "str",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     5,
+     "apple banana cherry"
+    ],
+    [
+     5,
+     "apple banana cherry date"
+    ],
+    [
+     6,
+     "supercalifragilisticexpialidocious"
+    ],
+    [
+     10,
+     "short longword"
+    ],
+    [
+     3,
+     "a bc def ghi"
+    ],
+    [
+     3,
+     "a bc def ghi jklmno"
+    ],
+    [
+     4,
+     "1234 5678 90"
+    ],
+    [
+     2,
+     "hi! bye? ok."
+    ],
+    [
+     3,
+     "emoji 👍🏽 test"
+    ],
+    [
+     4,
+     "café naïve résumé"
+    ],
+    [
+     5,
+     "母語 语言 字符"
+    ],
+    [
+     0,
+     "one,two,three"
+    ],
+    [
+     3,
+     "one,two,three"
+    ],
+    [
+     -1,
+     "negative test"
+    ],
+    [
+     3.5,
+     "float n test"
+    ],
+    [
+     2,
+     "mixedCASE Mixedcase MIXEDcase"
+    ],
+    [
+     4,
+     "underscore_word another_one"
+    ],
+    [
+     5,
+     "dash-word hyphen-word"
+    ],
+    [
+     3,
+     "new\nline\tand\tspaces"
+    ],
+    [
+     2,
+     "repeat repeat repeat"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, str) {\n    return str.split(' ').filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, str) {\n    return str.split(' ').filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, str) {\n    return str.split(' ').filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, str) {\n  // Split the input string into words.\n  // Treat any whitespace (space, tab, newline) as a separator.\n  const words = str.split(/\\s+/).filter(Boolean);\n  \n  // Keep only words whose length is strictly greater than n.\n  const result = [];\n  for (let i = 0; i < words.length; i++) {\n    if (words[i].length > n) result.push(words[i]);\n  }\n  \n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, str) {\n  // Split the input string into words (separated by any whitespace)\n  // and filter those whose length is greater than n.\n  return str\n    .trim()\n    .split(/\\s+/)\n    .filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, str) {\n  // Split the input string into words (separated by any whitespace)\n  // and filter those whose length is greater than n.\n  return str\n    .trim()\n    .split(/\\s+/)\n    .filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, str) {\n    return str.split(' ').filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, str) {\n  // Split the input string into words (separated by any whitespace)\n  // and filter those whose length is greater than n.\n  return str\n    .trim()\n    .split(/\\s+/)          // break on one or more whitespace characters\n    .filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n, str) {\n    return str.split(',').filter(w => w.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, str) {\n  // Split the input string into words.\n  // Consider any whitespace (spaces, tabs, newlines) as a delimiter.\n  // Filter out empty strings that can appear from consecutive whitespace.\n  const words = str.split(/\\s+/).filter(Boolean);\n\n  // Return only those words whose length is strictly greater than n.\n  return words.filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n, str) {\n  const words = str.split(' ').filter(Boolean);\n  return words.filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n, str) {\n  const words = str.split(/\\s+/).filter(w => w);\n  return words.filter(w => w.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n, str) {\n  return str.split(' ').filter(function(word) {\n    return word.length > n;\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n, str) {\n  return str.split(/\\s+/).filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n, str) {\n  return str.split(' ').filter(function(word) {\n    return word.length > n;\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n, str) {\n  return str.split(' ').filter(function(word) {\n    return word.length > n;\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, str) {\n    return str.split(' ').filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n, str) {\n  return str.split(/\\s+/).filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n, str) {\n  return str.split(/\\s+/).filter(word => word.length > n);\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

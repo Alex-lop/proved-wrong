@@ -1,0 +1,303 @@
+{
+ "id": 277,
+ "started": "04:05:31",
+ "seconds": 4.6,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(dict, n)  // dict: json; n: number; returns json",
+   "params": [
+    {
+     "name": "dict",
+     "type": "json"
+    },
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     {},
+     0
+    ],
+    [
+     {},
+     10
+    ],
+    [
+     {
+      "a": 5,
+      "b": 10,
+      "c": 15
+     },
+     10
+    ],
+    [
+     {
+      "a": 5,
+      "b": 10,
+      "c": 15
+     },
+     5
+    ],
+    [
+     {
+      "a": 5,
+      "b": 10,
+      "c": 15
+     },
+     16
+    ],
+    [
+     {
+      "x": -3,
+      "y": 0,
+      "z": 2
+     },
+     -2
+    ],
+    [
+     {
+      "x": -3,
+      "y": 0,
+      "z": 2
+     },
+     0
+    ],
+    [
+     {
+      "x": -3,
+      "y": 0,
+      "z": 2
+     },
+     3
+    ],
+    [
+     {
+      "only": "string",
+      "num": 7
+     },
+     5
+    ],
+    [
+     {
+      "only": "string",
+      "num": 7
+     },
+     10
+    ],
+    [
+     {
+      "a": null,
+      "b": 5
+     },
+     5
+    ],
+    [
+     {
+      "a": null,
+      "b": 5
+     },
+     0
+    ],
+    [
+     {
+      "a": true,
+      "b": 2
+     },
+     1
+    ],
+    [
+     {
+      "a": true,
+      "b": 2
+     },
+     0
+    ],
+    [
+     {
+      "a": false,
+      "b": 2
+     },
+     1
+    ],
+    [
+     {
+      "deep": {
+       "inner": 8
+      },
+      "flat": 3
+     },
+     4
+    ],
+    [
+     {
+      "deep": {
+       "inner": 8
+      },
+      "flat": 3
+     },
+     2
+    ],
+    [
+     {
+      "list": [
+       1,
+       2,
+       3
+      ],
+      "val": 4
+     },
+     3
+    ],
+    [
+     {
+      "list": [
+       1,
+       2,
+       3
+      ],
+      "val": 4
+     },
+     5
+    ],
+    [
+     {
+      "mix": "10",
+      "num": 10
+     },
+     10
+    ],
+    [
+     {
+      "mix": "10",
+      "num": 10
+     },
+     11
+    ],
+    [
+     {
+      "unicode": "åßç",
+      "num": 9
+     },
+     9
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dict, n) {\n    const result = {};\n    for (const [key, value] of Object.entries(dict)) {\n        if (value >= n) {\n            result[key] = value;\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(dict, n) {\n  // Ensure the input is an object; if not, return an empty object.\n  if (typeof dict !== 'object' || dict === null) return {};\n\n  const result = {};\n  for (const [key, value] of Object.entries(dict)) {\n    // Only include entries where the value is a number and meets the threshold.\n    if (typeof value === 'number' && value >= n) {\n      result[key] = value;\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(dict, n) {\n  const result = {};\n  for (const key in dict) {\n    if (dict[key] >= n) {\n      result[key] = dict[key];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dict, n) {\n    const result = {};\n    for (const [key, value] of Object.entries(dict)) {\n        if (value >= n) {\n            result[key] = value;\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(dict, n) {\n  // Ensure the input is an object; if not, return an empty object\n  if (dict === null || typeof dict !== 'object' || Array.isArray(dict)) {\n    return {};\n  }\n\n  const result = {};\n  for (const [key, value] of Object.entries(dict)) {\n    // Only include entries where the value is a number and >= n\n    if (typeof value === 'number' && value >= n) {\n      result[key] = value;\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dict, n) {\n    const result = {};\n    for (const [key, value] of Object.entries(dict)) {\n        if (value >= n) {\n            result[key] = value;\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(dict, n) {\n  // Ensure the input is an object; if not, return an empty object.\n  if (typeof dict !== 'object' || dict === null) return {};\n\n  const result = {};\n  for (const [key, value] of Object.entries(dict)) {\n    // Only include entries where the value is a number and meets the threshold.\n    if (typeof value === 'number' && value >= n) {\n      result[key] = value;\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dict, n) {\n    const result = {};\n    for (const [key, value] of Object.entries(dict)) {\n        if (value >= n) {\n            result[key] = value;\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(dict, n) {\n  return Object.fromEntries(Object.entries(dict).filter(([, v]) => v >= n));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(dict, n) {\n    const result = {};\n    for (const key in dict) {\n        if (dict.hasOwnProperty(key) && dict[key] >= n) {\n            result[key] = dict[key];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(dict, n) {\n  const result = {};\n  for (const key in dict) {\n    if (dict[key] >= n) {\n      result[key] = dict[key];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(dict, n) {\n  // Ensure the input is an object; if not, return an empty object.\n  if (typeof dict !== 'object' || dict === null) return {};\n\n  const result = {};\n  for (const [key, value] of Object.entries(dict)) {\n    // Only include entries where the value is a number and meets the threshold.\n    if (typeof value === 'number' && value >= n) {\n      result[key] = value;\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(dict, n) {\n  const result = {};\n  for (const key in dict) {\n    if (dict[key] >= n) {\n      result[key] = dict[key];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(dict, n) {\n  const result = {};\n  for (const key in dict) {\n    if (dict[key] >= n) {\n      result[key] = dict[key];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(dict, n) {\n    const result = {};\n    for (const [key, value] of Object.entries(dict)) {\n        if (value >= n) {\n            result[key] = value;\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(dict, n) {\n  // Ensure the input is an object; if not, return an empty object.\n  if (typeof dict !== \"object\" || dict === null) return {};\n\n  // Create a new object to hold the filtered entries.\n  const result = {};\n\n  // Iterate over own enumerable properties of the input dictionary.\n  for (const key in dict) {\n    if (Object.prototype.hasOwnProperty.call(dict, key)) {\n      const value = dict[key];\n      // Include the entry if its value is a number and >= n.\n      if (typeof value === \"number\" && value >= n) {\n        result[key] = value;\n      }\n    }\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(dict, n) {\n    const result = {};\n    for (const key in dict) {\n        if (dict.hasOwnProperty(key) && dict[key] >= n) {\n            result[key] = dict[key];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(dict, n) {\n  const result = {};\n  for (const key in dict) {\n    if (typeof dict[key] === 'number' && dict[key] >= n) {\n      result[key] = dict[key];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(dict, n) {\n  const result = {};\n  for (const key in dict) {\n    if (typeof dict[key] === 'number' && dict[key] >= n) {\n      result[key] = dict[key];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(dict, n) {\n  const result = {};\n  for (const key in dict) {\n    if (typeof dict[key] === 'number' && dict[key] >= n) {\n      result[key] = dict[key];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

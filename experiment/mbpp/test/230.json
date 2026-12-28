@@ -1,0 +1,193 @@
+{
+ "id": 230,
+ "started": "04:05:04",
+ "seconds": 3.1,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(str1, char)  // str1: string; char: string; returns string",
+   "params": [
+    {
+     "name": "str1",
+     "type": "string"
+    },
+    {
+     "name": "char",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "hello world",
+     "_"
+    ],
+    [
+     "nospace",
+     "y"
+    ],
+    [
+     "a b c d e",
+     "0"
+    ],
+    [
+     "a b c d e",
+     "ab"
+    ],
+    [
+     "newline\nin string",
+     "!"
+    ],
+    [
+     "tab\tin string",
+     "?"
+    ],
+    [
+     "unicode ☃ char",
+     "@"
+    ],
+    [
+     "mixed CASE String",
+     "$"
+    ],
+    [
+     "123 456 789",
+     "9"
+    ],
+    [
+     "special!@# $%^",
+     "&"
+    ],
+    [
+     "sentence with punctuation.",
+     "|"
+    ],
+    [
+     "emoji 😊 test",
+     "~"
+    ],
+    [
+     "long string with many spaces many spaces many spaces",
+     "="
+    ],
+    [
+     "single",
+     "Z"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1, char) {\n    return str1.replace(/ /g, char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1, char) {\n    // Ensure inputs are strings\n    str1 = String(str1);\n    char = String(char);\n    // Replace every space character with the provided character\n    // Using split/join is efficient and handles all spaces without regex edge cases\n    return str1.split(' ').join(char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1, char) {\n    return str1.replace(/ /g, char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1, char) {\n    // Ensure inputs are strings\n    str1 = String(str1);\n    char = String(char);\n    // Replace every space character with the provided character\n    // Using split/join is efficient and avoids regex edge cases\n    return str1.split(' ').join(char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1, char) {\n    return str1.replace(/\\s/g, char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1, char) {\n  // Ensure inputs are strings\n  if (typeof str1 !== 'string' || typeof char !== 'string') {\n    throw new TypeError('Both arguments must be strings');\n  }\n  // Replace every space character with the provided character\n  // Using split/join is fast and avoids regex edge cases\n  return str1.split(' ').join(char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1, char) {\n    return str1.replace(/ /g, char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1, char) {\n  // Ensure inputs are strings\n  if (typeof str1 !== 'string' || typeof char !== 'string') {\n    throw new TypeError('Both arguments must be strings');\n  }\n  // Replace every space character with the provided character\n  // Using split/join is fast and avoids regex edge cases\n  return str1.split(' ').join(char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1, char) {\n  // Ensure inputs are strings\n  if (typeof str1 !== 'string' || typeof char !== 'string') {\n    throw new TypeError('Both arguments must be strings');\n  }\n  // Replace every space character with the provided character\n  // Using split/join is efficient and avoids regex edge cases\n  return str1.split(' ').join(char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str1, char) {\n  return str1.split(' ').join(char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1, char) {\n    return str1.split(' ').join(char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str1, char) {\n  return str1.split(' ').join(char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str1, char) {\n  return str1.split(' ').join(char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str1, char) {\n    return str1.split(' ').join(char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str1, char) {\n  return str1.replace(/ /g, char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str1, char) {\n  return str1.replace(/ /g, char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str1, char) {\n    return str1.split(' ').join(char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str1, char) {\n  return str1.split(' ').join(char);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str1, char) {\n  let result = \"\";\n  for (let i = 0; i < str1.length; i++) {\n    result += str1[i] === \" \" ? char : str1[i];\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str1, char) {\n  return str1.replace(/ /g, char);\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

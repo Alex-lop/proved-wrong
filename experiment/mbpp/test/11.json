@@ -1,0 +1,225 @@
+{
+ "id": 11,
+ "started": "04:03:29",
+ "seconds": 6.9,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(s, ch)  // s: string; ch: string; returns string",
+   "params": [
+    {
+     "name": "s",
+     "type": "string"
+    },
+    {
+     "name": "ch",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "apple",
+     "p"
+    ],
+    [
+     "banana",
+     "a"
+    ],
+    [
+     "hello",
+     "l"
+    ],
+    [
+     "mississippi",
+     "s"
+    ],
+    [
+     "test",
+     "x"
+    ],
+    [
+     "a",
+     "a"
+    ],
+    [
+     "abca",
+     "a"
+    ],
+    [
+     "abca",
+     "b"
+    ],
+    [
+     "abca",
+     "c"
+    ],
+    [
+     "abca",
+     "d"
+    ],
+    [
+     "aaaa",
+     "a"
+    ],
+    [
+     "abcde",
+     "e"
+    ],
+    [
+     "abcde",
+     "a"
+    ],
+    [
+     "abcde",
+     "c"
+    ],
+    [
+     "abccba",
+     "b"
+    ],
+    [
+     "abccba",
+     "c"
+    ],
+    [
+     "abccba",
+     "a"
+    ],
+    [
+     "xyzxyz",
+     "z"
+    ],
+    [
+     "xyzxyz",
+     "x"
+    ],
+    [
+     "xyzxyz",
+     "y"
+    ],
+    [
+     "😀😃😀",
+     "😀"
+    ],
+    [
+     "😀😃😀",
+     "😃"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s, ch) {\n    if (!s || !ch) return s;\n    const first = s.indexOf(ch);\n    const last = s.lastIndexOf(ch);\n    // If the character doesn't appear or appears only once, nothing to remove\n    if (first === -1 || first === last) return s;\n    // Build result: before first, between first+1 and last, after last+1\n    return s.slice(0, first) + s.slice(first + 1, last) + s.slice(last + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s, ch) {\n  // Find index of first and last occurrence of ch\n  const first = s.indexOf(ch);\n  const last = s.lastIndexOf(ch);\n  \n  // If ch doesn't exist or appears only once, just remove that single occurrence\n  if (first === -1) return s;               // not found\n  if (first === last) return s.slice(0, first) + s.slice(first + 1);\n  \n  // Remove first occurrence\n  let withoutFirst = s.slice(0, first) + s.slice(first + 1);\n  // Adjust last index because string got shorter by one character before it\n  const adjustedLast = last - 1;\n  // Remove last occurrence\n  return withoutFirst.slice(0, adjustedLast) + withoutFirst.slice(adjustedLast + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s, ch) {\n  // Find index of first and last occurrence of ch\n  const first = s.indexOf(ch);\n  const last = s.lastIndexOf(ch);\n  // If ch doesn't appear or appears only once, just remove the first (or nothing if none)\n  if (first === -1) return s;            // ch not found\n  if (first === last) return s.slice(0, first) + s.slice(first + 1);\n  // Remove characters at first and last positions\n  return s.slice(0, first) + s.slice(first + 1, last) + s.slice(last + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(s, ch) {\n    let first = s.indexOf(ch);\n    if (first === -1) return s;\n\n    let last = s.lastIndexOf(ch);\n    if (first === last) {\n        return s.slice(0, first) + s.slice(first + 1);\n    }\n\n    return s.slice(0, first) + s.slice(first + 1, last) + s.slice(last + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s, ch) {\n  if (!ch) return s;\n  const firstIdx = s.indexOf(ch);\n  if (firstIdx === -1) return s; // ch not found\n\n  const lastIdx = s.lastIndexOf(ch);\n  // If only one occurrence, remove it once\n  if (firstIdx === lastIdx) {\n    return s.slice(0, firstIdx) + s.slice(firstIdx + ch.length);\n  }\n\n  // Remove last occurrence first to keep indices valid\n  const withoutLast = s.slice(0, lastIdx) + s.slice(lastIdx + ch.length);\n  // Remove first occurrence from the result\n  return withoutLast.slice(0, firstIdx) + withoutLast.slice(firstIdx + ch.length);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(s, ch) {\n    let first = s.indexOf(ch);\n    if (first === -1) return s;\n    let last = s.lastIndexOf(ch);\n    if (first === last) return s.slice(0, first) + s.slice(first + 1);\n    return s.slice(0, first) + s.slice(first + 1, last) + s.slice(last + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s, ch) {\n    let first = s.indexOf(ch);\n    let last = s.lastIndexOf(ch);\n    \n    if (first === -1) return s;\n    \n    let result = s;\n    if (first === last) {\n        result = s.slice(0, first) + s.slice(first + 1);\n    } else {\n        result = s.slice(0, first) + s.slice(first + 1, last) + s.slice(last + 1);\n    }\n    \n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s, ch) {\n    let first = s.indexOf(ch);\n    let last = s.lastIndexOf(ch);\n    \n    if (first === -1) return s;\n    \n    let result = s;\n    if (first === last) {\n        result = s.slice(0, first) + s.slice(first + 1);\n    } else {\n        result = s.slice(0, first) + s.slice(first + 1, last) + s.slice(last + 1);\n    }\n    \n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(s, ch) {\n  if (ch.length !== 1) return s;\n\n  const first = s.indexOf(ch);\n  if (first === -1) return s;\n\n  const last = s.lastIndexOf(ch);\n  if (first === last) {\n    return s.slice(0, first) + s.slice(first + 1);\n  }\n\n  return s.slice(0, first) + s.slice(first + 1, last) + s.slice(last + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s, ch) {\n  const first = s.indexOf(ch);\n  if (first === -1) return s;               // ch not found at all\n  const last = s.lastIndexOf(ch);\n  // If only one occurrence, remove it (first === last)\n  if (first === last) return s.slice(0, first) + s.slice(first + ch.length);\n  // Remove last first to keep indices valid, then remove first\n  const withoutLast = s.slice(0, last) + s.slice(last + ch.length);\n  return withoutLast.slice(0, first) + withoutLast.slice(first + ch.length);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s, ch) {\n    let firstIndex = -1;\n    let lastIndex = -1;\n    \n    for (let i = 0; i < s.length; i++) {\n        if (s[i] === ch) {\n            if (firstIndex === -1) firstIndex = i;\n            lastIndex = i;\n        }\n    }\n    \n    if (firstIndex === -1) return s;\n    \n    let result = s.slice(0, firstIndex) + s.slice(firstIndex + 1, lastIndex) + s.slice(lastIndex + 1);\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(s, ch) {\n  const first = s.indexOf(ch);\n  if (first === -1) return s;\n  const afterFirst = s.slice(first + ch.length);\n  const last = afterLast.lastIndexOf(ch);\n  if (last === -1) return s;\n  return afterLast.slice(0, last) + afterLast.slice(last + ch.length);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(s, ch) {\n    const first = s.indexOf(ch);\n    if (first === -1) return s;\n    const last = s.lastIndexOf(ch);\n    if (first === last) return s.slice(0, first) + s.slice(first + 1);\n    return s.slice(0, first) + s.slice(first + 1, last) + s.slice(last + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s, ch) {\n    let firstIndex = -1;\n    let lastIndex = -1;\n    \n    for (let i = 0; i < s.length; i++) {\n        if (s[i] === ch) {\n            if (firstIndex === -1) firstIndex = i;\n            lastIndex = i;\n        }\n    }\n    \n    if (firstIndex === -1) return s;\n    \n    let result = s.slice(0, firstIndex) + s.slice(firstIndex + 1, lastIndex) + s.slice(lastIndex + 1);\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(s, ch) {\n    let firstIndex = -1;\n    let lastIndex = -1;\n    \n    for (let i = 0; i < s.length; i++) {\n        if (s[i] === ch) {\n            if (firstIndex === -1) firstIndex = i;\n            lastIndex = i;\n        }\n    }\n    \n    if (firstIndex === -1) return s;\n    \n    let result = s.slice(0, firstIndex) + s.slice(firstIndex + 1, lastIndex) + s.slice(lastIndex + 1);\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(s, ch) {\n  const first = s.indexOf(ch);\n  if (first === -1) return s;\n  const last = s.lastIndexOf(ch);\n  if (first === last) return s.slice(0, first) + s.slice(first + 1);\n  return s.slice(0, first) + s.slice(first + 1, last) + s.slice(last + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(s, ch) {\n    const first = s.indexOf(ch);\n    if (first === -1) return s;\n    const last = s.lastIndexOf(ch);\n    if (first === last) {\n        return s.slice(0, first) + s.slice(first + 1);\n    }\n    return s.slice(0, first) + s.slice(first + 1, last) + s.slice(last + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(s, ch) {\n    const first = s.indexOf(ch);\n    if (first === -1) return s;\n    const last = s.lastIndexOf(ch);\n    if (first === last) {\n        return s.slice(0, first) + s.slice(first + 1);\n    }\n    return s.slice(0, first) + s.slice(first + 1, last) + s.slice(last + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(s, ch) {\n  const first = s.indexOf(ch);\n  if (first === -1) return s;\n  const afterFirst = s.slice(first + ch.length);\n  const last = afterLast.lastIndexOf(ch);\n  if (last === -1) return s;\n  const beforeLast = afterLast.slice(0, last);\n  const afterLast = afterLast.slice(last + ch.length);\n  return beforeLast + afterLast;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

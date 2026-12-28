@@ -1,0 +1,312 @@
+{
+ "id": 57,
+ "started": "04:03:43",
+ "seconds": 4.4,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(arr)  // arr: json; returns number",
+   "params": [
+    {
+     "name": "arr",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      0
+     ]
+    ],
+    [
+     [
+      5
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      9,
+      8,
+      7,
+      6
+     ]
+    ],
+    [
+     [
+      3,
+      30,
+      34,
+      5,
+      9
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      10,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      10
+     ]
+    ],
+    [
+     [
+      12,
+      121
+     ]
+    ],
+    [
+     [
+      121,
+      12
+     ]
+    ],
+    [
+     [
+      -1,
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      -9,
+      -5,
+      -2
+     ]
+    ],
+    [
+     [
+      "1",
+      "2",
+      "3"
+     ]
+    ],
+    [
+     [
+      1,
+      "2",
+      3
+     ]
+    ],
+    [
+     [
+      123
+     ]
+    ],
+    [
+     [
+      9,
+      99,
+      999
+     ]
+    ],
+    [
+     [
+      5,
+      55,
+      555,
+      5555
+     ]
+    ],
+    [
+     [
+      1,
+      11,
+      111,
+      1111
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    ],
+    [
+     [
+      100,
+      1,
+      10
+     ]
+    ],
+    [
+     [
+      1000,
+      100,
+      10,
+      1
+     ]
+    ],
+    [
+     [
+      7,
+      70,
+      707
+     ]
+    ],
+    [
+     [
+      3,
+      30,
+      300
+     ]
+    ],
+    [
+     [
+      2,
+      22,
+      222,
+      2222
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  return parseInt(arr.sort((a, b) => b - a).join(''), 10);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    if (!Array.isArray(arr) || arr.length === 0) return 0;\n    \n    // Sort digits in descending order\n    const sorted = arr.sort((a, b) => b - a);\n    \n    // Handle the case where all digits are 0\n    if (sorted[0] === 0) return 0;\n    \n    // Join the sorted digits into a number\n    return parseInt(sorted.join(''), 10);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    if (!Array.isArray(arr) || arr.length === 0) return 0;\n    \n    // Sort digits in descending order\n    const sorted = arr.sort((a, b) => b - a);\n    \n    // Handle the case where the largest digit is 0 (all zeros)\n    if (sorted[0] === 0) return 0;\n    \n    // Join the sorted digits into a number\n    return parseInt(sorted.join(''), 10);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  return Number(arr.sort((a, b) => \n    ('' + b + '' + a).localeCompare('' + a + '' + b)\n  ).join(''));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  const digits = arr.slice().sort((a, b) => b - a);\n  return Number(digits.join(''));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    if (!Array.isArray(arr) || arr.length === 0) return 0;\n    \n    // Sort digits in descending order to form the largest number\n    const sorted = arr.sort((a, b) => b - a);\n    \n    // Handle the case where all digits are 0\n    if (sorted[0] === 0) return 0;\n    \n    // Join the sorted digits into a single number\n    return parseInt(sorted.join(''), 10);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  const digits = arr.slice().sort((a, b) => b - a);\n  return Number(digits.join(''));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    if (!Array.isArray(arr) || arr.length === 0) return 0;\n    \n    // Sort digits in descending order to form the largest number\n    const sorted = arr.sort((a, b) => b - a);\n    \n    // Handle the case where all digits are 0\n    if (sorted[0] === 0) return 0;\n    \n    // Join the sorted digits into a single number\n    return parseInt(sorted.join(''), 10);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  return Number(arr.sort((a, b) => `${b}${a}` - `${a}${b}`).join(''));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    if (!Array.isArray(arr) || arr.length === 0) return 0;\n    \n    // Sort digits in descending order to form the largest number\n    const sorted = arr.sort((a, b) => b - a);\n    \n    // Handle the case where the largest digit is 0 (all digits are 0)\n    if (sorted[0] === 0) return 0;\n    \n    // Join the sorted digits into a single number\n    return parseInt(sorted.join(''), 10);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  const strs = arr.map(String);\n  strs.sort((a, b) => (b + a) - (a + b));\n  const result = strs.join('');\n  return Number(result);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  // Handle empty array\n  if (!arr || arr.length === 0) return 0;\n\n  // Convert each element to a string and sort descending\n  const sorted = arr\n    .map(String)\n    .sort((a, b) => b - a);\n\n  // Join sorted strings and convert to number\n  return Number(sorted.join(''));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Ensure we have an array of single-digit numbers (0-9)\n  if (!Array.isArray(arr)) throw new TypeError('Input must be an array');\n  // Filter out non‑digit entries, convert strings to numbers if needed\n  const digits = arr\n    .map(v => (typeof v === 'string' ? parseInt(v, 10) : v))\n    .filter(v => Number.isInteger(v) && v >= 0 && v <= 9);\n\n  // Sort digits descending to maximize the resulting number\n  digits.sort((a, b) => b - a);\n\n  // Join into a string then convert to Number (handles up to 15‑16 digits safely)\n  const resultStr = digits.join('');\n  // For very long strings Number may overflow to Infinity, so return as string if that happens\n  const num = Number(resultStr);\n  return Number.isFinite(num) ? num : resultStr;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Ensure we have an array of single-digit numbers (0-9)\n  if (!Array.isArray(arr)) return NaN;\n  // Sort digits in descending order, convert to string, then to number\n  const numStr = arr\n    .map(d => Number(d))\n    .filter(d => d >= 0 && d <= 9 && Number.isInteger(d))\n    .sort((a, b) => b - a)\n    .join('');\n  // If the result is empty, return NaN; otherwise convert to a number\n  return numStr ? Number(numStr) : NaN;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n    // Validate input: must be an array of non‑negative single‑digit integers\n    if (!Array.isArray(arr)) throw new TypeError('Argument must be an array');\n    for (let d of arr) {\n        if (typeof d !== 'number' || d < 0 || d > 9 || !Number.isInteger(d))\n            throw new TypeError('Array must contain digits 0‑9');\n    }\n\n    // Sort digits descending and concatenate\n    const numStr = arr\n        .slice()               // copy to avoid mutating the original array\n        .sort((a, b) => b - a) // descending numeric sort\n        .join('');\n\n    // Convert to a JavaScript number (may become Infinity for extremely long strings,\n    // but that matches the \"returns number\" contract)\n    return Number(numStr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  // Convert input to array of strings (handles both [number, number] and [string, string])\n  const digits = arr.map(d => String(d));\n  // Sort in descending order (largest digits first)\n  digits.sort((a, b) => b - a);\n  // Join into a single string and convert to number\n  return Number(digits.join(''));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Ensure we have an array of single-digit numbers (0‑9)\n  if (!Array.isArray(arr)) throw new TypeError('Input must be an array');\n  // Sort digits in descending order\n  const sorted = arr.slice().sort((a, b) => b - a);\n  // Join them into a string, then convert to a Number\n  const resultStr = sorted.join('');\n  // Edge case: empty array → return 0\n  if (resultStr === '') return 0;\n  // Convert to number; for very long strings this may exceed Number.MAX_SAFE_INTEGER,\n  // but the specification requests a number output.\n  return Number(resultStr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Validate input: ensure it's an array of digits (0-9)\n  if (!Array.isArray(arr) || arr.length === 0) return 0;\n\n  // Filter out non‑digit entries and coerce to integers\n  const digits = arr\n    .map(Number)\n    .filter(d => Number.isInteger(d) && d >= 0 && d <= 9);\n\n  // If after filtering nothing remains, return 0\n  if (digits.length === 0) return 0;\n\n  // Sort descending to get the largest possible arrangement\n  digits.sort((a, b) => b - a);\n\n  // Join into a string then convert to a number\n  const resultStr = digits.join('');\n  // Edge case: all zeros => return 0 instead of \"000...\"\n  return Number(resultStr);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  if (!Array.isArray(arr) || arr.length === 0) return 0;\n  // Convert each element to a string to handle both numbers and strings\n  const digits = arr.map(String);\n  // Sort digits in descending order so the largest digits come first\n  digits.sort((a, b) => b - a);\n  // Join the sorted digits into a single string and convert to a number\n  // If the result starts with '0', it means all digits were 0, so return 0\n  const result = Number(digits.join(''));\n  return result === 0 && digits[0] === '0' ? 0 : result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  const digits = arr.map(String);\n  digits.sort((a, b) => (b + a) - (a + b));\n  const result = digits.join('');\n  return result[0] === '0' ? 0 : Number(result);\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

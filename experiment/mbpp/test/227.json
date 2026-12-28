@@ -1,0 +1,226 @@
+{
+ "id": 227,
+ "started": "04:04:57",
+ "seconds": 7.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(a, b, c)  // a: number; b: number; c: number; returns number",
+   "params": [
+    {
+     "name": "a",
+     "type": "number"
+    },
+    {
+     "name": "b",
+     "type": "number"
+    },
+    {
+     "name": "c",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     3,
+     2,
+     1
+    ],
+    [
+     5,
+     5,
+     10
+    ],
+    [
+     10,
+     5,
+     5
+    ],
+    [
+     -1,
+     -2,
+     -3
+    ],
+    [
+     -3,
+     -2,
+     -1
+    ],
+    [
+     0,
+     -5,
+     5
+    ],
+    [
+     100,
+     50,
+     75
+    ],
+    [
+     0.1,
+     0.2,
+     0.3
+    ],
+    [
+     0.3,
+     0.2,
+     0.1
+    ],
+    [
+     -0.5,
+     0.5,
+     0
+    ],
+    [
+     null,
+     1,
+     2
+    ],
+    [
+     "5",
+     3,
+     4
+    ],
+    [
+     3,
+     "4",
+     5
+    ],
+    [
+     3,
+     4,
+     "5"
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, b, c) {\n    return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, b, c) {\n    return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, b, c) {\n    return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, b, c) {\n    // Use the built-in Math.min which can take multiple arguments.\n    // It returns the smallest of the provided numbers.\n    return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, b, c) {\n    return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, b, c) {\n  // Use the built‑in Math.min which accepts any number of arguments.\n  // It returns the smallest of the provided numbers.\n  // This also correctly handles NaN by propagating it, matching\n  // typical numeric comparison behavior.\n  return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(a, b, c) {\n  return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, b, c) {\n  // Ensure inputs are numbers; if not, try to convert them\n  a = Number(a);\n  b = Number(b);\n  c = Number(c);\n  \n  // If any conversion results in NaN, return NaN to indicate invalid input\n  if (isNaN(a) || isNaN(b) || isNaN(c)) return NaN;\n  \n  // Use the built‑in Math.min for clarity and efficiency\n  return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, b, c) {\n    // Use the built‑in Math.min which can take multiple arguments.\n    // It also correctly handles NaN by returning NaN if any argument is NaN,\n    // matching the typical behavior of numeric comparisons.\n    return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(a, b, c) {\n  // Ensure inputs are numbers; if not, try to coerce them.\n  a = Number(a);\n  b = Number(b);\n  c = Number(c);\n\n  // NaN handling: if any conversion fails, return NaN.\n  if (isNaN(a) || isNaN(b) || isNaN(c)) return NaN;\n\n  // Use the built‑in Math.min for clarity and speed.\n  return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(a, b, c) {\n  return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(a, b, c) {\n  return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(a, b, c) {\n    return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(a, b, c) {\n  return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(a, b, c) {\n  return Math.min(a, b, c);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(a, b, c) {\n  let min = a;\n  if (b < min) min = b;\n  if (c < min) min = c;\n  return min;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

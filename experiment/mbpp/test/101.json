@@ -1,0 +1,333 @@
+{
+ "id": 101,
+ "started": "04:04:10",
+ "seconds": 7.7,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(arr, k)  // arr: json; k: number; returns any",
+   "params": [
+    {
+     "name": "arr",
+     "type": "json"
+    },
+    {
+     "name": "k",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     1
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     5
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     3
+    ],
+    [
+     [
+      10,
+      20,
+      30
+     ],
+     2
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     2
+    ],
+    [
+     [
+      "apple",
+      "banana",
+      "cherry"
+     ],
+     3
+    ],
+    [
+     [],
+     1
+    ],
+    [
+     [
+      true,
+      false,
+      true
+     ],
+     1
+    ],
+    [
+     [
+      {
+       "id": 1
+      },
+      {
+       "id": 2
+      }
+     ],
+     2
+    ],
+    [
+     [
+      {
+       "id": 1
+      },
+      {
+       "id": 2
+      }
+     ],
+     3
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     0
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     -1
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     1.5
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     100
+    ],
+    [
+     [
+      5
+     ],
+     1
+    ],
+    [
+     [
+      5
+     ],
+     2
+    ],
+    [
+     [
+      [
+       "nested"
+      ],
+      [
+       "array"
+      ]
+     ],
+     2
+    ],
+    [
+     [
+      [
+       "nested"
+      ],
+      [
+       "array"
+      ]
+     ],
+     3
+    ],
+    [
+     [
+      "only"
+     ],
+     1
+    ],
+    [
+     [
+      "only"
+     ],
+     0
+    ],
+    [
+     [
+      true,
+      "mix",
+      42
+     ],
+     2
+    ],
+    [
+     [
+      true,
+      "mix",
+      42
+     ],
+     3
+    ],
+    [
+     [
+      true,
+      "mix",
+      42
+     ],
+     4
+    ],
+    [
+     [
+      null
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, k) {\n    return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, k) {\n    return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, k) {\n    return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, k) {\n    return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, k) {\n    return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, k) {\n  return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, k) {\n    // Validate input types\n    if (!Array.isArray(arr)) throw new TypeError('First argument must be an array');\n    if (typeof k !== 'number' || !Number.isInteger(k)) throw new TypeError('Second argument must be an integer');\n\n    // Convert 1‑based index to 0‑based\n    const index = k - 1;\n\n    // Bounds check\n    if (index < 0 || index >= arr.length) return undefined; // or throw, based on preference\n\n    return arr[index];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, k) {\n  // Ensure k is a positive integer and arr is an array\n  if (!Array.isArray(arr) || typeof k !== 'number' || k < 1) return undefined;\n  // Convert to zero‑based index\n  const idx = Math.floor(k) - 1;\n  // Return element if within bounds, else undefined\n  return idx < arr.length ? arr[idx] : undefined;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, k) {\n    // Validate input types\n    if (!Array.isArray(arr)) throw new TypeError('First argument must be an array');\n    if (typeof k !== 'number') throw new TypeError('Second argument must be a number');\n\n    // Convert to integer and handle 1‑based indexing\n    const index = Math.trunc(k) - 1;\n\n    // Bounds check\n    if (index < 0 || index >= arr.length) return undefined; // or throw, based on preference\n\n    return arr[index];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, k) {\n  // Validate input\n  if (!Array.isArray(arr)) throw new TypeError(\"First argument must be an array\");\n  if (typeof k !== \"number\") throw new TypeError(\"Second argument must be a number\");\n  // Convert 1‑based index to 0‑based\n  const idx = Math.trunc(k) - 1;\n  // Return undefined for out‑of‑range indices (mimics normal array access)\n  return arr[idx];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(arr, k) {\n    // Validate input: ensure arr is an array and k is a positive integer\n    if (!Array.isArray(arr)) throw new TypeError('First argument must be an array');\n    if (typeof k !== 'number' || !Number.isInteger(k) || k < 1) {\n        throw new RangeError('k must be a positive integer (1‑based index)');\n    }\n\n    // Convert 1‑based index to 0‑based for JavaScript arrays\n    const idx = k - 1;\n\n    // Return undefined if index is out of bounds (consistent with normal array access)\n    return arr[idx];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, k) {\n  return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, k) {\n    return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, k) {\n  if (k < 1 || k > arr.length) return undefined;\n  return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, k) {\n  return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, k) {\n  if (!Array.isArray(arr) || k < 1 || k > arr.length) return null;\n  return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, k) {\n  return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, k) {\n  return arr[k - 1];\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

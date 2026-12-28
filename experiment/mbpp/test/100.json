@@ -1,0 +1,208 @@
+{
+ "id": 100,
+ "started": "04:04:08",
+ "seconds": 9.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(num)  // num: number; returns number",
+   "params": [
+    {
+     "name": "num",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     19
+    ],
+    [
+     20
+    ],
+    [
+     99
+    ],
+    [
+     100
+    ],
+    [
+     101
+    ],
+    [
+     111
+    ],
+    [
+     123
+    ],
+    [
+     199
+    ],
+    [
+     200
+    ],
+    [
+     808
+    ],
+    [
+     999
+    ],
+    [
+     1000
+    ],
+    [
+     12321
+    ],
+    [
+     12345
+    ],
+    [
+     12932
+    ],
+    [
+     1999991
+    ],
+    [
+     2147483647
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(num) {\n  let n = num + 1;\n  while (true) {\n    let s = String(n);\n    if (s === s.split('').reverse().join('')) return n;\n    n++;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n    // Ensure we work with a non‑negative integer\n    num = Math.floor(Math.abs(num));\n\n    // Helper to test if a number is a palindrome\n    const isPal = n => {\n        const s = String(n);\n        return s === s.split('').reverse().join('');\n    };\n\n    // Simple incremental search – fast enough for typical use‑cases\n    for (let n = num + 1; ; n++) {\n        if (isPal(n)) return n;\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    let n = num + 1;\n    while (true) {\n        const str = n.toString();\n        const len = str.length;\n        const half = Math.floor(len / 2);\n        const left = str.slice(0, half);\n        const right = str.slice(len % 2 === 0 ? half : half + 1);\n        const mirror = left + (len % 2 === 0 ? '' : str[half]) + left.split('').reverse().join('');\n        \n        if (mirror === str) return n;\n        n++;\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(num) {\n  function isPal(n) {\n    const s = String(n);\n    for (let i = 0, j = s.length - 1; i < j; i++, j--) {\n      if (s[i] !== s[j]) return false;\n    }\n    return true;\n  }\n  let n = num + 1;\n  while (!isPal(n)) n++;\n  return n;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n  // Helper: check if a string is a palindrome\n  const isPal = s => s === s.split('').reverse().join('');\n  \n  // Start searching from the next integer\n  let n = Math.trunc(num) + 1;\n  // Loop until a palindrome is found\n  while (true) {\n    const s = String(n);\n    if (isPal(s)) return n;\n    n++;\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(num) {\n  var s = String(num);\n  var n = s.length;\n  var half = Math.floor((n + 1) / 2);\n  var left = s.substring(0, half);\n  var cand = left + s.substring(n - half).split('').reverse().join('');\n  if (cand.length === n && Number(cand) > num) return Number(cand);\n  var inc = String(Number(left) + 1);\n  if (inc.length > left.length) {\n    return n % 2 === 0\n      ? Number(inc + inc.split('').reverse().join(''))\n      : Number(inc + inc.substring(0, inc.length - 1).split('').reverse().join(''));\n  }\n  return n % 2 === 0\n    ? Number(inc + inc.split('').reverse().join(''))\n    : Number(inc + inc.substring(0, inc.length - 1).split('').reverse().join(''));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    let n = num + 1;\n    while (true) {\n        const str = n.toString();\n        const len = str.length;\n        const half = Math.floor(len / 2);\n        const left = str.slice(0, half);\n        const right = str.slice(len % 2 === 0 ? half : half + 1);\n        const isPalindrome = left === right.split('').reverse().join('');\n        if (isPalindrome) return n;\n        n++;\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n  // Ensure we work with a non‑negative integer\n  if (num < 0) num = Math.abs(num);\n  let s = String(num);\n  const len = s.length;\n\n  // Helper to mirror left side onto right\n  const makePalindrome = (left, odd) => {\n    const rev = left.split('').reverse().join('');\n    return odd ? left + rev.slice(1) : left + rev;\n  };\n\n  // Split the number into left part and middle (if odd length)\n  const half = Math.floor(len / 2);\n  const isOdd = len % 2 === 1;\n  let left = s.slice(0, half + (isOdd ? 1 : 0));\n  let candidate = Number(makePalindrome(left, isOdd));\n\n  // If the candidate is not greater, increment the middle part and rebuild\n  if (candidate <= num) {\n    // Increment the left+middle as a whole number\n    let inc = BigInt(left) + 1n;\n    left = inc.toString();\n\n    // If overflow increased length (e.g., 99 -> 100), handle separately\n    if (left.length > half + (isOdd ? 1 : 0)) {\n      // New length is len+1, and the palindrome is 100...001\n      const zeros = '0'.repeat(len - 1);\n      return Number('1' + zeros + '1');\n    }\n\n    candidate = Number(makePalindrome(left, isOdd));\n  }\n\n  return candidate;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(num) {\n  const s = String(num);\n  const n = s.length;\n  \n  // Check if the number consists of all 9s\n  if (/^9+$/.test(s)) {\n    return Number('1' + '0'.repeat(n - 1) + '1');\n  }\n\n  // Split string into left half and right half\n  const mid = Math.floor(n / 2);\n  let left = s.slice(0, mid);\n  const isOdd = n % 2 !== 0;\n  const center = isOdd ? s[mid] : '';\n  \n  // Create the smallest palindrome greater than or equal to num by mirroring the left side\n  let candidate = left + center + [...left].reverse().join('');\n  \n  if (Number(candidate) > num) {\n    return Number(candidate);\n  }\n\n  // If the mirrored candidate is not greater, increment the middle part\n  let midPart = left + center;\n  midPart = String(Number(midPart) + 1);\n  \n  // Handle overflow (e.g., 99 -> 100) which changes length\n  if (midPart.length > left.length + (isOdd ? 1 : 0)) {\n    return Number('1' + '0'.repeat(n - 1) + '1');\n  }\n\n  const newLeft = isOdd ? midPart.slice(0, -1) : midPart;\n  const newCenter = isOdd ? midPart.slice(-1) : '';\n  \n  return Number(newLeft + newCenter + [...newLeft].reverse().join('');\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    let n = num + 1;\n    while (true) {\n        const str = n.toString();\n        const len = str.length;\n        const half = Math.floor(len / 2);\n        const left = str.slice(0, half + (len % 2));\n        const right = str.slice(-half).split('').reverse().join('');\n        if (left === right) return n;\n        n++;\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n  // Convert to string for easier digit manipulation\n  let s = String(num);\n  // If the number itself is a palindrome, we need the next larger one\n  // So we start by incrementing num by 1\n  let n = num + 1;\n  while (true) {\n    const str = String(n);\n    const rev = str.split('').reverse().join('');\n    if (str === rev) return n;\n    // Skip ahead intelligently: mirror left half onto right half\n    const len = str.length;\n    const half = Math.floor(len / 2);\n    const left = str.slice(0, half);\n    const middle = len % 2 ? str[half] : '';\n    const mirrored = left + middle + left.split('').reverse().join('');\n    if (Number(mirrored) > n) {\n      n = Number(mirrored);\n    } else {\n      // Increment the \"prefix\" (left+middle) and rebuild\n      let prefix = left + middle;\n      let inc = (BigInt(prefix) + 1n).toString(); // use BigInt for safety\n      // If length grew (e.g., 99 -> 100), handle new length\n      if (inc.length > prefix.length) {\n        // New palindrome will be 100...001\n        n = Number('1' + '0'.repeat(len - 1) + '1');\n      } else {\n        const newLeft = inc.slice(0, half);\n        const newMid = len % 2 ? inc[half] : '';\n        n = Number(newLeft + newMid + newLeft.split('').reverse().join(''));\n      }\n    }\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    let n = num + 1;\n    while (true) {\n        const str = n.toString();\n        const len = str.length;\n        const half = Math.floor(len / 2);\n        const left = str.slice(0, half);\n        const right = str.slice(len - half);\n        \n        // Check if it's a palindrome\n        const isPalindrome = left === right.split('').reverse().join('');\n        \n        if (isPalindrome) return n;\n        \n        // Generate next potential palindrome\n        const leftPart = left.length === 0 ? '1' : left;\n        const leftNum = parseInt(leftPart);\n        const newLeft = (leftNum + 1).toString();\n        \n        if (newLeft.length > left.length) {\n            // Carry over - e.g., 99 -> 100, so palindrome becomes 1001\n            n = parseInt('1' + '0'.repeat(len - 1) + '1');\n        } else {\n            const newLeftRight = newLeft + newLeft.split('').reverse().join('');\n            if (len % 2 === 1) {\n                // Odd length: middle digit is the last of left\n                const middle = newLeft[newLeft.length - 1];\n                n = parseInt(newLeft + middle + newLeft.split('').reverse().join(''));\n            } else {\n                n = parseInt(newLeft + newLeft.split('').reverse().join(''));\n            }\n        }\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(num) {\n    let n = num + 1;\n    while (true) {\n        const str = n.toString();\n        const len = str.length;\n        const half = Math.floor(len / 2);\n        const left = str.slice(0, half);\n        const right = str.slice(len % 2 === 0 ? half : half + 1);\n        \n        // Check if it's a palindrome\n        const isPalindrome = left === right.split('').reverse().join('');\n        if (isPalindrome) return n;\n        \n        // Generate next potential palindrome\n        const leftHalf = left;\n        const isEven = len % 2 === 0;\n        const middle = isEven ? '' : str[half];\n        \n        // Increment the left part to get the next palindrome\n        let newLeft = (parseInt(leftHalf) + 1).toString();\n        const newLeftLen = newLeft.length;\n        \n        // Handle carry-over (e.g., 99 -> 100)\n        if (newLeftLen > leftHalf.length) {\n            if (isEven) {\n                newLeft = '1' + '0'.repeat(leftHalf.length);\n            } else {\n                newLeft = '1' + '0'.repeat(leftHalf.length);\n                middle = '0';\n            }\n        }\n        \n        // Construct the next palindrome\n        const newStr = newLeft + (middle ? middle : '') + newLeft.split('').reverse().join('');\n        n = parseInt(newStr);\n    }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(num) {\n  // Ensure we work with a positive integer\n  if (!Number.isSafeInteger(num) || num < 0) throw new Error('Input must be a non‑negative safe integer');\n\n  // Helper: convert number to array of its digits (as numbers)\n  const toDigits = n => String(n).split('').map(d => d.charCodeAt(0) - 48);\n\n  // Helper: build number from digit array\n  const fromDigits = arr => Number(arr.join(''));\n\n  // Mirror left side onto right side\n  const mirror = (arr) => {\n    const n = arr.length;\n    const half = Math.floor(n / 2);\n    for (let i = 0; i < half; i++) arr[n - 1 - i] = arr[i];\n    return arr;\n  };\n\n  // Compare two digit arrays (same length)\n  const isGreater = (a, b) => {\n    for (let i = 0; i < a.length; i++) {\n      if (a[i] !== b[i]) return a[i] > b[i];\n    }\n    return false; // equal\n  };\n\n  // Main algorithm\n  let digits = toDigits(num + 1); // start searching strictly greater\n  while (true) {\n    const mirrored = mirror(digits.slice()); // candidate palindrome\n    if (isGreater(mirrored, digits)) return fromDigits(mirrored);\n\n    // Need to increment the middle and propagate carry outward\n    const n = digits.length;\n    let carry = 1;\n    let left = Math.floor((n - 1) / 2);\n    let right = Math.ceil((n - 1) / 2);\n    while (left >= 0 && carry) {\n      let sum = digits[left] + carry;\n      digits[left] = sum % 10;\n      carry = Math.floor(sum / 10);\n      digits[right] = digits[left]; // keep symmetry\n      left--;\n      right++;\n    }\n\n    // If carry is still left after processing the most‑significant digit,\n    // we have overflowed (e.g., 999 -> 1001). Build the new array.\n    if (carry) {\n      digits = new Array(digits.length + 1).fill(0);\n      digits[0] = 1;\n      digits[digits.length - 1] = 1;\n    } else {\n      // Ensure the rest of the number is mirrored (in case we changed only part)\n      digits = mirror(digits);\n    }\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(num) {\n  function isPal(s) {\n    for (let i = 0, j = s.length - 1; i < j; i++, j--) {\n      if (s[i] !== s[j]) return false;\n    }\n    return true;\n  }\n  function nextPal(n) {\n    let s = String(n);\n    let len = s.length;\n    function mirror(prefixLen) {\n      const half = s.slice(0, prefixLen);\n      let rev;\n      if (len % 2 === 0) {\n        rev = half.split('').reverse().join('');\n        return Number(half + rev);\n      } else {\n        rev = half.slice(0, -1).split('').reverse().join('');\n        return Number(half + rev);\n      }\n    }\n    // Try mirroring the first half\n    let cand = mirror(Math.ceil(len / 2));\n    if (cand >= n && String(cand).length === len) return cand;\n    // Increment the middle\n    const halfLen = Math.ceil(len / 2);\n    let prefix = String(Number(s.slice(0, halfLen)) + 1);\n    if (prefix.length === halfLen) {\n      s = prefix + s.slice(halfLen);\n      cand = mirror(halfLen);\n      if (String(cand).length === len) return cand;\n    }\n    // Carry overflows: next length, e.g. 999 -> 1001\n    const newLen = len + 1;\n    const half = '1' + '0'.repeat(Math.floor((newLen - 2) / 2));\n    const rev = half.split('').reverse().join('');\n    return Number(half + (newLen % 2 === 1 ? '0' : '') + rev);\n  }\n  if (num < 0) return 0;\n  return nextPal(num + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(num) {\n    // Edge case: single digit or already a palindrome starting from 0\n    if (num < 10) return num + 1;\n\n    // Helper to reverse a number string\n    const reverse = s => s.split('').reverse().join('');\n\n    // Determine the length of the number\n    const s = String(num);\n    const len = s.length;\n\n    // Create the smallest palindrome greater than the input\n    // by mirroring the left half to the right half\n    const leftHalf = s.slice(0, Math.ceil(len / 2));\n    let candidate = Number(leftHalf + reverse(len % 2 === 0 ? leftHalf : leftHalf.slice(0, -1)));\n\n    // If the candidate is greater than the original number, it's the answer\n    if (candidate > num) return candidate;\n\n    // Otherwise, increment the middle digit(s) and mirror again\n    // Convert the left half (including the middle digit for odd length) to a number and add 1\n    let incLeft = Number(leftHalf) + 1;\n    let incStr = String(incLeft);\n\n    // Handle carry-over (e.g., 99 -> 100)\n    if (incStr.length > leftHalf.length) {\n        // Result is 10...01 (e.g., 999 -> 1001)\n        return Number('1' + '0'.repeat(len - 1) + '1');\n    }\n\n    // Mirror the incremented left half\n    let mirrored = incStr + (len % 2 === 0 ? reverse(incStr) : reverse(incStr.slice(0, -1)));\n    return Number(mirrored);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(num) {\n  if (num < 9) return num + 1;\n  \n  let str = num.toString();\n  let len = str.length;\n  \n  // Check if the number is already a palindrome\n  if (str === [...str].reverse().join('')) {\n    // Find the next palindrome by incrementing the left half\n    let mid = Math.floor(len / 2);\n    let left = str.slice(0, mid);\n    let right = str.slice(-mid);\n    let newLeft = String(Number(left) + 1);\n    \n    let palindrome;\n    if (len % 2 === 0) {\n      // Even length: mirror the entire new left\n      palindrome = newLeft + [...newLeft].reverse().join('');\n    } else {\n      // Odd length: mirror the left excluding the middle digit\n      let midDigit = str[mid];\n      palindrome = newLeft + midDigit + [...newLeft].reverse().join('');\n    }\n    return Number(palindrome);\n  }\n  \n  // General case: construct palindrome from left half\n  let mid = Math.floor(len / 2);\n  let left = str.slice(0, mid);\n  let right = str.slice(-mid);\n  \n  // Create palindrome by mirroring left\n  let palindrome;\n  if (len % 2 === 0) {\n    palindrome = left + [...left].reverse().join('');\n  } else {\n    let midDigit = str[mid];\n    palindrome = left + midDigit + [...left].reverse().join('');\n  }\n  \n  // If the constructed palindrome is greater than the original, return it\n  if (Number(palindrome) > num) {\n    return Number(palindrome);\n  }\n  \n  // Otherwise, increment the left half and mirror\n  let newLeft = String(Number(left) + 1);\n  \n  if (len % 2 === 0) {\n    return Number(newLeft + [...newLeft].reverse().join(''));\n  } else {\n    let midDigit = str[mid];\n    return Number(newLeft + midDigit + [...newLeft].reverse().join(''));\n  }\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(num) {\n  if (num < 0) return 0; // assuming non-negative input, but handle edge case\n\n  // Convert to array of digits\n  const digits = String(num).split('').map(Number);\n  const n = digits.length;\n\n  // Helper to check if number is palindrome\n  const isPal = (d) => {\n    for (let i = 0; i < d.length / 2; i++) {\n      if (d[i] !== d[d.length - 1 - i]) return false;\n    }\n    return true;\n  };\n\n  // If the number is already a palindrome or we need to increment the middle\n  // Strategy: Mirror the left half to the right half.\n  // If mirrored number > original, return it.\n  // Else, increment the middle and propagate carry.\n\n  // Create a working copy\n  let arr = [...digits];\n\n  // Find the middle\n  let mid = Math.floor(n / 2);\n\n  // Mirror left to right\n  for (let i = 0; i < mid; i++) {\n    arr[n - 1 - i] = arr[i];\n  }\n\n  // Check if mirrored is greater\n  let greater = false;\n  for (let i = 0; i < n; i++) {\n    if (arr[i] > digits[i]) {\n      greater = true;\n      break;\n    } else if (arr[i] < digits[i]) {\n      greater = false;\n      break;\n    }\n  }\n\n  if (greater || isPal(arr)) {\n    // Convert back to number\n    return parseInt(arr.join(''));\n  }\n\n  // Need to increment the middle digit(s) and propagate carry\n  // We increment the center. If length is odd, center is mid.\n  // If length is even, we increment the left center and propagate.\n  \n  let carry = 1;\n  let i = (n % 2 === 1) ? mid : mid - 1; // Start from the center-left\n\n  while (i >= 0 && carry) {\n    arr[i] += carry;\n    if (arr[i] > 9) {\n      arr[i] = 0;\n      carry = 1;\n    } else {\n      carry = 0;\n    }\n    i--;\n  }\n\n  // If carry is still 1 after processing all digits (e.g. 999 -> 1001)\n  if (carry) {\n    // Result is 1 followed by zeros and 1\n    return parseInt('1' + '0'.repeat(n - 1) + '1');\n  }\n\n  // Now mirror again to form the palindrome\n  for (let i = 0; i < mid; i++) {\n    arr[n - 1 - i] = arr[i];\n  }\n\n  return parseInt(arr.join(''));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(num) {\n  if (num < 9) return num + 1;\n  const s = String(num);\n  const len = s.length;\n  const halfLen = Math.ceil(len / 2);\n\n  function mirror(p) {\n    const str = String(p);\n    if (len % 2) return str + str.slice(0, -1).split('').reverse().join('');\n    return str + str.split('').reverse().join('');\n  }\n\n  let prefix = Number(s.slice(0, halfLen));\n  let p = mirror(prefix);\n  if (p > num) return Number(p);\n\n  prefix++;\n  if (String(prefix).length > halfLen) {\n    return Number('1' + '0'.repeat(len - 1) + '1');\n  }\n  return Number(mirror(prefix));\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

@@ -1,0 +1,384 @@
+{
+ "id": 161,
+ "started": "04:04:40",
+ "seconds": 3.9,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(list1, list2)  // list1: json; list2: json; returns json",
+   "params": [
+    {
+     "name": "list1",
+     "type": "json"
+    },
+    {
+     "name": "list2",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      []
+     ],
+     [
+      []
+     ]
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     []
+    ],
+    [
+     [],
+     [
+      "x",
+      "y"
+     ]
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      "b"
+     ]
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      "d"
+     ]
+    ],
+    [
+     [
+      "a",
+      "b",
+      "a"
+     ],
+     [
+      "a"
+     ]
+    ],
+    [
+     [
+      "a",
+      "b",
+      "a"
+     ],
+     [
+      "a",
+      "b"
+     ]
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "b",
+      "a"
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      2,
+      3
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      true,
+      false,
+      true
+     ],
+     [
+      true
+     ]
+    ],
+    [
+     [
+      "apple",
+      "banana",
+      "cherry"
+     ],
+     [
+      "banana",
+      "date"
+     ]
+    ],
+    [
+     [
+      "apple",
+      "apple",
+      "banana"
+     ],
+     [
+      "apple"
+     ]
+    ],
+    [
+     [
+      "apple",
+      "banana"
+     ],
+     [
+      "apple",
+      "banana"
+     ]
+    ],
+    [
+     [
+      "apple",
+      "banana"
+     ],
+     [
+      "banana",
+      "apple"
+     ]
+    ],
+    [
+     [
+      "1",
+      "2",
+      "3"
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      "a",
+      1,
+      true
+     ],
+     [
+      true
+     ]
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      "A",
+      "B",
+      "C"
+     ]
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      "a",
+      "a",
+      "b",
+      "b"
+     ]
+    ],
+    [
+     [
+      "x",
+      "y",
+      "z"
+     ],
+     [
+      "x",
+      "y",
+      "z",
+      "x"
+     ]
+    ],
+    [
+     [
+      null,
+      "null"
+     ],
+     [
+      "null"
+     ]
+    ],
+    [
+     [
+      "NaN",
+      "Infinity"
+     ],
+     [
+      "NaN"
+     ]
+    ],
+    [
+     [
+      "α",
+      "β",
+      "γ"
+     ],
+     [
+      "β"
+     ]
+    ],
+    [
+     [
+      "😀",
+      "😎",
+      "😢"
+     ],
+     [
+      "😎"
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list1, list2) {\n  // Ensure inputs are arrays; if not, return an empty array\n  if (!Array.isArray(list1) || !Array.isArray(list2)) return [];\n\n  // Create a Set from list2 for O(1) look‑ups\n  const toRemove = new Set(list2);\n\n  // Filter out any element of list1 that appears in the Set\n  return list1.filter(item => !toRemove.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list1, list2) {\n  // Ensure inputs are arrays; if not, return an empty array\n  if (!Array.isArray(list1) || !Array.isArray(list2)) return [];\n\n  // Create a Set from list2 for O(1) lookup of elements to exclude\n  const exclude = new Set(list2);\n\n  // Filter list1, keeping only items not present in the exclude set\n  return list1.filter(item => !exclude.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(list1, list2) {\n  return list1.filter(item => !list2.includes(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list1, list2) {\n    const set2 = new Set(list2);\n    return list1.filter(item => !set2.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list1, list2) {\n    const set2 = new Set(list2);\n    return list1.filter(item => !set2.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list1, list2) {\n    const set2 = new Set(list2);\n    return list1.filter(item => !set2.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list1, list2) {\n    // Ensure inputs are arrays; if not, return an empty array.\n    if (!Array.isArray(list1) || !Array.isArray(list2)) return [];\n\n    // Build a Set from list2 for O(1) lookup of elements to exclude.\n    const exclude = new Set(list2);\n\n    // Filter list1, keeping only items not present in the exclude set.\n    // Use strict equality (===) for comparison, suitable for JSON‑compatible primitives.\n    return list1.filter(item => !exclude.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list1, list2) {\n    const set2 = new Set(list2);\n    return list1.filter(item => !set2.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list1, list2) {\n  // Ensure inputs are arrays; if not, return an empty array\n  if (!Array.isArray(list1) || !Array.isArray(list2)) return [];\n\n  // Create a Set from list2 for O(1) lookup of elements to remove\n  const removeSet = new Set(list2);\n\n  // Filter list1, keeping only items not present in removeSet\n  return list1.filter(item => !removeSet.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(list1, list2) {\n  return list1.filter(item => !list2.includes(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list1, list2) {\n    // Ensure inputs are arrays; if not, return empty array\n    if (!Array.isArray(list1) || !Array.isArray(list2)) return [];\n\n    // Build a Set for O(1) lookup of elements in list2\n    const toRemove = new Set(list2);\n\n    // Filter out elements from list1 that exist in the Set\n    return list1.filter(item => !toRemove.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list1, list2) {\n    const set2 = new Set(list2);\n    return list1.filter(item => !set2.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(list1, list2) {\n    return list1.filter(item => !list2.includes(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(list1, list2) {\n  const set = new Set(list2);\n  return list1.filter(item => !set.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(list1, list2) {\n  if (!Array.isArray(list1)) return [];\n  if (!Array.isArray(list2)) return list1;\n  const set = new Set(list2.map(v => JSON.stringify(v)));\n  return list1.filter(v => !set.has(JSON.stringify(v)));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(list1, list2) {\n  // list1: JSON array; list2: JSON array of values to remove\n  const toRemove = new Set(\n    list2.map(item => JSON.stringify(item))\n  );\n  return list1.filter(item => !toRemove.has(JSON.stringify(item)));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(list1, list2) {\n  const removeSet = new Set(list2);\n  return list1.filter(item => !removeSet.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(list1, list2) {\n  // Accept JSON strings or already-parsed arrays\n  if (typeof list1 === \"string\") list1 = JSON.parse(list1);\n  if (typeof list2 === \"string\") list2 = JSON.parse(list2);\n\n  const removeSet = new Set(list2);\n  return list1.filter(function (item) {\n    return !removeSet.has(item);\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(list1, list2) {\n  const removeSet = new Set(list2);\n  return list1.filter(item => !removeSet.has(item));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(list1, list2) {\n  const removeSet = new Set(list2);\n  return list1.filter(item => !removeSet.has(item));\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

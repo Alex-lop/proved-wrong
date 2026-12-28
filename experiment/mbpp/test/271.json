@@ -1,0 +1,208 @@
+{
+ "id": 271,
+ "started": "04:05:30",
+ "seconds": 4.3,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n)  // n: number; returns number",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     18
+    ],
+    [
+     19
+    ],
+    [
+     20
+    ],
+    [
+     -1
+    ],
+    [
+     -5
+    ],
+    [
+     1.5
+    ],
+    [
+     100
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let sum = 0;\n    let count = 0;\n    let num = 2;\n    \n    while (count < n) {\n        sum += Math.pow(num, 5);\n        count++;\n        num += 2;\n    }\n    \n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  let sum = 0;\n  for (let i = 2, count = 0; count < n; i += 2, count++) {\n    sum += i ** 5;\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let sum = 0;\n    let count = 0;\n    let num = 2;\n    \n    while (count < n) {\n        sum += Math.pow(num, 5);\n        count++;\n        num += 2;\n    }\n    \n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let sum = 0;\n    let count = 0;\n    let num = 2;\n    \n    while (count < n) {\n        sum += Math.pow(num, 5);\n        count++;\n        num += 2;\n    }\n    \n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  let sum = 0;\n  for (let i = 1; i <= n; i++) {\n    const even = 2 * i;\n    sum += even ** 5;\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  let sum = 0;\n  for (let i = 1; i <= n; i++) {\n    const even = 2 * i;\n    sum += even ** 5;\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let sum = 0;\n    let count = 0;\n    let num = 2;\n    \n    while (count < n) {\n        sum += Math.pow(num, 5);\n        num += 2;\n        count++;\n    }\n    \n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n  let sum = 0;\n  for (let i = 2; i <= 2 * n; i += 2) {\n    sum += i ** 5;\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    let sum = 0;\n    for (let i = 1; i <= n; i++) {\n        sum += (2 * i) ** 5;\n    }\n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n) {\n    let sum = 0;\n    let count = 0;\n    let num = 2;\n    \n    while (count < n) {\n        sum += Math.pow(num, 5);\n        count++;\n        num += 2;\n    }\n    \n    return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n) {\n  let sum = 0;\n  for (let i = 1; i <= n; i++) {\n    const even = 2 * i;\n    sum += even ** 5;\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n) {\n    // Sum of (2k)^5 for k = 1 to n\n    // = 32 * sum(k^5 for k = 1 to n)\n    // Using formula: n^2 * (n+1)^2 * (2n^2 + 2n - 1) / 12\n    const sumK5 = n * n * (n + 1) * (n + 1) * (2 * n * n + 2 * n - 1) / 12;\n    return 32 * sumK5;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  let sum = 0;\n  for (let k = 1; k <= n; k++) {\n    const even = 2 * k;\n    sum += Math.pow(even, 5);\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non-negative integer\n  n = Math.floor(Number(n));\n  if (n <= 0) return 0;\n\n  // Sum of (2k)^5 for k = 1..n\n  // (2k)^5 = 32 * k^5\n  // Use formula for sum of fifth powers:\n  // Σk^5 = n^2 * (n+1)^2 * (2n^2 + 2n - 1) / 12\n  const nn = n;\n  const term1 = nn * nn;                 // n^2\n  const term2 = (nn + 1) * (nn + 1);     // (n+1)^2\n  const term3 = (2 * nn * nn) + (2 * nn) - 1; // 2n^2 + 2n - 1\n\n  const sumK5 = (term1 * term2 * term3) / 12;\n  const result = 32 * sumK5; // multiply by 2^5\n\n  // JavaScript may produce a floating‑point result for very large n;\n  // round to the nearest integer to keep the return type integral.\n  return Math.round(result);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  let sum = 0;\n  for (let i = 1; i <= n; i++) {\n    const e = 2 * i;          // the i‑th even natural number\n    sum += e ** 5;            // raise to the 5th power and add\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  let sum = 0;\n  for (let i = 1; i <= n; i++) {\n    sum += Math.pow(2 * i, 5);\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n) {\n  let sum = 0;\n  for (let k = 1; k <= n; k++) {\n    const even = 2 * k;\n    sum += Math.pow(even, 5);\n  }\n  return sum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non-negative integer\n  n = Math.floor(Number(n));\n  if (n <= 0) return 0;\n\n  // Sum of (2k)^5 for k = 1..n\n  // (2k)^5 = 32 * k^5\n  // Use formula for sum of fifth powers:\n  // Σk^5 = n^2 (n+1)^2 (2n^2 + 2n - 1) / 12\n  const nn = n;\n  const term1 = nn * nn;                     // n^2\n  const term2 = (nn + 1) * (nn + 1);         // (n+1)^2\n  const term3 = 2 * nn * nn + 2 * nn - 1;    // 2n^2 + 2n - 1\n\n  const sumK5 = (term1 * term2 * term3) / 12;\n  const result = 32 * sumK5;\n\n  // Because the calculation may involve large numbers, use BigInt for safety\n  // when the intermediate result exceeds Number.MAX_SAFE_INTEGER.\n  // Detect overflow and fallback to BigInt arithmetic.\n  if (!Number.isSafeInteger(result)) {\n    const bn = BigInt(nn);\n    const sumK5Big = (bn * bn) *\n                     ((bn + 1n) * (bn + 1n)) *\n                     (2n * bn * bn + 2n * bn - 1n) / 12n;\n    const resultBig = 32n * sumK5Big;\n    return Number(resultBig);\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is a non‑negative integer\n  n = Math.floor(Number(n) || 0);\n  if (n <= 0) return 0;\n\n  // Sum of k^5 for k = 1..n : n^2 (n+1)^2 (2n^2 + 2n - 1) / 12\n  const nn = n;\n  const term = nn * nn * (nn + 1) * (nn + 1) * (2 * nn * nn + 2 * nn - 1);\n\n  // Multiply by 2^5 = 32 (since each even number is 2k)\n  // 32/12 simplifies to 8/3\n  return (8 * term) / 3;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n) {\n  // Ensure n is an integer\n  n = Math.floor(n);\n  if (n <= 0) return 0;\n\n  const n2 = n * n;               // n²\n  const np1 = n + 1;               // n+1\n  const term = 2 * n2 + 2 * n - 1; // 2n² + 2n - 1\n\n  // Sum of first n even numbers to the 5th power:\n  // Σ (2k)⁵ = 32 * Σ k⁵\n  // Σ k⁵ = n² (n+1)² (2n²+2n-1) / 12\n  // => result = (8/3) * n² * (n+1)² * (2n²+2n-1)\n  return (8 / 3) * n2 * np1 * np1 * term;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

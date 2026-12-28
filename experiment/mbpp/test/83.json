@@ -1,0 +1,199 @@
+{
+ "id": 83,
+ "started": "04:03:57",
+ "seconds": 3.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(strr)  // strr: string; returns string",
+   "params": [
+    {
+     "name": "strr",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "a"
+    ],
+    [
+     "z"
+    ],
+    [
+     "A"
+    ],
+    [
+     "Z"
+    ],
+    [
+     "abc"
+    ],
+    [
+     "ABC"
+    ],
+    [
+     "Hello"
+    ],
+    [
+     "world!"
+    ],
+    [
+     "123"
+    ],
+    [
+     "!@#"
+    ],
+    [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    [
+     "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    ],
+    [
+     "The quick brown fox jumps over the lazy dog"
+    ],
+    [
+     "Lorem ipsum dolor sit amet"
+    ],
+    [
+     "😀"
+    ],
+    [
+     "éclair"
+    ],
+    [
+     "naïve"
+    ],
+    [
+     "résumé"
+    ],
+    [
+     "co-op"
+    ],
+    [
+     "Café"
+    ],
+    [
+     "foo\nbar"
+    ],
+    [
+     "1234567890"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(strr) {\n    let sum = 0;\n    for (let i = 0; i < strr.length; i++) {\n        sum += strr.charCodeAt(i);\n    }\n    const index = sum % 26;\n    return String.fromCharCode(97 + index);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(strr) {\n  var sum = 0;\n  for (var i = 0; i < strr.length; i++) {\n    sum += strr.charCodeAt(i);\n  }\n  return String.fromCharCode(97 + (sum % 26));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(strr) {\n    let sum = 0;\n    for (let i = 0; i < strr.length; i++) {\n        sum += strr.charCodeAt(i);\n    }\n    const index = sum % 26;\n    return String.fromCharCode(97 + index);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(strr) {\n  let sum = 0;\n  for (let i = 0; i < strr.length; i++) sum += strr.charCodeAt(i);\n  const offset = sum % 26;\n  return String.fromCharCode(97 + offset); // 'a' = 97\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(strr) {\n    let sum = 0;\n    for (let i = 0; i < strr.length; i++) {\n        sum += strr.charCodeAt(i);\n    }\n    const index = sum % 26;\n    return String.fromCharCode(97 + index);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(strr) {\n    // Sum ASCII values of all characters in the string\n    let sum = 0;\n    for (let i = 0; i < strr.length; i++) {\n        sum += strr.charCodeAt(i);\n    }\n    // Modulo 26 and map to a lowercase alphabet letter (a-z)\n    const offset = (sum % 26 + 26) % 26; // ensure non‑negative\n    return String.fromCharCode(97 + offset);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(strr) {\n    let sum = 0;\n    for (let i = 0; i < strr.length; i++) {\n        sum += strr.charCodeAt(i);\n    }\n    const index = sum % 26;\n    return String.fromCharCode(97 + index);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(strr) {\n  let sum = 0;\n  for (let i = 0; i < strr.length; i++) {\n    sum += strr.charCodeAt(i);\n  }\n  return String.fromCharCode(97 + (sum % 26));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(strr) {\n  let sum = 0;\n  for (let i = 0; i < strr.length; i++) {\n    sum += strr.charCodeAt(i);\n  }\n  // Map 0‑25 to 'a'‑'z'\n  const ch = String.fromCharCode(97 + (sum % 26));\n  return ch;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(strr) {\n    let sum = 0;\n    for (let i = 0; i < strr.length; i++) {\n        sum += strr.charCodeAt(i);\n    }\n    const index = sum % 26;\n    return String.fromCharCode(97 + index);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(strr) {\n  let sum = 0;\n  for (let i = 0; i < strr.length; i++) sum += strr.charCodeAt(i);\n  const idx = ((sum % 26) + 26) % 26; // ensure non‑negative\n  return String.fromCharCode(97 + idx); // 'a'..'z'\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(strr) {\n  let sum = 0;\n  for (let i = 0; i < strr.length; i++) {\n    sum += strr.charCodeAt(i);\n  }\n  const code = (sum % 26) + 65; // A is 65 in ASCII\n  return String.fromCharCode(code);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(strr) {\n    var sum = 0;\n    for (var i = 0; i < strr.length; i++) {\n        sum += strr.charCodeAt(i);\n    }\n    return String.fromCharCode(65 + (sum % 26));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(strr) {\n    // Sum ASCII values of all characters in the string\n    let sum = 0;\n    for (let i = 0; i < strr.length; i++) {\n        sum += strr.charCodeAt(i);\n    }\n    // Modulo 26 and map to a lowercase alphabet letter (a-z)\n    const offset = 97; // ASCII code for 'a'\n    const resultCharCode = offset + (sum % 26);\n    return String.fromCharCode(resultCharCode);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(strr) {\n  let sum = 0;\n  for (let i = 0; i < strr.length; i++) {\n    sum += strr.charCodeAt(i);\n  }\n  const result = (sum % 26 + 26) % 26; // ensures non-negative modulo\n  const char = String.fromCharCode(65 + result);\n  return char;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(strr) {\n  let sum = 0;\n  for (let i = 0; i < strr.length; i++) {\n    sum += strr.charCodeAt(i);\n  }\n  return String.fromCharCode(97 + (sum % 26));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(strr) {\n    let sum = 0;\n    for (let i = 0; i < strr.length; i++) {\n        sum += strr.charCodeAt(i);\n    }\n    const mod = sum % 26;\n    return String.fromCharCode(97 + mod);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(strr) {\n    let sum = 0;\n    for (let i = 0; i < strr.length; i++) {\n        sum += strr.charCodeAt(i);\n    }\n    const mod = sum % 26;\n    return String.fromCharCode(97 + mod); // 97 is ASCII for 'a'\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(strr) {\n    let sum = 0;\n    for (let i = 0; i < strr.length; i++) {\n        sum += strr.charCodeAt(i);\n    }\n    return String.fromCharCode('a'.charCodeAt(0) + (sum % 26));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(strr) {\n  let sum = 0;\n  for (let i = 0; i < strr.length; i++) {\n    sum += strr.charCodeAt(i);\n  }\n  return String.fromCharCode('a'.charCodeAt(0) + (sum % 26));\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

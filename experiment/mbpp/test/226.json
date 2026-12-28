@@ -1,0 +1,196 @@
+{
+ "id": 226,
+ "started": "04:04:56",
+ "seconds": 7.0,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(str)  // str: string; returns string",
+   "params": [
+    {
+     "name": "str",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "a"
+    ],
+    [
+     "ab"
+    ],
+    [
+     "abc"
+    ],
+    [
+     "abcd"
+    ],
+    [
+     "abcde"
+    ],
+    [
+     "Hello"
+    ],
+    [
+     "World!"
+    ],
+    [
+     "12345"
+    ],
+    [
+     "0"
+    ],
+    [
+     "01"
+    ],
+    [
+     "012"
+    ],
+    [
+     "0123"
+    ],
+    [
+     "oddindex"
+    ],
+    [
+     "EvenIndex"
+    ],
+    [
+     "😀😃😄😁"
+    ],
+    [
+     "!@#$%^&*()"
+    ],
+    [
+     "The quick brown fox jumps over the lazy dog"
+    ],
+    [
+     "Lorem ipsum dolor sit amet"
+    ],
+    [
+     "2026-12-28"
+    ],
+    [
+     "null"
+    ],
+    [
+     "undefined"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Build result by keeping characters at even indices (0,2,4,...)\n  let result = '';\n  for (let i = 0; i < str.length; i += 2) {\n    result += str[i];\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Build result by keeping characters at even indices (0,2,4,...)\n  let result = '';\n  for (let i = 0; i < str.length; i += 2) {\n    result += str[i];\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n    // Return a new string consisting only of characters at even indices (0‑based)\n    // i.e., remove characters whose index is odd.\n    let result = '';\n    for (let i = 0; i < str.length; i += 2) {\n        result += str[i];\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Build result using characters at even indices (0‑based)\n  let result = '';\n  for (let i = 0; i < str.length; i += 2) {\n    result += str[i];\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str) {\n  let result = '';\n  for (let i = 0; i < str.length; i += 2) {\n    result += str[i];\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    let result = '';\n    for (let i = 0; i < str.length; i++) {\n        if (i % 2 === 0) {\n            result += str[i];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    let result = '';\n    for (let i = 0; i < str.length; i++) {\n        if (i % 2 === 0) {\n            result += str[i];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    let result = '';\n    for (let i = 0; i < str.length; i++) {\n        if (i % 2 === 0) {\n            result += str[i];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    let result = '';\n    for (let i = 0; i < str.length; i++) {\n        if (i % 2 === 0) {\n            result += str[i];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str) {\n  let result = \"\";\n  for (let i = 0; i < str.length; i++) {\n    if (i % 2 === 0) {\n      result += str[i];\n    }\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str) {\n    let result = '';\n    for (let i = 0; i < str.length; i++) {\n        if (i % 2 === 0) {\n            result += str[i];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str) {\n    let result = '';\n    for (let i = 0; i < str.length; i++) {\n        if (i % 2 === 0) {\n            result += str[i];\n        }\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str) {\n  // Build result by keeping characters at even indices (0,2,4,...)\n  let result = \"\";\n  for (let i = 0; i < str.length; i += 2) {\n    result += str[i];\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str) {\n  let result = \"\";\n  for (let i = 0; i < str.length; i++) {\n    if (i % 2 === 0) result += str[i];\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str) {\n  let result = \"\";\n  for (let i = 0; i < str.length; i++) {\n    if (i % 2 === 0) result += str[i];\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str) {\n  let result = \"\";\n  for (let i = 0; i < str.length; i++) {\n    if (i % 2 === 0) result += str[i];\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

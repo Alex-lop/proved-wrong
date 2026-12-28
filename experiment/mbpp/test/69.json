@@ -1,0 +1,421 @@
+{
+ "id": 69,
+ "started": "04:03:49",
+ "seconds": 5.5,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(l, s)  // l: json; s: json; returns boolean",
+   "params": [
+    {
+     "name": "l",
+     "type": "json"
+    },
+    {
+     "name": "s",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     []
+    ],
+    [
+     [],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [],
+     []
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "b"
+     ]
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      "a",
+      "c"
+     ]
+    ],
+    [
+     [
+      true,
+      false,
+      true
+     ],
+     [
+      false,
+      true
+     ]
+    ],
+    [
+     [
+      true,
+      false,
+      true
+     ],
+     [
+      true,
+      false
+     ]
+    ],
+    [
+     [
+      null,
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ]
+    ],
+    [
+     [
+      null,
+      0,
+      "0"
+     ],
+     [
+      "0",
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      1,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      {
+       "x": 1
+      },
+      {
+       "y": 2
+      }
+     ],
+     [
+      {
+       "y": 2
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "x": 1
+      },
+      {
+       "y": 2
+      }
+     ],
+     [
+      {
+       "x": 1
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "x": 1
+      },
+      {
+       "y": 2
+      }
+     ],
+     [
+      {
+       "x": 1
+      },
+      {
+       "y": 2
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "x": 1
+      },
+      {
+       "y": 2
+      }
+     ],
+     [
+      {
+       "y": 2
+      },
+      {
+       "x": 1
+      }
+     ]
+    ],
+    [
+     [
+      "a,b",
+      "c"
+     ],
+     [
+      "a,b"
+     ]
+    ],
+    [
+     [
+      "a,b",
+      "c"
+     ],
+     [
+      "b"
+     ]
+    ],
+    [
+     [
+      "",
+      "a"
+     ],
+     [
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      "",
+      "a"
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(l, s) {\n  // Ensure both arguments are arrays\n  if (!Array.isArray(l) || !Array.isArray(s) || s.length === 0) return false;\n\n  // Simple sliding-window check\n  for (let i = 0; i <= l.length - s.length; i++) {\n    let match = true;\n    for (let j = 0; j < s.length; j++) {\n      if (l[i + j] !== s[j]) {\n        match = false;\n        break;\n      }\n    }\n    if (match) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(l, s) {\n  // Ensure both arguments are arrays; otherwise, they can't contain a sub‑list.\n  if (!Array.isArray(l) || !Array.isArray(s) || s.length === 0) return false;\n\n  // Simple sliding‑window check.\n  for (let i = 0; i <= l.length - s.length; i++) {\n    let match = true;\n    for (let j = 0; j < s.length; j++) {\n      if (l[i + j] !== s[j]) {\n        match = false;\n        break;\n      }\n    }\n    if (match) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(l, s) {\n  // Ensure both arguments are arrays\n  if (!Array.isArray(l) || !Array.isArray(s)) return false;\n  // An empty sublist is trivially contained\n  if (s.length === 0) return true;\n  // If sublist is longer than the list, it can't be contained\n  if (s.length > l.length) return false;\n\n  // Slide a window over l and compare with s\n  for (let i = 0; i <= l.length - s.length; i++) {\n    let match = true;\n    for (let j = 0; j < s.length; j++) {\n      if (l[i + j] !== s[j]) {\n        match = false;\n        break;\n      }\n    }\n    if (match) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(l, s) {\n  const a = JSON.stringify(l);\n  const b = JSON.stringify(s);\n  return a.includes(b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l, s) {\n    if (s.length === 0) return true;\n    if (l.length < s.length) return false;\n    \n    for (let i = 0; i <= l.length - s.length; i++) {\n        let match = true;\n        for (let j = 0; j < s.length; j++) {\n            if (JSON.stringify(l[i + j]) !== JSON.stringify(s[j])) {\n                match = false;\n                break;\n            }\n        }\n        if (match) return true;\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l, s) {\n    if (s.length === 0) return true;\n    if (l.length < s.length) return false;\n    \n    for (let i = 0; i <= l.length - s.length; i++) {\n        let match = true;\n        for (let j = 0; j < s.length; j++) {\n            if (JSON.stringify(l[i + j]) !== JSON.stringify(s[j])) {\n                match = false;\n                break;\n            }\n        }\n        if (match) return true;\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(l, s) {\n  // Ensure both arguments are arrays\n  if (!Array.isArray(l) || !Array.isArray(s)) return false;\n  // Empty sublist is always considered contained\n  if (s.length === 0) return true;\n  // If sublist longer than list, impossible\n  if (s.length > l.length) return false;\n\n  // Simple sliding-window check\n  for (let i = 0; i <= l.length - s.length; i++) {\n    let match = true;\n    for (let j = 0; j < s.length; j++) {\n      // Use strict equality for primitive values; for objects/arrays compare JSON strings\n      const a = l[i + j];\n      const b = s[j];\n      if (typeof a === 'object' && a !== null && typeof b === 'object' && b !== null) {\n        if (JSON.stringify(a) !== JSON.stringify(b)) {\n          match = false;\n          break;\n        }\n      } else if (a !== b) {\n        match = false;\n        break;\n      }\n    }\n    if (match) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l, s) {\n    if (s.length === 0) return true;\n    if (l.length < s.length) return false;\n\n    for (let i = 0; i <= l.length - s.length; i++) {\n        let match = true;\n        for (let j = 0; j < s.length; j++) {\n            if (JSON.stringify(l[i + j]) !== JSON.stringify(s[j])) {\n                match = false;\n                break;\n            }\n        }\n        if (match) return true;\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l, s) {\n    if (s.length === 0) return true;\n    if (l.length < s.length) return false;\n    \n    for (let i = 0; i <= l.length - s.length; i++) {\n        let match = true;\n        for (let j = 0; j < s.length; j++) {\n            if (JSON.stringify(l[i + j]) !== JSON.stringify(s[j])) {\n                match = false;\n                break;\n            }\n        }\n        if (match) return true;\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(l, s) {\n  if (!Array.isArray(l) || !Array.isArray(s)) return false;\n  if (s.length === 0) return true;\n  if (s.length > l.length) return false;\n  for (let i = 0; i <= l.length - s.length; i++) {\n    let match = true;\n    for (let j = 0; j < s.length; j++) {\n      if (l[i + j] !== s[j]) {\n        match = false;\n        break;\n      }\n    }\n    if (match) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l, s) {\n    if (s.length === 0) return true;\n    if (l.length < s.length) return false;\n    \n    for (let i = 0; i <= l.length - s.length; i++) {\n        let match = true;\n        for (let j = 0; j < s.length; j++) {\n            if (JSON.stringify(l[i + j]) !== JSON.stringify(s[j])) {\n                match = false;\n                break;\n            }\n        }\n        if (match) return true;\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(l, s) {\n  if (s.length === 0) return true;\n  if (l.length < s.length) return false;\n  \n  for (let i = 0; i <= l.length - s.length; i++) {\n    let match = true;\n    for (let j = 0; j < s.length; j++) {\n      if (l[i + j] !== s[j]) {\n        match = false;\n        break;\n      }\n    }\n    if (match) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(l, s) {\n    // Ensure inputs are arrays\n    if (!Array.isArray(l) || !Array.isArray(s)) return false;\n    const n = l.length, m = s.length;\n    if (m === 0) return true;          // empty sublist always present\n    if (m > n) return false;\n\n    // Simple sliding window check\n    for (let i = 0; i <= n - m; i++) {\n        let match = true;\n        for (let j = 0; j < m; j++) {\n            // Use strict equality for primitive values;\n            // for objects/arrays, compare via JSON.stringify\n            const a = l[i + j], b = s[j];\n            if (a !== b) {\n                // deep compare only when both are objects (including arrays)\n                if (typeof a === 'object' && a !== null &&\n                    typeof b === 'object' && b !== null) {\n                    if (JSON.stringify(a) !== JSON.stringify(b)) {\n                        match = false;\n                        break;\n                    }\n                } else {\n                    match = false;\n                    break;\n                }\n            }\n        }\n        if (match) return true;\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(l, s) {\n  if (!Array.isArray(l) || !Array.isArray(s)) return false;\n  if (s.length === 0) return true;\n  if (s.length > l.length) return false;\n  for (let i = 0; i <= l.length - s.length; i++) {\n    let match = true;\n    for (let j = 0; j < s.length; j++) {\n      if (l[i + j] !== s[j]) { match = false; break; }\n    }\n    if (match) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(l, s) {\n    if (!Array.isArray(l) || !Array.isArray(s)) return false;\n    if (s.length === 0) return true;\n    if (s.length > l.length) return false;\n    for (let i = 0; i <= l.length - s.length; i++) {\n        let match = true;\n        for (let j = 0; j < s.length; j++) {\n            if (l[i + j] !== s[j]) {\n                match = false;\n                break;\n            }\n        }\n        if (match) return true;\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(l, s) {\n  if (s.length === 0) return true;\n  if (s.length > l.length) return false;\n  outer: for (let i = 0; i <= l.length - s.length; i++) {\n    for (let j = 0; j < s.length; j++) {\n      if (l[i + j] !== s[j]) continue outer;\n    }\n    return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(l, s) {\n  // Handle empty sublist: by definition, an empty list is contained in any list\n  if (s.length === 0) return true;\n  \n  // If the main list is shorter than the sublist, it's impossible\n  if (l.length < s.length) return false;\n\n  // Iterate through every possible starting index in the main list\n  for (let i = 0; i <= l.length - s.length; i++) {\n    let match = true;\n    \n    // Check element by element\n    for (let j = 0; j < s.length; j++) {\n      if (l[i + j] !== s[j]) {\n        match = false;\n        break;\n      }\n    }\n    \n    if (match) return true;\n  }\n\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(l, s) {\n  // If s is empty, consider it to be contained in any list l\n  if (s.length === 0) return true;\n\n  // If l is empty but s is not, s cannot be a sublist of l\n  if (l.length === 0) return false;\n\n  const n = l.length;\n  const m = s.length;\n\n  // A sublist longer than the list cannot be contained\n  if (m > n) return false;\n\n  // Slide a window of size m over the list l\n  for (let i = 0; i <= n - m; i++) {\n    let match = true;\n    // Check if the current window matches s\n    for (let j = 0; j < m; j++) {\n      if (l[i + j] !== s[j]) {\n        match = false;\n        break;\n      }\n    }\n    if (match) return true;\n  }\n\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(l, s) {\n    if (!Array.isArray(l) || !Array.isArray(s)) return false;\n    if (s.length === 0) return true;\n    if (s.length > l.length) return false;\n    for (let i = 0; i <= l.length - s.length; i++) {\n        let match = true;\n        for (let j = 0; j < s.length; j++) {\n            if (!equals(l[i + j], s[j])) { match = false; break; }\n        }\n        if (match) return true;\n    }\n    return false;\n}\n\nfunction equals(a, b) {\n    if (a === b) return true;\n    if (typeof a !== typeof b) return false;\n    if (a && b && typeof a === 'object') {\n        if (Array.isArray(a) !== Array.isArray(b)) return false;\n        const ka = Object.keys(a), kb = Object.keys(b);\n        if (ka.length !== kb.length) return false;\n        return ka.every(k => equals(a[k], b[k]));\n    }\n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(l, s) {\n  if (!Array.isArray(s) || s.length === 0) return false;\n  const n = l.length, m = s.length;\n  if (m > n) return false;\n  for (let i = 0; i <= n - m; i++) {\n    let match = true;\n    for (let j = 0; j < m; j++) {\n      if (l[i + j] !== s[j]) {\n        match = false;\n        break;\n      }\n    }\n    if (match) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

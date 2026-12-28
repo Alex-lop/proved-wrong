@@ -1,0 +1,208 @@
+{
+ "id": 244,
+ "started": "04:05:12",
+ "seconds": 3.4,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(N)  // N: number; returns number",
+   "params": [
+    {
+     "name": "N",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     -10
+    ],
+    [
+     -1
+    ],
+    [
+     0
+    ],
+    [
+     0.1
+    ],
+    [
+     0.5
+    ],
+    [
+     0.9
+    ],
+    [
+     1
+    ],
+    [
+     1.2
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     3.9
+    ],
+    [
+     4
+    ],
+    [
+     4.1
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     8.999
+    ],
+    [
+     9
+    ],
+    [
+     9.0001
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     16.5
+    ],
+    [
+     24
+    ],
+    [
+     25
+    ],
+    [
+     26
+    ],
+    [
+     123456789
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(N) {\n    const sqrt = Math.ceil(Math.sqrt(N));\n    return sqrt * sqrt;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(N) {\n    const root = Math.ceil(Math.sqrt(N));\n    return root * root;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(N) {\n  // Ensure N is a finite number\n  if (typeof N !== 'number' || !isFinite(N)) return NaN;\n\n  // The smallest integer greater than sqrt(N)\n  const root = Math.floor(Math.sqrt(N)) + 1;\n\n  // Return its square\n  return root * root;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(N) {\n  // Ensure N is a finite number\n  if (typeof N !== 'number' || !isFinite(N)) return NaN;\n\n  // The smallest integer greater than sqrt(N)\n  const root = Math.floor(Math.sqrt(N)) + 1;\n\n  // Return its square\n  return root * root;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(N) {\n    const sqrt = Math.ceil(Math.sqrt(N));\n    return sqrt * sqrt;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(N) {\n    const root = Math.ceil(Math.sqrt(N));\n    return root * root;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(N) {\n  // Ensure N is a finite number\n  if (typeof N !== 'number' || !isFinite(N)) return NaN;\n\n  // The smallest integer greater than sqrt(N)\n  const k = Math.floor(Math.sqrt(N)) + 1;\n\n  // Return its square\n  return k * k;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(N) {\n  // Ensure N is a finite number\n  if (typeof N !== 'number' || !isFinite(N)) return NaN;\n\n  // The smallest integer greater than sqrt(N)\n  const root = Math.floor(Math.sqrt(N)) + 1;\n\n  // Return its square\n  return root * root;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(N) {\n  // Ensure N is a finite number\n  if (typeof N !== 'number' || !isFinite(N)) return NaN;\n\n  // The next integer greater than sqrt(N)\n  const nextRoot = Math.floor(Math.sqrt(N)) + 1;\n\n  // Return its square\n  return nextRoot * nextRoot;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(N) {\n    const root = Math.ceil(Math.sqrt(N));\n    return root * root;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(N) {\n  if (N < 0) return 0;\n  const root = Math.floor(Math.sqrt(N));\n  return (root + 1) ** 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(N) {\n  if (N < 0) return 0;\n  const root = Math.floor(Math.sqrt(N));\n  return (root + 1) ** 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(N) {\n  const root = Math.floor(Math.sqrt(N));\n  return (root + 1) ** 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(N) {\n  var root = Math.floor(Math.sqrt(N));\n  return (root + 1) * (root + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(N) {\n  if (N < 0) return 0;\n  const root = Math.floor(Math.sqrt(N));\n  return (root + 1) ** 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(N) {\n  let root = Math.floor(Math.sqrt(N));\n  let next = root + 1;\n  while (next * next <= N) {\n    next++;\n  }\n  return next * next;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(N) {\n  const n = Math.floor(Math.sqrt(N));\n  return n * n > N ? n * n : (n + 1) * (n + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(N) {\n  const root = Math.floor(Math.sqrt(N));\n  return (root + 1) ** 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(N) {\n  const r = Math.floor(Math.sqrt(N));\n  return r * r > N ? r * r : (r + 1) * (r + 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(N) {\n  return Math.floor(Math.sqrt(N)) + 1 ** 0;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

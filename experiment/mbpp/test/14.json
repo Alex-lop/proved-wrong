@@ -1,0 +1,266 @@
+{
+ "id": 14,
+ "started": "04:03:29",
+ "seconds": 7.1,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(l, b, h)  // l: number; b: number; h: number; returns number",
+   "params": [
+    {
+     "name": "l",
+     "type": "number"
+    },
+    {
+     "name": "b",
+     "type": "number"
+    },
+    {
+     "name": "h",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     5,
+     12,
+     2
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     5,
+     7
+    ],
+    [
+     5,
+     0,
+     7
+    ],
+    [
+     5,
+     7,
+     0
+    ],
+    [
+     2.5,
+     4.2,
+     3.1
+    ],
+    [
+     10,
+     10,
+     10
+    ],
+    [
+     7,
+     24,
+     3
+    ],
+    [
+     9,
+     12,
+     4
+    ],
+    [
+     15,
+     20,
+     5
+    ],
+    [
+     8,
+     15,
+     6
+    ],
+    [
+     3.3,
+     4.4,
+     5.5
+    ],
+    [
+     100,
+     200,
+     50
+    ],
+    [
+     0.1,
+     0.2,
+     0.3
+    ],
+    [
+     12,
+     5,
+     8
+    ],
+    [
+     9,
+     9,
+     9
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     11,
+     13,
+     2
+    ],
+    [
+     14,
+     7,
+     3
+    ],
+    [
+     20,
+     30,
+     10
+    ],
+    [
+     25,
+     30,
+     0
+    ],
+    [
+     -5,
+     8,
+     10
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l, b, h) {\n    return (1/2) * b * h * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l, b, h) {\n    return (1/2) * b * h * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l, b, h) {\n    return (1/2) * b * h * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l, b, h) {\n    return (1/2) * b * h * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(l, b, h) {\n    return (1/2) * b * h * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(l, b, h) {\n  return (l * b / 2) * h;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(l, b, h) {\n  return (b * h / 2) * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(l, b, h) {\n  return (l * b * h) / 2;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(l, b, h) {\n    return 0.5 * l * b * h;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(l, b, h) {\n  return 0.5 * l * b * h;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(l, b, h) {\n    // Validate inputs are numbers; if not, return NaN\n    if (typeof l !== 'number' || typeof b !== 'number' || typeof h !== 'number') {\n        return NaN;\n    }\n    // Volume of a triangular prism = (1/2 * base * height_of_triangle) * length_of_prism\n    // Here, l and b are the two perpendicular sides of the triangle, h is the prism length.\n    return 0.5 * l * b * h;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(l, b, h) {\n  return 0.5 * b * h * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(l, b, h) {\n    // Validate inputs are finite numbers\n    if (!Number.isFinite(l) || !Number.isFinite(b) || !Number.isFinite(h)) {\n        throw new TypeError('All arguments must be finite numbers');\n    }\n    // Volume of a triangular prism: (1/2) * base * height_of_triangle * prism_height\n    return 0.5 * l * b * h;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "/**\n * Calculates the volume of a triangular prism.\n *\n * @param {number} l - Length of the triangular base.\n * @param {number} b - Height of the triangular base.\n * @param {number} h - Length (depth) of the prism.\n * @returns {number} Volume of the prism.\n */\nfunction f(l, b, h) {\n  // Ensure inputs are numbers; otherwise NaN will propagate.\n  // Volume = (½ * base * height_of_triangle) * prism_length\n  return 0.5 * l * b * h;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "/**\n * Calculates the volume of a triangular prism.\n *\n * @param {number} l - Length of the triangular base.\n * @param {number} b - Height of the triangular base.\n * @param {number} h - Height (length) of the prism.\n * @returns {number} Volume of the prism.\n */\nfunction f(l, b, h) {\n    // Validate inputs (optional but helpful)\n    if (typeof l !== 'number' || typeof b !== 'number' || typeof h !== 'number') {\n        throw new TypeError('All arguments must be numbers');\n    }\n    // Volume = (1/2 * base * triangleHeight) * prismHeight\n    return 0.5 * l * b * h;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(l, b, h) {\n  // Volume of a triangular prism: (1/2) * base * height * length\n  return 0.5 * b * h * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(l, b, h) {\n    return (b * h / 2) * l;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "/**\n * Calculates the volume of a triangular prism.\n * Assumes the triangular base is right-angled with legs `l` and `b`,\n * and the prism extends along height `h`.\n *\n * @param {number} l - Length of one leg of the triangular base.\n * @param {number} b - Length of the other leg of the triangular base.\n * @param {number} h - Height (length) of the prism.\n * @returns {number} Volume of the prism.\n */\nfunction f(l, b, h) {\n    // Validate inputs (optional but helpful)\n    if (typeof l !== 'number' || typeof b !== 'number' || typeof h !== 'number') {\n        throw new TypeError('All arguments must be numbers');\n    }\n    // Volume = (1/2 * base * height_of_triangle) * prism_height\n    return 0.5 * l * b * h;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(l, b, h) {\n  return 0.5 * l * b * h;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

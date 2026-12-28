@@ -1,0 +1,413 @@
+{
+ "id": 74,
+ "started": "04:03:53",
+ "seconds": 7.2,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(colors, patterns)  // colors: json; patterns: json; returns boolean",
+   "params": [
+    {
+     "name": "colors",
+     "type": "json"
+    },
+    {
+     "name": "patterns",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "red",
+      "blue",
+      "green"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "red",
+      "blue"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "blue",
+      "green",
+      "red"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     []
+    ],
+    [
+     [],
+     []
+    ],
+    [
+     [],
+     [
+      "red"
+     ]
+    ],
+    [
+     [
+      "red"
+     ],
+     [
+      "red"
+     ]
+    ],
+    [
+     [
+      "red"
+     ],
+     [
+      "blue"
+     ]
+    ],
+    [
+     [
+      "red",
+      "red",
+      "red"
+     ],
+     [
+      "red",
+      "red",
+      "red"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "red",
+      "blue"
+     ],
+     [
+      "red",
+      "blue"
+     ]
+    ],
+    [
+     [
+      "Red",
+      "blue",
+      "Green"
+     ],
+     [
+      "red",
+      "blue",
+      "green"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "red",
+      "blue",
+      "yellow"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "green",
+      "blue",
+      "red"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "red",
+      "green",
+      "blue"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "RED",
+      "BLUE",
+      "GREEN"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "red",
+      "blue",
+      "green",
+      "red"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "blue",
+      "red",
+      "green"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "red",
+      "Blue",
+      "green"
+     ]
+    ],
+    [
+     [
+      "#ff0000",
+      "#00ff00",
+      "#0000ff"
+     ],
+     [
+      "#ff0000",
+      "#00ff00",
+      "#0000ff"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      null,
+      "blue",
+      "green"
+     ]
+    ],
+    [
+     [
+      "red",
+      123,
+      "green"
+     ],
+     [
+      "red",
+      "blue",
+      "green"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "red",
+      null,
+      "green"
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "red",
+      "blue",
+      null
+     ]
+    ],
+    [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "red",
+      "blue",
+      "green",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(colors, patterns) {\n  // Ensure inputs are arrays\n  if (!Array.isArray(colors) || !Array.isArray(patterns) || patterns.length === 0) return false;\n\n  for (let i = 0; i < colors.length; i++) {\n    if (colors[i] !== patterns[i % patterns.length]) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(colors, patterns) {\n    if (!Array.isArray(patterns) || patterns.length === 0) return true;\n    \n    const pattern = patterns[0];\n    if (!Array.isArray(pattern)) return false;\n    \n    for (let i = 0; i < colors.length; i++) {\n        const color = colors[i];\n        const patternValue = pattern[i % pattern.length];\n        \n        if (patternValue !== null && patternValue !== undefined && color !== patternValue) {\n            return false;\n        }\n    }\n    \n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(colors, patterns) {\n  // Ensure inputs are arrays; if they are JSON strings, parse them.\n  if (typeof colors === 'string') {\n    try { colors = JSON.parse(colors); } catch (_) { return false; }\n  }\n  if (typeof patterns === 'string') {\n    try { patterns = JSON.parse(patterns); } catch (_) { return false; }\n  }\n  // Both must be arrays.\n  if (!Array.isArray(colors) || !Array.isArray(patterns) || patterns.length === 0) return false;\n\n  // Check that each color follows the order defined in `patterns`.\n  // The pattern repeats cyclically.\n  for (let i = 0; i < colors.length; i++) {\n    if (colors[i] !== patterns[i % patterns.length]) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(colors, patterns) {\n  // Ensure both inputs are arrays\n  if (!Array.isArray(colors) || !Array.isArray(patterns)) return false;\n\n  // Quick length check\n  if (colors.length !== patterns.length) return false;\n\n  // Compare each element strictly\n  for (let i = 0; i < colors.length; i++) {\n    if (colors[i] !== patterns[i]) return false;\n  }\n\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(colors, patterns) {\n    if (!Array.isArray(patterns) || patterns.length === 0) return true;\n    \n    const pattern = patterns[0];\n    const colorKeys = Object.keys(colors);\n    \n    // Check if colors object has the same keys as the first pattern\n    const patternKeys = Object.keys(pattern);\n    if (colorKeys.length !== patternKeys.length) return false;\n    \n    // Check if each key in pattern exists in colors and has the same value\n    for (const key of patternKeys) {\n        if (!colors.hasOwnProperty(key) || colors[key] !== pattern[key]) {\n            return false;\n        }\n    }\n    \n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(colors, patterns) {\n    const c = Array.isArray(colors) ? colors : JSON.parse(colors);\n    const p = Array.isArray(patterns) ? patterns : JSON.parse(patterns);\n\n    if (!c.length || !p.length) return false;\n\n    const patternLength = p.length;\n\n    for (let i = 0; i < c.length; i++) {\n        if (c[i] !== p[i % patternLength]) {\n            return false;\n        }\n    }\n\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(colors, patterns) {\n  if (!Array.isArray(colors) || !Array.isArray(patterns)) return false;\n\n  let pIdx = 0;\n  for (let i = 0; i < colors.length; i++) {\n    if (pIdx >= patterns.length) return false;\n    const pattern = patterns[pIdx];\n\n    if (Array.isArray(pattern)) {\n      if (!pattern.includes(colors[i])) return false;\n      pIdx++;\n    } else {\n      if (colors[i] !== pattern) return false;\n      pIdx++;\n    }\n  }\n\n  return pIdx === patterns.length;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(colors, patterns) {\n    if (!Array.isArray(patterns) || patterns.length === 0) return true;\n    \n    const pattern = patterns[0];\n    if (!Array.isArray(pattern) || pattern.length === 0) return true;\n    \n    const patternLength = pattern.length;\n    const colorLength = colors.length;\n    \n    if (colorLength < patternLength) return false;\n    \n    for (let i = 0; i <= colorLength - patternLength; i++) {\n        let match = true;\n        for (let j = 0; j < patternLength; j++) {\n            if (colors[i + j] !== pattern[j]) {\n                match = false;\n                break;\n            }\n        }\n        if (match) return true;\n    }\n    \n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(colors, patterns) {\n  // Ensure inputs are arrays\n  if (!Array.isArray(colors) || !Array.isArray(patterns)) return false;\n\n  // If patterns is a flat array, treat it as a single sequence to match\n  if (!Array.isArray(patterns[0])) {\n    if (colors.length !== patterns.length) return false;\n    for (let i = 0; i < colors.length; i++) {\n      if (colors[i] !== patterns[i]) return false;\n    }\n    return true;\n  }\n\n  // Otherwise patterns is an array of possible sequences\n  // Return true if colors matches any one of them exactly\n  for (let seq of patterns) {\n    if (!Array.isArray(seq)) continue;\n    if (colors.length !== seq.length) continue;\n    let match = true;\n    for (let i = 0; i < colors.length; i++) {\n      if (colors[i] !== seq[i]) {\n        match = false;\n        break;\n      }\n    }\n    if (match) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(colors, patterns) {\n  const c = typeof colors === \"string\" ? JSON.parse(colors) : colors;\n  const p = typeof patterns === \"string\" ? JSON.parse(patterns) : patterns;\n  if (!Array.isArray(c) || !Array.isArray(p) || c.length !== p.length) return false;\n  for (let i = 0; i < c.length; i++) {\n    if (c[i] !== p[i]) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(colors, patterns) {\n    // Ensure inputs are arrays; if they are JSON strings, parse them.\n    if (typeof colors === 'string') {\n        try { colors = JSON.parse(colors); } catch (_) { return false; }\n    }\n    if (typeof patterns === 'string') {\n        try { patterns = JSON.parse(patterns); } catch (_) { return false; }\n    }\n\n    // Both must be arrays\n    if (!Array.isArray(colors) || !Array.isArray(patterns)) return false;\n    if (colors.length !== patterns.length) return false;\n\n    // Compare each element strictly\n    for (let i = 0; i < colors.length; i++) {\n        if (colors[i] !== patterns[i]) return false;\n    }\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(colors, patterns) {\n  if (!Array.isArray(colors) || !Array.isArray(patterns)) return false;\n  if (colors.length !== patterns.length) return false;\n  for (let i = 0; i < patterns.length; i++) {\n    const p = patterns[i];\n    if (p === \"*\") continue;\n    if (colors[i] !== p) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(colors, patterns) {\n    if (!Array.isArray(patterns) || patterns.length === 0) return false;\n    \n    const pattern = patterns[0];\n    if (!Array.isArray(pattern) || pattern.length === 0) return false;\n    \n    const patternLength = pattern.length;\n    const colorLength = colors.length;\n    \n    if (colorLength < patternLength) return false;\n    \n    // Check if the colors array follows the pattern\n    for (let i = 0; i <= colorLength - patternLength; i++) {\n        let matches = true;\n        for (let j = 0; j < patternLength; j++) {\n            if (colors[i + j] !== pattern[j]) {\n                matches = false;\n                break;\n            }\n        }\n        if (matches) return true;\n    }\n    \n    return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(colors, patterns) {\n    if (!Array.isArray(patterns) || patterns.length === 0) return false;\n    \n    const pattern = patterns[0];\n    if (typeof pattern !== 'object' || pattern === null) return false;\n    \n    const keys = Object.keys(pattern);\n    const values = Object.values(pattern);\n    \n    // Check if colors match the pattern structure\n    const colorKeys = Object.keys(colors);\n    const colorValues = Object.values(colors);\n    \n    if (colorKeys.length !== keys.length || colorValues.length !== values.length) return false;\n    \n    // Check if all keys and values match in order\n    for (let i = 0; i < keys.length; i++) {\n        if (colorKeys[i] !== keys[i]) return false;\n        if (colorValues[i] !== values[i]) return false;\n    }\n    \n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(colors, patterns) {\n  if (!Array.isArray(colors) || !Array.isArray(patterns)) return false;\n  if (patterns.length === 0) return colors.length === 0;\n  for (let i = 0; i < colors.length; i++) {\n    if (colors[i] !== patterns[i % patterns.length]) return false;\n  }\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(colors, patterns) {\n  // Handle empty patterns: every color sequence is valid when there are no rules\n  if (!patterns || patterns.length === 0) return true;\n\n  // Ensure colors is an array (defensive check if passed as JSON string or object)\n  let colorArr = Array.isArray(colors) ? colors : [colors];\n\n  // Build a set of all allowed consecutive pairs\n  let allowed = new Set();\n  for (const p of patterns) {\n    // Each pattern is expected to be an array of two color values [from, to]\n    if (p && p.length === 2) {\n      allowed.add(`${p[0]}->${p[1]}`);\n    }\n  }\n\n  // Check every adjacent pair in the colors sequence\n  for (let i = 0; i < colorArr.length - 1; i++) {\n    const pair = `${colorArr[i]}->${colorArr[i + 1]}`;\n    if (!allowed.has(pair)) {\n      return false;\n    }\n  }\n\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(colors, patterns) {\n  // Handle empty patterns: every color sequence is valid if there are no constraints.\n  if (!patterns || patterns.length === 0) return true;\n\n  // Ensure colors is an array (defensive check if input is not strictly validated)\n  const arrColors = Array.isArray(colors) ? colors : [colors];\n\n  // Build a set of all allowed consecutive pairs from patterns.\n  // patterns is expected to be an array of pairs [A, B].\n  const allowed = new Set();\n  for (const p of patterns) {\n    // Normalize pair to string key for set storage.\n    // Assumes colors are primitive values (strings/numbers) that can be joined.\n    const key = p[0] + \",\" + p[1];\n    allowed.add(key);\n  }\n\n  // Iterate through the color sequence and check adjacency.\n  for (let i = 0; i < arrColors.length - 1; i++) {\n    const current = arrColors[i];\n    const next = arrColors[i + 1];\n    const pairKey = current + \",\" + next;\n\n    if (!allowed.has(pairKey)) {\n      return false;\n    }\n  }\n\n  return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(colors, patterns) {\n    const n = colors.length;\n    const m = patterns.length;\n\n    if (m > n) return false;\n\n    // Create a mapping of color index -> list of pattern indices\n    const map = {};\n    for (let i = 0; i < m; i++) {\n        const p = patterns[i];\n        if (!map[p]) map[p] = [];\n        map[p].push(i);\n    }\n\n    // Check every pattern appears in colors\n    for (const key of Object.keys(map)) {\n        if (!colors.includes(key)) return false;\n    }\n\n    // For each color, check that its pattern indices appear in the same relative order in colors\n    for (const key of Object.keys(map)) {\n        const indices = map[key];\n        const firstIdx = colors.indexOf(key);\n        const lastIdx = colors.lastIndexOf(key);\n        // Extract the sub-sequence of pattern indices between first and last occurrence\n        const sub = indices.filter(i => i >= firstIdx && i <= lastIdx);\n        if (sub.length === 0) continue; // No patterns for this color in the range\n        \n        // Verify the order matches the order in colors\n        for (let i = 1; i < sub.length; i++) {\n            if (sub[i] < sub[i-1]) return false;\n        }\n    }\n\n    return true;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(colors, patterns) {\n  if (!Array.isArray(patterns)) return false;\n  if (!Array.isArray(colors)) return false;\n\n  const eq = (a, b) =>\n    a.length === b.length && a.every((v, i) => v === b[i]);\n\n  // Case 1: patterns is a flat array of colors — compare directly\n  if (patterns.every(p => typeof p !== 'object' || p === null)) {\n    return eq(colors, patterns);\n  }\n\n  // Case 2: patterns is an array of sequences — colors must follow one of them\n  return patterns.some(p => Array.isArray(p) && eq(colors, p));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(colors, patterns) {\n  if (!Array.isArray(colors) || !Array.isArray(patterns)) return false;\n  \n  const requiredCount = colors.length;\n  const n = patterns.length;\n\n  // A valid sequence must have exactly one color per pattern.\n  if (requiredCount !== n) return false;\n\n  for (let i = 0; i < n; i++) {\n    const pattern = patterns[i];\n    const color = colors[i];\n\n    // Helper to check if a value is a valid color name.\n    const isColorName = (v) => typeof v === 'string' && /^[a-zA-Z]+$/.test(v);\n\n    // Helper to check if a value is a valid hex color.\n    const isHexColor = (v) => typeof v === 'string' && /^#([A-Fa-f0-9]{3}){1,2}$/.test(v);\n\n    if (isColorName(pattern) && isColorName(color)) {\n      // Direct string match.\n      if (pattern !== color) return false;\n    } else if (isHexColor(pattern) && isHexColor(color)) {\n      // Case-insensitive hex match.\n      if (pattern.toLowerCase() !== color.toLowerCase()) return false;\n    } else {\n      // Mismatched types or invalid format.\n      return false;\n    }\n  }\n\n  return true;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

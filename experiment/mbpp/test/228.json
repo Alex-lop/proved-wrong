@@ -1,0 +1,266 @@
+{
+ "id": 228,
+ "started": "04:05:02",
+ "seconds": 7.6,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(n, l, r)  // n: number; l: number; r: number; returns boolean",
+   "params": [
+    {
+     "name": "n",
+     "type": "number"
+    },
+    {
+     "name": "l",
+     "type": "number"
+    },
+    {
+     "name": "r",
+     "type": "number"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     2,
+     1,
+     1
+    ],
+    [
+     3,
+     0,
+     1
+    ],
+    [
+     4,
+     2,
+     2
+    ],
+    [
+     5,
+     0,
+     2
+    ],
+    [
+     7,
+     0,
+     2
+    ],
+    [
+     8,
+     3,
+     5
+    ],
+    [
+     15,
+     0,
+     3
+    ],
+    [
+     16,
+     4,
+     7
+    ],
+    [
+     31,
+     0,
+     4
+    ],
+    [
+     32,
+     5,
+     9
+    ],
+    [
+     63,
+     0,
+     5
+    ],
+    [
+     64,
+     6,
+     10
+    ],
+    [
+     127,
+     0,
+     6
+    ],
+    [
+     128,
+     7,
+     11
+    ],
+    [
+     255,
+     0,
+     7
+    ],
+    [
+     256,
+     8,
+     12
+    ],
+    [
+     511,
+     0,
+     8
+    ],
+    [
+     1023,
+     0,
+     9
+    ],
+    [
+     1024,
+     10,
+     15
+    ],
+    [
+     2047,
+     0,
+     10
+    ],
+    [
+     4095,
+     0,
+     11
+    ],
+    [
+     65535,
+     0,
+     15
+    ],
+    [
+     65536,
+     16,
+     20
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, l, r) {\n    const mask = ((1 << (r - l + 1)) - 1) << l;\n    return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n, l, r) {\n  return ((n >> (l - 1)) & ((1 << (r - l + 1)) - 1)) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, l, r) {\n    const mask = ((1 << (r - l + 1)) - 1) << l;\n    return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n, l, r) {\n  const mask = ((1 << (r - l + 1)) - 1) << l;\n  return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(n, l, r) {\n  const mask = (1 << (r - l + 1)) - 1;\n  return (n >> l & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, l, r) {\n    // Create a mask with bits set in the range [l, r]\n    const mask = ((1 << (r - l + 1)) - 1) << l;\n    // Check if all bits in the range are unset by ANDing with n\n    return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, l, r) {\n    // Create a mask with bits set from position l to r (inclusive)\n    const mask = ((1 << (r - l + 1)) - 1) << l;\n    // Check if all bits in the range [l, r] are unset by ANDing with n\n    return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(n, l, r) {\n    const mask = ((1 << (r - l + 1)) - 1) << l;\n    return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, l, r) {\n  // Ensure inputs are integers\n  n = n >>> 0; // treat n as unsigned 32‑bit\n  l = Math.max(0, Math.min(31, l | 0));\n  r = Math.max(0, Math.min(31, r | 0));\n  if (l > r) [l, r] = [r, l]; // swap if out of order\n\n  // Build a mask that has 1s from bit l to bit r (inclusive)\n  // Example: l=2, r=5 => mask = 0b00111100\n  const width = r - l + 1;\n  const mask = ((1 << width) - 1) << l;\n\n  // If (n & mask) is 0, all bits in the range are unset\n  return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, l, r) {\n  // Ensure inputs are integers\n  n = n >>> 0;          // treat n as unsigned 32‑bit\n  l = Math.max(0, Math.min(31, l | 0));\n  r = Math.max(0, Math.min(31, r | 0));\n  if (l > r) [l, r] = [r, l]; // swap if out of order\n\n  // Build a mask with bits l..r set to 1\n  // Example: l=2, r=5 => mask = 0b00111100\n  const width = r - l + 1;\n  const mask = ((1 << width) - 1) << l;\n\n  // If (n & mask) is 0, all bits in the range are unset\n  return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, l, r) {\n  // Ensure inputs are integers\n  n = n >>> 0; // treat n as unsigned 32‑bit\n  l = Math.max(0, Math.min(31, l|0));\n  r = Math.max(0, Math.min(31, r|0));\n  if (l > r) [l, r] = [r, l]; // swap if out of order\n\n  // Build a mask that has 1s from bit l to bit r (inclusive)\n  // Example: l=2, r=5 => mask = 0b00111100\n  const width = r - l + 1;\n  const mask = ((1 << width) - 1) << l;\n\n  // If (n & mask) is 0, all bits in the range are unset\n  return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n, l, r) {\n  const mask = ((1 << (r - l + 1)) - 1) << l;\n  return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n, l, r) {\n    const mask = ((1 << (r - l + 1)) - 1) << (l - 1);\n    return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, l, r) {\n  // Convert to BigInt to handle up to 2^53 safely and shifts beyond 31 bits\n  let N = BigInt(n);\n  let L = BigInt(l);\n  let R = BigInt(r);\n  if (L < 0n || R < L) return false; // invalid range\n\n  // Create a mask with bits L..R set to 1\n  // mask = ((1 << (R-L+1)) - 1) << L\n  let width = R - L + 1n;\n  // If width is huge, shifting by >1024 bits may be slow but works for typical use‑cases\n  let mask = ((1n << width) - 1n) << L;\n\n  // All bits in range are unset iff (N & mask) === 0\n  return (N & mask) === 0n;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(n, l, r) {\n  // Ensure inputs are integers\n  n = n | 0;\n  l = l | 0;\n  r = r | 0;\n  if (l < 0 || r < l) return false;\n\n  // Build a mask that has 1s from bit l to bit r (inclusive)\n  // For ranges up to 31 bits (JS bitwise ops work on 32‑bit signed ints)\n  const width = r - l + 1;\n  // If width is 32, shifting by 32 would lose bits, handle separately\n  const mask = width >= 31\n    ? (-1 >>> 0) << l        // all bits from l upward\n    : ((1 << width) - 1) << l;\n\n  // Check if none of those bits are set in n\n  return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(n, l, r) {\n  const mask = (((1 << (r - l + 1)) - 1) << (l - 1));\n  return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n, l, r) {\n  // Create a mask with all bits set from position l to r (1-indexed)\n  const mask = ((1 << (r - l + 1)) - 1) << (l - 1);\n  \n  // If the bitwise AND between n and the mask is 0, all bits in the range are unset\n  return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n, l, r) {\n    // Adjust for 1-based indexing if needed (standard for bit ranges)\n    // If l and r are meant to be 0-based, skip the --l and --r lines.\n    --l; --r;\n    // Create a mask with bits from l to r set to 1\n    const mask = ((1 << (r - l + 1)) - 1) << l;\n    // Check if there are any set bits in the range\n    return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(n, l, r) {\n    // Create a mask with bits from l to r set to 1\n    const mask = ((1 << (r - l + 1)) - 1) << l;\n    // Check if there is any overlap with set bits in n\n    return (n & mask) === 0;\n}\n"
+  },
+  {
+   "type": "failed",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "why": "Too slow."
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

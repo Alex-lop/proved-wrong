@@ -1,0 +1,202 @@
+{
+ "id": 125,
+ "started": "04:04:23",
+ "seconds": 3.1,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(string)  // string: string; returns number",
+   "params": [
+    {
+     "name": "string",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     "0"
+    ],
+    [
+     "1"
+    ],
+    [
+     "01"
+    ],
+    [
+     "10"
+    ],
+    [
+     "0011"
+    ],
+    [
+     "1100"
+    ],
+    [
+     "000111"
+    ],
+    [
+     "111000"
+    ],
+    [
+     "010101"
+    ],
+    [
+     "101010"
+    ],
+    [
+     "00000"
+    ],
+    [
+     "11111"
+    ],
+    [
+     "00100"
+    ],
+    [
+     "11011"
+    ],
+    [
+     "2"
+    ],
+    [
+     "001a01"
+    ],
+    [
+     "01000"
+    ],
+    [
+     "11101"
+    ],
+    [
+     "0000100001"
+    ],
+    [
+     "1111101111"
+    ],
+    [
+     "010010010"
+    ],
+    [
+     "101001101"
+    ],
+    [
+     "0010011100"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s) {\n  // Kadane's algorithm on transformed array: +1 for '0', -1 for '1'\n  let maxDiff = -Infinity;\n  let cur = 0;\n  for (let i = 0; i < s.length; i++) {\n    const val = s[i] === '0' ? 1 : -1;\n    cur = Math.max(val, cur + val);\n    if (cur > maxDiff) maxDiff = cur;\n  }\n  // In case the string has no '0's, the max difference is 0 (empty substring not allowed)\n  return maxDiff < 0 ? 0 : maxDiff;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(string) {\n    let maxDiff = 0;\n    let currentSum = 0;\n\n    for (let i = 0; i < string.length; i++) {\n        // Treat '0' as +1 and '1' as -1 to find the max difference (zeros - ones)\n        const val = string[i] === '0' ? 1 : -1;\n        \n        currentSum = Math.max(val, currentSum + val);\n        maxDiff = Math.max(maxDiff, currentSum);\n    }\n\n    return maxDiff;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(string) {\n  let maxEnding = 0;\n  let maxSoFar = 0;\n  for (let i = 0; i < string.length; i++) {\n    const val = string[i] === '0' ? 1 : -1;\n    maxEnding = Math.max(0, maxEnding + val);\n    maxSoFar = Math.max(maxSoFar, maxEnding);\n  }\n  return maxSoFar;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s) {\n  // Kadane's algorithm on transformed array: +1 for '0', -1 for '1'\n  let maxDiff = -Infinity;\n  let cur = 0;\n  for (let i = 0; i < s.length; i++) {\n    const val = s[i] === '0' ? 1 : -1;\n    cur = Math.max(val, cur + val);\n    if (cur > maxDiff) maxDiff = cur;\n  }\n  // In case the string has no zeros, the best diff is 0 (empty substring not allowed)\n  // If all characters are '1', maxDiff will be -1, but the problem expects the maximum\n  // difference, which is the largest (least negative) value, i.e., -1.\n  // If empty substrings are disallowed, keep as is; otherwise return 0 for no zeros.\n  return maxDiff;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(string) {\n    let max0 = 0, cur0 = 0, max1 = 0, cur1 = 0;\n    for (let i = 0; i < string.length; i++) {\n        const is0 = string[i] === '0';\n        cur0 = Math.max(0, cur0 + (is0 ? 1 : -1));\n        max0 = Math.max(max0, cur0);\n        cur1 = Math.max(0, cur1 + (!is0 ? 1 : -1));\n        max1 = Math.max(max1, cur1);\n    }\n    return Math.max(max0, max1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string) {\n    let maxDiff = 0;\n    let currentDiff = 0;\n    \n    for (let i = 0; i < string.length; i++) {\n        if (string[i] === '0') {\n            currentDiff++;\n        } else {\n            currentDiff--;\n        }\n        \n        maxDiff = Math.max(maxDiff, currentDiff);\n        \n        if (currentDiff < 0) {\n            currentDiff = 0;\n        }\n    }\n    \n    return maxDiff;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string) {\n    let maxDiff = 0;\n    let currentDiff = 0;\n    \n    for (let i = 0; i < string.length; i++) {\n        if (string[i] === '0') {\n            currentDiff++;\n        } else {\n            currentDiff--;\n        }\n        \n        maxDiff = Math.max(maxDiff, currentDiff);\n        \n        if (currentDiff < 0) {\n            currentDiff = 0;\n        }\n    }\n    \n    return maxDiff;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string) {\n    let maxDiff = 0;\n    let currentDiff = 0;\n    \n    for (let i = 0; i < string.length; i++) {\n        if (string[i] === '0') {\n            currentDiff++;\n        } else {\n            currentDiff--;\n        }\n        \n        maxDiff = Math.max(maxDiff, currentDiff);\n        \n        if (currentDiff < 0) {\n            currentDiff = 0;\n        }\n    }\n    \n    return maxDiff;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string) {\n    let maxDiff = 0;\n    let currentDiff = 0;\n    \n    for (let i = 0; i < string.length; i++) {\n        if (string[i] === '0') {\n            currentDiff++;\n        } else {\n            currentDiff--;\n        }\n        \n        maxDiff = Math.max(maxDiff, currentDiff);\n        \n        if (currentDiff < 0) {\n            currentDiff = 0;\n        }\n    }\n    \n    return maxDiff;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(string) {\n    let maxDiff = 0;\n    let currentDiff = 0;\n    \n    for (let i = 0; i < string.length; i++) {\n        if (string[i] === '0') {\n            currentDiff++;\n        } else {\n            currentDiff--;\n        }\n        \n        maxDiff = Math.max(maxDiff, currentDiff);\n        \n        if (currentDiff < 0) {\n            currentDiff = 0;\n        }\n    }\n    \n    return maxDiff;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s) {\n  // Transform: 0 -> +1, 1 -> -1\n  let maxEndingHere = 0;\n  let maxSoFar = -Infinity;\n\n  for (let i = 0; i < s.length; i++) {\n    const val = s[i] === '0' ? 1 : -1;\n    // Kadane's algorithm\n    maxEndingHere = Math.max(val, maxEndingHere + val);\n    maxSoFar = Math.max(maxSoFar, maxEndingHere);\n  }\n\n  // Edge case: empty string (no substrings)\n  return s.length ? maxSoFar : 0;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s) {\n  let maxDiff = 0;      // maximum (#0 - #1) seen so far (empty substring gives 0)\n  let cur = 0;          // current sum for the running sub‑string\n  for (let i = 0; i < s.length; i++) {\n    // treat '0' as +1, '1' as -1\n    cur += s[i] === '0' ? 1 : -1;\n    if (cur < 0) cur = 0;          // discard negative prefix (Kadane)\n    if (cur > maxDiff) maxDiff = cur;\n  }\n  return maxDiff;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(string) {\n    let maxDiff = 0, current = 0;\n    for (let i = 0; i < string.length; ++i) {\n        current += string[i] === '0' ? 1 : -1;\n        if (current < 0) current = 0;\n        if (current > maxDiff) maxDiff = current;\n    }\n    return maxDiff;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(string) {\n  let best = -Infinity, cur = 0;\n  for (const ch of string) {\n    cur += ch === '0' ? 1 : -1;\n    if (cur > best) best = cur;\n    if (cur < 0) cur = 0;\n  }\n  return Math.max(best, 1);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(s) {\n  if (!s) return 0;\n  // Transform: 0 -> +1, 1 -> -1\n  let maxEndingHere = 0;\n  let maxSoFar = -Infinity;\n  for (let i = 0; i < s.length; i++) {\n    const val = s[i] === '0' ? 1 : -1;\n    maxEndingHere = Math.max(val, maxEndingHere + val);\n    if (maxEndingHere > maxSoFar) maxSoFar = maxEndingHere;\n  }\n  return maxSoFar;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(string) {\n    let maxSum = -1, cur = 0;\n    for (const ch of string) {\n        cur += (ch === '0') ? 1 : -1;\n        if (cur > maxSum) maxSum = cur;\n        if (cur < 0) cur = 0;\n    }\n    return maxSum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(string) {\n    let maxSum = -1, cur = 0;\n    for (const c of string) {\n        cur += (c === '0') ? 1 : -1;\n        if (cur > maxSum) maxSum = cur;\n        if (cur < 0) cur = 0;\n    }\n    return maxSum;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(string) {\n    let maxDiff = 0;\n    let current = 0;\n    \n    for (let i = 0; i < string.length; i++) {\n        // Increment for '0', decrement for '1'\n        current += (string[i] === '0') ? 1 : -1;\n        \n        // Update max difference if current becomes higher\n        if (current > maxDiff) {\n            maxDiff = current;\n        }\n        \n        // Reset to 0 if current goes negative\n        // (starting a new sub-string from the next position)\n        if (current < 0) {\n            current = 0;\n        }\n    }\n    \n    return maxDiff;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(string) {\n  // Kadane's algorithm to find the maximum subarray sum\n  // Treat '0' as +1 and '1' as -1 to maximize the difference (zeros - ones).\n  let maxSoFar = 0;\n  let currentMax = 0;\n\n  for (let i = 0; i < string.length; i++) {\n    // Increment for '0', decrement for '1'\n    currentMax += string[i] === '0' ? 1 : -1;\n\n    if (currentMax < 0) {\n      currentMax = 0;\n    }\n\n    if (currentMax > maxSoFar) {\n      maxSoFar = currentMax;\n    }\n  }\n\n  return maxSoFar;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(s) {\n    let maxDiff = 0;\n    let minPrefix = 0;\n    let current = 0;\n    \n    for (let i = 0; i < s.length; i++) {\n        // Increment for '1' and decrement for '0'\n        if (s[i] === '1') {\n            current++;\n        } else {\n            current--;\n        }\n        \n        // The best sub-string ending at i has difference current - minPrefix\n        // We consider the absolute difference or just track the maximum gain\n        if (current - minPrefix > maxDiff) {\n            maxDiff = current - minPrefix;\n        }\n        \n        // Update the minimum prefix sum seen so far\n        if (current < minPrefix) {\n            minPrefix = current;\n        }\n    }\n    \n    return maxDiff;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+ "id": 71,
+ "started": "04:03:50",
+ "seconds": 5.8,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(nums)  // nums: json; returns json",
+   "params": [
+    {
+     "name": "nums",
+     "type": "json"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    [
+     [
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      3,
+      1,
+      4,
+      1,
+      5,
+      9
+     ]
+    ],
+    [
+     [
+      -10,
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      0
+     ]
+    ],
+    [
+     []
+    ],
+    [
+     [
+      "apple",
+      "banana",
+      "cherry"
+     ]
+    ],
+    [
+     [
+      "Cherry",
+      "banana",
+      "apple"
+     ]
+    ],
+    [
+     [
+      "10",
+      "2",
+      "1"
+     ]
+    ],
+    [
+     [
+      true,
+      false,
+      true
+     ]
+    ],
+    [
+     [
+      null,
+      1,
+      "a"
+     ]
+    ],
+    [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    [
+     [
+      1.1,
+      2.2,
+      1.0
+     ]
+    ],
+    [
+     [
+      3.1415,
+      2.718,
+      1.618
+     ]
+    ],
+    [
+     [
+      "",
+      "a",
+      " "
+     ]
+    ],
+    [
+     [
+      "Z",
+      "a",
+      "M",
+      "b"
+     ]
+    ],
+    [
+     [
+      true,
+      "true",
+      false,
+      "false"
+     ]
+    ],
+    [
+     [
+      {
+       "id": 2
+      },
+      {
+       "id": 1
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "name": "Bob"
+      },
+      {
+       "name": "Alice"
+      }
+     ]
+    ],
+    [
+     [
+      [
+       3,
+       2
+      ],
+      [
+       1
+      ],
+      []
+     ]
+    ],
+    [
+     [
+      [
+       "b"
+      ],
+      [
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    return nums.sort((a, b) => a - b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    return nums.sort((a, b) => a - b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    return nums.sort((a, b) => a - b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    return nums.sort((a, b) => a - b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(nums) {\n    return nums.sort((a, b) => a - b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(nums) {\n  return nums.sort((a, b) => a - b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(nums) {\n  return JSON.parse(JSON.stringify(nums)).sort((a, b) => a - b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(nums) {\n  return nums.sort((a, b) => a - b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(nums) {\n  return nums.sort((a, b) => a - b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(nums) {\n    // Create a copy of the array to avoid mutating the input\n    const sorted = [...nums].sort((a, b) => a - b);\n    return sorted;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(nums) {\n  return JSON.parse(JSON.stringify(nums)).sort((a, b) => a - b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(nums) {\n  return JSON.parse(JSON.stringify(nums)).sort((a, b) => a - b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n  // Ensure we have an array; if not, return an empty array\n  if (!Array.isArray(nums)) return [];\n\n  // Create a shallow copy to avoid mutating the original array\n  const copy = nums.slice();\n\n  // Use JavaScript's built-in sort.\n  // This comparator handles numbers, strings, and mixed types.\n  copy.sort((a, b) => {\n    // Convert to string for comparison if types differ\n    if (typeof a !== typeof b) {\n      a = String(a);\n      b = String(b);\n    }\n\n    // Numeric comparison\n    if (typeof a === 'number' && typeof b === 'number') {\n      return a - b;\n    }\n\n    // String comparison (localeCompare handles Unicode correctly)\n    return String(a).localeCompare(String(b));\n  });\n\n  return copy;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(nums) {\n  return JSON.stringify(JSON.parse(nums).sort((a, b) => a - b));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(nums) {\n  return [...nums].sort((a, b) => a - b);\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n  // Ensure the input is an array; if not, return an empty array\n  if (!Array.isArray(nums)) return [];\n\n  // Create a shallow copy to avoid mutating the original array\n  const copy = nums.slice();\n\n  // Use the built‑in sort with a numeric comparator.\n  // This also works for strings and mixed types (lexicographic order).\n  copy.sort((a, b) => {\n    if (a === b) return 0;\n    // Numbers come before non‑numbers\n    const aNum = typeof a === 'number';\n    const bNum = typeof b === 'number';\n    if (aNum && !bNum) return -1;\n    if (!aNum && bNum) return 1;\n\n    // If both are numbers, compare numerically\n    if (aNum && bNum) return a - b;\n\n    // Fallback to string comparison for other types\n    const aStr = String(a);\n    const bStr = String(b);\n    return aStr < bStr ? -1 : (aStr > bStr ? 1 : 0);\n  });\n\n  // Return the sorted array as JSON (the array itself is JSON‑compatible)\n  return copy;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n  // Ensure we have an array; otherwise return empty array\n  if (!Array.isArray(nums)) return [];\n\n  // Create a shallow copy to avoid mutating the original array\n  const copy = nums.slice();\n\n  // Sort numerically if elements are numbers, otherwise use default string sort\n  const allNumbers = copy.every(v => typeof v === 'number');\n  copy.sort(allNumbers\n    ? (a, b) => a - b\n    : (a, b) => {\n        const sa = String(a), sb = String(b);\n        return sa < sb ? -1 : sa > sb ? 1 : 0;\n      });\n\n  return copy;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n  // Ensure the input is an array; if not, return an empty array\n  if (!Array.isArray(nums)) return [];\n\n  // Create a shallow copy to avoid mutating the original array\n  const copy = nums.slice();\n\n  // Use the built‑in sort with a numeric comparator\n  // If elements are not numbers, attempt to coerce them to numbers;\n  // otherwise, fall back to string comparison.\n  copy.sort((a, b) => {\n    const numA = Number(a);\n    const numB = Number(b);\n    const aIsNum = !isNaN(numA);\n    const bIsNum = !isNaN(numB);\n\n    if (aIsNum && bIsNum) {\n      return numA - numB;\n    }\n    // Mixed types: numbers come before non‑numbers\n    if (aIsNum) return -1;\n    if (bIsNum) return 1;\n    // Both non‑numbers: compare as strings\n    return String(a).localeCompare(String(b));\n  });\n\n  return copy;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(nums) {\n    // Ensure we have an array; if not, return an empty array\n    if (!Array.isArray(nums)) return [];\n\n    // Create a shallow copy to avoid mutating the original array\n    const copy = nums.slice();\n\n    // Determine if the array contains only numbers\n    const allNumbers = copy.every(v => typeof v === 'number');\n\n    // Sort accordingly: numeric ascending if all numbers, otherwise lexical\n    if (allNumbers) {\n        copy.sort((a, b) => a - b);\n    } else {\n        copy.sort((a, b) => {\n            const sa = String(a);\n            const sb = String(b);\n            return sa < sb ? -1 : sa > sb ? 1 : 0;\n        });\n    }\n    return copy;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(nums) {\n    if (!Array.isArray(nums) || nums.length === 0) return nums;\n    \n    const sorted = [...nums].sort((a, b) => a - b);\n    return sorted;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

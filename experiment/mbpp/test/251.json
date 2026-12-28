@@ -1,0 +1,289 @@
+{
+ "id": 251,
+ "started": "04:05:15",
+ "seconds": 4.4,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(list, element)  // list: json; element: string; returns list",
+   "params": [
+    {
+     "name": "list",
+     "type": "json"
+    },
+    {
+     "name": "element",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [],
+     "x"
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     "z"
+    ],
+    [
+     [
+      "",
+      " "
+     ],
+     "*"
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     "0"
+    ],
+    [
+     [
+      "1",
+      "2",
+      "3"
+     ],
+     "0"
+    ],
+    [
+     [
+      true,
+      false
+     ],
+     "bool"
+    ],
+    [
+     [
+      null,
+      {
+       "a": 1
+      }
+     ],
+     "obj"
+    ],
+    [
+     [
+      "😀",
+      "🚀"
+     ],
+     "emoji"
+    ],
+    [
+     [
+      "a"
+     ],
+     "a"
+    ],
+    [
+     [
+      "a"
+     ],
+     "b"
+    ],
+    [
+     [
+      "a",
+      "a"
+     ],
+     "a"
+    ],
+    [
+     [
+      "a",
+      "b",
+      "a"
+     ],
+     "a"
+    ],
+    [
+     [
+      "longstring"
+     ],
+     "short"
+    ],
+    [
+     [
+      "a",
+      "b"
+     ],
+     "c,d"
+    ],
+    [
+     [
+      [
+       "nested"
+      ],
+      "flat"
+     ],
+     "pre"
+    ],
+    [
+     [
+      "same",
+      "same"
+     ],
+     "same"
+    ],
+    [
+     [
+      "case",
+      "Case"
+     ],
+     "case"
+    ],
+    [
+     [
+      "UPPER",
+      "lower"
+     ],
+     "MiXeD"
+    ],
+    [
+     [
+      "\t"
+     ],
+     "\\t"
+    ],
+    [
+     [
+      "\n"
+     ],
+     "\\n"
+    ],
+    [
+     [
+      "special!@#"
+     ],
+     "$%"
+    ],
+    [
+     [
+      "duplicate"
+     ],
+     "duplicate"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list, element) {\n  // Ensure we have an array; if not, return an empty array\n  if (!Array.isArray(list)) return [];\n\n  const result = [];\n  for (let i = 0; i < list.length; i++) {\n    // Insert the new element before the current element\n    result.push(element);\n    result.push(list[i]);\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list, element) {\n    // Ensure we have an array; if not, return empty array\n    if (!Array.isArray(list)) return [];\n\n    // Result array\n    const result = [];\n\n    // Iterate over original list\n    for (let i = 0; i < list.length; i++) {\n        // Insert the element before each existing item\n        result.push(element);\n        result.push(list[i]);\n    }\n\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list, element) {\n    const result = [];\n    for (const item of list) {\n        result.push(element);\n        result.push(item);\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list, element) {\n    const result = [];\n    for (const item of list) {\n        result.push(element);\n        result.push(item);\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list, element) {\n  // Ensure we have an array; if not, return an empty array\n  if (!Array.isArray(list)) return [];\n\n  // Resulting array\n  const result = [];\n\n  // Iterate over each item in the original list\n  for (let i = 0; i < list.length; i++) {\n    // Insert the provided element before the current item\n    result.push(element);\n    // Then insert the original item\n    result.push(list[i]);\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list, element) {\n    // Ensure we have an array; if not, return empty array\n    if (!Array.isArray(list)) return [];\n\n    // Create a new array to hold the result\n    const result = [];\n\n    // Iterate over each item in the original list\n    for (let i = 0; i < list.length; i++) {\n        // Insert the element before the current item\n        result.push(element);\n        // Then insert the original item\n        result.push(list[i]);\n    }\n\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list, element) {\n    const result = [];\n    for (const item of list) {\n        result.push(element);\n        result.push(item);\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(list, element) {\n  // Ensure we have an array; if not, return an empty array\n  if (!Array.isArray(list)) return [];\n\n  const result = [];\n  for (let i = 0; i < list.length; i++) {\n    // Insert the given element before the current list element\n    result.push(element);\n    result.push(list[i]);\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list, element) {\n    const result = [];\n    for (const item of list) {\n        result.push(element);\n        result.push(item);\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(list, element) {\n  let result = [];\n  for (let i = 0; i < list.length; i++) {\n    result.push(element);\n    result.push(list[i]);\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(list, element) {\n    const result = [];\n    for (const item of list) {\n        result.push(element);\n        result.push(item);\n    }\n    return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(list, element) {\n  const result = [];\n  for (let i = 0; i < list.length; i++) {\n    result.push(element, list[i]);\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(list, element) {\n  const result = [];\n  for (const item of list) {\n    result.push(element);\n    result.push(item);\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(list, element) {\n  // If the list is empty, return an empty list\n  if (!list || list.length === 0) return [];\n\n  // Initialize a new array to hold the result\n  var result = [];\n\n  // Iterate through each item in the original list\n  for (var i = 0; i < list.length; i++) {\n    // Push the new element first\n    result.push(element);\n    // Then push the current item from the original list\n    result.push(list[i]);\n  }\n\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(list, element) {\n  const result = [];\n  for (let i = 0; i < list.length; i++) {\n    result.push(element, list[i]);\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(list, element) {\n  const result = [];\n  for (const item of list) {\n    result.push(element, item);\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(list, element) {\n  const result = [];\n  for (const item of list) {\n    result.push(element, item);\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(list, element) {\n  const result = [];\n  for (const item of list) {\n    result.push(element, item);\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(list, element) {\n  const result = [];\n  for (const item of list) {\n    result.push(element, item);\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(list, element) {\n  if (!Array.isArray(list)) return [];\n  const result = [];\n  for (const item of list) {\n    result.push(element, item);\n  }\n  return result;\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}

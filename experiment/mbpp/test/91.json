@@ -1,0 +1,276 @@
+{
+ "id": 91,
+ "started": "04:04:01",
+ "seconds": 4.2,
+ "events": [
+  {
+   "type": "start",
+   "sig": "function f(str1, sub_str)  // str1: json; sub_str: string; returns boolean",
+   "params": [
+    {
+     "name": "str1",
+     "type": "json"
+    },
+    {
+     "name": "sub_str",
+     "type": "string"
+    }
+   ],
+   "asked": 20,
+   "models": [
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "nvidia/Nemotron-3_5-Lightning",
+    "nvidia/Nemotron-3.5-Super-VL",
+    "zai-org/GLM-5.3-Flash"
+   ]
+  },
+  {
+   "type": "tests",
+   "tests": [
+    [
+     [
+      "apple",
+      "banana",
+      "cherry"
+     ],
+     "ana"
+    ],
+    [
+     [],
+     "test"
+    ],
+    [
+     [
+      "test"
+     ],
+     "test"
+    ],
+    [
+     [
+      "test"
+     ],
+     "Test"
+    ],
+    [
+     [
+      "foo",
+      "bar"
+     ],
+     "baz"
+    ],
+    [
+     [
+      ""
+     ],
+     "a"
+    ],
+    [
+     [
+      "a",
+      "ab",
+      "abc"
+     ],
+     "ab"
+    ],
+    [
+     [
+      "a",
+      "ab",
+      "abc"
+     ],
+     "bc"
+    ],
+    [
+     [
+      "😀",
+      "😎"
+     ],
+     "😎"
+    ],
+    [
+     [
+      "😀",
+      "😎"
+     ],
+     "😀"
+    ],
+    [
+     [
+      "   spaced   "
+     ],
+     "spaced"
+    ],
+    [
+     [
+      "multiple words here"
+     ],
+     "words"
+    ],
+    [
+     [
+      "multiple words here"
+     ],
+     "wordz"
+    ],
+    [
+     [
+      "caseSensitive"
+     ],
+     "casesensitive"
+    ],
+    [
+     [
+      "caseSensitive"
+     ],
+     "caseSensitive"
+    ],
+    [
+     [
+      "12345",
+      "67890"
+     ],
+     "345"
+    ],
+    [
+     [
+      "12345",
+      "67890"
+     ],
+     "34a"
+    ],
+    [
+     [
+      "null",
+      "undefined"
+     ],
+     "null"
+    ],
+    [
+     [
+      "null",
+      "undefined"
+     ],
+     "NULL"
+    ],
+    [
+     [
+      "special!@#",
+      "chars$%^"
+     ],
+     "!@"
+    ],
+    [
+     [
+      "special!@#",
+      "chars$%^"
+     ],
+     "$%"
+    ]
+   ]
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1, sub_str) {\n    const arr = JSON.parse(str1);\n    return arr.some(str => str.includes(sub_str));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1, sub_str) {\n    const arr = JSON.parse(str1);\n    return arr.some(str => str.includes(sub_str));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1, sub_str) {\n    const arr = JSON.parse(str1);\n    return arr.some(str => str.includes(sub_str));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1, sub_str) {\n    const arr = JSON.parse(str1);\n    return arr.some(str => str.includes(sub_str));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str1, sub_str) {\n    const arr = JSON.parse(str1);\n    return arr.some(str => str.includes(sub_str));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str1, sub_str) {\n  return str1.some(s => s.includes(sub_str));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1, sub_str) {\n  // Parse the JSON string into an array. If parsing fails, treat as empty array.\n  let arr;\n  try {\n    arr = JSON.parse(str1);\n  } catch {\n    arr = [];\n  }\n\n  // Ensure we have an array; otherwise, treat non‑array values as a single element array.\n  if (!Array.isArray(arr)) arr = [arr];\n\n  // Look for the substring in any of the array's string elements.\n  return arr.some(item => {\n    // Convert each item to string (handles numbers, booleans, etc.)\n    const s = String(item);\n    return s.includes(sub_str);\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str1, sub_str) {\n  const arr = typeof str1 === 'string' ? [str1] : str1;\n  return arr.some(s => s.includes(sub_str));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1, sub_str) {\n  // Parse the JSON string into an array. If parsing fails, treat as empty array.\n  let arr;\n  try {\n    arr = JSON.parse(str1);\n  } catch {\n    arr = [];\n  }\n\n  // Ensure we have an array; otherwise, treat non‑array values as a single element array.\n  if (!Array.isArray(arr)) arr = [arr];\n\n  // Guard against non‑string search term.\n  if (typeof sub_str !== 'string') return false;\n\n  // Check each element; coerce each to string and test for substring presence.\n  return arr.some(item => {\n    // Convert to string (handles numbers, booleans, objects, etc.)\n    const s = String(item);\n    return s.includes(sub_str);\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1, sub_str) {\n  // Parse the JSON string into an array (or fallback to empty array on error)\n  let arr;\n  try {\n    arr = JSON.parse(str1);\n  } catch (_) {\n    return false;\n  }\n\n  // Ensure we have an array; otherwise treat as non‑match\n  if (!Array.isArray(arr)) return false;\n\n  // If sub_str is not a string, coerce it to string for comparison\n  const needle = String(sub_str);\n\n  // Check each element; treat non‑string elements as empty strings\n  return arr.some(item => String(item).includes(needle));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1, sub_str) {\n  // Parse the JSON string into an array (or fallback to empty array on error)\n  let arr;\n  try {\n    arr = JSON.parse(str1);\n  } catch (_) {\n    return false;\n  }\n\n  // Ensure we have an array; otherwise treat as non‑match\n  if (!Array.isArray(arr)) return false;\n\n  // Check each element; coerce to string to avoid type issues\n  for (let i = 0; i < arr.length; i++) {\n    if (typeof arr[i] === 'string' && arr[i].includes(sub_str)) {\n      return true;\n    }\n    // If the element isn't a string, try its string representation\n    if (String(arr[i]).includes(sub_str)) {\n      return true;\n    }\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "openai/gpt-oss-120b",
+   "code": "function f(str1, sub_str) {\n  // Parse the JSON string into an array (or fallback to empty array on error)\n  let arr;\n  try {\n    arr = JSON.parse(str1);\n  } catch (_) {\n    return false;\n  }\n\n  // Ensure we are working with an array\n  if (!Array.isArray(arr)) return false;\n\n  // If sub_str is not a string, coerce it to string\n  const needle = String(sub_str);\n\n  // Check each element; treat non‑string elements as their string representation\n  return arr.some(item => String(item).includes(needle));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str1, sub_str) {\n  const arr = typeof str1 === \"string\" ? JSON.parse(str1) : str1;\n  if (!Array.isArray(arr)) return false;\n  return arr.some(item => String(item).includes(sub_str));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str1, sub_str) {\n  const arr = typeof str1 === \"string\" ? JSON.parse(str1) : str1;\n  if (!Array.isArray(arr)) return false;\n  return arr.some(\n    (item) => typeof item === \"string\" && item.includes(sub_str)\n  );\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str1, sub_str) {\n    const list = typeof str1 === \"string\" ? JSON.parse(str1) : str1;\n    return Array.isArray(list) && list.some(\n        (item) => String(item).includes(sub_str)\n    );\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str1, sub_str) {\n  let arr;\n  try {\n    arr = typeof str1 === 'string' ? JSON.parse(str1) : str1;\n  } catch (e) {\n    return false;\n  }\n  if (!Array.isArray(arr)) return false;\n  return arr.some(function (item) {\n    return typeof item === 'string' && item.includes(sub_str);\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str1, sub_str) {\n  let arr = typeof str1 === 'string' ? JSON.parse(str1) : str1;\n  if (!Array.isArray(arr)) return false;\n  return arr.some(function (item) {\n    return typeof item === 'string' && item.includes(sub_str);\n  });\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str1, sub_str) {\n  let arr;\n  try {\n    arr = typeof str1 === \"string\" ? JSON.parse(str1) : str1;\n  } catch (e) {\n    return false;\n  }\n  if (!Array.isArray(arr)) return false;\n  for (let i = 0; i < arr.length; i++) {\n    if (typeof arr[i] === \"string\" && arr[i].includes(sub_str)) return true;\n  }\n  return false;\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str1, sub_str) {\n    // Handle null or undefined input gracefully\n    if (str1 == null || sub_str == null) {\n        return false;\n    }\n    \n    // Convert the JSON string into an array\n    const arr = JSON.parse(str1);\n    \n    // Check if every element in the array contains the substring\n    return arr.every(item => typeof item === 'string' && item.includes(sub_str));\n}\n"
+  },
+  {
+   "type": "program",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str1, sub_str) {\n  // str1 is expected to be a JSON string (a list of strings)\n  // Parse the JSON safely, defaulting to an empty array if invalid\n  const arr = JSON.parse(str1) || [];\n  \n  // Check if any element in the array contains sub_str\n  return arr.some(item => item.includes(sub_str));\n}\n"
+  },
+  {
+   "type": "done"
+  }
+ ]
+}
