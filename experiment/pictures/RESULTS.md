@@ -1,5 +1,9 @@
 # Can a model read the result you meant from a picture? Two tests, 28 December 2026
 
+In a first test Nemotron got 15 of 20 pictures right and missed our limit of 16, four times because of our own reply format. In a second test with 30 new
+pictures, the page filled in 19 of 20 examples correctly and none wrongly. It invented one for the 10 pictures without a complete example. The handwriting was
+a font and the photos were simulated, so real ones will be harder.
+
 **First test, failed** (`RULE.md`, `count-*.json`). 20 pictures with an example in them. A model passed with at least 16 right and at most 2 wrong.
 
 | | Right | Wrong | No usable answer | Made up a result (5 more pictures that show none) |
@@ -25,4 +29,5 @@ The app uses both. This test doesn't show that two models read better than Nemot
 pictures are few. "…" and three dots look the same in a picture, and we didn't test that.
 
 Each rule was fixed with hashes (`RULE.sha256`, `RULE2.sha256`) before its first counted call. There was one reply per picture and model, and no third test. All
-replies are in `replies/`. Both tests cost $0.07 together. To count again without a key or any cost: `python3 read2.py count`.
+replies are in `replies/`. Both tests cost $0.07 together. To count again without a key or any cost, in this folder:
+`PYTHONPATH=../nebius python3 read2.py count`, and `python3 read.py count nvidia/Nemotron-3.5-Super-VL` for the first test.

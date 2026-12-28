@@ -1,7 +1,7 @@
 """Read the example somebody means from a picture: "this input should give this result".
 
 Two models on Nebius Token Factory read it separately. Something is filled in only if both read exactly the same, and the page
-shows it before it counts. How well that works, with the test that failed first: experiment/lean/picture/
+shows it before it counts. How well that works, with the test that failed first: experiment/pictures/
 """
 import json, re, tempfile
 from concurrent.futures import ThreadPoolExecutor
