@@ -10,7 +10,7 @@
 | after all of the tool's questions | 89 |
 | at least one of the programs | 90 |
 
-- **There was hardly any room.** In only 3 tasks was some program right while the most common one was wrong. MBPP's descriptions mostly say what is meant. That explains the result, but it doesn't show that the tool helps elsewhere.
+- **There was hardly any room.** In only 3 tasks was some program right while the most common one was wrong. That explains the result, but it doesn't show that the tool helps elsewhere.
 - **It asked too much:** in 75 of the 100 tasks, and in 65 of those the most common program was right already.
 - **One program alone** was right 84.5% of the time with the best of the five models (Nemotron 3.5 Super VL, 245 of 290) and 82.1% over all five.
 - **The answers came from the task's own solution,** not from a person.

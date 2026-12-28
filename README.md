@@ -16,7 +16,7 @@ A proof tells you the code keeps its promises. It can't tell you that you asked 
 
 We typed "turn a duration like 1h30m into seconds" and got 19 programs from five models. For "1 hour 30 minutes", 10 of them say 0 and only 5 say 5,400. Here you see that, and you pick.
 
-Normal programs agree on the bill: without a proof, 39 of 40 split every ordinary bill we tried evenly, and the other one lost a cent. There was nothing to ask about fairness. So the tool also asks for one answer that fits your words and is [wrong on purpose](experiment/wrong-on-purpose/README.md). For the bill, it showed `[2, 0]`. It doesn't find one every time.
+Normal programs agree on the bill: without a proof, 39 of 40 split every ordinary bill we tried evenly, and the other one lost a cent. There was nothing to ask about fairness. So the tool also asks for one answer that fits your words and is [wrong on purpose](experiment/wrong-on-purpose/README.md). For 2 cents and 2 people, it showed `[2, 0]`. It doesn't find one every time.
 
 ```
 git clone https://github.com/Alex-lop/proved-wrong
@@ -33,7 +33,7 @@ That plays the saved runs, without a key. For your own requests, get a key from 
 
 It needs Python 3.8 or later, on macOS or Linux, and stops at $0.50 unless you change `--limit`. Your key never reaches the page. In the terminal, with Docker: `python3 -m proved_wrong ask "split a full name"`.
 
-**Does the question help? We couldn't tell.** On 100 small programming tasks (MBPP), the most common program was right 87 times before our question and 88 times after one answer. The descriptions already said what was meant: in only 3 tasks could a question have changed anything. [Rule, code and every result](experiment/mbpp).
+**Does the question help? We couldn't tell.** On 100 small programming tasks (MBPP), the most common program was right 87 times before our question and 88 times after one answer. In only 3 tasks could an answer have helped: in 87 the most common program was right already, and in 10 no program was. [Rule, code and every result](experiment/mbpp).
 
 **Do you write Lean?** `python3 -m proved_wrong attack docs/lean/Bill.lean` looks for wrong answers that a spec accepts, with your own Lean. Try it on that file, the one from level 1, then on yours. Lean can run code from a file, so only use it on files you'd open in your editor.
 
