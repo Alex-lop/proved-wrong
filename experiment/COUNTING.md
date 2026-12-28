@@ -84,13 +84,13 @@ These are the 100 replies with a proof from the 100 pairs, and the 200 from the 
 
 [`specs.py`](recount/specs.py) asks Lean about one bill, $1 for three people. A spec in the last group should accept that one person pays everything, and one in the first two shouldn't. Lean settles 194 of the 300, and none of them contradicts our groups. A few could be sorted differently. Of the 64, three describe the quotient and the remainder instead of using `/` and `%`, but they still build the same list.
 
-Lean accepted 30 of the 300 as whole files, 17 of them as written. In the other 13 we removed two lines the model had repeated, the ones that define `In` and `Out`. In reply 69 of the third step (`i` is 68 in the files), the bill is $1 and nobody pays anything. Its spec asks for n shares and nothing else, and Lean accepted it as written.
+So Lean accepted 78 of the 300 proofs. It accepted 30 of the 300 as whole files, 17 of them as written. In the other 13 we removed two lines the model had repeated, the ones that define `In` and `Out`. In reply 69 of the third step (`i` is 68 in the files), the bill is $1 and nobody pays anything. Its spec asks for n shares and nothing else, and Lean accepted it as written.
 
 A spec that repeats the program's calculation isn't wrong. All 64 calculations are right: those programs split evenly on all 488 bills we ran (0 to 60 cents, 1 to 8 people). But the proof compares the calculation with the same formula, so it isn't what shows that the split is fair.
 
 ## The run at the top of the page
 
-We sent [this prompt](../docs/prompt.txt) four times to DeepSeek V4 Pro and four times to GLM 5.4. DeepSeek wrote four programs: two give everything to one person, and two split it evenly, with specs that require it. Lean accepted one of the four, the one on the page, on the second try. These runs, and those with other words, are in [`bill-runs.json`](bill-runs.json). We stopped the others to save money. All four GLM replies hit our length limit before any program.
+We sent [this prompt](../docs/prompt.txt) four times to DeepSeek V4 Pro and four times to GLM 5.4. DeepSeek wrote four programs: two give everything to one person, and two split it evenly, with specs that require it. Lean accepted one of the four, the one on the page, on the second try. These runs, and those with other words, are in [`bill-runs.json`](bill-runs.json). We stopped the others to save money. The other unfair one was among them, after Lean had refused its proof seven times. All four GLM replies hit our length limit before any program.
 
 Then we showed the model its own answer, told it that its spec accepts it, and said "No, that's wrong." Lean refused two tries and accepted the third, whose spec accepts only the three even splits. We ran that second round once. The whole conversation is in [`docs/run.json`](../docs/run.json).
 

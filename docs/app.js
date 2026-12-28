@@ -8,7 +8,7 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var cents = function (n) { return n + '¢'; }, same = function (a, b) { return a.join() === b.join(); };
   var num = function (n) { return n.toLocaleString('en-US'); };
-  var TYPES = '-- These two types are ours.\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)', L = 0, since = 0, step, pick, moved = false, wasLie = false;
+  var TYPES = '-- These two types are ours.\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)', L = 0, since = 0, step, pick, moved = false;
 
   /* even shares, extra cents first: only used to place the ring and name the code's own answer in step 2 */
   function split(c, n) { return Array.from({ length: n }, function (_, i) { return Math.floor(c / n) + (i < c % n ? 1 : 0); }); }
@@ -36,7 +36,7 @@
   };
 
   /* ---- the picture ---- */
-  var canvas = $('marks'), ctx = canvas.getContext('2d'), marks = [], W = 0, H = 0, raf = 0, last = 0, fellAt = 0, from = null, shown = 0, goal = 0;
+  var canvas = $('marks'), ctx = canvas && canvas.getContext('2d'), marks = [], W = 0, H = 0, raf = 0, last = 0, fellAt = 0, from = null, shown = 0, goal = 0;
   function layout() {
     var d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -63,31 +63,34 @@
     ctx.clearRect(0, 0, W, H); ctx.strokeStyle = ctx.fillStyle = '#ecebe6';
     ctx.lineWidth = Math.max(1, Math.min(1.8, marks[0].s / 7)); ctx.globalAlpha = marks[0].s < 6 ? .22 : .35; ctx.stroke(down); ctx.globalAlpha = .8; ctx.stroke(up); ctx.globalAlpha = 1; ctx.lineWidth = 2.5; ctx.stroke(kept);
     if (game.right && !few) { var r = game.place(game.right, W, H); ctx.lineWidth = 1.5; ctx.clearRect(r[0] - 6, r[1] - 6, 12, 12); ctx.strokeRect(r[0] - 6, r[1] - 6, 12, 12); }
-    var q = spot(pick); ctx.strokeStyle = '#e6392d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q[0], q[1], 11, 0, 7); ctx.stroke();
+    var q = spot(pick); ctx.strokeStyle = even(pick) ? '#ecebe6' : '#e6392d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q[0], q[1], 11, 0, 7); ctx.stroke(); // red: not a fair split
     ctx.fillStyle = '#9aa0aa'; ctx.font = '12px ui-monospace, Menlo, monospace'; game.corners(W, H, text);
     if (!L && !moved) { ctx.fillStyle = '#ecebe6'; text('← drag me down', q[0] + 18, q[1] + 4, 'left'); text('and pay nothing', q[0] + 32, q[1] + 20, 'left'); }
     if (shown !== goal) { var k = Math.min(1, (t - fellAt) / 900); shown = still || k === 1 ? goal : Math.round(tallyFrom + (goal - tallyFrom) * (1 - Math.pow(1 - k, 3))); tally(); busy = busy || shown !== goal; }
     raf = busy ? requestAnimationFrame(draw) : 0;
   }
   var tallyFrom = 0;
+  function even(y) { return Math.max.apply(null, y) - Math.min.apply(null, y) < 2; }
   function kick() { if (!raf) raf = requestAnimationFrame(draw); }
   function tally() { $('tally').innerHTML = '<b>' + num(shown) + '</b>' + game.noun[shown === 1 ? 0 : 1] + '<br>the spec'; }
 
   /* ---- the words ---- */
-  function stamp(word, lie) { return '<p class="stamp' + (lie ? ' lie' + (wasLie ? '' : ' fresh') : '') + '">' + word + '</p>'; }
+  function stamp(word) { return '<p class="stamp">' + word + '</p>'; }
   function button(label, go, act) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (go ? ' btn-go' : ''); b.textContent = label; b.onclick = act; $('actions').append(b); return b; }
-  function verdict(html, lie) { if ($('verdict').dataset.html !== html) { $('verdict').innerHTML = html; $('verdict').dataset.html = html; } wasLie = !!lie; }
+  function verdict(html) { if ($('verdict').dataset.html !== html) { $('verdict').innerHTML = html; $('verdict').dataset.html = html; } }
 
   function saySplit() {
-    var fair = Math.max.apply(null, pick) - Math.min.apply(null, pick) < 2;
+    var fair = even(pick);
     if (!L) {
       if (pick[0] === 100) return verdict(stamp('Accepted') + '<p class="big">The AI: you 100¢, Ana 0¢, Ben 0¢.</p><p class="more">Now you try. Drag the ring to the bottom and pay nothing.</p>');
-      verdict(stamp('Accepted', !fair) + '<p class="big">' + (pick[0] ? 'You pay ' + cents(pick[0]) + '. ' : 'You pay nothing. ') + (fair ? 'That’s fair. But the spec accepts all the others, too.' : 'The spec accepts that too.') + '</p><p class="more">' + step.forgot + '</p>', !fair);
+      verdict(stamp('Accepted') + '<p class="big">' + (pick[0] ? 'You pay ' + cents(pick[0]) : 'You pay nothing') + ', Ana ' + cents(pick[1]) + ', Ben ' + cents(pick[2]) + '. ' + (fair ? 'That’s fair. But the spec accepts all the others, too.' : 'The spec accepts that too.') + '</p><p class="more">' + step.forgot + '</p>');
       return button(fair ? 'Tell the AI its own answer is wrong' : step.fix, true, function () { go(L + 1); });
     }
     if (!game.accepts(pick)) verdict(stamp('Refused') + '<p class="big">You ' + cents(pick[0]) + ', Ana ' + cents(pick[1]) + ', Ben ' + cents(pick[2]) + '.</p><p class="more">That breaks a promise: ' + step.adds[0] + '</p>');
     else verdict(stamp('Accepted') + '<p class="big">' + (same(pick, game.right) ? 'That’s the AI’s answer now.' : 'Also fair.') + '</p><p class="more">It keeps every promise.</p>');
-    button('What did you forget to say?', true, function () { $('meant').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); $('meant').querySelector('h2').focus({ preventScroll: true }); }); button(step.next, false, function () { var h = $('fair-title'); h.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); });
+    button('What did you forget to say?', true, function () {
+      var bill = [].find.call($('meant').querySelectorAll('nav button'), function (b) { return b.textContent === 'split a bill between friends'; }); if (bill) bill.click(); // the same story goes on
+      $('meant').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); $('meant').querySelector('h2').focus({ preventScroll: true }); }); button(step.next, false, function () { var h = $('fair-title'); h.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); });
   }
 
   /* the model's file with the visitor's answer as one more theorem, opened in Lean's own web editor */
@@ -113,7 +116,7 @@
   }
 
   function go(n) {
-    var first = !step; L = n; since = performance.now(); step = LEVELS[n]; moved = wasLie = false; from = pick || null;
+    var first = !step; L = n; since = performance.now(); step = LEVELS[n]; moved = false; from = pick || null;
     if (n === 0) { marks = game.marks(); marks.forEach(function (m) { m.fall = 0; }); pick = game.start.slice(); from = pick; shown = marks.length; }
     game.right = n ? CODES : AI;
     marks.forEach(function (m) { m.want = game.accepts(m.y) ? 0 : 1; if (first) m.fall = m.want; });
@@ -133,6 +136,7 @@
   /* ---- input ---- */
   /* on a phone the verdict can sit below the screen: when a move ends, bring it in */
   function reveal() { ($('play').offsetHeight > innerHeight ? $('actions') : $('play')).scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); }
+  if (canvas) { // lean.html has only the tasks further down
   $('slide').oninput = function () { move(game.fromSlider(+this.value)); };
   var before; $('slide').onpointerdown = function () { before = pick; }; $('slide').onpointercancel = function () { move(before); };
   $('slide').onchange = function () { this.focus({ preventScroll: true }); reveal(); };
@@ -157,9 +161,10 @@
   canvas.onclick = function (e) { if (!early()) move(nearest(e)); reveal(); };
   addEventListener('resize', layout);
   go(0);
+  }
 
-  /* ---- further down, for people who read Lean: three tasks, three people. Bit 3 * person + task says that this person gets this task ---- */
-  (function () {
+  /* ---- lean.html: three tasks, three people. Bit 3 * person + task says that this person gets this task ---- */
+  if ($('hand')) (function () {
     var types = '-- These two types are ours.\nabbrev In := List String × Nat\nabbrev Out := Option (List (List String))', PEOPLE = ['You', 'Ana', 'Ben'], TASKS = ['Dishes', 'Groceries', 'Trash'], now = 511, ai = SAVED.r38, quote = function (t) { return '"' + t + '"'; };
     var one = function (sets) { return sets.every(function (m) { m &= now; return m && !(m & (m - 1)); }); }; // exactly one bit of each set
     function press(m) { now = m; tell(); }
@@ -168,7 +173,7 @@
          act = $('t-actions');
       $('t-verdict').innerHTML = yes ? stamp('Accepted') + '<p class="big">The AI: everybody does everything.</p><p class="more">Now you try. Give each task to one person.</p>'
         : hog ? stamp('Refused') + '<p class="big">' + (hog === 'You' ? 'You do' : hog + ' does') + ' everything.</p><p class="more">The spec refuses that. Now split the work.</p>'
-        : all ? stamp('Refused', true) + '<p class="big">Proved. And wrong.</p><p class="more">' + (one([7, 56, 448]) ? 'One task each' : 'Every task has one person') + ', and the spec refuses it. It only accepts “whatever the program gives”: everybody does everything. That’s like a test that checks a function against itself.</p>'
+        : all ? stamp('Refused') + '<p class="big">Proved. And wrong.</p><p class="more">' + (one([7, 56, 448]) ? 'One task each' : 'Every task has one person') + ', and the spec refuses it. It only accepts “whatever the program gives”: everybody does everything. That’s like a test that checks a function against itself.</p>'
         : stamp('Refused') + '<p class="big">The spec refuses that.</p><p class="more">Now give each task to one person.</p>';
       var b = document.createElement('button'), fair; b.type = 'button'; fair = all && !hog && !yes; b.className = 'btn' + (fair ? '' : ' btn-go'); b.textContent = fair ? 'Back to the AI’s answer' : 'One task each'; b.onclick = function () { press(fair ? 511 : 273); act.firstChild.focus({ preventScroll: true }); }; act.replaceChildren(b);
       [].forEach.call($('hand').querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', !!(now & c.dataset.bit)); });

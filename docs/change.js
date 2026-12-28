@@ -2,7 +2,7 @@
    "Lean accepted 30 of 300": 300 saved specs. The programs and the specs are in change-data.js, fetched only when someone opens one. */
 (function () {
   'use strict';
-  var root = document.getElementById('steps'); if (!root) return;
+  var root = document.getElementById('steps') || document; // lean.html has only the rows of proofs and the board
   var $ = function (s, e) { return (e || root).querySelector(s); }, list = function (s, e) { return [].slice.call((e || root).querySelectorAll(s)); };
   var SAYS = { a: 'It makes one person pay everything.', w: 'The shares don’t add up to the bill.', b: 'It doesn’t run.', x: 'It doesn’t run.', e: 'It splits it evenly.' };
   var loading; function load() { return loading = loading || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'change-data.js?v=dce54c46'; s.onload = ok; s.onerror = function () { loading = null; no(); }; document.head.append(s); }); }
@@ -23,11 +23,11 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)'), steps = list('.st-step'), button = $('button'), reply = $('.reply'), leave = null, wanted;
   function toImpl(pre) { // the program can start far down in the file. Long lines wrap, so we ask the browser where it is
     var t = pre.textContent, at = t.search(/^[ \t]*(?:@\[.*\]\s*)?def impl\b/m), range = document.createRange(); pre.scrollTop = 0; if (at < 0) return;
-    range.setStart(pre.firstChild.firstChild, at); range.setEnd(pre.firstChild.firstChild, at + 3); pre.scrollTop = range.getBoundingClientRect().top - pre.getBoundingClientRect().top - 14;
+    range.setStart(pre.firstChild.firstChild, at); range.setEnd(pre.firstChild.firstChild, at + 3); pre.scrollTop = range.getBoundingClientRect().top - pre.getBoundingClientRect().top - 3;
   }
   function wrote(k, i) { // its reasoning comes first, if there's a quote for this program
     var box = $('.wrote'), n = ((window.NOTES || {})[k] || {})[i]; if (!box) return; box.hidden = !n; if (!n) return;
-    $('blockquote', box).textContent = n[2]; $('.small', box).textContent = 'Character ' + n[0].toLocaleString('en-US') + ' of ' + n[1].toLocaleString('en-US') + ' in its reasoning.' + (n[3] ? ' Before that, it had planned an even split.' : '');
+    $('blockquote', box).textContent = n[2]; $('.small', box).textContent = n[3] ? 'Before that, it had planned an even split.' : '';
   }
   function read(k, i, el) { // the program behind a mark, right below the marks it belongs to
     var now = wanted = {}; load().then(function () { return window.CHANGE[k][i] || 'This reply is empty.'; }, function () { return 'The saved replies didn’t load.'; }).then(function (text) {
@@ -39,7 +39,7 @@
   function draw(k, example) {
     var el = steps[k], tries = el.dataset.tries, answers = el.dataset.answers.split('|'), field = $('.st-field', el), marks = document.createElement('div'), range = document.createElement('input'), tip = document.createElement('p');
     marks.className = 'st-marks'; tip.className = 'st-tip'; tip.hidden = true;
-    tries.split('').forEach(function (t, i) { var m = document.createElement('i'); m.dataset.t = t; m.style.setProperty('--d', Math.round(500 + 1900 * Math.pow(i / 100, .7)) + 'ms'); marks.append(m); });
+    tries.split('').forEach(function (t, i) { var m = document.createElement('i'); m.dataset.t = t; m.style.setProperty('--d', Math.round(300 + 700 * Math.pow(i / 100, .7)) + 'ms'); marks.append(m); });
     range.type = 'range'; range.min = 1; range.max = tries.length; range.value = 1; range.setAttribute('aria-label', el.dataset.asked + ', 100 programs. The arrow keys pick one, Enter shows it.');
     field.replaceChildren(marks, range, tip); matchMedia('(max-width: 1130px)').addEventListener('change', rest);
     function cols() { return +getComputedStyle(field).getPropertyValue('--cols'); }
@@ -65,8 +65,8 @@
     };
     show(0); show(-1); return rest;
   }
-  draw(0); draw(1); draw(2, 'a')();
-  button.onclick = function () {
+  if (steps.length) { draw(0); draw(1); draw(2, 'a')(); }
+  if (steps.length) button.onclick = function () {
     var word = $('.st-gap b'), end = $('.st-end'), from = button.getBoundingClientRect(), byKey = button.matches(':focus-visible'), rest = draw(3, 'e'), says = steps[3].dataset.tries;
     if (leave) leave();
     root.classList.add('st-done'); $('b', end).textContent = '\u00a0';
@@ -75,9 +75,9 @@
     $(byKey ? 'input' : '.st-field', steps[3]).focus({ preventScroll: true });
     setTimeout(function () {
       if (leave !== rest) rest();
-      root.classList.add('st-told'); if (!calm.matches) end.animate([{ opacity: 0 }, { opacity: 1 }], 500);
+      root.classList.add('st-told'); if (!calm.matches) end.animate([{ opacity: 0 }, { opacity: 1 }], 200);
       $('.st-n', steps[3]).textContent = says.split('a').length - 1; $('b', end).textContent = 'With one more word, it never happened in 100 tries. 91 split it evenly, 7 don’t run and 2 lose a few cents.';
-    }, calm.matches ? 0 : 2700);
+    }, calm.matches ? 0 : 1200);
   };
 
   var box = document.getElementById('spec'), rows = list('.got', document), closers = rows.map(function (row, k) {

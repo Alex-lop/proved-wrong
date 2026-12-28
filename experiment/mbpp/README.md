@@ -14,7 +14,7 @@
 - **It asked too much:** in 75 of the 100 tasks. In 65 of those the most common program already passed the tests, and many of these questions were about odd inputs: negative numbers, fractions, emoji. But in 14 of the 65, that program and the author's solution disagree on the input we asked about, which MBPP's tests don't check. We looked at this after counting (`differ.py`).
 - **One program alone** was right 84.5% of the time with the best of the five models (Nemotron 3.5 Super VL, 245 of 290) and 82.1% over all five.
 - **The answers came from the task's own solution,** not from a person.
-- **One task hinges on the time limit** (260). We stop a program after 1.5 seconds for all inputs together. With 2 seconds for each input it comes out right as well, and it would be 89 after one answer.
+- **One task hinges on the time limit** (260). In this run, a program had 1.5 seconds for all inputs together. With 2 seconds for each input it comes out right as well, and it would be 89 after one answer. Since 28 December, 07:15, the tool gives each input 0.3 seconds of its own.
 
 [The rule](RULE.md) was public at 04:03 on 28 December 2026, before the first counted call. One thing came up that it doesn't cover, and [NOTES.md](NOTES.md) says how we handled it. Two Claude sessions counted with separate code and agree on all 100 tasks. [test/results.json](test/results.json) has the counts, and `test/<task>.json` has every program.
 

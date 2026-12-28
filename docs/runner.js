@@ -15,8 +15,24 @@ window.runPrograms = (function () {
         if (e.data.ready) return ok();
         var f = waiting[e.data.id]; delete waiting[e.data.id]; if (f && Array.isArray(e.data.out)) f(e.data.out.map(function (o) { return o.map(checked); }));
       });
-      frame.src = 'runner.html?v=8600a422'; document.body.append(frame);
+      frame.src = 'runner.html?v=33d7c1f4'; document.body.append(frame);
     }));
   }
-  return function (codes, tests) { return start().then(function () { return new Promise(function (ok) { waiting[++id] = ok; frame.contentWindow.postMessage({ id: id, codes: codes, tests: tests }, '*'); }); }); };
+  // A program can still use up the frame's memory, and then the frame never answers. So: null after 6 seconds, and a new frame next time
+  function some(codes, tests) {
+    return start().then(function () { return new Promise(function (ok) {
+      var me = ++id, mine = frame, late = setTimeout(function () { delete waiting[me]; if (frame === mine) { frame.remove(); ready = null; } ok(null); }, 6000);
+      waiting[me] = function (out) { clearTimeout(late); ok(out); }; frame.contentWindow.postMessage({ id: me, codes: codes, tests: tests }, '*');
+    }); });
+  }
+  // Six at a time. If the frame gives up, we run those six one by one, so only the program that did it counts as crashed
+  return async function (codes, tests) {
+    var out = [];
+    for (var i = 0; i < codes.length; i += 6) {
+      var six = codes.slice(i, i + 6), got = await some(six, tests);
+      if (!got) for (var k = 0, got = []; k < six.length; k++) got.push((await some([six[k]], tests) || [tests.map(function () { return '!'; })])[0]);
+      out = out.concat(got);
+    }
+    return out;
+  };
 })();

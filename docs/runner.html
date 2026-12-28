@@ -1,21 +1,34 @@
 <!doctype html><meta charset="utf-8"><title>runner</title>
 <!-- Runs programs a model wrote. The page opens this in a sandboxed frame, so it has no origin, no storage and, by the
-     policy below, no network. Each program gets its own Worker and 1.5 seconds. -->
+     policy below, no network. Each program gets its own Worker, and each input
+     0.3 seconds. A loop that fills a list forever could use up the memory of the whole frame before that, so push stops after 5 million. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:">
 <script>
-var SRC = URL.createObjectURL(new Blob(["onmessage=function(e){var f,out=[];try{f=(0,eval)('(function(){'+e.data.code+'\\n;return f})')()}catch(x){}" +
-  "e.data.tests.forEach(function(a){var r;try{r=JSON.stringify(f.apply(null,a))}catch(x){r='!'}out.push(String(r).slice(0,5000))});postMessage(out)}"]));
+// The worker sends each answer at once. So an input that a program never finishes costs only that answer: we stop the worker and go on with the next input in a new one.
+var SRC = URL.createObjectURL(new Blob(["var __many=0,__push=Array.prototype.push;Array.prototype.push=function(){if((__many+=arguments.length)>5e6)throw 1;return __push.apply(this,arguments)};" +
+  "onmessage=function(e){var f,r,d=e.data,i=d.from;try{f=(0,eval)('(function(){'+d.code+'\\n;return f})')()}catch(x){}postMessage([-1]);" +
+  "for(;i<d.tests.length;i++){__many=0;try{r=JSON.stringify(f.apply(null,d.tests[i]))}catch(x){r='!'}postMessage([i,String(r).slice(0,5000)])}}"]));
+var EACH = 300, STUCK = 5; // milliseconds for one input, and how many endless inputs a program may have before we give up on the rest: 1.5 seconds and five new workers, up to 5 seconds in all on a busy computer, and runner.js waits 6
 function one(code, tests) {
   return new Promise(function (ok) {
-    var w = new Worker(SRC), end = function (r) { clearTimeout(t); w.terminate(); ok(r); }, none = function () { end(tests.map(function () { return '!'; })); }, t = setTimeout(none, 1500);
-    w.onmessage = function (e) { var r = e.data; Array.isArray(r) && r.length === tests.length ? end(r.map(function (x) { return String(x).slice(0, 5000); })) : none(); }; w.onerror = none;
-    w.postMessage({ code: String(code), tests: tests });
+    var out = [], stuck = 0;
+    (function go() {
+      if (out.length >= tests.length) return ok(out);
+      var w = new Worker(SRC), t, loaded = false, wait = function (ms) { clearTimeout(t); t = setTimeout(skip, ms); }, stop = function () { clearTimeout(t); w.onmessage = w.onerror = null; w.terminate(); };
+      function skip() { stop(); out.push('!'); if (!loaded || ++stuck >= STUCK) while (out.length < tests.length) out.push('!'); go(); }
+      w.onmessage = function (e) {
+        var r = e.data;
+        if (Array.isArray(r) && r[0] === -1 && !loaded) loaded = true; else if (Array.isArray(r) && loaded && r[0] === out.length && typeof r[1] === 'string') out.push(r[1].slice(0, 5000));
+        else { loaded = false; return skip(); } // the program sends messages of its own
+        if (out.length < tests.length) return wait(EACH); stop(); ok(out);
+      };
+      w.onerror = skip; wait(1500); w.postMessage({ code: String(code), tests: tests, from: out.length });
+    })();
   });
 }
 onmessage = async function (e) {
   if (e.source !== parent) return;
-  var out = [], codes = e.data.codes;
-  for (var i = 0; i < codes.length; i += 6) out = out.concat(await Promise.all(codes.slice(i, i + 6).map(function (c) { return one(c, e.data.tests); })));
+  var out = await Promise.all(e.data.codes.map(function (c) { return one(c, e.data.tests); })); // runner.js sends six at a time
   parent.postMessage({ id: e.data.id, out: out }, '*');
 };
 parent.postMessage({ ready: true }, '*');

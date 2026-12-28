@@ -12,15 +12,24 @@ from .app import clean, literal
 IMAGE = "node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33"
 DOCKER = ["docker", "run", "--rm", "-i", "--network", "none", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
           "--user", "65534:65534", "--memory", "512m", "--memory-swap", "512m", "--pids-limit", "128", IMAGE, "timeout", "40", "node", "-e"]
-# the same as docs/runner.html: one worker and 1.5 seconds for each program, each answer as JSON, "!" for a crash
+# the same as docs/runner.html: one worker for each program and 0.3 seconds for each input, each answer as JSON, "!" for a crash or an input it never finishes
 MOST = 30_000_000  # bytes we read back, so a program can't fill your memory
 RUNNER = r"""
 const { Worker } = require('worker_threads'), { codes, tests } = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-const SRC = `const { parentPort, workerData: d } = require('worker_threads'); let f; const out = [];
+const SRC = `const { parentPort: p, workerData: d } = require('worker_threads'), send = p.postMessage.bind(p), push = Array.prototype.push; let f, many = 0;
+  Array.prototype.push = function () { if ((many += arguments.length) > 5e6) throw 1; return push.apply(this, arguments) };
   try { f = (0, eval)('(function(){' + d.code + '\\n;return f})')() } catch {}
-  d.tests.forEach(a => { let r; try { r = JSON.stringify(f(...a)) } catch { r = '!' } out.push(String(r).slice(0, 5000)) }); parentPort.postMessage(out)`;
-const one = code => new Promise(ok => { const none = tests.map(() => '!'), w = new Worker(SRC, { eval: true, workerData: { code, tests }, stdout: true, stderr: true, resourceLimits: { maxOldGenerationSizeMb: 48 } });
-  const end = r => { clearTimeout(t); w.terminate(); ok(Array.isArray(r) && r.length === tests.length ? r.map(String) : none) }, t = setTimeout(end, 1500); w.on('message', end).on('error', end).on('exit', end) });
+  send([-1]); for (let i = d.from, r; i < d.tests.length; i++) { many = 0; try { r = JSON.stringify(f(...d.tests[i])) } catch { r = '!' } send([i, String(r).slice(0, 5000)]) }`;
+const EACH = 300, STUCK = 5;
+const one = code => new Promise(ok => { const out = []; let stuck = 0; const rest = () => { while (out.length < tests.length) out.push('!') };
+  (function go() {
+    if (out.length >= tests.length) return ok(out);
+    const w = new Worker(SRC, { eval: true, workerData: { code, tests, from: out.length }, stdout: true, stderr: true, resourceLimits: { maxOldGenerationSizeMb: 48 } }); let t, loaded = false, over = false;
+    const wait = ms => { clearTimeout(t); t = setTimeout(skip, ms) }, stop = () => { over = true; clearTimeout(t); w.terminate() };
+    const skip = () => { if (over) return; stop(); out.push('!'); if (!loaded || ++stuck >= STUCK) rest(); go() };
+    w.on('message', r => { if (over || !Array.isArray(r)) return;
+      if (r[0] === -1) loaded = true; else if (r[0] === out.length && typeof r[1] === 'string') out.push(r[1]); else return;
+      if (out.length < tests.length) return wait(EACH); stop(); ok(out) }).on('error', () => setImmediate(skip)).on('exit', () => setImmediate(skip)); wait(1500) })() });
 (async () => { const out = []; for (let i = 0; i < codes.length; i += 6) out.push(...await Promise.all(codes.slice(i, i + 6).map(one)));
   process.stdout.write('\n' + JSON.stringify(out) + '\n', () => process.exit(0)) })();
 """
@@ -78,6 +87,8 @@ def run(codes, tests):
         assert len(out) == len(codes) and all(len(o) == len(tests) for o in out)
         return [[checked(x) for x in o] for o in out]
     except (ValueError, TypeError, AssertionError, RecursionError):
+        if p.returncode == 137:  # together they used up the memory, and Docker stopped them all: run each one alone, so only the one that did it counts as crashed
+            return [run([c], tests)[0] for c in codes] if len(codes) > 1 else [["!"] * len(tests)]
         sys.exit("Docker couldn't run the programs: " + clean(text[-300:]))
 
 

@@ -42,6 +42,7 @@ jobs:
       - run: node docs/check.mjs
       - run: python3 experiment/notes/count.py | diff - experiment/notes/count.out.txt
       - run: python3 tests/test_app.py
+      - run: python3 tests/test_endless.py
       - run: python3 tests/test_picture.py
   install:
     name: one command, no clone

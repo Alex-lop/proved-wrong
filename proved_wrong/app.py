@@ -206,6 +206,12 @@ def shape(request):
     raise Plain("We couldn't turn that into a function. Try saying it another way.")
 
 
+# "Write f and export it": a browser has no `module`, and neither has the file you copy. So lines that only export are left out.
+# Only at the start of a line, and only a name or a plain list of names: `exports = a + b` inside a function belongs to the program.
+EXPORT = re.compile(r"(?m)^(?:module\.)?exports(?:\.\w+)?[ \t]*=[ \t]*(?:\{[^{}]*\}|[\w$.]+)[ \t]*(?:;[ \t]*)?(?://.*)?$|^export[ \t]+(?:default[ \t]+)?(?=(?:async[ \t]+)?function\b|const\b|let\b|class\b)"
+                    r"|^export[ \t]+(?:default[ \t]+[\w$]+|\{[^{}]*\})[ \t]*(?:;[ \t]*)?(?://.*)?$")
+
+
 def program(model, request, sig, prompt=PROGRAM, **more):
     try:
         text = ask(model, prompt % (request, sig), **more)
@@ -213,7 +219,7 @@ def program(model, request, sig, prompt=PROGRAM, **more):
         return {"type": "failed", "model": model, "why": str(e)}
     m = re.search(r"```\w*\s*\n(.*?)```", text, re.S)
     if m or re.search(r"\bf\b", text):
-        return {"type": "program", "model": model, "code": m[1] if m else text}
+        return {"type": "program", "model": model, "code": EXPORT.sub("", m[1] if m else text)}
     return {"type": "failed", "model": model, "why": "No program in the reply."}
 
 
@@ -271,9 +277,10 @@ def with_examples(request, params, answers):
     return request + ("" if request[-1] in ".?!" else ".") + f" For example, {'; '.join(each)}."
 
 
-def meant(request, answers, examples=False):
+def meant(request, answers, examples=False, asking=False):
     """~20 programs for one request. With answers: first the sentence that was missing, then programs written from it.
-    With examples as well: the person's own request plus their answers takes the place of that sentence."""
+    With examples as well: the person's own request plus their answers takes the place of that sentence.
+    asking: also what a model would ask the person. `ask` in the terminal makes that call itself."""
     s, models = shapes.get(request), MODELS
     if answers:
         if not s:
@@ -289,9 +296,10 @@ def meant(request, answers, examples=False):
     jobs = [m for m, n in models.items() for _ in range(n)]
     yield {"type": "start", "sig": s["sig"], "params": s["params"], "returns": s["returns"], "asked": len(jobs), "models": list(models)}
     yield {"type": "tests", "tests": s["tests"]}
-    pool, got, why = ThreadPoolExecutor(len(jobs) + 1), 0, "Every model was too slow."
+    pool, got, why = ThreadPoolExecutor(len(jobs) + 2), 0, "Every model was too slow."
     try:
         order = None if answers else pool.submit(ordered, request, s)
+        opened = pool.submit(leaves_open, request) if asking and not answers else None
         waiting, end = {pool.submit(program, m, request, s["sig"]): m for m in jobs}, time.monotonic() + PATIENCE
         while waiting and (ready := wait(waiting, max(0, end - time.monotonic()), FIRST_COMPLETED).done):
             for f in ready:
@@ -306,6 +314,8 @@ def meant(request, answers, examples=False):
             yield {"type": "failed", "model": m, "why": "Too slow."}
         if order and wait([order], 1).done and order.result():
             yield {"type": "order", "order": order.result()}
+        if opened and wait([opened], LAST_CALL).done and not opened.exception() and opened.result():
+            yield {"type": "open", "questions": opened.result()}
     finally:  # also when the visitor closes the page: nothing that hasn't started will start
         pool.shutdown(wait=False, cancel_futures=True)
     if not got:
@@ -460,7 +470,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 raise Plain("That's too long.")
             request, answers, examples = read_body(body)
             if self.path == "/api/meant":
-                lock, events = running, meant(request, answers, examples)
+                lock, events = running, meant(request, answers, examples, asking=True)
             elif self.path == "/api/twist":
                 lock, events = aside, twists(request)
             elif self.path == "/api/fits":
