@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proved Wrong</title>
+<meta name="description" content="An AI split the bill. You pay everything. Lean accepted the proof. Try it yourself.">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#play">Skip to your move</a>
+<main class="wrap game">
+  <section class="brief">
+    <p class="eyebrow level" id="level"></p>
+    <h1 id="title" tabindex="-1"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="promises">
+      <h2 id="promise-head"></h2>
+      <ul id="promises"></ul>
+    </div>
+  </section>
+  <section class="play" id="play" aria-label="Your move">
+    <figure id="figure">
+      <p class="tally" id="tally"></p>
+      <canvas id="marks" aria-hidden="true"></canvas>
+      <figcaption id="legend"></figcaption>
+    </figure>
+    <label class="slide"><span id="slide-label"></span><input id="slide" type="range"><output id="slide-out"></output></label>
+    <div class="verdict" id="verdict" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="chips" class="chips"></div>
+    <p class="actions" id="actions"></p>
+  </section>
+  <section class="peek" aria-label="Behind this level">
+    <details><summary>Show the code, the spec and the proof</summary><pre><code id="lean"></code></pre></details>
+    <a class="ask" id="ask" target="_blank" rel="noopener">Ask Lean about this answer yourself ↗</a>
+  </section>
+</main>
+<footer><div class="wrap"><p id="source"></p></div></footer>
+<noscript><p class="wrap">This page needs JavaScript.</p></noscript>
+<script src="data.js"></script>
+<script src="levels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
