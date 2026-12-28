@@ -30,6 +30,15 @@ assert pairs == [([3, 2], {"some": [3, 0]})] and cost == 0.01, pairs
 assert BODY in Fake.sent and '{"x":[1,1],"y":{"some":[1]}}' in Fake.sent
 print("ok   keeps only values from the model's reply")
 
+# elan without a default version: the file isn't to blame.
+find = A.find_lean; A.find_lean = lambda folder: (["sh", "-c", "echo 'error: no default toolchain configured' >&2; exit 1"], folder)
+with tempfile.TemporaryDirectory() as d:
+    open(d + "/S.lean", "w").write(HEAD + BODY)
+    try: A.attack(d + "/S.lean"); assert False, "went on without Lean"
+    except A.Stop as e: assert str(e) == "Lean stopped before it could check this file. It said:\nerror: no default toolchain configured", e
+A.find_lean = find
+print("ok   doesn't blame the file when Lean can't start")
+
 if not shutil.which("lean"): print("skip the real runs: no `lean` on the PATH"); sys.exit(0)
 with tempfile.TemporaryDirectory() as d:
     def run(text):
@@ -45,6 +54,16 @@ with tempfile.TemporaryDirectory() as d:
     r = run('abbrev In := Nat\nabbrev Out := String\ndef impl (x : In) : Out := "a\\u2028b".push (Char.ofNat (97 + x))\ndef Spec (x : In) (y : Out) : Prop := y.length = (impl x).length\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by unfold Spec; infer_instance\n')
     assert r["lines"] and all(f["right"].startswith("a\u2028b") for f in r["found"]), r
     print("ok   an answer with a line separator in it")
+    # Files with a hole in them. Lean only warns at the `sorry` itself, so each of these would pass if we looked at errors alone.
+    two = "abbrev In := Nat\nabbrev Out := Nat\ndef impl (x : In) : Out := x + x\n"
+    loose = two + "def Spec (x : In) (y : Out) : Prop := y = 2 * x ∨ (x = 97 ∧ y = 5)\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by unfold Spec; infer_instance\n"
+    for name, lemma in [("a lemma that is still `sorry`", "theorem"), ("a wrong axiom", "axiom")]:
+        r = run(loose + f"@[simp] {lemma} wish (x y : Nat) : (y = 2 * x ∨ (x = 97 ∧ y = 5)) ↔ y = x + x" + " := sorry\n" * (lemma == "theorem"))
+        assert not r["found"] and r["proof"] is None and r["unfinished"], r
+        print("ok   no proof from", name)
+    r = run(two + "def Spec (x : In) (y : Out) : Prop := y = 2 * x\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := .isTrue sorry\n")
+    assert r["found"] and not r["lines"] and r["unfinished"], r
+    print("ok   no wrong answer from a Decidable instance that is still `sorry`")
     r = run("abbrev In := Nat\nabbrev Out := Nat\ndef valid (x : In) : Bool := x < 3\ndef impl (x : In) : Out := x\ndef Spec (x : In) (y : Out) : Prop := x < 3 → y = x\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by unfold Spec; infer_instance\n")
     assert not r["found"], r["found"][:2]
     print("ok   leaves out inputs that `valid` refuses")

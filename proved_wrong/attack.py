@@ -11,9 +11,12 @@ The file defines In, Out, impl, Spec and a Decidable instance for Spec, all at t
 `def valid (x : In) : Bool` is optional: inputs where it is false are skipped. In and Out are built from Nat, Int, Bool, Char,
 String, UInt8, Unit, List, Array, Option and pairs.
 
-First small changes to `impl x`, then every small answer, for small inputs. If NEBIUS_API_KEY is set, a model reads the file and
-suggests more pairs. It can only suggest values: we read them as JSON and write the Lean ourselves. Everything runs with your own
-Lean, on your own file. A pair counts only if Lean's kernel accepts the line we print.
+First small changes to `impl x`, then every small answer, for small inputs. A pair counts only if Lean's kernel accepts the line we
+print, without `sorry` and with Lean's three standard axioms at most. Everything runs with your own Lean.
+A Lean file can run code while it compiles. Only use this on a file you would also open in your editor.
+
+Nothing leaves your computer unless you add --ask-model. Then, if nothing was found, a model on Nebius Token Factory reads the file
+(with your NEBIUS_API_KEY) and suggests more pairs. It can only suggest values: we read them as JSON and write the Lean ourselves.
 Exit code: 0 nothing found, 1 other answers found, 2 it could not run.
 """
 import argparse, itertools, json, os, re, shutil, signal, subprocess, sys, tempfile, time
@@ -25,6 +28,7 @@ import judge
 from answers import atoms, near, small
 SECONDS, TOTAL, MEMORY = 60, 180, 3000      # for one run of Lean, for everything together; megabytes for Lean's own -M
 MODEL = "deepseek-ai/DeepSeek-V4-Pro-0813"
+STANDARD = {"propext", "Quot.sound", "Classical.choice"}
 J = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -62,6 +66,7 @@ class Lean:
     def __init__(s, path):
         s.cmd, s.cwd = find_lean(os.path.dirname(os.path.abspath(path)))
         s.dir, s.end = tempfile.mkdtemp(prefix="proved-wrong-"), time.time() + TOTAL
+        s.unfinished = False         # Lean accepted something, but only with `sorry` or an extra axiom
 
     def run(s, args, stdin="", seconds=SECONDS):
         """(exit code, stdout, stderr). The exit code is None if it hit the time limit; then stdout holds what came before."""
@@ -85,8 +90,21 @@ class Lean:
     def compile(s, name, src, seconds=SECONDS):
         open(f"{s.dir}/{name}.lean", "w").write(src)
         rc, out, err = s.run(["--json", "-o", f"{s.dir}/{name}.olean", f"{s.dir}/{name}.lean"], seconds=seconds)
-        ms = [m for m in map(_json, out.split("\n")) if isinstance(m, dict) and m.get("severity") == "error"]
-        return rc, ms, err
+        return rc, [m for m in map(_json, out.split("\n")) if isinstance(m, dict) and "severity" in m], err
+
+    def accepts(s, name, claims, seconds=SECONDS):
+        """For each claim ": statement := by tactic", on one line: does the kernel accept it, on standard axioms only?
+        `sorry` in a lemma of the file gives no error where the lemma is used, so the axioms are what tells. None: time limit."""
+        rc, ms, _ = s.compile(name, "import Target\n" + "".join(f"theorem provedWrong_{i} {c}\n#print axioms provedWrong_{i}\n" for i, c in enumerate(claims)), seconds)
+        if rc is None: return None
+        errors, ax = {m["pos"]["line"] for m in ms if m["severity"] == "error"}, {}
+        for m in ms:
+            t = re.fullmatch(r"'provedWrong_(\d+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])\s*", m["data"], re.S)
+            if t and m["severity"] == "information": ax[int(t[1])] = set(re.split(r"[\s,]+", t[2] or "")) - {""}
+        fine = [rc in (0, 1) and 2 + 2 * i not in errors and i in ax for i in range(len(claims))]
+        ok = [f and ax[i] <= STANDARD for i, f in enumerate(fine)]
+        s.unfinished |= any(f and not o for f, o in zip(fine, ok))
+        return ok
 
 
 def _json(l):
@@ -116,11 +134,9 @@ def confirm(lean, names, helpers, tin, tout, found):
     lines = [[f"example : Spec {judge.lit(tin, c['x'])} {judge.lit(tout, c['y'])} ∧ {judge.lit(tout, c['y'])} ≠ impl {judge.lit(tin, c['x'])} := by {w}" for w in ways] for c in found]
     lines = [[l.replace(f"∧ {judge.lit(tout, c['y'])} ≠", f"∧ ({judge.lit(tout, c['y'])} : Out) ≠", 1) for l in ls] for ls, c in zip(lines, found)]
     flat = [l for ls in lines for l in ls]
-    rc, ms, err = lean.compile("Confirm", "import Target\n" + "\n".join(flat) + "\n", 20 if len(found) > 1 else 10)
-    if rc is None: return [None] if len(found) == 1 else [confirm(lean, names, helpers, tin, tout, [c])[0] for c in found[:5]] + [None] * len(found[5:])
-    bad = {m["pos"]["line"] - 2 for m in ms}
-    if rc and not ms: return [None] * len(found)
-    return [next((l for k, l in enumerate(ls) if i * len(ways) + k not in bad), None) for i, ls in enumerate(lines)]
+    ok = lean.accepts("Confirm", [l.removeprefix("example ") for l in flat], 20 if len(found) > 1 else 10)
+    if ok is None: return [None] if len(found) == 1 else [confirm(lean, names, helpers, tin, tout, [c])[0] for c in found[:5]] + [None] * len(found[5:])
+    return [next((l for k, l in enumerate(ls) if ok[i * len(ways) + k]), None) for i, ls in enumerate(lines)]
 
 
 AIRTIGHT = "theorem airtight : ∀ (x : In) (y : Out), {v}Spec x y → y = impl x := by\n  {t}"
@@ -132,9 +148,8 @@ def one_answer(lean, valid, names, helpers):
     ways = [f"{intro}; simpa [{d}] using h", f"{intro}; unfold Spec impl In Out at *; omega", f"{intro}; grind [{d}]",
             f"{intro}; cases y <;> grind [{d}]", f"{intro}; simp_all [{d}]; done", f"{intro}; simp only [{d}] at *; split at h <;> grind"]
     texts = [AIRTIGHT.format(v="valid x = true → " * valid, t=w) for w in ways]
-    rc, ms, _ = lean.compile("OneAnswer", "import Target\n" + "".join(t.replace("theorem airtight", "example").replace("\n", "") + "\n" for t in texts))
-    bad = {m["pos"]["line"] - 2 for m in ms}
-    return None if rc is None or rc and not ms else next((t for i, t in enumerate(texts) if i not in bad), None)
+    ok = lean.accepts("OneAnswer", [t.removeprefix("theorem airtight ").replace("\n", "") for t in texts])
+    return next((t for t, o in zip(texts, ok or []) if o), None)
 
 
 def ask_model(model, limit, src, tin, tout, examples, say):
@@ -177,9 +192,11 @@ def attack(path, model=None, limit=0.05, show=5, say=print):
     lean = Lean(path)
     try:
         rc, ms, err = lean.compile("Target", src)
+        ms = [m for m in ms if m["severity"] == "error"]
         if rc != 0:
-            raise Stop(f"Lean needed more than {SECONDS} seconds for this file." if rc is None else "Lean doesn't accept this file yet:\n" +
-                       ("\n".join(f"  line {m['pos']['line']}: {m['data'][:300]}" for m in ms[:3]) or err[-600:]))
+            raise Stop(f"Lean needed more than {SECONDS} seconds for this file." if rc is None else
+                       "Lean doesn't accept this file yet:\n" + "\n".join(f"  line {m['pos']['line']}: {m['data'][:300]}" for m in ms[:3]) if ms else
+                       "Lean stopped before it could check this file. It said:\n" + (err.strip()[-600:] or f"nothing (exit code {rc})"))
         ev = open(f"{EXPERIMENT}/lean/tool/Eval.lean", encoding="utf-8").read()
         for a, b in [("import Model", "import Target"), ("/-CLAUSES-/", ""),
                      ('[("impl", Wire.enc fx)]', f'[("impl", Wire.enc fx), ("valid", .bool ({"valid x" if valid else "true"}))]'),
@@ -221,20 +238,21 @@ def attack(path, model=None, limit=0.05, show=5, say=print):
         picked = (picked + [c for c in found if c not in picked])[:show * 2]
         lines = [l for l in confirm(lean, names, helpers, tin, tout, picked) if l][:show] if picked else []
         proof = None if found else one_answer(lean, valid, names, helpers)
-        return {"tried": tried, "judged": judged, "accepted": len(found), "hung": hung, "lines": lines, "found": found, "proof": proof, "cost": cost,
+        return {"tried": tried, "judged": judged, "accepted": len(found), "hung": hung, "lines": lines, "found": found, "proof": proof, "unfinished": lean.unfinished, "cost": cost,
                 "statement": AIRTIGHT.format(v="valid x = true → " * valid, t="sorry")}
     finally: shutil.rmtree(lean.dir, ignore_errors=True)
 
 
 def main(argv=None):
-    a = argparse.ArgumentParser(prog="python3 -m proved_wrong attack", description="Find wrong answers that a Lean spec still accepts.")
+    a = argparse.ArgumentParser(prog="python3 -m proved_wrong attack", description="Find wrong answers that a Lean spec still accepts. "
+                                "A Lean file can run code while it compiles: only use this on a file you would also open in your editor.")
     a.add_argument("file")
-    a.add_argument("--model", default=MODEL, help=f"which Token Factory model to ask, if NEBIUS_API_KEY is set (default {MODEL})")
-    a.add_argument("--no-model", action="store_true", help="never send the file anywhere")
-    a.add_argument("--limit", type=float, default=0.05, help="the most to spend, in dollars (default 0.05)")
+    a.add_argument("--ask-model", action="store_true", help="if nothing is found, send the file to a model on Nebius Token Factory and try its ideas too. Needs NEBIUS_API_KEY. Without this option nothing leaves your computer")
+    a.add_argument("--model", default=MODEL, help=f"which model --ask-model asks (default {MODEL})")
+    a.add_argument("--limit", type=float, default=0.05, help="the most --ask-model may spend, in dollars (default 0.05)")
     a = a.parse_args(argv)
-    key = os.environ.get("NEBIUS_API_KEY", "").strip()
-    try: r = attack(a.file, None if a.no_model or not key else a.model, a.limit)
+    if a.ask_model and not os.environ.get("NEBIUS_API_KEY", "").strip(): print("--ask-model needs a Token Factory key in NEBIUS_API_KEY.", file=sys.stderr); return 2
+    try: r = attack(a.file, a.model if a.ask_model else None, a.limit)
     except Stop as e: print(e, file=sys.stderr); return 2
     except (OSError, UnicodeDecodeError) as e: print(f"{a.file}: {getattr(e, 'strerror', None) or e}", file=sys.stderr); return 2
     if r["lines"]:
@@ -243,10 +261,12 @@ def main(argv=None):
         print("\nWhether they're wrong is your call: if another answer is fine too, the Spec is right.")
     elif r["accepted"]:
         c = r["found"][0]
-        print(f"\nThe compiled Spec accepted {r['accepted']} other answers, for example x = {J(c['x'])}, y = {J(c['y'])}, but Lean's kernel couldn't settle any of them with `decide`. So this is a hint, not a finding.")
+        print(f"\nThe compiled Spec accepted {r['accepted']} other answers, for example x = {J(c['x'])}, y = {J(c['y'])}, but "
+              + ("Lean's proof of it rests on a `sorry` or an extra axiom in your file" if r["unfinished"] else "Lean's kernel couldn't settle any of them with `decide`") + ". So this is a hint, not a finding.")
     elif r["proof"]:
         print(f"\nNo other answer passes, for any input. Lean accepts this proof:\n\n{r['proof']}")
     else:
         print(f"\nNo other answer found. That's no proof: {r['judged']} answers were judged, on small inputs only."
-              + ("" if key and not a.no_model else " No model was asked.") + f"\nTo be sure, prove this. A few general tactics didn't:\n\n{r['statement']}")
+              + ("" if a.ask_model else " No model was asked.") + f"\nTo be sure, prove this. " + ("Our tactics only got there with a `sorry` or an extra axiom in your file, which doesn't count" if r["unfinished"] else "A few general tactics didn't")
+              + f":\n\n{r['statement']}")
     return 1 if r["lines"] else 0
