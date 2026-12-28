@@ -20,7 +20,7 @@ Design the JavaScript function they need. Reply with only JSON, like this answer
 
 "params": the plain values the function works on, never the request itself or a sentence to be understood. Types: string, number, boolean or json (a list or an object).
 "returns": only the kind of value, such as a number, a string, a list of strings, or an object with its field names. Don't settle anything the request leaves open.
-"tests": 25 different inputs from ordinary life, short, where two sensible programmers might give different answers because the request didn't say. Each is a list with one value per parameter.'''
+"tests": 25 different inputs. Each is a list with one value per parameter. First think of what the request leaves open, then pick inputs where two sensible programmers would give different answers because of it. Only inputs that really turn up in ordinary people's lives, as short as possible. No emoji, no nonsense, nothing empty or broken.'''
 PROGRAM = '''Someone asked for this: "%s"
 
 Write it as one self-contained JavaScript function with this signature:
