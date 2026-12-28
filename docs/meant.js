@@ -54,7 +54,7 @@ function draw(moved) {
   const q = next(), box = el('div'); box.tabIndex = -1; box.style.outline = 'none';
   const count = asked.length ? `${n} of ${total} programs agree with you${q ? ' so far' : ''}.` : `Each mark is a program. The ones that disagree with you will fall.`;
   if (q) {
-    box.append(el('p', 'label', asked.length ? 'They still disagree. Which one did you mean?' : 'You didn’t say. Which one did you mean?'), el('p', 'asked', K.input(d.tests[q.j])));
+    box.append(el('p', 'label', asked.length ? 'Got it. They still disagree here:' : 'You didn’t say. Which one did you mean?'), el('p', 'asked', K.input(d.tests[q.j])));
     Object.entries(q.c).sort((x, y) => y[1] - x[1]).forEach(([o, k]) => { const b = btn('answer', answer(o, d.tests[q.j]), () => { asked.push([q.j, o]); live = live.filter(r => r.out[q.j] === o); draw(true); }); b.append(el('small', '', plural(k, 'program'))); box.append(b); });
     box.append(marks, el('p', 'note', count));
   } else end(box, live[0], n, total, marks);
@@ -76,11 +76,11 @@ function end(box, r, n, total, marks) {
     if (off) { const j = off[0], c = {}; fresh.forEach(o => c[o[j]] = (c[o[j]] || 0) + 1);
       gap = el('details', '', el('summary', '', 'What the sentence still doesn’t settle'), el('p', '', `${flat(K.input(d.tests[j]))}. You were never asked about this one, and the programs don’t agree:`),
         el('div', 'row', answer(r.out[j], d.tests[j]), el('small', '', n === 1 ? 'the program that agreed with you' : `the ${n} that agreed with you`)), ...Object.entries(c).map(([o, k]) => el('div', 'row', answer(o, d.tests[j]), el('small', '', `${k} of ${fresh.length} new ones`)))); }
-  } else if (!d.kind) box.append(el('p', 'note', 'We have no sentence that passed our test here, so these are your own answers.'));
+  } else if (!d.kind) box.append(el('p', 'note', 'We don’t have one sentence that says this, so here are your own answers.'));
   else if (r.say) box.append(el('p', 'note', fresh.length ? `The model’s sentence was “${r.say.s}”, but ${good.length ? `only ${good.length} of ${fresh.length}` : `none of the ${fresh.length}`} new programs did what you meant. So these are your own answers.` : `The model’s sentence was “${r.say.s}”, but no new program came back to test it.`));
   else { const say = btn('btn btn-go', 'Turn that into one sentence', () => sentence(r)); box.append(el('p', 'note', 'These are your own answers. A model can turn them into one sentence, and new programs will test it.'), el('p', 'actions', say)); }
   const bf = d.kind ? null : BACKFIRE[d.req]?.(r);
-  if (bf) box.append(el('div', 'backfire', el('p', 'label', 'Now watch your rule on this one'), el('p', 'asked', bf[0]), el('p', 'result', bf[1]), el('p', 'note', 'Is that what you meant? There’s always one more thing you forgot to say.')));
+  if (bf) box.append(el('div', 'backfire', el('p', 'label', 'A program that agrees with you, on this one'), el('p', 'asked', bf[0]), el('p', 'result', bf[1]), el('p', 'note', 'Is that what you meant? There’s always one more thing you forgot to say.')));
   box.append(marks, el('p', 'note', `${n} of ${total} programs did it your way from the start.`));
   if (gap) box.append(gap);
   const code = el('details', '', el('summary', '', n === 1 ? 'The program that agrees with you' : `The ${n} programs that agree with you`)); d.programs.filter(p => d.readings[p.c] === r).forEach((p, i) => code.append(el('p', 'note', `${i + 1}. ${p.m}`), el('pre', '', p.code))); box.append(code);
@@ -159,6 +159,6 @@ if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) fetch('/api/status').t
   const form = el('form', 'own', el('label', '', 'Your own request', f), go, el('p', 'note', `About 20 programs from 5 models, on your key. It stops at $${st.limit.toFixed(2)}.`));
   form.onsubmit = e => { e.preventDefault(); own(f.value.trim()); }; left.append(form);
 }).catch(() => {});
-const url = new URLSearchParams(location.search); start(DATA[+url.get('r') || 0] || DATA[0]);
+const url = new URLSearchParams(location.search); start(DATA[+(url.get('r') ?? 1)] || DATA[0]); // the bill first: the visitor comes from one
 for (const c of url.get('pick') || '') root.querySelectorAll('.answer')[c - 1]?.click();
 })();

@@ -108,7 +108,7 @@
     if (tries > 12) button('Show me', false, function () { pick = [2000]; say(); kick(); });
   }
   function done() {
-    var more = $('meant'); if (more) button('What did you forget to say?', true, function () { more.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); [].forEach.call(more.querySelectorAll('.pick button'), function (b) { if (b.textContent === 'split a bill between friends') b.click(); }); more.querySelector('h2').focus({ preventScroll: true }); });
+    var more = $('fair-title'); if (more) button('Does it just split badly?', true, function () { more.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); more.focus({ preventScroll: true }); });
     button('Start again', false, function () { go(0); }); }
 
   function askLean() {
@@ -146,13 +146,13 @@
     marks.forEach(function (m) { m.want = game.accepts(m.y) ? 0 : 1; if (game !== old && first) m.fall = m.want; });
     tallyFrom = shown; goal = marks.filter(function (m) { return !m.want; }).length; if (first || n === 0) shown = goal; fellAt = performance.now();
     count(n);
-    $('title').textContent = step.title; $('lede').innerHTML = step.lede; promises(); tally(); chips();
+    $('title').textContent = step.fits && game.accepts(pick) ? step.fits : step.title; $('lede').innerHTML = step.lede; promises(); tally(); chips();
     var name = game === GAMES.leap ? 'leap' : 'split', K = ['up', 'down', 'sq'];
     var ai = [SAVED.real, SAVED.repair][n]; $('lean').textContent = ai ? '-- The model wrote every line below. We changed nothing.\n\n' + ai.source : SAVED[name].source;
     $('legend').innerHTML = (goal > 6 ? game.legend : game.legend.slice(0, 2)).map(function (t, i) { return i === 1 && goal === marks.length ? '' : '<span><i class="k ' + K[i] + '"></i>' + t + '</span>'; }).join('');
     $('slide-label').textContent = game.label; $('slide').min = game.min; $('slide').max = game.max;
     $('source').innerHTML = !n ? 'A saved run of ' + SAVED.real.model + ' on Nebius Token Factory: ' + SAVED.real.seconds + ' seconds, $' + SAVED.real.dollars + '. The prompt asked for a spec “written naturally, the way you would explain it to a colleague”. ' + SAVED.real.odds + ' <a href="run.json">See the whole run</a>.'
-      : n === 1 ? 'The same conversation, saved: ' + SAVED.repair.seconds + ' more seconds, $' + SAVED.repair.dollars + '. We told the model what its program answers and that its spec accepts it, then “No, that’s wrong.” Lean refused two tries and accepted the third. We ran this second round once. The proof that only the order can change, on any bill, was written by Claude, another AI. <a href="run.json">See the whole run</a>.'
+      : n === 1 ? 'The same conversation, saved: ' + SAVED.repair.seconds + ' more seconds, $' + SAVED.repair.dollars + '. We told the model what its program answers and that its spec accepts it, then “No, that’s wrong.” Lean refused two tries and accepted the third. We ran this second round once. The proof that only the order can change, on any bill, was written by Claude, another AI. So was <a href="lean/Split.lean">a spec that settles the last cent</a>. <a href="run.json">See the whole run</a>.'
       : 'Our own example, written to make this point. Lean ' + SAVED.leap.lean + ' checked the proofs. The right answers come from your browser’s calendar.';
     layout(); say();
     if (!first) { $('title').focus({ preventScroll: true }); if ($('level').getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }

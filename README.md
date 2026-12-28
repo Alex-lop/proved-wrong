@@ -6,7 +6,7 @@
 
 **[Play it in your browser](https://alex-lop.github.io/proved-wrong/)**. No setup.
 
-We asked DeepSeek V4 Pro to "split an amount of cents into n shares", with a proof. Its program makes the first person pay everything. Lean, a proof checker, accepted the proof, because the spec only asks for two things: n shares, and they add up. Nobody said evenly. The program didn't ask, and the spec doesn't care.
+We asked DeepSeek V4 Pro to "split an amount of cents into n shares", with a proof. Its program makes the first person pay everything. Lean, a proof checker, accepted the proof, because the spec only asks for two things: n shares, and they add up. Nobody said evenly. The spec doesn't ask for it either.
 
 A proof tells you the code keeps its promises. It can't tell you that you asked for the right ones. This project shows you what else a spec would accept.
 
@@ -19,7 +19,7 @@ A proof tells you the code keeps its promises. It can't tell you that you asked 
 
 ## Does it just split badly?
 
-No. We asked DeepSeek V4 Pro to "split an amount of cents into n shares" again, and never said evenly. Asked for just the program, it split evenly 18 times out of 18. Asked for a spec and a proof too, it made one person pay everything 7 times out of 18. Six more replies were cut off at our length limit, and we don't count those as one person paying.
+No. We asked DeepSeek V4 Pro to "split an amount of cents into n shares" again, and never said evenly. Asked for just the program, it split evenly 18 times out of 18. Asked for a spec and a proof too, it made one person pay everything 7 times out of 18. Six more replies were cut off at our length limit, the same for both, and we don't count those as one person paying.
 
 We didn't check those proofs, only what the programs do. It's one request to one model, and it can't tell us why. Every try is in [`docs/fair.json`](docs/fair.json). [Vero](https://arxiv.org/abs/2608.13522) and [AlgoVeri](https://arxiv.org/abs/2602.09464) have seen models pick easier programs when they also have to prove them.
 
