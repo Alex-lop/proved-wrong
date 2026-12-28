@@ -196,7 +196,8 @@ def attack(path, model=None, limit=0.05, show=5, say=print):
         if rc != 0:
             raise Stop(f"Lean needed more than {SECONDS} seconds for this file." if rc is None else
                        "Lean doesn't accept this file yet:\n" + "\n".join(f"  line {m['pos']['line']}: {m['data'][:300]}" for m in ms[:3]) if ms else
-                       "Lean stopped before it could check this file. It said:\n" + (err.strip()[-600:] or f"nothing (exit code {rc})"))
+                       "Lean stopped before it could check this file. It said:\n" + (err.strip()[-600:] or f"nothing (exit code {rc})")
+                       + "\nOr put a file named `lean-toolchain` next to yours, with this line in it: leanprover/lean4:v4.36.0" * ("no default toolchain" in err))
         ev = open(f"{EXPERIMENT}/lean/tool/Eval.lean", encoding="utf-8").read()
         for a, b in [("import Model", "import Target"), ("/-CLAUSES-/", ""),
                      ('[("impl", Wire.enc fx)]', f'[("impl", Wire.enc fx), ("valid", .bool ({"valid x" if valid else "true"}))]'),

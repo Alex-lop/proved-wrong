@@ -1,5 +1,5 @@
 """python3 tests/test_attack.py     The parts that need no Lean and no key, then real runs if `lean` is there."""
-import os, shutil, sys, tempfile, time
+import os, shutil, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from proved_wrong import attack as A
 
@@ -35,11 +35,11 @@ find = A.find_lean; A.find_lean = lambda folder: (["sh", "-c", "echo 'error: no 
 with tempfile.TemporaryDirectory() as d:
     open(d + "/S.lean", "w").write(HEAD + BODY)
     try: A.attack(d + "/S.lean"); assert False, "went on without Lean"
-    except A.Stop as e: assert str(e) == "Lean stopped before it could check this file. It said:\nerror: no default toolchain configured", e
+    except A.Stop as e: assert str(e).startswith("Lean stopped before it could check this file. It said:\nerror: no default toolchain configured\n") and "lean-toolchain" in str(e), e
 A.find_lean = find
 print("ok   doesn't blame the file when Lean can't start")
 
-if not shutil.which("lean"): print("skip the real runs: no `lean` on the PATH"); sys.exit(0)
+if not shutil.which("lean") or subprocess.run(["lean", "--version"], capture_output=True, cwd=tempfile.gettempdir()).returncode: print("skip the real runs: there is no `lean` that starts here"); sys.exit(0)
 with tempfile.TemporaryDirectory() as d:
     def run(text):
         open(d + "/S.lean", "w").write(text); return A.attack(d + "/S.lean", say=lambda *a: None)
