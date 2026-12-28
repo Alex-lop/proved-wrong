@@ -45,6 +45,15 @@ Inputs to try it on:
 Which of these inputs would a real person most likely use for this request? Answer in JSON, nothing else:
 {"likely": [the numbers, most likely first], "unrealistic": [the numbers of inputs that make no sense for this request, or that hardly anyone would ever use for it]}
 Every number belongs in exactly one of the two lists.'''
+OPEN = '''Someone asked a programmer for this: "%s"
+The function: %s
+The note behind it is only one programmer's guess. If it settles something the request doesn't say, that is still open.
+
+What does the request leave open? Write up to six questions to the person who asked, the most important first. Only ask about what changes the result for an input a real person could use, and ask nothing twice.
+For each question give one input, as short as possible, and two or three possible answers: exactly what f returns for that input. The answers must differ.
+
+Reply with only JSON, like this for "is it the weekend":
+{"questions": [{"question": "Does Friday evening count as the weekend?", "input": {"date": "2026-12-25 20:00"}, "answers": [false, true]}]}'''
 # Programs that keep to the words and still get it wrong, on purpose. The person sees at most one of their answers, and only if every vote agrees.
 TWIST = ('''Someone asked for this: "%s"
 
@@ -150,6 +159,9 @@ def is_json(text):
         return False
 
 
+TEXT = re.compile(r'("(?:[^"\\\n]|\\.)*")(?:\.repeat\((\d{1,4})\)(?:\.trim\(\))?)?')
+
+
 def repeated(m):
     """A string, or the finished text for "ab ".repeat(200). Too long: left as it is, and that input is dropped."""
     n = int(m[2] or 0)
@@ -173,7 +185,7 @@ def shape(request):
     try:
         text = re.search(r"\{.*\}", ask(WRITER, SIGNATURE % request, 5000), re.S)[0]
         text = re.sub(r"(?m)(\],?)[ \t]*//.*$", r"\1", text)  # models like to explain an input behind it
-        text = re.sub(r'("(?:[^"\\\n]|\\.)*")(?:\.repeat\((\d{1,4})\)(?:\.trim\(\))?)?', repeated, text)
+        text = TEXT.sub(repeated, text)
         lines = [l for l in text.split("\n") if not re.fullmatch(r"\s*\[.*\],?\s*", l) or is_json(l.strip().rstrip(","))]
         d = json.loads(re.sub(r",(\s*\])", r"\1", "\n".join(lines)), parse_constant=int)
         params = [{"name": p["name"], "type": p["type"]} for p in d["params"]]
@@ -214,6 +226,36 @@ def ordered(request, s):
         return [i for i in likely if type(i) is int and i in every] + [i for i in every if i not in likely and i not in odd]
     except (Plain, TypeError, ValueError, KeyError, RecursionError):
         return None
+
+
+def leaves_open(request):
+    """What a model would ask the person: up to six questions, each with an input and the answers it could have, as JSON text.
+    What doesn't fit the function is dropped. The rest works without this, so no usable reply is just an empty list."""
+    s, found, at = shapes[request], [], 0
+    kind = lambda v: float if type(v) is int else type(v)
+    kinds = [{kind(v) for v in column} for column in zip(*s["tests"])]  # null isn't a text, unless the function's own inputs have one
+    whole = lambda x: int(float(x)) if float(x).is_integer() else float(x)  # 1.0 is 1 in JavaScript
+    read = json.JSONDecoder(parse_constant=int, parse_float=whole)
+    try:
+        text = TEXT.sub(repeated, ask(WRITER, OPEN % (request, s["sig"]), 4000))
+    except Plain:
+        return []
+    while (at := text.find("{", at)) >= 0:
+        try:
+            d, at = read.raw_decode(text, at)
+        except (ValueError, RecursionError):
+            at += 1  # one broken question doesn't cost us the others
+            continue
+        for q in d["questions"] if isinstance(d.get("questions"), list) else [d]:
+            try:
+                args, words = [q["input"][p["name"]] for p in s["params"]], clean(re.sub(r"\s+", " ", q["question"]).strip())[:200]
+                json.dumps(args, allow_nan=False)
+                outs = list(dict.fromkeys(json.dumps(a, ensure_ascii=False, separators=(",", ":"), sort_keys=True, allow_nan=False) for a in q["answers"]))
+                if words and isinstance(q["answers"], list) and len(outs) > 1 and len(q["input"]) == len(args) and all(kind(v) in k for v, k in zip(args, kinds)) and all(args != f["args"] for f in found):
+                    found.append({"question": words, "args": args, "outs": outs})
+            except (TypeError, ValueError, KeyError, RecursionError):
+                pass
+    return found[:6]
 
 
 def shown(answers):
