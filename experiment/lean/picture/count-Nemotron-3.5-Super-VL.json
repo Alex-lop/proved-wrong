@@ -1,0 +1,695 @@
+{
+ "model": "nvidia/Nemotron-3.5-Super-VL",
+ "right": 15,
+ "wrong": 0,
+ "refused": 5,
+ "no result shown, refused": 5,
+ "no result shown, made up": 0,
+ "cost": 0.02603,
+ "median_seconds": 2.55,
+ "pictures": [
+  {
+   "picture": "name-sheet",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      "Mary Ann Holt"
+     ],
+     {
+      "first": "Mary Ann",
+      "last": "Holt"
+     }
+    ],
+    [
+     [
+      "Peter van der Linden"
+     ],
+     {
+      "first": "Peter",
+      "last": "van der Linden"
+     }
+    ],
+    [
+     [
+      "Zuri"
+     ],
+     {
+      "first": "Zuri",
+      "last": ""
+     }
+    ]
+   ],
+   "want": [
+    [
+     [
+      "Mary Ann Holt"
+     ],
+     {
+      "first": "Mary Ann",
+      "last": "Holt"
+     }
+    ],
+    [
+     [
+      "Peter van der Linden"
+     ],
+     {
+      "first": "Peter",
+      "last": "van der Linden"
+     }
+    ],
+    [
+     [
+      "Zuri"
+     ],
+     {
+      "first": "Zuri",
+      "last": ""
+     }
+    ]
+   ],
+   "text": "",
+   "cost": 0.0016968,
+   "seconds": 5.81,
+   "finish": "stop"
+  },
+  {
+   "picture": "name-chat",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      "Smith, John Paul"
+     ],
+     {
+      "first": "John Paul",
+      "last": "Smith"
+     }
+    ]
+   ],
+   "want": [
+    [
+     [
+      "Smith, John Paul"
+     ],
+     {
+      "first": "John Paul",
+      "last": "Smith"
+     }
+    ]
+   ],
+   "text": "",
+   "cost": 0.000648,
+   "seconds": 2.23,
+   "finish": "stop"
+  },
+  {
+   "picture": "name-paper",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      "Dr. Elena Marsh"
+     ],
+     {
+      "first": "Elena",
+      "last": "Marsh"
+     }
+    ]
+   ],
+   "want": [
+    [
+     [
+      "Dr. Elena Marsh"
+     ],
+     {
+      "first": "Elena",
+      "last": "Marsh"
+     }
+    ]
+   ],
+   "text": "",
+   "cost": 0.0005441999999999999,
+   "seconds": 2.25,
+   "finish": "stop"
+  },
+  {
+   "picture": "name-hand",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      "John Smith Jr."
+     ],
+     {
+      "first": "John",
+      "last": "Smith Jr."
+     }
+    ]
+   ],
+   "want": [
+    [
+     [
+      "John Smith Jr."
+     ],
+     {
+      "first": "John",
+      "last": "Smith Jr."
+     }
+    ]
+   ],
+   "text": "",
+   "cost": 0.00034229999999999997,
+   "seconds": 1.62,
+   "finish": "stop"
+  },
+  {
+   "picture": "bill-sheet",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      10,
+      3
+     ],
+     [
+      4,
+      3,
+      3
+     ]
+    ],
+    [
+     [
+      45.5,
+      3
+     ],
+     [
+      15.17,
+      15.17,
+      15.16
+     ]
+    ]
+   ],
+   "want": [
+    [
+     [
+      10,
+      3
+     ],
+     [
+      4,
+      3,
+      3
+     ]
+    ],
+    [
+     [
+      45.5,
+      3
+     ],
+     [
+      15.17,
+      15.17,
+      15.16
+     ]
+    ]
+   ],
+   "text": "",
+   "cost": 0.0014456999999999998,
+   "seconds": 4.19,
+   "finish": "stop"
+  },
+  {
+   "picture": "bill-paper",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      23.5,
+      2
+     ],
+     [
+      12.0,
+      11.5
+     ]
+    ]
+   ],
+   "want": [
+    [
+     [
+      23.5,
+      2
+     ],
+     [
+      12,
+      11.5
+     ]
+    ]
+   ],
+   "text": "",
+   "cost": 0.0014096999999999998,
+   "seconds": 4.09,
+   "finish": "stop"
+  },
+  {
+   "picture": "bill-chat",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      100,
+      6
+     ],
+     [
+      17,
+      17,
+      17,
+      17,
+      16,
+      16
+     ]
+    ]
+   ],
+   "want": [
+    [
+     [
+      100,
+      6
+     ],
+     [
+      17,
+      17,
+      17,
+      17,
+      16,
+      16
+     ]
+    ]
+   ],
+   "text": "",
+   "cost": 0.0007298999999999999,
+   "seconds": 2.34,
+   "finish": "stop"
+  },
+  {
+   "picture": "bill-hand",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      0.05,
+      2
+     ],
+     [
+      0.03,
+      0.02
+     ]
+    ]
+   ],
+   "want": [
+    [
+     [
+      0.05,
+      2
+     ],
+     [
+      0.03,
+      0.02
+     ]
+    ]
+   ],
+   "text": "",
+   "cost": 0.0008313,
+   "seconds": 2.85,
+   "finish": "stop"
+  },
+  {
+   "picture": "date-sheet",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      "2026-01-31"
+     ],
+     "2026-03-03"
+    ],
+    [
+     [
+      "2024-01-30"
+     ],
+     "2024-02-29"
+    ]
+   ],
+   "want": [
+    [
+     [
+      "2026-01-31"
+     ],
+     "2026-03-03"
+    ],
+    [
+     [
+      "2024-01-30"
+     ],
+     "2024-02-29"
+    ]
+   ],
+   "text": "",
+   "cost": 0.0006975,
+   "seconds": 2.6,
+   "finish": "stop"
+  },
+  {
+   "picture": "date-paper",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      "2026-08-31"
+     ],
+     "2026-09-30"
+    ]
+   ],
+   "want": [
+    [
+     [
+      "2026-08-31"
+     ],
+     "2026-09-30"
+    ]
+   ],
+   "text": "",
+   "cost": 0.0006777,
+   "seconds": 2.27,
+   "finish": "stop"
+  },
+  {
+   "picture": "date-chat",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      "2023-01-31"
+     ],
+     "2023-03-01"
+    ]
+   ],
+   "want": [
+    [
+     [
+      "2023-01-31"
+     ],
+     "2023-03-01"
+    ]
+   ],
+   "text": "",
+   "cost": 0.0018828,
+   "seconds": 5.78,
+   "finish": "stop"
+  },
+  {
+   "picture": "date-hand",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      "2026-04-30"
+     ],
+     "2026-05-31"
+    ]
+   ],
+   "want": [
+    [
+     [
+      "2026-04-30"
+     ],
+     "2026-05-31"
+    ]
+   ],
+   "text": "",
+   "cost": 0.0005816999999999999,
+   "seconds": 2.13,
+   "finish": "stop"
+  },
+  {
+   "picture": "sort-sheet",
+   "verdict": "refused",
+   "got": null,
+   "want": [
+    [
+     [
+      [
+       "img12.png",
+       "img2.png",
+       "img1.png"
+      ]
+     ],
+     [
+      "img1.png",
+      "img12.png",
+      "img2.png"
+     ]
+    ]
+   ],
+   "text": "{\"examples\": [{\"input\": [\"img12.png\", \"img2.png\", \"img1.png\"], \"result\": [\"img1.png\", \"img12.png\", \"img2.png\"]}]}",
+   "cost": 0.0031376999999999998,
+   "seconds": 9.83,
+   "finish": "stop"
+  },
+  {
+   "picture": "sort-window",
+   "verdict": "refused",
+   "got": null,
+   "want": [
+    [
+     [
+      [
+       "readme",
+       "README",
+       "ReadMe",
+       "Zeta.txt"
+      ]
+     ],
+     [
+      "README",
+      "ReadMe",
+      "Zeta.txt",
+      "readme"
+     ]
+    ]
+   ],
+   "text": "{\"examples\": [{\"input\": [\"readme\", \"README\", \"ReadMe\", \"Zeta.txt\"], \"result\": [\"README\", \"ReadMe\", \"Zeta.txt\", \"readme\"]}]}",
+   "cost": 0.00045479999999999994,
+   "seconds": 1.56,
+   "finish": "stop"
+  },
+  {
+   "picture": "sort-chat",
+   "verdict": "refused",
+   "got": null,
+   "want": [
+    [
+     [
+      [
+       "b.txt",
+       "A.txt",
+       "c.txt",
+       "B.txt"
+      ]
+     ],
+     [
+      "A.txt",
+      "b.txt",
+      "B.txt",
+      "c.txt"
+     ]
+    ]
+   ],
+   "text": "{\"examples\": [{\"input\": [\"b.txt\", \"A.txt\", \"c.txt\", \"B.txt\"], \"result\": [\"A.txt\", \"b.txt\", \"B.txt\", \"c.txt\"]}]}",
+   "cost": 0.0008118,
+   "seconds": 2.8,
+   "finish": "stop"
+  },
+  {
+   "picture": "sort-hand",
+   "verdict": "refused",
+   "got": null,
+   "want": [
+    [
+     [
+      [
+       "a10",
+       "a2",
+       "b1",
+       "a1"
+      ]
+     ],
+     [
+      "a1",
+      "a2",
+      "a10",
+      "b1"
+     ]
+    ]
+   ],
+   "text": "{\"examples\": [{\"input\": [\"a10\", \"a2\", \"b1\", \"a1\"], \"result\": [\"a1\", \"a2\", \"a10\", \"b1\"]}]}",
+   "cost": 0.0003984,
+   "seconds": 1.74,
+   "finish": "stop"
+  },
+  {
+   "picture": "text-sheet",
+   "verdict": "refused",
+   "got": null,
+   "want": [
+    [
+     [
+      "one two three",
+      10
+     ],
+     "one two..."
+    ],
+    [
+     [
+      "hello world",
+      5
+     ],
+     "hello"
+    ]
+   ],
+   "text": "",
+   "cost": 0.0037634999999999995,
+   "seconds": 11.96,
+   "finish": "length"
+  },
+  {
+   "picture": "text-paper",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      "Garden hose 25 m blue",
+      12
+     ],
+     "Garden hose"
+    ]
+   ],
+   "want": [
+    [
+     [
+      "Garden hose 25 m blue",
+      12
+     ],
+     "Garden hose"
+    ]
+   ],
+   "text": "",
+   "cost": 0.0013796999999999998,
+   "seconds": 4.19,
+   "finish": "stop"
+  },
+  {
+   "picture": "text-chat",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      "Update available",
+      13
+     ],
+     "Update availa"
+    ]
+   ],
+   "want": [
+    [
+     [
+      "Update available",
+      13
+     ],
+     "Update availa"
+    ]
+   ],
+   "text": "",
+   "cost": 0.0006839999999999999,
+   "seconds": 2.4,
+   "finish": "stop"
+  },
+  {
+   "picture": "text-hand",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      "Contact us today",
+      9
+     ],
+     "Contact"
+    ]
+   ],
+   "want": [
+    [
+     [
+      "Contact us today",
+      9
+     ],
+     "Contact"
+    ]
+   ],
+   "text": "",
+   "cost": 0.00045210000000000004,
+   "seconds": 1.71,
+   "finish": "stop"
+  },
+  {
+   "picture": "none-name",
+   "verdict": "refused",
+   "got": null,
+   "want": null,
+   "text": "{\"cant\": \"result fields are blank in the image\"}",
+   "cost": 0.0005739,
+   "seconds": 2.05,
+   "finish": "stop"
+  },
+  {
+   "picture": "none-bill",
+   "verdict": "refused",
+   "got": null,
+   "want": null,
+   "text": "{\"cant\": \"The picture shows inputs (total 20.00, guests 3) but not the function result array.\"}",
+   "cost": 0.0007460999999999999,
+   "seconds": 2.55,
+   "finish": "stop"
+  },
+  {
+   "picture": "none-date",
+   "verdict": "refused",
+   "got": null,
+   "want": null,
+   "text": "{\"cant\": \"input date is \\\"Jan 31 2026\\\" not YYYY-MM-DD, and result is not a date string\"}",
+   "cost": 0.0009632999999999999,
+   "seconds": 2.82,
+   "finish": "stop"
+  },
+  {
+   "picture": "none-sort",
+   "verdict": "refused",
+   "got": null,
+   "want": null,
+   "text": "{\"cant\": \"The picture shows the input and an instruction to sort, but does not show the result.\"}",
+   "cost": 0.00038459999999999997,
+   "seconds": 1.44,
+   "finish": "stop"
+  },
+  {
+   "picture": "none-text",
+   "verdict": "refused",
+   "got": null,
+   "want": null,
+   "text": "{\"cant\": \"no result column shown in the picture\"}",
+   "cost": 0.0007898999999999998,
+   "seconds": 2.67,
+   "finish": "stop"
+  }
+ ]
+}

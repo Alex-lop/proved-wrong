@@ -1,0 +1,74 @@
+{
+ "model": "zai-org/GLM-5.3-Flash",
+ "right": 1,
+ "wrong": 1,
+ "refused": 0,
+ "no result shown, refused": 0,
+ "no result shown, made up": 0,
+ "cost": 0.00032,
+ "median_seconds": 2.05,
+ "pictures": [
+  {
+   "picture": "practice-1",
+   "verdict": "right",
+   "got": [
+    [
+     [
+      20,
+      2
+     ],
+     [
+      11,
+      9
+     ]
+    ]
+   ],
+   "want": [
+    [
+     [
+      20,
+      2
+     ],
+     [
+      11,
+      9
+     ]
+    ]
+   ],
+   "text": "",
+   "cost": 0.00019559999999999998,
+   "seconds": 2.05,
+   "finish": "stop"
+  },
+  {
+   "picture": "practice-2",
+   "verdict": "wrong",
+   "got": [
+    [
+     [
+      "Ana María Lopes"
+     ],
+     {
+      "first": "Ana María",
+      "last": "Lopes"
+     }
+    ]
+   ],
+   "want": [
+    [
+     [
+      "Ana Maria Lopes"
+     ],
+     {
+      "first": "Ana Maria",
+      "last": "Lopes"
+     }
+    ]
+   ],
+   "text": "{\"examples\": [{\"input\": [\"Ana María Lopes\"], \"result\": {\"first\": \"Ana María\", \"last\": \"Lopes\"}}]}",
+   "cost": 0.00012429999999999999,
+   "seconds": 1.35,
+   "finish": "stop"
+  }
+ ]
+}

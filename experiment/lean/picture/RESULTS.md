@@ -1,0 +1,28 @@
+# Can a model read the result you meant from a picture? Two tests, 28 December 2026
+
+**First test, failed** (`RULE.md`, `count-*.json`). 20 pictures with an example in them. A model passed with at least 16 right and at most 2 wrong.
+
+| | Right | Wrong | No usable answer | Made up a result (5 more pictures that show none) |
+|---|---|---|---|---|
+| Nemotron 3.5 Super VL | **15** | 0 | 5 | 0 |
+| GLM-5.3-Flash | 18 | 0 | 2 | 1 |
+
+Nemotron missed the limit by one. Four of its five misses came from our reply format, which asked for a list inside a list. In the fifth it ran out
+of output tokens. We didn't rescore anything.
+
+**Second test, passed** (`RULE2.md`, `count2.json`). 30 new pictures, a simpler format, and a different question: is it safer to fill something in only
+if both models read the same? The limits: at least 16 of 20 right, none wrong, at most 1 of 10 made up, and fewer bad answers than GLM alone.
+
+| | Right (of 20) | Wrong | Nothing filled in | Made up a result (of 10 that show none) |
+|---|---|---|---|---|
+| **Both must agree** | **19** | 0 | 1 | 1 |
+| GLM-5.3-Flash alone | 19 | 1 | 0 | 2 |
+| Nemotron 3.5 Super VL alone | 20 | 0 | 0 | 1 |
+
+The app uses both. This test doesn't show that two models read better than Nemotron alone.
+
+**What this can't show.** All pictures are made up by Claude. The handwriting is a font and the photos are simulated, so real ones will be harder. 20 and 30
+pictures are few. "…" and three dots look the same in a picture, and we didn't test that.
+
+Each rule was fixed with hashes (`RULE.sha256`, `RULE2.sha256`) before its first counted call. There was one reply per picture and model, and no third test. All
+replies are in `replies/`. Both tests cost $0.07 together. To count again without a key or any cost: `python3 read2.py count`.

@@ -1,0 +1,175 @@
+{
+ "pair": {
+  "right": 1,
+  "wrong": 0,
+  "nothing filled in": 0,
+  "no result shown: made up": 0,
+  "no result shown: refused": 1
+ },
+ "GLM-5.3-Flash alone": {
+  "right": 1,
+  "wrong": 0,
+  "nothing filled in": 0,
+  "no result shown: made up": 0,
+  "no result shown: refused": 1
+ },
+ "Nemotron 3.5 Super VL alone": {
+  "right": 1,
+  "wrong": 0,
+  "nothing filled in": 0,
+  "no result shown: made up": 0,
+  "no result shown: refused": 1
+ },
+ "pair passes": false,
+ "Nemotron goes in": false,
+ "cost of this round": 0.0016,
+ "both rounds, practice included": 0.03608,
+ "seconds, median and slowest": {
+  "Nemotron": [
+   172.35,
+   172.35
+  ],
+  "GLM": [
+   173.14,
+   173.14
+  ]
+ },
+ "pictures": {
+  "pair": [
+   {
+    "picture": "practice-3",
+    "verdict": "right",
+    "got": [
+     [
+      {
+       "names": [
+        "z.txt",
+        "y.txt"
+       ]
+      },
+      [
+       "y.txt",
+       "z.txt"
+      ]
+     ]
+    ],
+    "want": [
+     [
+      {
+       "names": [
+        "z.txt",
+        "y.txt"
+       ]
+      },
+      [
+       "y.txt",
+       "z.txt"
+      ]
+     ]
+    ]
+   },
+   {
+    "picture": "practice-4",
+    "verdict": "refused",
+    "got": null,
+    "want": null
+   }
+  ],
+  "glm": [
+   {
+    "picture": "practice-3",
+    "verdict": "right",
+    "got": [
+     [
+      {
+       "names": [
+        "z.txt",
+        "y.txt"
+       ]
+      },
+      [
+       "y.txt",
+       "z.txt"
+      ]
+     ]
+    ],
+    "want": [
+     [
+      {
+       "names": [
+        "z.txt",
+        "y.txt"
+       ]
+      },
+      [
+       "y.txt",
+       "z.txt"
+      ]
+     ]
+    ],
+    "text": "",
+    "cost": 0.000119,
+    "seconds": 171.39,
+    "finish": "stop"
+   },
+   {
+    "picture": "practice-4",
+    "verdict": "refused",
+    "got": null,
+    "want": null,
+    "text": "{\"cant\": \"picture shows the input (40 for 2 people) but only asks 'how much each?' — no result value is shown\"}",
+    "cost": 0.00021480000000000002,
+    "seconds": 173.14,
+    "finish": "stop"
+   }
+  ],
+  "nemotron": [
+   {
+    "picture": "practice-3",
+    "verdict": "right",
+    "got": [
+     [
+      {
+       "names": [
+        "z.txt",
+        "y.txt"
+       ]
+      },
+      [
+       "y.txt",
+       "z.txt"
+      ]
+     ]
+    ],
+    "want": [
+     [
+      {
+       "names": [
+        "z.txt",
+        "y.txt"
+       ]
+      },
+      [
+       "y.txt",
+       "z.txt"
+      ]
+     ]
+    ],
+    "text": "",
+    "cost": 0.0005415,
+    "seconds": 171.94,
+    "finish": "stop"
+   },
+   {
+    "picture": "practice-4",
+    "verdict": "refused",
+    "got": null,
+    "want": null,
+    "text": "{\"cant\": \"the picture shows the input (40, 2) and the question, but not the result\"}",
+    "cost": 0.0007268999999999999,
+    "seconds": 172.35,
+    "finish": "stop"
+   }
+  ]
+ }
+}

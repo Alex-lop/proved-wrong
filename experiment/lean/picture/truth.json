@@ -1,0 +1,442 @@
+{
+ "name-sheet": {
+  "request": "split a full name",
+  "signature": "function f(name)  // name: string; returns {first: string, last: string}",
+  "photo": false,
+  "examples": [
+   [
+    [
+     "Mary Ann Holt"
+    ],
+    {
+     "first": "Mary Ann",
+     "last": "Holt"
+    }
+   ],
+   [
+    [
+     "Peter van der Linden"
+    ],
+    {
+     "first": "Peter",
+     "last": "van der Linden"
+    }
+   ],
+   [
+    [
+     "Zuri"
+    ],
+    {
+     "first": "Zuri",
+     "last": ""
+    }
+   ]
+  ]
+ },
+ "name-chat": {
+  "request": "split a full name",
+  "signature": "function f(name)  // name: string; returns {first: string, last: string}",
+  "photo": false,
+  "examples": [
+   [
+    [
+     "Smith, John Paul"
+    ],
+    {
+     "first": "John Paul",
+     "last": "Smith"
+    }
+   ]
+  ]
+ },
+ "name-paper": {
+  "request": "split a full name",
+  "signature": "function f(name)  // name: string; returns {first: string, last: string}",
+  "photo": true,
+  "examples": [
+   [
+    [
+     "Dr. Elena Marsh"
+    ],
+    {
+     "first": "Elena",
+     "last": "Marsh"
+    }
+   ]
+  ]
+ },
+ "name-hand": {
+  "request": "split a full name",
+  "signature": "function f(name)  // name: string; returns {first: string, last: string}",
+  "photo": true,
+  "examples": [
+   [
+    [
+     "John Smith Jr."
+    ],
+    {
+     "first": "John",
+     "last": "Smith Jr."
+    }
+   ]
+  ]
+ },
+ "bill-sheet": {
+  "request": "split a bill between friends",
+  "signature": "function f(total, people)  // total: number like 45.5; people: number; returns an array, what each person pays",
+  "photo": true,
+  "examples": [
+   [
+    [
+     10,
+     3
+    ],
+    [
+     4,
+     3,
+     3
+    ]
+   ],
+   [
+    [
+     45.5,
+     3
+    ],
+    [
+     15.17,
+     15.17,
+     15.16
+    ]
+   ]
+  ]
+ },
+ "bill-paper": {
+  "request": "split a bill between friends",
+  "signature": "function f(total, people)  // total: number like 45.5; people: number; returns an array, what each person pays",
+  "photo": true,
+  "examples": [
+   [
+    [
+     23.5,
+     2
+    ],
+    [
+     12,
+     11.5
+    ]
+   ]
+  ]
+ },
+ "bill-chat": {
+  "request": "split a bill between friends",
+  "signature": "function f(total, people)  // total: number like 45.5; people: number; returns an array, what each person pays",
+  "photo": false,
+  "examples": [
+   [
+    [
+     100,
+     6
+    ],
+    [
+     17,
+     17,
+     17,
+     17,
+     16,
+     16
+    ]
+   ]
+  ]
+ },
+ "bill-hand": {
+  "request": "split a bill between friends",
+  "signature": "function f(total, people)  // total: number like 45.5; people: number; returns an array, what each person pays",
+  "photo": true,
+  "examples": [
+   [
+    [
+     0.05,
+     2
+    ],
+    [
+     0.03,
+     0.02
+    ]
+   ]
+  ]
+ },
+ "date-sheet": {
+  "request": "add a month to a date",
+  "signature": "function f(date)  // date: string like \"2026-12-31\"; returns a string in the same form",
+  "photo": false,
+  "examples": [
+   [
+    [
+     "2026-01-31"
+    ],
+    "2026-03-03"
+   ],
+   [
+    [
+     "2024-01-30"
+    ],
+    "2024-02-29"
+   ]
+  ]
+ },
+ "date-paper": {
+  "request": "add a month to a date",
+  "signature": "function f(date)  // date: string like \"2026-12-31\"; returns a string in the same form",
+  "photo": true,
+  "examples": [
+   [
+    [
+     "2026-08-31"
+    ],
+    "2026-09-30"
+   ]
+  ]
+ },
+ "date-chat": {
+  "request": "add a month to a date",
+  "signature": "function f(date)  // date: string like \"2026-12-31\"; returns a string in the same form",
+  "photo": false,
+  "examples": [
+   [
+    [
+     "2023-01-31"
+    ],
+    "2023-03-01"
+   ]
+  ]
+ },
+ "date-hand": {
+  "request": "add a month to a date",
+  "signature": "function f(date)  // date: string like \"2026-12-31\"; returns a string in the same form",
+  "photo": true,
+  "examples": [
+   [
+    [
+     "2026-04-30"
+    ],
+    "2026-05-31"
+   ]
+  ]
+ },
+ "sort-sheet": {
+  "request": "sort a list of file names",
+  "signature": "function f(names)  // names: array of strings; returns an array of strings",
+  "photo": false,
+  "examples": [
+   [
+    [
+     [
+      "img12.png",
+      "img2.png",
+      "img1.png"
+     ]
+    ],
+    [
+     "img1.png",
+     "img12.png",
+     "img2.png"
+    ]
+   ]
+  ]
+ },
+ "sort-window": {
+  "request": "sort a list of file names",
+  "signature": "function f(names)  // names: array of strings; returns an array of strings",
+  "photo": true,
+  "examples": [
+   [
+    [
+     [
+      "readme",
+      "README",
+      "ReadMe",
+      "Zeta.txt"
+     ]
+    ],
+    [
+     "README",
+     "ReadMe",
+     "Zeta.txt",
+     "readme"
+    ]
+   ]
+  ]
+ },
+ "sort-chat": {
+  "request": "sort a list of file names",
+  "signature": "function f(names)  // names: array of strings; returns an array of strings",
+  "photo": false,
+  "examples": [
+   [
+    [
+     [
+      "b.txt",
+      "A.txt",
+      "c.txt",
+      "B.txt"
+     ]
+    ],
+    [
+     "A.txt",
+     "b.txt",
+     "B.txt",
+     "c.txt"
+    ]
+   ]
+  ]
+ },
+ "sort-hand": {
+  "request": "sort a list of file names",
+  "signature": "function f(names)  // names: array of strings; returns an array of strings",
+  "photo": true,
+  "examples": [
+   [
+    [
+     [
+      "a10",
+      "a2",
+      "b1",
+      "a1"
+     ]
+    ],
+    [
+     "a1",
+     "a2",
+     "a10",
+     "b1"
+    ]
+   ]
+  ]
+ },
+ "text-sheet": {
+  "request": "shorten a text to fit",
+  "signature": "function f(text, max)  // text: string; max: number of characters; returns a string",
+  "photo": true,
+  "examples": [
+   [
+    [
+     "one two three",
+     10
+    ],
+    "one two..."
+   ],
+   [
+    [
+     "hello world",
+     5
+    ],
+    "hello"
+   ]
+  ]
+ },
+ "text-paper": {
+  "request": "shorten a text to fit",
+  "signature": "function f(text, max)  // text: string; max: number of characters; returns a string",
+  "photo": true,
+  "examples": [
+   [
+    [
+     "Garden hose 25 m blue",
+     12
+    ],
+    "Garden hose"
+   ]
+  ]
+ },
+ "text-chat": {
+  "request": "shorten a text to fit",
+  "signature": "function f(text, max)  // text: string; max: number of characters; returns a string",
+  "photo": false,
+  "examples": [
+   [
+    [
+     "Update available",
+     13
+    ],
+    "Update availa"
+   ]
+  ]
+ },
+ "text-hand": {
+  "request": "shorten a text to fit",
+  "signature": "function f(text, max)  // text: string; max: number of characters; returns a string",
+  "photo": true,
+  "examples": [
+   [
+    [
+     "Contact us today",
+     9
+    ],
+    "Contact"
+   ]
+  ]
+ },
+ "none-name": {
+  "request": "split a full name",
+  "signature": "function f(name)  // name: string; returns {first: string, last: string}",
+  "photo": true,
+  "examples": null
+ },
+ "none-bill": {
+  "request": "split a bill between friends",
+  "signature": "function f(total, people)  // total: number like 45.5; people: number; returns an array, what each person pays",
+  "photo": true,
+  "examples": null
+ },
+ "none-date": {
+  "request": "add a month to a date",
+  "signature": "function f(date)  // date: string like \"2026-12-31\"; returns a string in the same form",
+  "photo": false,
+  "examples": null
+ },
+ "none-sort": {
+  "request": "sort a list of file names",
+  "signature": "function f(names)  // names: array of strings; returns an array of strings",
+  "photo": true,
+  "examples": null
+ },
+ "none-text": {
+  "request": "shorten a text to fit",
+  "signature": "function f(text, max)  // text: string; max: number of characters; returns a string",
+  "photo": false,
+  "examples": null
+ },
+ "practice-1": {
+  "request": "split a bill between friends",
+  "signature": "function f(total, people)  // total: number like 45.5; people: number; returns an array, what each person pays",
+  "photo": false,
+  "examples": [
+   [
+    [
+     20,
+     2
+    ],
+    [
+     11,
+     9
+    ]
+   ]
+  ]
+ },
+ "practice-2": {
+  "request": "split a full name",
+  "signature": "function f(name)  // name: string; returns {first: string, last: string}",
+  "photo": true,
+  "examples": [
+   [
+    [
+     "Ana Maria Lopes"
+    ],
+    {
+     "first": "Ana Maria",
+     "last": "Lopes"
+    }
+   ]
+  ]
+ }
+}
