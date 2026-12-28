@@ -14,9 +14,9 @@ A proof tells you the code keeps its promises. It can't tell you that you asked 
 
 **For anyone who hands coding tasks to an AI: find out what you forgot to say before the code gets written.**
 
-We typed "turn a duration like 1h30m into seconds" and got 19 programs from five models. For "1 hour 30 minutes", 10 of them say 0 and only 5 say 5,400. Here you see that first, and you pick.
+We typed "turn a duration like 1h30m into seconds" and got 19 programs from five models. For "1 hour 30 minutes", 10 of them say 0 and only 5 say 5,400. Here you see that, and you pick.
 
-It wouldn't have caught the bill: without a proof, 39 of 40 programs split every ordinary bill we tried evenly, and the other one lost a cent. It only asks where programs disagree, and it doesn't use proofs.
+Normal programs agree on the bill: without a proof, 39 of 40 split every ordinary bill we tried evenly, and the other one lost a cent. There was nothing to ask about fairness. So the tool also asks for one answer that fits your words and is [wrong on purpose](experiment/wrong-on-purpose/README.md). For the bill, it showed `[2, 0]`.
 
 ```
 git clone https://github.com/Alex-lop/proved-wrong
@@ -46,9 +46,11 @@ This is another model, gpt-oss-120b. We picked it because it had already done th
 | and a proof | **18 of 100** |
 | and the word "evenly" | **0 of 100** |
 
-We don't know why. It happened with two of the four requests we tried on this model. DeepSeek V4 Pro did it in 7 of 18 tries. DeepSeek V4.1 Flash never did in 18, but 9 of those were cut off. The table counts what the programs do. Lean accepted the proof in only 3 of its 18 cases.
+We don't know why. It happened with two of the four requests we tried on this model. With a proof, DeepSeek V4 Pro did it in 7 of 18 tries. DeepSeek V4.1 Flash never did in 18, but 9 of those were cut off.
 
-We have 300 replies with a proof, 200 in the last two rows and 100 from the earlier test. Lean accepted 30, 17 of them as written. In 25 of the 30, the AI's spec only repeats the program's own calculation, so the proof compares it with itself. In 4 one person pays everything, and in 1 nobody pays. [How we counted](experiment/COUNTING.md), with the tests that didn't show any of this.
+The table counts what the programs do. Of the 18 with a proof, Lean accepted only 3.
+
+gpt-oss-120b gave us 300 replies with a proof, 200 in the last two rows and 100 in the earlier test. Lean accepted 30, 17 of them as written. In 25 of the 30, the AI's spec only repeats the program's own calculation, so the proof compares it with itself. In 4 one person pays everything, and in 1 nobody pays. [How we counted](experiment/COUNTING.md), with the tests that didn't show any of this.
 
 ## Check it yourself
 
