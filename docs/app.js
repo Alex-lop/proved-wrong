@@ -113,7 +113,7 @@
       TASKS.forEach(function (what, t) { var b = document.createElement('button'), bit = 1 << 3 * p + t; b.type = 'button'; b.className = 'chip'; b.textContent = what; b.setAttribute('aria-label', who + ': ' + what); b.dataset.bit = bit; b.onclick = function () { move([pick[0] ^ bit]); reveal(); }; $('hand').append(b); }); });
   }
   function done() {
-    var more = $('fair-title'); if (more) button('Now change the request', true, function () { more.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); more.focus({ preventScroll: true }); });
+    var more = $('meant'); if (more) button('See what you’d forget to say', true, function () { more.parentNode.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); more.querySelector('h2').focus({ preventScroll: true }); });
     button('Start again', false, function () { go(0); }); }
 
   function quote(t) { return '"' + t + '"'; }

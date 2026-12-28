@@ -1,11 +1,11 @@
-/* "Change the request": four versions of one request, 100 saved replies each. The marks come from data-marks on each radio button, one letter a reply.
-   "What did Lean accept?": 300 saved specs. The programs and the specs are in change-data.js, fetched only when someone opens one. */
+/* "Was the request just too vague?": four versions of one request, 100 saved replies each, one mark a reply. The letters and answers are on each .st-step.
+   "Lean accepted 30 of 300": 300 saved specs. The programs and the specs are in change-data.js, fetched only when someone opens one. */
 (function () {
   'use strict';
-  var root = document.getElementById('change'); if (!root) return;
-  var $ = function (s) { return root.querySelector(s); }, list = function (s, e) { return [].slice.call((e || root).querySelectorAll(s)); };
-  var CLASS = { a: 'all', w: 'cut', b: 'cut', e: 'even' }, SAYS = { a: 'It makes one person pay everything.', w: 'The shares don’t add up to the bill.', b: 'It doesn’t run.', x: 'It doesn’t run.', e: 'It splits it evenly.' };
-  var loading; function load() { return loading = loading || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'change-data.js?v=ec7ae248'; s.onload = ok; s.onerror = function () { loading = null; no(); }; document.head.append(s); }); }
+  var root = document.getElementById('steps'); if (!root) return;
+  var $ = function (s, e) { return (e || root).querySelector(s); }, list = function (s, e) { return [].slice.call((e || root).querySelectorAll(s)); };
+  var SAYS = { a: 'It makes one person pay everything.', w: 'The shares don’t add up to the bill.', b: 'It doesn’t run.', x: 'It doesn’t run.', e: 'It splits it evenly.' };
+  var loading; function load() { return loading = loading || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'change-data.js?v=42b4989a'; s.onload = ok; s.onerror = function () { loading = null; no(); }; document.head.append(s); }); }
   // a row of marks: a click opens one. It is one stop for the Tab key, and the arrows walk through it
   function walk(row, box, fill) {
     var marks = list('i', row), at = -1, wanted;
@@ -19,18 +19,58 @@
     row.onkeydown = function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Enter: 0, ' ': 0 }[e.key]; if (d === undefined) return; e.preventDefault(); open(Math.max(0, Math.min(marks.length - 1, at + d))); };
     return close;
   }
-  var asks = list('input[name=ask]'), tries = list('.tries i'), v = 0;
-  var shut = walk($('.tries'), $('.reply'), function (i) {
-    return ['Reply ' + (i + 1) + ' of ' + tries.length + '. ' + SAYS[asks[v].dataset.marks[i]], window.CHANGE[v][i] || 'This reply is empty.', function (pre) { // open it at the program itself
-      var t = pre.textContent, k = t.search(/^\s*(?:@\[.*\]\s*)?def impl\b/m); pre.scrollTop = k > 0 ? t.slice(0, k + 1).split('\n').length * parseFloat(getComputedStyle(pre).lineHeight) - 24 : 0; }];
-  });
-  function show() {
-    v = asks.findIndex(function (a) { return a.checked; }); var a = asks[v].dataset;
-    list('[data-from], [data-only]').forEach(function (e) { e.classList.toggle('off', e.dataset.only ? v !== +e.dataset.only : v < +e.dataset.from); });
-    tries.forEach(function (e, i) { e.className = CLASS[a.marks[i]]; });
-    $('.n').textContent = a.n; $('.note').textContent = a.note; $('.rest').textContent = 'Of the rest, ' + a.say; shut();
+  var calm = matchMedia('(prefers-reduced-motion: reduce)'), steps = list('.st-step'), button = $('button'), reply = $('.reply'), leave = null, wanted;
+  function read(k, i, el) { // the program behind a mark, right below the marks it belongs to
+    var now = wanted = {}; load().then(function () { return window.CHANGE[k][i] || 'This reply is empty.'; }, function () { return 'The saved replies didn’t load.'; }).then(function (text) {
+      if (now !== wanted) return; el.after(reply); $('.which').textContent = 'Reply ' + (i + 1) + ' of 100. ' + SAYS[el.dataset.tries[i]]; $('code').textContent = text; reply.hidden = false;
+      var pre = $('pre'), at = text.search(/^\s*(?:@\[.*\]\s*)?def impl\b/m); pre.scrollTop = at > 0 ? text.slice(0, at + 1).split('\n').length * parseFloat(getComputedStyle(pre).lineHeight) - 24 : 0;
+    });
   }
-  asks.forEach(function (a) { a.onchange = show; }); show();
+  /* One field: the marks, a range input for the keyboard, and a readout of what the chosen program answers.
+     example = the kind of mark to show while nobody is pointing: the last one in the first row, right under the readout. */
+  function draw(k, example) {
+    var el = steps[k], tries = el.dataset.tries, answers = el.dataset.answers.split('|'), field = $('.st-field', el), marks = document.createElement('div'), range = document.createElement('input'), tip = document.createElement('p');
+    marks.className = 'st-marks'; tip.className = 'st-tip'; tip.hidden = true;
+    tries.split('').forEach(function (t, i) { var m = document.createElement('i'); m.dataset.t = t; m.style.setProperty('--d', Math.round(500 + 1900 * Math.pow(i / 100, .7)) + 'ms'); marks.append(m); });
+    range.type = 'range'; range.min = 1; range.max = tries.length; range.value = 1; range.setAttribute('aria-label', el.dataset.asked + ', 100 programs. The arrow keys pick one, Enter shows it.');
+    field.replaceChildren(marks, range, tip); matchMedia('(max-width: 1130px)').addEventListener('change', rest);
+    function cols() { return +getComputedStyle(field).getPropertyValue('--cols'); }
+    function rest() { show(example ? tries.lastIndexOf(example, cols() - 1) : -1); }
+    function show(i) {
+      var on = $('.st-on', marks); if (on) on.classList.remove('st-on');
+      tip.hidden = i < 0; if (i < 0) return;
+      marks.children[i].classList.add('st-on');
+      var a = answers[i], lost = a && a.split(', ').reduce(function (left, share) { return left - share; }, 100), says = a ? a.replace(/\d+/g, '$&¢') : 'doesn’t run', of = '$1 for three' + (lost ? ', ' + lost + '¢ lost' : ' people');
+      var small = document.createElement('small'), mark = document.createElement('i'); small.textContent = of; mark.dataset.t = tries[i]; tip.replaceChildren(small, mark, says);
+      range.value = i + 1; range.setAttribute('aria-valuetext', 'Program ' + (i + 1) + '. ' + of + ': ' + says);
+    }
+    function choose(i) { if (leave && leave !== rest) leave(); leave = rest; show(i); }
+    function at(e) { var m = document.elementFromPoint(e.clientX, e.clientY); return m && m.parentNode === marks ? [].indexOf.call(marks.children, m) : -1; }
+    marks.onpointerdown = marks.onpointermove = function (e) { var i = at(e); if (i >= 0) choose(i); };
+    marks.onclick = function (e) { var i = at(e); if (i >= 0) { choose(i); read(k, i, el); } };
+    marks.onpointerleave = function (e) { if (e.pointerType === 'mouse' && reply.hidden) rest(); };
+    range.onfocus = function () { if (range.matches(':focus-visible')) choose(range.value - 1); };
+    range.oninput = function () { choose(range.value - 1); };
+    range.onkeydown = function (e) {
+      if (e.key === 'Enter') return read(k, range.value - 1, el);
+      var row = { ArrowUp: -1, ArrowDown: 1 }[e.key], to = range.value - 1 + row * cols(); if (row) { e.preventDefault(); if (marks.children[to]) choose(to); }
+    };
+    show(0); show(-1); return rest;
+  }
+  draw(0); draw(1); draw(2, 'a')();
+  button.onclick = function () {
+    var word = $('.st-gap b'), end = $('.st-end'), from = button.getBoundingClientRect(), byKey = button.matches(':focus-visible'), rest = draw(3, 'e'), says = steps[3].dataset.tries;
+    if (leave) leave();
+    root.classList.add('st-done'); $('b', end).textContent = '\u00a0';
+    var to = word.getBoundingClientRect();
+    if (!calm.matches) word.animate([{ transform: 'translate(' + (from.left + from.width / 2 - to.left - to.width / 2) + 'px,' + (from.top + from.height / 2 - to.top - to.height / 2) + 'px) scale(1.5)' }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.3,.9,.4,1)' });
+    $(byKey ? 'input' : '.st-field', steps[3]).focus({ preventScroll: true });
+    setTimeout(function () {
+      if (leave !== rest) rest();
+      root.classList.add('st-told'); if (!calm.matches) end.animate([{ opacity: 0 }, { opacity: 1 }], 500);
+      $('.st-n', steps[3]).textContent = says.split('a').length - 1; $('b', end).textContent = 'With one more word, it never happened in 100 tries.';
+    }, calm.matches ? 0 : 2700);
+  };
 
   var box = document.getElementById('spec'), rows = list('.got', document), closers = rows.map(function (row, k) {
     return walk(row, box, function (i) { var t = window.THROUGH[k][i]; closers.forEach(function (c, j) { if (j !== k) c(); }); row.parentNode.append(box);

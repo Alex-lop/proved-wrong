@@ -47,7 +47,7 @@ const flat = s => s.replace(/\n/g, ', ');
 function start(x, focus) { ctl?.abort(); ctl = null; d = x; K = d.kind || KIND[d.req]; live = d.readings.slice(); asked = []; tried = null; draw(); if (focus) h1.focus({ preventScroll: true }); }
 function draw(moved) {
   const total = d.programs.length, models = new Set(d.programs.map(p => p.m)).size, n = live.reduce((s, r) => s + r.n, 0);
-  lede.replaceChildren(...(d.kind ? ['You asked: “', el('b', '', d.req), '”. '] : ['You ask AI to ', el('b', '', d.req), '. ']), `Here ${total === 1 ? 'is' : 'are'} ${plural(total, 'program')} from ${plural(models, 'AI model')}, out of ${d.asked} tries. They all got the same function signature${d.readings.length > 1 ? ', but they don’t all do the same thing' : ''}.`);
+  lede.replaceChildren(...(d.kind ? ['You asked: “', el('b', '', d.req), '”. '] : ['You ask AI to ', el('b', '', d.req), '. ']), `Here ${total === 1 ? 'is' : 'are'} ${plural(total, 'program')} from ${plural(models, 'AI model')} on Nebius Token Factory, out of ${d.asked} tries. They all got the same function signature${d.readings.length > 1 ? ', but they don’t all do the same thing' : ''}.`);
   nav.replaceChildren(...DATA.map(x => { const b = btn('', x.req.length > 40 ? x.req.slice(0, 38) + '…' : x.req, () => start(x)); b.setAttribute('aria-current', x === d); return b; }));
   { const c = nav.querySelector('[aria-current=true]'); nav.scrollLeft = c.offsetLeft - nav.offsetLeft - 18; }
   const marks = el('div', 'marks', ...d.programs.map(p => el('i', live.includes(d.readings[p.c]) ? '' : 'off'))); marks.setAttribute('aria-hidden', true);
@@ -55,11 +55,17 @@ function draw(moved) {
   const count = asked.length ? `${n} of ${total} programs agree with you${q ? ' so far' : ''}.` : `Each mark is a program. The ones that disagree with you will fall.`;
   if (q) {
     box.append(el('p', 'label', asked.length ? 'Got it. They still disagree here:' : 'You didn’t say. Which one did you mean?'), el('p', 'asked', K.input(d.tests[q.j])));
-    Object.entries(q.c).sort((x, y) => y[1] - x[1]).forEach(([o, k]) => { const b = btn('answer', answer(o, d.tests[q.j]), () => { if (performance.now() - drawn < 400) return; asked.push([q.j, o]); live = live.filter(r => r.out[q.j] === o); draw(true); }); b.append(el('small', '', plural(k, 'program'))); box.append(b); });
-    box.append(marks, el('p', 'note', count));
+    Object.entries(q.c).sort((x, y) => y[1] - x[1]).forEach(([o, k]) => { const b = btn('answer', answer(o, d.tests[q.j]), e => { if (e.isTrusted && performance.now() - drawn < 400) return; asked.push([q.j, o]); live = live.filter(r => r.out[q.j] === o); draw(true); }); b.append(el('small', '', plural(k, 'program'))); box.append(b); });
+    box.append(btn('btn none', 'None of these', none), marks, el('p', 'note', count));
   } else end(box, live[0], n, total, marks);
   box.classList.add('still'); right.replaceChildren(box, tryBox());
   if (moved) { drawn = performance.now(); box.focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 0) box.scrollIntoView(); }
+}
+// no program does what the visitor means: then the request is missing something that no answer here can say
+function none() {
+  if (performance.now() - drawn < 400) return; const f = document.querySelector('#own input');
+  const box = el('div', '', el('p', 'label', 'None of these'), el('p', 'say', 'None of the programs does what you mean.'), el('p', '', f ? 'Say it in your own words, and ask again.' : 'So your request is missing something. Say it in your own words before the code gets written.'), el('p', 'actions', btn('btn', 'Back to the question', () => draw(true))));
+  box.tabIndex = -1; box.style.outline = 'none'; right.replaceChildren(box); if (f) { f.value = d.req; f.focus(); } else { box.focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 0) box.scrollIntoView(); }
 }
 // your answers as a test file for the program you end up with
 const testsOf = () => `// ${d.req}: what I meant\nimport assert from 'node:assert/strict';\n// ${d.sig.split('//')[0].trim()}\n` + asked.filter(([, o]) => o !== '!').map(([j, o]) => `assert.deepEqual(f(${d.tests[j].map(x => JSON.stringify(x)).join(', ')}), ${o});\n`).join('');
