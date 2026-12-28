@@ -9,11 +9,12 @@
 
   /* even shares, extra cents first: only used to place the ring and name the code's own answer in levels 2 and 3 */
   function split(c, n) { return Array.from({ length: n }, function (_, i) { return Math.floor(c / n) + (i < c % n ? 1 : 0); }); }
-  var calendar = function (y) { return new Date(Date.UTC(y, 1, 29)).getUTCMonth() === 1; };
+
 
   /* ---- games: which marks to draw, where, and what a slider position means ---- */
   var sets = {}, who = ['you', 'Ana', 'Ben'], CODES = split(100, 3), AI = SAVED.real.gives;
   Object.keys(SAVED.split.accepts).forEach(function (k) { sets[k] = new Set(SAVED.split.accepts[k]); });
+  var PEOPLE = ['You', 'Ana', 'Ben'], TASKS = ['Dishes', 'Groceries', 'Trash'];
   var GAMES = {
     split: {
       right: AI, start: AI, min: 0, max: 100, label: 'You pay',
@@ -32,17 +33,15 @@
       fromSlider: function (v) { return [v].concat(split(100 - v, 2)); },
       legend: ['fits the spec', 'refused', 'the AI’s answer'], noun: ['way to split $1 fits', 'ways to split $1 fit']
     },
-    leap: {
-      right: null, start: [2024], min: 1900, max: 2100, label: 'Year',
-      marks: function () { var m = []; for (var y = 1900; y <= 2100; y++) m.push({ y: [y] }); return m; },
-      accepts: function (y) { return SAVED.leap.says[y[0] - SAVED.leap.first] === '1'; },
-      /* 20 years to a row, so the century years all stand in the first column */
-      place: function (y, W, H) { var n = y[0] - 1900, w = (W - 44) / 20, h = H / 11; return [44 + (n % 20 + .5) * w, (Math.floor(n / 20) + .5) * h, Math.min(w, h)]; },
-      corners: function (W, H, text) { for (var r = 0; r < 11; r++) text(1900 + r * 20, 0, (r + .5) * H / 11 + 4, 'left'); },
-      slider: function (y) { return y[0]; }, out: function (y) { return y[0]; }, speak: function (y) { return String(y[0]); }, fromSlider: function (v) { return [v]; },
-      legend: ['it says leap year', 'it says no']
+    /* three tasks, three people: bit 3 * person + task says that this person gets this task. The buttons are the whole picture */
+    tasks: {
+      right: null, start: [511], board: true,
+      marks: function () { return Array.from({ length: 512 }, function (_, i) { return { y: [i] }; }); },
+      accepts: function (y) { return SAVED[step.saved].says[y[0]] === '1'; },
+      place: function () { return [0, 0, 9]; }, corners: function () {}, legend: [], noun: ['of 512 ways to hand them out fits', 'of 512 ways to hand them out fit']
     }
   };
+  function bits(m) { return m.toString(2).split('1').length - 1; }
 
   /* ---- the picture ---- */
   var canvas = $('marks'), ctx = canvas.getContext('2d'), marks = [], W = 0, H = 0, raf = 0, last = 0, fellAt = 0, from = null, shown = 0, goal = 0;
@@ -90,46 +89,49 @@
     var fair = Math.max.apply(null, pick) - Math.min.apply(null, pick) < 2;
     if (!L) {
       if (pick[0] === 100) return verdict(stamp('Accepted') + '<p class="big">The AI: you 100¢, Ana 0¢, Ben 0¢.</p><p class="more">Now you try. Drag the ring to the bottom and pay nothing.</p>');
-      verdict(stamp('Accepted', !fair) + '<p class="big">' + (pick[0] ? 'You pay ' + cents(pick[0]) + '. ' : 'You pay nothing. ') + (fair ? 'Fair, and the spec accepts it too.' : 'The spec accepts that too. The proof still holds.') + '</p><p class="more">' + step.forgot + '</p>', !fair);
-      return button(step.fix, true, function () { go(1); });
+      verdict(stamp('Accepted', !fair) + '<p class="big">' + (pick[0] ? 'You pay ' + cents(pick[0]) + '. ' : 'You pay nothing. ') + (fair ? 'Fair, and the spec accepts it too.' : 'The spec accepts that too.') + '</p><p class="more">' + step.forgot + '</p>', !fair);
+      return button(step.fix, true, function () { go(L + 1); });
     }
     if (!game.accepts(pick)) verdict(stamp('Refused') + '<p class="big">It breaks a promise:</p><p class="more">' + step.adds[0] + '</p>');
-    else verdict(stamp('Accepted') + '<p class="big">' + (same(pick, game.right) ? 'That’s the AI’s answer now.' : 'Also fair.') + '</p>');
-    $('actions').innerHTML = '<span class="more">' + step.loose + '</span>'; button(step.next, true, function () { go(2); });
+    else verdict(stamp('Accepted') + '<p class="big">' + (same(pick, game.right) ? 'That’s the AI’s answer now.' : 'Also fair.') + '</p><p class="more">It keeps every promise.</p>');
+    $('actions').innerHTML = '<span class="more">' + step.loose + '</span>'; button(step.next, true, function () { go(L + 1); });
   }
-  function sayLeap() {
-    var y = pick[0], says = game.accepts(pick), truth = calendar(y);
-    if (says !== truth) {
-      verdict(stamp('Proved. And wrong.', true) + '<p class="big">You found it. ' + y + ' was a leap year, and the program says no.</p><p class="more">The spec refuses the right answer, because nobody wrote down the rule for years that 400 divides.</p>', true);
-      $('title').textContent = step.doneTitle; $('lede').textContent = step.doneLede; if (!document.querySelector('.real')) $('source').insertAdjacentHTML('afterbegin', step.doneReal); done(); return;
-    }
-    if (!moved) return verdict('<p class="big">Tap a year, or slide.</p>');
-    verdict('<p class="big">' + y + (says ? ': leap year. ' : ': not a leap year. ') + 'Correct.</p>' + (tries > 3 ? '<p class="more">Hint: try the years that end in 00.</p>' : ''));
-    if (tries > 12) button('Show me', false, function () { pick = [2000]; say(); kick(); });
+  function sayTasks() {
+    var m = pick[0], give = function () { move([273]); reveal(); };
+    if (game.accepts(pick)) { verdict(stamp('Accepted') + '<p class="big">' + step.own + '</p><p class="more">' + step.go + '</p>'); return button(step.help, true, give); }
+    if (![73, 146, 292].every(function (t) { return bits(m & t) === 1; })) { verdict(stamp('Refused') + '<p class="big">The spec refuses that.</p><p class="more">Now give each task to one person.</p>'); return button(step.help, true, give); }
+    verdict(stamp('Refused', true) + '<p class="big">' + ([7, 56, 448].every(function (p) { return bits(m & p) === 1; }) ? 'One task each' : 'Every task has one person') + ', and the spec refuses it.</p><p class="more">' + step.why + '</p>', true);
+    $('title').textContent = step.doneTitle; $('lede').textContent = step.doneLede; done();
+  }
+  function hand() {
+    $('hand').innerHTML = ''; $('hand').hidden = !game.board; $('play').classList.toggle('plain', !!game.board); if (!game.board) return;
+    PEOPLE.forEach(function (who, p) { var s = document.createElement('span'); s.textContent = who; $('hand').append(s);
+      TASKS.forEach(function (what, t) { var b = document.createElement('button'), bit = 1 << 3 * p + t; b.type = 'button'; b.className = 'chip'; b.textContent = what; b.setAttribute('aria-label', who + ': ' + what); b.dataset.bit = bit; b.onclick = function () { move([pick[0] ^ bit]); reveal(); }; $('hand').append(b); }); });
   }
   function done() {
-    var more = $('fair-title'); if (more) button('Back to the bill', true, function () { more.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); more.focus({ preventScroll: true }); });
+    var more = $('fair-title'); if (more) button('Now change the request', true, function () { more.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); more.focus({ preventScroll: true }); });
     button('Start again', false, function () { go(0); }); }
 
+  function quote(t) { return '"' + t + '"'; }
   function askLean() {
-    var ai = [SAVED.real, SAVED.repair][L], yes = game.accepts(pick), leap = game === GAMES.leap;
-    var claim = leap ? 'Spec ' + pick[0] + ' true' : ai ? 'Spec (100, 3) (some [' + pick.join(', ') + '])' : step.spec.replace('spec', 'Spec') + ' (100, 2) [' + pick.join(', ') + ']';
-    var src = ai ? 'abbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\n\n/- From here on, the model wrote every line. -/\n\n' + ai.source.trim() + '\n\n/- The model’s file ends here. The rest is ours. -/' : SAVED[leap ? 'leap' : 'split'].source;
-    if (!leap && !ai) src = src.slice(0, src.indexOf('theorem impl_addsUp'));  /* the specs are enough to judge an answer */
-    return 'https://live.lean-lang.org/#code=' + encodeURIComponent('/- Your answer is the last theorem in this file. No red mark on it means Lean agrees.\n   Change the numbers and Lean checks again. -/\n\n' + src.trim() + '\n\ntheorem yours : ' + (yes ? '' : '¬ ') + claim + ' := by decide\n#print axioms yours\n');
+    var ai = SAVED[step.saved], yes = game.accepts(pick);
+    var claim = game.board ? 'Spec ([' + TASKS.map(quote).join(', ') + '], 3) (some [' + PEOPLE.map(function (_, p) { return '[' + TASKS.filter(function (_, t) { return pick[0] >> 3 * p + t & 1; }).map(quote).join(', ') + ']'; }).join(', ') + '])' : ai ? 'Spec (100, 3) (some [' + pick.join(', ') + '])' : step.spec.replace('spec', 'Spec') + ' (100, 2) [' + pick.join(', ') + ']';
+    var src = ai ? (game.board ? 'abbrev In := List String × Nat\nabbrev Out := Option (List (List String))' : 'abbrev In := Nat × Nat\nabbrev Out := Option (List Nat)') + '\n\n/- From here on, the model wrote every line. -/\n\n' + ai.source.trim() + '\n\n/- The model’s file ends here. The rest is ours. -/' : SAVED.split.source;
+    if (!ai) src = src.slice(0, src.indexOf('theorem impl_addsUp'));  /* the specs are enough to judge an answer */
+    return 'https://live.lean-lang.org/#code=' + encodeURIComponent('/- Your answer is the last theorem in this file. No red mark on it means Lean agrees.\n   Change the numbers and Lean checks again. -/\n\n' + src.trim() + '\n\ntheorem yours : ' + (yes ? '' : '¬ ') + claim + ' := by ' + (game.board ? step.simp : 'decide') + '\n#print axioms yours\n');
   }
   function say() {
     $('ask').href = askLean();
     $('actions').innerHTML = '';
-    if (step.game === 'leap') sayLeap(); else saySplit();
-    var s = $('slide'); s.value = game.slider(pick); s.setAttribute('aria-valuetext', game.speak(pick)); $('slide-out').textContent = game.out(pick);
-    [].forEach.call(document.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', String(c.dataset.y === pick.join())); });
+    if (game.board) sayTasks(); else saySplit();
+    var s = $('slide'); if (!game.board) { s.value = game.slider(pick); s.setAttribute('aria-valuetext', game.speak(pick)); $('slide-out').textContent = game.out(pick); }
+    [].forEach.call(document.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', String(c.dataset.bit ? !!(pick[0] & c.dataset.bit) : c.dataset.y === pick.join())); });
   }
   function chips() {
-    $('chips').innerHTML = ''; if (!game.right || goal > 6 || goal === 1) return;
+    $('chips').innerHTML = ''; hand(); if (!game.right || goal > 6 || goal === 1) return;
     var p = document.createElement('p'), box = document.createElement('div'); p.textContent = step.ask; $('chips').append(p, box);
     marks.forEach(function (m) { if (m.want) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.y = m.y.join();
-      b.innerHTML = m.y.map(cents).join(' ') + '<small>' + (same(m.y, game.right) ? 'the AI’s answer' : 'you, Ana, Ben') + '</small>'; b.onclick = function () { move(m.y); reveal(); }; box.append(b); });
+      b.innerHTML = m.y.map(cents).join(' ') + '<small>' + (same(m.y, game.right) ? 'AI: you, Ana, Ben' : 'you, Ana, Ben') + '</small>'; b.onclick = function () { move(m.y); reveal(); }; box.append(b); });
   }
   function promises() {
     var all = []; for (var i = L; i >= 0; i--) { all = LEVELS[i].adds.map(function (t) { return [t, i === L && !step.fresh]; }).concat(all); if (LEVELS[i].game) break; }
@@ -142,18 +144,18 @@
     var old = game, first = !step; L = n; step = LEVELS[n]; moved = wasLie = false; tries = 0; from = pick || null;
     for (var i = n; i >= 0; i--) if (LEVELS[i].game) { game = GAMES[LEVELS[i].game]; break; }
     if (game !== old || n === 0) { marks = game.marks(); marks.forEach(function (m) { m.fall = 0; }); pick = game.start.slice(); from = pick; shown = marks.length; }
+    if (step.start) pick = step.start.slice();
     if (game === GAMES.split) game.right = n ? CODES : AI;
     marks.forEach(function (m) { m.want = game.accepts(m.y) ? 0 : 1; if (game !== old && first) m.fall = m.want; });
     tallyFrom = shown; goal = marks.filter(function (m) { return !m.want; }).length; if (first || n === 0) shown = goal; fellAt = performance.now();
     count(n);
     $('title').textContent = step.fits && game.accepts(pick) ? step.fits : step.title; $('lede').innerHTML = step.lede; promises(); tally(); chips();
-    var name = game === GAMES.leap ? 'leap' : 'split', K = ['up', 'down', 'sq'];
-    var ai = [SAVED.real, SAVED.repair][n]; $('lean').textContent = ai ? '-- The model wrote every line below. We changed nothing.\n\n' + ai.source : SAVED[name].source;
+    var K = ['up', 'down', 'sq'];
+    var ai = SAVED[step.saved]; $('lean').textContent = ai ? '-- The model wrote every line below. We changed nothing.\n\n' + ai.source : SAVED.split.source;
     $('legend').innerHTML = (goal > 6 ? game.legend : game.legend.slice(0, 2)).map(function (t, i) { return i === 1 && goal === marks.length ? '' : '<span><i class="k ' + K[i] + '"></i>' + t + '</span>'; }).join('');
     $('slide-label').textContent = game.label; $('slide').min = game.min; $('slide').max = game.max;
-    $('source').innerHTML = !n ? 'A saved run of ' + SAVED.real.model + ' on Nebius Token Factory: ' + SAVED.real.seconds + ' seconds, $' + SAVED.real.dollars + '. The prompt asked for a spec “written naturally, the way you would explain it to a colleague”. ' + SAVED.real.odds + ' <a href="run.json">See the whole run</a>.'
-      : n === 1 ? 'The same conversation, saved: ' + SAVED.repair.seconds + ' more seconds, $' + SAVED.repair.dollars + '. We told the model what its program answers and that its spec accepts it, then “No, that’s wrong.” Lean refused two tries and accepted the third. We ran this second round once. The proof that only the order can change, on any bill, was written by Claude, another AI. So was <a href="lean/Split.lean">a spec that settles the last cent</a>. <a href="run.json">See the whole run</a>.'
-      : 'Our own example, written to make this point. Lean ' + SAVED.leap.lean + ' checked the proofs. The right answers come from your browser’s calendar.';
+    $('source').innerHTML = step.strip ? step.strip : !n ? 'A saved run of ' + SAVED.real.model + ' on Nebius Token Factory: ' + SAVED.real.seconds + ' seconds, $' + SAVED.real.dollars + '. The prompt asked for a spec “written naturally, the way you would explain it to a colleague”. ' + SAVED.real.odds + ' <a href="run.json">See the whole run</a>.'
+      : 'The same conversation, saved: ' + SAVED.repair.seconds + ' more seconds, $' + SAVED.repair.dollars + '. We told the model what its program answers and that its spec accepts it, then “No, that’s wrong.” Lean refused two tries and accepted the third. We ran this second round once. The proof that only the order can change, on any bill, was written by Claude, another AI. So was <a href="lean/Split.lean">a spec that settles the last cent</a>. <a href="run.json">See the whole run</a>.';
     layout(); say();
     if (!first) { $('title').focus({ preventScroll: true }); if ($('level').getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
   }

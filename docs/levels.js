@@ -3,7 +3,7 @@
    "spec2" and "spec3" accept, for every bill (lean/Same.lean), so those saved verdicts are the model's verdicts too. */
 window.LEVELS = [
   {
-    game: 'split', spec: 'spec2',
+    game: 'split', spec: 'spec2', saved: 'real',
     title: 'An AI split the bill. You\u00a0pay\u00a0everything.',
     lede: 'We asked DeepSeek V4 Pro to “split an amount of cents into n shares”, with a proof. <b>Nobody said evenly.</b> Two of its four programs make you pay it all. This is one of them, and Lean, a proof checker, accepted its proof.',
     head: 'The spec: promises the AI wrote itself',
@@ -12,24 +12,24 @@ window.LEVELS = [
     fix: '“No, that’s wrong.”'
   },
   {
-    spec: 'spec3',
+    spec: 'spec3', saved: 'repair',
     title: 'Now your split is\u00a0refused.', fits: 'Your split still\u00a0fits.',
-    lede: 'We showed the model its own answer and said “No, that’s wrong.” It wrote a new program, spec and proof, and Lean accepted them.',
+    lede: 'We showed the model its own answer, told it that its spec accepts it, and said “No, that’s wrong.” On the third try, Lean accepted a new program, spec and proof.',
     head: 'The spec now',
     adds: ['Every share is 33¢ or 34¢ on this bill.'],
     ask: 'These three still fit:',
-    loose: 'One cent is still loose: who pays the extra one?',
-    next: 'One last proof'
+    loose: 'From 5,151 to 3. So is a tighter spec always better?',
+    next: 'Try one that allows only 1'
   },
   {
-    game: 'leap', spec: 'spec',
-    title: 'This spec allows only what the program does. It’s still wrong.',
-    lede: 'A leap year checker of ours. Its spec is the program’s own rule, copied out, and Lean accepted the proofs. Find the year it gets wrong.',
-    head: 'The spec: all this proof promises',
-    adds: ['It says yes exactly when 4 divides the year and 100 does not.'],
+    game: 'tasks', saved: 'r38', start: [511], simp: 'simp [Spec, impl, List.replicate]',
+    title: 'This spec accepts exactly one answer. It’s\u00a0wrong.',
+    lede: 'We asked gpt-oss-120b 60 times to “split a list of tasks between n workers”, with a proof. Lean accepted 8 of the 60 files. <b>In one of them, nobody gets a task.</b> In this one, everybody gets every task.',
+    head: 'The spec: all this proof promises', adds: ['The answer is whatever the program gives.<br><code>y = impl x</code>'],
+    own: 'The AI: everybody does everything.', go: 'Now you try. Give each task to one person.', help: 'One task each',
+    why: 'It accepts one answer only: everybody does everything. The proof still holds, because the spec says “whatever the program gives”.',
     doneTitle: 'Proved. And wrong.',
-    doneLede: 'The program keeps its promise, and the promise was wrong. This proof can’t tell you the promise is wrong.',
-    /* the five files: replies 06, 18, 70, 82 and 91 of the 100-pair test in fair.json */
-    doneReal: '<span class="real">It happens for real, too. We asked gpt-oss-120b for 100 programs with proofs. Lean accepted five. <b>Four of those specs only repeat the program.</b> In the fifth, one person pays everything.</span><span>Those four do split evenly, but their proofs couldn’t have told us. We noticed this while reading, and it’s five files. Three of them repeated two lines we had already given, and we removed those. Without that, it’s two.</span>'
+    doneLede: 'The spec only says “whatever the program gives”. So the proof holds, whatever the program does.',
+    strip: 'A saved reply of gpt-oss-120b on Nebius Token Factory. We changed nothing in it. Lean judged all 512 ways to hand out three tasks to three people. <a href="fair.json">See all 60</a>.'
   }
 ];
