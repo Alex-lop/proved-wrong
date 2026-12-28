@@ -1,0 +1,26 @@
+$ lean +leanprover/lean4:v4.36.0 --version
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ shasum -a 256 docs/lean/Same.lean
+d5f0386252c1dda2cf7a30d606e7cf5470ba67d7cddbde3743ddc62d7233c2a2  docs/lean/Same.lean
+$ lean +leanprover/lean4:v4.36.0 docs/lean/Same.lean
+docs/lean/Same.lean:117:8: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+docs/lean/Same.lean:150:7: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+docs/lean/Same.lean:163:8: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'same' does not depend on any axioms
+'same_after_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 after 2s

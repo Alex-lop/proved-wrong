@@ -10,17 +10,21 @@ The four steps came last, on the model that had already shown it in 17 of 100. W
 
 The count is about what the programs do, not about the proofs. The length limit was 16,000 tokens for every reply. We don't count a reply that was cut off as one person paying.
 
+## What Lean accepts
+
+Accepted means no errors, no `sorry`, exactly the theorem we asked for, and only Lean's standard axioms. In every reply we changed `lemma` to `theorem`, which plain Lean doesn't have, and dropped repeated `In` and `Out` lines. In the five tests with the bill and the tasks, Lean accepted 51 files: 32 as written, 2 that needed the first edit and 17 that needed the second.
+
 ## All the tests, each on its own
 
-| One person or worker gets everything, or nothing comes back | Just the program | With a spec and a proof | Cut off, with a proof |
+| One person or worker gets everything | Just the program | With a spec and a proof | Cut off, with a proof |
 |---|---|---|---|
 | gpt-oss-120b | 0 of 100 | 17 of 100 | 0 |
 | gpt-oss-120b, splitting tasks | 0 of 60 | 14 of 60 | 0 |
 | DeepSeek V4 Pro | 0 of 18 | 7 of 18 | 6 |
 | gpt-oss-120b, first 18 | 0 of 18 | 4 of 18 | 0 |
 | DeepSeek V4.1 Flash | 0 of 18 | 0 of 18 | 9 |
-| gpt-oss-120b, shortening a text | 0 of 60 | 0 of 60 | 0 |
-| gpt-oss-120b, removing duplicates | 0 of 60 | 0 of 60 | 0 |
+| gpt-oss-120b, shortening a text (gives nothing back) | 0 of 60 | 0 of 60 | 0 |
+| gpt-oss-120b, removing duplicates (gives nothing back) | 0 of 60 | 0 of 60 | 0 |
 | Nemotron 3.5 Super VL, started by mistake | 0 of 6 | 0 of 6 | 6 |
 
 In the tasks test ("Split a list of tasks between n workers."), 12 more programs with a proof lose or repeat tasks, which we noticed afterwards: 8 give nobody a task, 3 give everybody every task, and 1 loses some. V4.1 Flash's other nine programs split evenly and Lean accepted all nine proofs, but their specs only repeat the program.
@@ -43,7 +47,7 @@ We tried two more requests on gpt-oss-120b, 60 pairs each: "Shorten a text to at
 
 ## The proofs in the DeepSeek test
 
-18 replies, and we never said "evenly". On the first try, Lean accepted three. In all three, one person pays everything. Of the 18 programs, 7 make one person pay everything, 5 split evenly and 6 were cut off: five before any program, and one after it had written an even split. We noticed this after counting, and three is a small number. We changed the word `lemma` to `theorem` in every reply, because plain Lean doesn't have it. Without that, it's one.
+18 replies, and we never said "evenly". On the first try, Lean accepted three. In all three, one person pays everything. Of the 18 programs, 7 make one person pay everything, 5 split evenly and 6 were cut off: five before any program, and one after it had written an even split. We noticed this after counting, and three is a small number. Only one of them passed as written.
 
 ## The 300 specs
 

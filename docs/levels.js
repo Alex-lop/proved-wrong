@@ -24,12 +24,12 @@ window.LEVELS = [
   {
     game: 'tasks', saved: 'r38', start: [511], simp: 'simp [Spec, impl, List.replicate]',
     title: 'This spec accepts exactly one answer. It’s\u00a0wrong.',
-    lede: 'We asked gpt-oss-120b 60 times to “split a list of tasks between n workers”, with a proof. Lean accepted 8 of the 60 files. In this one, everybody gets every task. <b>In another, nobody gets a task.</b>',
+    lede: 'We asked gpt-oss-120b 60 times to “split a list of tasks between n workers”, with a proof. Lean accepted 5 of the 60 files as written. In this one, everybody gets every task. <b>In another, nobody gets a task.</b>',
     head: 'The spec: all this proof promises', adds: ['The answer is whatever the program gives.<br><code>y = impl x</code>'],
     own: 'The AI: everybody does everything.', go: 'Now you try. Give each task to one person.', help: 'One task each',
     why: 'It accepts one answer only: everybody does everything. The spec says “whatever the program gives”. That’s like a test that checks a function against itself.',
     doneTitle: 'Proved. And wrong.',
     doneLede: 'The spec only says “whatever the program gives”. So the proof holds, whatever the program does.',
-    strip: 'A saved reply of gpt-oss-120b on Nebius Token Factory. We changed nothing in it. Of the 8 accepted files, five hand the tasks out evenly and three don’t. 5 passed as written; in 3 we removed two lines the model had repeated. Lean judged all 512 ways to hand out three tasks to three people. <a href="fair.json">See all 60</a>.'
+    strip: 'A saved reply of gpt-oss-120b on Nebius Token Factory. We changed nothing in it. 3 more files passed after we removed two lines the model had repeated. Of all 8, five hand the tasks out evenly and three don’t. Lean judged all 512 on and off settings of the nine buttons. <a href="fair.json">See all 60</a>.'
   }
 ];

@@ -39,7 +39,7 @@ We sent gpt-oss-120b four versions of the same request, 100 times each.
 | and a proof | **18 of 100** |
 | and the word "evenly" | **0 of 100** |
 
-We don't know why. It happened with two of the four requests we tried, and not with every model. This counts what the programs do: Lean accepted only 3 of those 18 proofs.
+We don't know why. It happened with two of the four requests we tried on this model, and not with every model. This counts what the programs do: Lean accepted only 3 of those 18 proofs.
 
 ## What did Lean accept?
 
@@ -57,7 +57,7 @@ That's one model with one try each, and it never saw Lean's errors.
 
 - [How we counted](experiment/COUNTING.md), with the tests that didn't show it. Every reply and every prompt is in [`docs/fair.json`](docs/fair.json).
 - `node docs/check.mjs` (needs Node) recomputes every Accepted and Refused on the three levels and recounts the four steps. `python3 tests/test_app.py` tests the app. Neither needs a key.
-- `lean +leanprover/lean4:v4.36.0 docs/lean/Same.lean` proves that the picture on the page and the model's two specs accept the same splits, for any bill. Claude wrote that proof.
+- `lean +leanprover/lean4:v4.36.0 docs/lean/Same.lean` proves that the picture on the page and the model's two specs accept the same splits, for any bill. Claude wrote that proof. [What Lean printed](docs/lean/Same.out.txt).
 
 None of the parts are new. We didn't find them together, on a page you can play with. [The work closest to ours](RELATED.md).
 

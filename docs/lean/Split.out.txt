@@ -1,0 +1,15 @@
+$ lean +leanprover/lean4:v4.36.0 --version
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ shasum -a 256 docs/lean/Split.lean
+2b27a982817cc845762a508b534f06cfe6db8cace3e412b0288863f81ea2164f  docs/lean/Split.lean
+$ lean +leanprover/lean4:v4.36.0 docs/lean/Split.lean
+'meets1' depends on axioms: [propext, Quot.sound]
+'meets2' depends on axioms: [propext, Quot.sound]
+'meets3' depends on axioms: [propext, Quot.sound]
+'meets4' depends on axioms: [propext, Quot.sound]
+'loophole1' does not depend on any axioms
+'loophole2' does not depend on any axioms
+'loophole3' does not depend on any axioms
+'freedom3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'airtight4' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 after 0s

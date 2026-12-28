@@ -36,4 +36,7 @@
     return walk(row, box, function (i) { var t = window.THROUGH[k][i]; closers.forEach(function (c, j) { if (j !== k) c(); }); row.parentNode.append(box);
       return [(t[1] ? 'Lean accepted this one. ' : 'Lean didn’t accept this one. ') + SAYS[t[0]], t[2]]; });
   });
+
+  // the board: a button for each function, and its panel below
+  var fns = list('.fns button', document); fns.forEach(function (b) { b.onclick = function () { fns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); document.getElementById(x.getAttribute('aria-controls')).hidden = x !== b; }); }; });
 })();

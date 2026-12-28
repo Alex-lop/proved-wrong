@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1117">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=17fd085f">
+<link rel="stylesheet" href="style.css?v=bb664aa8">
 <link rel="stylesheet" href="meant.css?v=872611dd">
 </head>
 <body>
@@ -69,26 +69,27 @@
   <div class="reply" id="spec" hidden><p class="which" role="status"></p><pre tabindex="0"><code></code></pre></div>
   <p class="small">One model, one try each, and it never saw Lean’s errors. 100 of the 300 requests said “evenly”. Two AIs sorted the specs by reading. Lean could check 220 of them on one bill and agreed each time. We noticed the pattern afterwards. 17 of the 30 passed as written. In 13 we removed two lines the model had repeated.</p>
   <details><summary>The other tests, and how we counted</summary>
-    <div class="scroll"><table><thead><tr><th>One person or worker gets everything, or nothing comes back</th><th>Just the program</th><th>With a spec and a proof</th><th>Cut off, with a proof</th></tr></thead><tbody><tr><th>gpt-oss-120b</th><td>0 of 100</td><td>17 of 100</td><td>0</td></tr><tr><th>gpt-oss-120b, splitting tasks</th><td>0 of 60</td><td>14 of 60</td><td>0</td></tr><tr><th>DeepSeek V4 Pro</th><td>0 of 18</td><td>7 of 18</td><td>6</td></tr><tr><th>gpt-oss-120b, first 18</th><td>0 of 18</td><td>4 of 18</td><td>0</td></tr><tr><th>DeepSeek V4.1 Flash</th><td>0 of 18</td><td>0 of 18</td><td>9</td></tr><tr><th>gpt-oss-120b, shortening a text</th><td>0 of 60</td><td>0 of 60</td><td>0</td></tr><tr><th>gpt-oss-120b, removing duplicates</th><td>0 of 60</td><td>0 of 60</td><td>0</td></tr><tr><th>Nemotron 3.5 Super VL, started by mistake</th><td>0 of 6</td><td>0 of 6</td><td>6</td></tr></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>One person or worker gets everything</th><th>Just the program</th><th>With a spec and a proof</th><th>Cut off, with a proof</th></tr></thead><tbody><tr><th>gpt-oss-120b</th><td>0 of 100</td><td>17 of 100</td><td>0</td></tr><tr><th>gpt-oss-120b, splitting tasks</th><td>0 of 60</td><td>14 of 60</td><td>0</td></tr><tr><th>DeepSeek V4 Pro</th><td>0 of 18</td><td>7 of 18</td><td>6</td></tr><tr><th>gpt-oss-120b, first 18</th><td>0 of 18</td><td>4 of 18</td><td>0</td></tr><tr><th>DeepSeek V4.1 Flash</th><td>0 of 18</td><td>0 of 18</td><td>9</td></tr><tr><th>gpt-oss-120b, shortening a text (gives nothing back)</th><td>0 of 60</td><td>0 of 60</td><td>0</td></tr><tr><th>gpt-oss-120b, removing duplicates (gives nothing back)</th><td>0 of 60</td><td>0 of 60</td><td>0</td></tr><tr><th>Nemotron 3.5 Super VL, started by mistake</th><td>0 of 6</td><td>0 of 6</td><td>6</td></tr></tbody></table></div>
     <p class="small">The four steps came last, on the model that had already shown it in 17 of 100. We fixed 400 calls and three comparisons before the first one: each step against the step before it. None was cut off. With Fisher’s exact test and Holm’s correction for three comparisons, the p-values are 0.059 for the spec, 0.013 for the proof and 0.00001 for “evenly”. Of the 400 programs, 23 others don’t run. Claude read all of those, and each one aims for an even split. If all 6 broken ones at step 2 had been one person paying everything, it would be 18 against 11, and no longer clear. The real request also fixes the types and a few rules, the same for all four.</p>
     <p class="small">All of these are separate from the run at the top of the page. The count is about what the programs do, not about the proofs. The length limit was 16,000 tokens for every reply. We don’t count a reply that was cut off as one person paying.</p>
     <p class="small">DeepSeek V4 Pro came first. We planned 20 tries each, and a spending limit, set before the first call, stopped it at 18. Then we added two models with the same rule. The first 18 pairs of gpt-oss were too few to call, so we fixed 100 new pairs before the first call of that test. We never add tests together to compare the two groups. A fourth model, Nemotron 3.5 Super VL, was started by mistake and stopped after 6 pairs. All 6 of its replies with a proof were cut off. <a href="fair.json">See every try</a>.</p>
     <p class="small">In the 100 pairs, 21 of the 200 programs don’t run, often because they use the name <code>repeat</code>, which Lean keeps for itself. Claude read all 21, and each one tries to split evenly. If all 10 broken ones without a proof counted as one person paying, the difference would no longer be clear: 17 against 10.</p>
     <p class="small">In the tasks test, 17 programs without a proof don’t run, and 8 with one. Claude read all 17, and each one tries to hand the tasks out in turn. If all 17 counted as giving one worker everything, the difference would be gone: 14 against 17. The question we fixed beforehand was only whether one worker gets everything.</p>
     <p class="small">We tried two more requests on gpt-oss-120b, 60 pairs each: “Shorten a text to at most n characters.” and “Remove the duplicates from a list.” None of the 240 programs gives nothing back, and none that runs gives a wrong answer, with or without a proof. 24 of the programs that remove duplicates don’t run, 3 without a proof and 21 with one. Claude read all 24, and each one aims to remove them. 23 call <code>eraseDup</code>, which this Lean doesn’t have.</p>
-    <p class="small">Now the proofs in the DeepSeek V4 Pro test: 18 replies, and we never said “evenly”. On the first try, Lean accepted three. In all three, one person pays everything. Of the 18 programs, 7 make one person pay everything, 5 split evenly and 6 were cut off: five before any program, and one after it had written an even split. We noticed this after counting, and three is a small number. We changed the word <code>lemma</code> to <code>theorem</code> in every reply, because plain Lean doesn’t have it. Without that, it’s one.</p>
-    <p class="small">Others have seen models switch to simpler programs when they also have to prove them: <a href="https://arxiv.org/abs/2608.13522">Vero</a> and <a href="https://arxiv.org/abs/2602.09464">AlgoVeri</a>.</p>
+    <p class="small">Accepted means no errors, no <code>sorry</code>, exactly the theorem we asked for, and only Lean’s standard axioms. In every reply we changed <code>lemma</code> to <code>theorem</code>, which plain Lean doesn’t have, and dropped repeated <code>In</code> and <code>Out</code> lines. In the five tests with the bill and the tasks, Lean accepted 51 files: 32 as written, 2 that needed the first edit and 17 that needed the second.</p>
+    <p class="small">Now the proofs in the DeepSeek V4 Pro test: 18 replies, and we never said “evenly”. On the first try, Lean accepted three. In all three, one person pays everything. Of the 18 programs, 7 make one person pay everything, 5 split evenly and 6 were cut off: five before any program, and one after it had written an even split. We noticed this after counting, and three is a small number. Only one of them passed as written.</p>
+    <p class="small">Others have seen models write simpler programs than the ones asked for, in tasks that need a proof: <a href="https://arxiv.org/abs/2608.13522">Vero</a> (Appendix H) and <a href="https://arxiv.org/abs/2602.09464">AlgoVeri</a> (section 3). In Vero they were still correct, only slower.</p>
   </details>
 </section>
 <div class="wrap"><section id="meant" class="meant" aria-label="What did you forget to say?"></section></div>
 </main>
 <noscript><p class="wrap">This page needs JavaScript.</p></noscript>
-<script src="data.js?v=5086934e"></script>
+<script src="data.js?v=72fde920"></script>
 <script src="tasks-data.js?v=aad17f41"></script>
-<script src="levels.js?v=aa8d8b23"></script>
+<script src="levels.js?v=c5c4c1fd"></script>
 <script src="app.js?v=d7ebe60a"></script>
 <script src="runner.js?v=0b87bd4d"></script>
-<script src="change.js?v=37661380"></script>
+<script src="change.js?v=7ee9e4e9"></script>
 <script src="meant-data.js?v=22517736"></script>
 <script src="meant.js?v=34401fe5"></script>
 </body>
