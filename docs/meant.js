@@ -102,7 +102,7 @@ function end(box, r, n, total, marks) {
     const differs = fresh.filter(mine).flatMap(o => o.map((x, j) => [j, x]).filter(([j, x]) => x !== r.out[j])),
       off = differs.find(([j]) => !/^ | $|  /.test(String(d.tests[j][0]))) || differs[0]; // an ordinary input makes a better example than one with stray spaces
     if (off && one) { const j = off[0], c = {}; fresh.forEach(o => c[o[j]] = (c[o[j]] || 0) + 1);
-      gap = el('details', '', el('summary', '', 'What the sentence still doesn’t settle'), el('p', '', `${flat(K.input(d.tests[j]))}. You were never asked about this one, and the programs don’t agree:`),
+      gap = el('details', '', el('summary', '', 'Where the new programs still differ'), el('p', '', `${flat(K.input(d.tests[j]))}. You were never asked about this one, and the programs don’t agree:`),
         el('div', 'row', answer(r.out[j], d.tests[j]), el('small', '', n === 1 ? 'the program that agreed with you' : `the ${n} that agreed with you`)), ...Object.entries(c).map(([o, k]) => el('div', 'row', answer(o, d.tests[j]), el('small', '', `${k} of ${fresh.length} new ones`)))); gap.open = true; }
     if (twist === 'no' && r.say.fits < 2) box.append(el('p', '', 'The answer that was wrong on purpose doesn’t fit this sentence any more.'));
     if (r.say.but) box.append(el('p', '', r.say.but));
