@@ -1,5 +1,5 @@
 // node docs/check.mjs : every saved verdict the page can show, against plain arithmetic written separately from the Lean files.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 const here = f => readFileSync(new URL(f, import.meta.url), 'utf8');
@@ -27,4 +27,15 @@ assert.ok(run.round_2.reply.includes(real.source.trim())); assert.ok(run.round_1
 const fair = JSON.parse(here('fair.json')), steps = [...here('index.html').matchAll(/data-tries="(\w+)".*?<p class="st-n[^>]*>(?:<span[^>]*>[^<]*<\/span>)?(\d+|\?)/g)];
 assert.deepEqual(['code', 'spec', 'proof', 'evenly'].map(a => fair.proofpull5.runs.filter(r => r.arm === a && r.group === 'ONE PAYS ALL').length), [0, 5, 18, 0]);
 assert.deepEqual(steps.map(m => [m[1].length, m[1].split('a').length - 1, m[2]]), [[100, 0, '0'], [100, 5, '5'], [100, 18, '18'], [100, 0, '?']]);
-console.log('ok', count, 'one of 512 ways, steps 0 5 18 0');
+// the saved Stack Overflow requests: the list and the files belong together, and every program points at answers that exist
+let asked = 0;
+if (existsSync(new URL('asked/index.json', import.meta.url))) {
+  const list = JSON.parse(here('asked/index.json')); asked = list.length;
+  assert.deepEqual(readdirSync(new URL('asked/', import.meta.url)).filter(f => /^\d+\.json$/.test(f)).sort(), list.map(q => q.id + '.json').sort());
+  for (const q of list) {
+    const x = JSON.parse(here(`asked/${q.id}.json`)), at = 'asked ' + q.id; assert.ok(x.title === q.title && x.req === q.req && x.link.startsWith('https://stackoverflow.com/'), at);
+    assert.ok(x.programs.length ? q.result === (x.readings.length > 1 ? 'asked' : 'agreed') : ['failed', 'not run'].includes(q.result), at); assert.ok(x.first == null || x.first < x.tests.length, at);
+    x.readings.forEach((r, i) => assert.ok(r.out.length === x.tests.length && r.n === x.programs.filter(p => p.c === i).length && r.n > 0, at)); assert.ok(x.programs.every(p => x.readings[p.c] && p.code), at);
+  }
+}
+console.log('ok', count, 'one of 512 ways, steps 0 5 18 0,', asked, 'saved questions');

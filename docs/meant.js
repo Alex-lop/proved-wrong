@@ -41,7 +41,7 @@ let d, K, live, asked, skipped, twist, ctl, drawn = 0; // drawn: the second tap 
 function next(rs = live) {
   const N = rs.reduce((s, r) => s + r.n, 0); let best = null;
   d.tests.forEach((a, j) => { if (skipped.has(j)) return; const c = {}; rs.forEach(r => c[r.out[j]] = (c[r.out[j]] || 0) + r.n); const v = Object.values(c); if (v.length < 2) return;
-    const s = v.reduce((t, n) => t + n * n, 0) / N / N + .004 * JSON.stringify(a).length - (j < d.hand ? .1 : 0) + (K.penalty?.(a) || 0) - (K.first && a[0] === K.first ? 1 : 0) + (d.kind && v.length > 5 ? .5 : 0); if (!best || s < best.s) best = { s, j, c }; });
+    const s = v.reduce((t, n) => t + n * n, 0) / N / N + .004 * JSON.stringify(a).length - (j < d.hand ? .1 : 0) + (K.penalty?.(a) || 0) - (K.first && a[0] === K.first ? 1 : 0) - (d.first === j && !asked.length && !skipped.size ? 9 : 0) + (d.kind && v.length > 5 ? .5 : 0); if (!best || s < best.s) best = { s, j, c }; });
   return best;
 }
 // which of the programs that are left go together on input j: if it doesn't matter here, it doesn't matter wherever they part the same way
@@ -52,20 +52,20 @@ const ways = j => { const c = {}; live.forEach(r => c[r.out[j]] = (c[r.out[j]] |
 function start(x, focus) { ctl?.abort(); ctl = null; d = x; K = d.kind || KIND[d.req]; live = d.readings.slice(); asked = []; skipped = new Map(); twist = ''; tried = null; draw(); if (focus) h1.focus({ preventScroll: true }); }
 function draw(moved) {
   const total = d.programs.length, models = new Set(d.programs.map(p => p.m)).size, n = live.reduce((s, r) => s + r.n, 0);
-  lede.replaceChildren(...(d.kind ? ['You asked: “', el('b', '', d.req), '”. '] : ['You ask AI to ', el('b', '', d.req), '. ']), `Here ${total === 1 ? 'is' : 'are'} ${plural(total, 'program')} from ${plural(models, 'AI model')}${d.kind ? ' on Nebius Token Factory' : ''}, out of ${d.asked} tries${d.run ? ' in one run' : ''}. ${d.readings.length > 1 ? 'They don’t all do the same thing.' : ''}`);
+  lede.replaceChildren(...(d.kind ? [d.title ? 'We asked for “' : 'You asked: “', el('b', '', d.req), '”. '] : ['You ask AI to ', el('b', '', d.req), '. ']), `Here ${total === 1 ? 'is' : 'are'} ${plural(total, 'program')} from ${plural(models, 'AI model')}${d.kind && !d.title ? ' on Nebius Token Factory' : ''}, out of ${d.asked} tries${d.run ? ' in one run' : ''}. ${d.readings.length > 1 ? 'They don’t all do the same thing.' : ''}`, d.title ? credit(d) : '');
   nav.replaceChildren(...DATA.map(x => { const b = btn('', x.req.length > 40 ? x.req.slice(0, 38) + '…' : x.req, () => start(x)); b.setAttribute('aria-current', x === d); return b; }));
-  { const c = nav.querySelector('[aria-current=true]'); nav.scrollLeft = c.offsetLeft - nav.offsetLeft - 18; }
+  { const c = nav.querySelector('[aria-current=true]'); if (c) nav.scrollLeft = c.offsetLeft - nav.offsetLeft - 18; }
   const marks = el('div', 'marks', ...d.programs.map(p => el('i', live.includes(d.readings[p.c]) ? '' : 'off'))); marks.setAttribute('aria-hidden', true);
   const q = next(), box = el('div'); box.tabIndex = -1; box.style.outline = 'none';
   const count = asked.length ? `${n} of ${total} programs agree with you${q ? ' so far' : ''}.` : `Each mark is a program. The ones that disagree with you will fall.`;
   if (q) {
     // the tool settles this by itself, so it has to say so
-    if (!asked.length && !skipped.size && d.sig.includes('returns ')) box.append(el('p', 'note', `They all got the same signature. It gives back: ${d.sig.slice(d.sig.indexOf('returns ') + 8)}.${d.kind ? ' Not what you want? Say it in your request.' : ''}`));
+    if (!asked.length && !skipped.size && d.sig.includes('returns ')) box.append(el('p', 'note', `They all got the same signature. It gives back: ${d.sig.slice(d.sig.indexOf('returns ') + 8)}.${d.kind && !d.title ? ' Not what you want? Say it in your request.' : ''}`));
     box.append(el('p', 'label', asked.length || skipped.size ? 'Got it. They still disagree here:' : 'You didn’t say. Which one did you mean?'), el('p', 'asked', K.input(d.tests[q.j])));
     if (K.first && !asked.length && !skipped.size) box.append(el('p', 'note', `We put this question first. The tool would have started with ${K.instead}.`));
     Object.entries(q.c).sort((x, y) => y[1] - x[1]).forEach(([o, k]) => { const b = btn('answer', answer(o, d.tests[q.j]), e => { if (early(e)) return; asked.push([q.j, o]); live = live.filter(r => r.out[q.j] === o); draw(true); }); b.append(el('small', '', plural(k, 'program'))); box.append(b); });
-    box.append(el('p', 'actions', btn('btn', 'None of these', none), btn('btn', 'Doesn’t matter', e => { if (early(e)) return; const same = split(q.j); d.tests.forEach((_, j) => { if (split(j) === same) skipped.set(j, j === q.j); }); // true: the one we asked about
-      draw(true); })), marks, el('p', 'note', count));
+    box.append(el('p', 'actions', btn('btn', 'None of these', () => none()), btn('btn', 'Doesn’t matter', e => { if (early(e)) return; const same = split(q.j); d.tests.forEach((_, j) => { if (split(j) === same) skipped.set(j, j === q.j); }); // true: the one we asked about
+      draw(true); })), d.kind && !d.title && window.pictureButton ? window.pictureButton(d, useExample) : '', marks, el('p', 'note', count));
   } else if (twistFits()) wrongOnPurpose(box);
   else end(box, live[0], n, total, marks);
   box.classList.add('still'); right.replaceChildren(box, tryBox());
@@ -78,12 +78,21 @@ function wrongOnPurpose(box) {
   const t = d.twist, n = live.reduce((s, r) => s + r.n, 0), code = el('details', '', el('summary', '', 'The program that does this'), el('pre', '', t.code));
   box.append(el('p', 'label', 'One more, wrong on purpose'), el('p', 'note', `We asked a model to keep to your words and still get it wrong. ${t.readers ? `${t.readers === 3 ? 'All 3' : `${t.readers} of 3`} AI readers say it did.` : 'Asked three times, a model says it did.'}`), el('div', 'backfire', el('p', 'asked', K.input(d.tests[t.j])), el('p', 'note', `Your ${n === 1 ? 'program gives' : 'programs give'}`), el('p', 'right', K.out(parse(live[0].out[t.j]))), el('p', 'note', 'This one gives'), el('p', 'result', K.out(parse(t.out)))), el('p', 'say', 'This may fit your words, too. Is that OK as well?'),
     el('p', 'actions', btn('btn btn-go', 'No, that’s wrong', e => { if (early(e)) return; twist = 'no'; if (d.kind) live[0].say = null; // a sentence from before this answer doesn't count
-      asked.push([t.j, live[0].out[t.j]]); draw(true); }), btn('btn', 'Yes, that’s fine', e => { if (early(e)) return; twist = 'yes'; draw(true); })), code);
+      asked.push([t.j, live[0].out[t.j]]); draw(true); }), btn('btn', 'Yes, that’s fine', e => { if (early(e)) return; twist = 'yes'; draw(true); })), t.code ? code : '');
+}
+// an answer that didn't come from our question: a new input can split programs that agreed so far, so they're grouped again. args: the inputs, out: the value itself
+const value = v => JSON.stringify(v, (_, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => a < b ? -1 : 1)) : x); // the order of keys doesn't matter
+async function useExample(args, out) {
+  const on = d, want = JSON.stringify(out), outs = await window.runPrograms(d.programs.map(p => p.code), [args]); if (d !== on) return false;
+  const got = outs.map(([o]) => o !== '!' && value(parse(o)) === value(out) ? want : o); if (!d.programs.some((p, i) => got[i] === want && live.includes(d.readings[p.c]))) { none(flat(K.input(args))); return false; } // false: stop, nobody agrees
+  const readings = [], seen = new Map(), left = new Set(), j = d.tests.push(args) - 1;
+  d.programs.forEach((p, i) => { const old = d.readings[p.c], k = p.c + ' ' + got[i]; if (!seen.has(k)) { seen.set(k, readings.length); readings.push({ out: [...old.out, got[i]], n: 0, say: null }); } const r = readings[p.c = seen.get(k)]; r.n++; if (got[i] === want && live.includes(old)) left.add(r); });
+  d.readings = readings; live = [...left]; tried = null; asked.push([j, want]); draw(true);
 }
 // every program that is left gets this input wrong, so the questions stop here
-function none() {
-  if (performance.now() - drawn < 400) return; const f = document.querySelector('#own input'), n = live.reduce((s, r) => s + r.n, 0);
-  const box = el('div', '', el('p', 'label', 'None of them got it'), el('p', 'say', `None of the ${n} programs ${asked.length ? 'left ' : ''}does what you mean. Say in your request what you want for ${flat(K.input(d.tests[next().j]))}.`),
+function none(input) {
+  if (!input && performance.now() - drawn < 400) return; const f = document.querySelector('#own input'), n = live.reduce((s, r) => s + r.n, 0);
+  const box = el('div', '', el('p', 'label', 'None of them got it'), el('p', 'say', `${n === 1 ? 'The one program left doesn’t do' : `None of the ${n} programs ${asked.length ? 'left ' : ''}does`} what you mean. Say in your request what you want for ${input || flat(K.input(d.tests[next().j]))}.`),
     el('p', 'actions', ...(asked.length ? [copy(['Copy your answers as JavaScript tests', testsOf()])] : []), btn('btn', 'Back to the question', () => draw(true))));
   box.tabIndex = -1; box.style.outline = 'none'; right.replaceChildren(box); if (f) { f.value = d.req; f.focus({ preventScroll: true }); f.form.scrollIntoView({ block: 'center' }); } else { box.focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 0) box.scrollIntoView(); }
 }
@@ -111,6 +120,7 @@ function end(box, r, n, total, marks) {
     if (r.say.but) box.append(el('p', '', r.say.but));
   } else if (!d.kind) box.append(el('p', 'note', one && still ? `Our sentence was “${r.say.s}”, but ${holds}. So these are your own answers.` : one && r.say?.tried ? `${r.say.tried === 1 ? 'The one sentence we tried didn’t work' : `None of the ${r.say.tried} sentences we tried worked`} for more than half of the new programs, so here are your own answers.` : 'We don’t have one sentence that says this, so here are your own answers.'));
   else if (r.say) box.append(el('p', 'note', `The model’s sentence was “${r.say.s}”, but ${still ? holds : (good.length ? `only ${good.length} of ${fresh.length}` : `none of the ${fresh.length}`) + ' new programs did what you meant'}. So these are your own answers.`));
+  else if (d.title) box.append(el('p', 'note', 'These are your own answers. On your computer, the tool can turn them into one sentence and test it.'));
   else { const say = btn('btn btn-go', 'Turn that into one sentence', () => sentence(r)); box.append(el('p', 'note', 'These are your own answers. A model can turn them into one sentence, and new programs will test it.'), el('p', 'actions', say)); }
   const bf = d.kind || !one ? null : BACKFIRE[d.req]?.(r);
   if (bf) box.append(el('div', 'backfire', el('p', 'label', 'The program you ended up with also does this'), el('p', 'asked', bf[0]), el('p', 'result', bf[1]), el('p', 'note', 'If you didn’t mean that, there’s one more thing to say.')));
@@ -197,7 +207,7 @@ async function own(req) {
     readings[seen.get(k)].n++; programs.push({ m: p.model, code: p.code, c: seen.get(k) }); });
   ready(readings);
   if (!programs.length) return right.replaceChildren(el('div', '', el('p', 'label', 'That didn’t work'), el('p', 'say', 'None of the programs ran.'), el('p', 'actions', btn('btn', 'Back', () => start(d)))));
-  const x = { req, sig: got.sig, asked: got.asked, tests: got.tests, hand: 0, readings, programs, kind: kindOf(got.params) };
+  const x = { req, sig: got.sig, asked: got.asked, tests: got.tests, hand: 0, readings, programs, params: got.params, kind: kindOf(got.params) };
   if (DATA[0].kind) DATA.shift(); const twin = DATA.findIndex(s => s.req.toLowerCase() === x.req.toLowerCase()); if (twin >= 0) DATA.splice(twin, 1); DATA.unshift(x); start(x); right.firstChild.focus({ preventScroll: true });
   x.twist = await late; if (d === x && !next() && twistFits()) right.firstChild.prepend(el('p', 'actions', btn('btn btn-go', 'One more, wrong on purpose', () => draw(true)))); // it came after the last question
 }
@@ -210,7 +220,32 @@ async function sentence(r) {
   if (twist === 'no') try { for await (const e of events('/api/fits', { request: d.req, sentence: got.sentence, check: [{ args: d.tests[d.twist.j], out: d.twist.out }] }, mine.signal)) if (e.type === 'vote') r.say.fits = e.words; } catch { /* then the page says nothing about it */ }
   if (mine === ctl) draw(true);
 }
-const hint = (...t) => left.append(el('p', 'note own', ...t)), away = () => { const a = el('a', '', 'run it on your computer'); a.href = 'https://github.com/Alex-lop/proved-wrong#what-did-you-forget-to-say'; hint('Type your own request: ', a, '.'); };
+const HOW = 'https://github.com/Alex-lop/proved-wrong#what-did-you-forget-to-say';
+const link = (t, u) => { const a = el('a', '', t); a.href = u; return a; }, outside = (t, u) => /^https:\/\/stackoverflow\.com\//.test(u || '') ? link(t, u) : t;
+// titles are from Stack Overflow, under CC BY-SA, so each one gets its link, its author and its licence
+const credit = x => { const v = /^CC BY-SA (\d\.\d)$/.exec(x.license || ''); return el('small', 'credit', 'From Stack Overflow: ', outside(x.title, x.link), ...(x.author ? [' by ', outside(x.author, x.author_link)] : []), ', ', v ? link(x.license, `https://creativecommons.org/licenses/by-sa/${v[1]}/`) : 'CC BY-SA', '.'); };
+// Search the requests we've already run. No match: the finished command with the visitor's own words. asked/index.json is the list, asked/<id>.json one request, loaded on a click.
+const SMALL = new Set('a an the to of in on for from into with and or is are it do does can how what why i my me you your javascript js function write make using'.split(' '));
+const wordsOf = s => s.toLowerCase().split(/[^a-z0-9]+/).filter(w => w && !SMALL.has(w));
+const share = (words, text) => { const t = wordsOf(text); return words.filter(w => t.some(x => x.startsWith(w) || (x.length > 3 && w.startsWith(x)))).length / words.length; }; // "dates" finds "date", and "dat" finds both
+const quoted = s => `'${s.replace(/'/g, `'\\''`)}'`; // for a shell
+async function away() {
+  const list = await fetch('asked/index.json').then(r => r.ok ? r.json() : []).catch(() => []);
+  const all = [...DATA.map(x => ({ title: x.req, open: () => start(x) })), ...list.map(q => ({ title: q.title, req: q.req, note: { agreed: 'nothing to ask', failed: 'didn’t work', 'not run': 'not run' }[q.result], open: () => load(q) }))];
+  const f = el('input'), found = el('div', 'found'), says = el('p', 'note'); f.type = 'search'; f.maxLength = 300; f.placeholder = 'email'; f.autocomplete = 'off'; says.setAttribute('role', 'status');
+  const show = every => { const q = f.value.trim(), words = wordsOf(q), near = x => share(words, `${x.title} ${x.req || ''}`), some = words.length ? all.filter(x => near(x) > .5) : every ? all : [], sure = some.filter(x => !words.length || near(x) === 1), hits = sure.length ? sure : some;
+    says.textContent = hits.length ? sure.length ? `${plural(hits.length, 'saved request')}${words.length ? '' : ', the most voted first'}:` : 'Not quite that, but close:' : q ? 'We haven’t run that one. You can, with a key from Nebius:' : list.length ? `Our ${DATA.length} examples and the titles of ${list.length} popular Stack Overflow questions.` : '';
+    found.replaceChildren(...hits.map(x => btn('', '', e => { [...found.children].forEach(b => b.setAttribute('aria-current', b === e.currentTarget)); x.open(); if (right.getBoundingClientRect().top > innerHeight - 160 || right.getBoundingClientRect().top < 0) right.scrollIntoView(); })));
+    hits.forEach((x, i) => found.children[i].append(el('span', '', x.title), x.note ? el('small', '', x.note) : ''));
+    if (!sure.length && q) { const line = `python3 -m proved_wrong ask ${quoted(q)}`; found.append(hits.length ? el('p', 'note or', 'Or run yours, with a key from Nebius:') : '', el('pre', '', line), el('p', 'actions', copy(['Copy the command', line])), el('p', 'note', link('How to set it up', HOW))); }
+    else if (!q && !every && list.length) found.append(btn('all', 'Show them all', () => { show(true); found.firstChild.focus(); })); };
+  f.oninput = () => show(); const form = el('form', 'own', el('label', '', 'Search the requests we’ve already run', f), says, found); form.setAttribute('role', 'search'); form.onsubmit = e => { e.preventDefault(); found.querySelector('button')?.focus(); }; show(); left.append(form);
+}
+async function load(q) {
+  const x = await fetch(`asked/${+q.id}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (x && x.programs.length) { x.kind = kindOf(x.params); start(x); } // the lists are empty if it failed
+  else { ctl?.abort(); right.replaceChildren(el('div', '', el('p', 'label', 'That didn’t work'), el('p', 'say', x ? x.result === 'not run' ? 'We didn’t get to this one.' : 'We asked, but got no programs we could compare.' : 'This one didn’t load. Are you offline?'), x?.failed ? el('p', 'note', `The tool said: ${x.failed}`) : '', x ? el('p', 'note', credit(x)) : '', el('p', 'actions', btn('btn', 'Back', () => start(d))))); }
+}
 if (!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) away();
 else fetch('/api/status').then(r => r.ok ? r.json() : null).catch(() => null).then(st => {
   if (!st || !('key' in st)) return away(); // a plain web server, not the local app
