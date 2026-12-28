@@ -1,0 +1,22 @@
+[
+ {"id": 5767325, "input": "array = [\"milk\", \"bread\", \"eggs\"], item = \"bread\"", "ordinary": true},
+ {"id": 1789945, "input": "text = \"Meeting moved to Friday\", part = \"Friday\"", "ordinary": true},
+ {"id": 46155, "input": "email = \"anna.berg@example.com\"", "ordinary": true},
+ {"id": 1026069, "input": "text = \"berlin\"", "ordinary": true},
+ {"id": 11832914, "input": "number = 12.3456", "ordinary": true},
+ {"id": 1129216, "input": "items = [{\"name\": \"Tom\"}, {\"name\": \"Ana\"}], key = \"name\"", "ordinary": true},
+ {"id": 2901102, "input": "number = 1234567", "ordinary": true},
+ {"id": 1230233, "input": "numbers = [12, 7.5, 30]", "ordinary": true},
+ {"id": 57803, "input": "number = 255", "ordinary": true},
+ {"id": 646628, "input": "text = \"https://example.com\", start = \"https://\"", "ordinary": true},
+ {"id": 1026069, "input": "text = \"\\u0000\\u0007\"", "ordinary": false},
+ {"id": 1230233, "input": "numbers = [null, {\"a\": []}, \"x\"]", "ordinary": false},
+ {"id": 2901102, "input": "number = \"banana\"", "ordinary": false},
+ {"id": 3746725, "input": "n = -3.7", "ordinary": false},
+ {"id": 11832914, "input": "number = [[[]]]", "ordinary": false},
+ {"id": 46155, "input": "email = [null]", "ordinary": false},
+ {"id": 57803, "input": "number = {\"k\": false}", "ordinary": false},
+ {"id": 3216013, "input": "array = 17", "ordinary": false},
+ {"id": 9229645, "input": "array = [[[[[[]]]]]]", "ordinary": false},
+ {"id": 646628, "input": "text = null, start = {\"a\": 1}", "ordinary": false}
+]
