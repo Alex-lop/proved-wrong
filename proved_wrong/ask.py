@@ -6,7 +6,7 @@ With --list it prints the open questions and stops: for an AI that's about to wr
 A program a model wrote runs only in Docker, without network and without your files.
 """
 import argparse, collections, json, os, re, subprocess, sys, threading
-from . import app
+from . import ME, app
 from .app import clean, literal
 
 IMAGE = "node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33"
@@ -45,7 +45,7 @@ def docker_or_exit():
         ok = False
     if not ok:
         sys.exit("This needs Docker, and Docker isn't running. We only run programs a model wrote inside a sandbox.\n"
-                 "Start Docker, or use `python3 -m proved_wrong`: there your browser is the sandbox. Nothing was spent.")
+                 f"Start Docker, or use `{ME}`: there your browser is the sandbox. Nothing was spent.")
 
 
 def checked(out):
@@ -78,11 +78,12 @@ def run(codes, tests):
         sys.exit("Docker couldn't run the programs: " + clean(text[-300:]))
 
 
-def gather(request, answers=(), examples=False):
+def gather(request, answers=(), examples=False, started=lambda: None):
     got = {"programs": [], "tests": [], "order": None, "sentence": None, "asked": 0, "sig": "", "params": [], "returns": ""}
     for e in app.guarded(app.meant(request, list(answers), examples)):
         if e["type"] == "start":
             got.update(sig=e["sig"], asked=e["asked"], params=e["params"], returns=clean(e["returns"]))
+            started()
         elif e["type"] == "sentence":
             got["sentence"] = clean(e["text"])
         elif e["type"] == "tests":
@@ -112,9 +113,13 @@ def question(outs, tests, skipped, order=None):
     return best and best[1:]
 
 
-def twisted(request, outs, tests):
+def tricks(request):
+    return [e["code"] for e in app.guarded(app.twists(request)) if e["type"] == "twist"]
+
+
+def twisted(request, outs, tests, codes=None):
     """An answer that keeps to the words and is wrong on purpose: (input, answer), or None. The same rule as in docs/meant.js."""
-    codes, seen, check = [e["code"] for e in app.guarded(app.twists(request)) if e["type"] == "twist"], set(), []
+    codes, seen, check = tricks(request) if codes is None else codes, set(), []
     for o in run(codes, tests) if codes else []:
         if tuple(o) in seen or len(set(o)) < 2 or o.count("!") * 2 > len(o):
             continue  # seen before, always the same answer, or it mostly crashes
@@ -194,13 +199,13 @@ def choose(n):
 
 
 def main(argv):
-    a = argparse.ArgumentParser(prog="python3 -m proved_wrong ask", description="Finds what your request leaves open, before an AI decides it for you.")
+    a = argparse.ArgumentParser(prog=ME + " ask", description="Finds what your request leaves open, before an AI decides it for you.")
     a.add_argument("request", help='for example "split a full name"')
     a.add_argument("--limit", type=float, default=0.5, help="the most to spend on Token Factory, in dollars (default 0.50)")
     a.add_argument("--list", action="store_true", help="print up to three open questions and stop, for example for a coding agent")
     a = a.parse_args(argv)
     if not app.has_key():
-        sys.exit("Set NEBIUS_API_KEY to a Token Factory key first. Without one, `python3 -m proved_wrong` still plays the saved runs.")
+        sys.exit(f"Set NEBIUS_API_KEY to a Token Factory key first. Without one, `{ME}` still plays the saved runs.")
     try:
         request, *_ = app.read_body(json.dumps({"request": a.request}))
     except app.Plain as e:
@@ -209,7 +214,9 @@ def main(argv):
     app.load(a.limit)
 
     say(f"Asking {len(app.MODELS)} models on Nebius Token Factory for up to {sum(app.MODELS.values())} programs…")
-    got = gather(request)
+    codes = []
+    early = threading.Thread(target=lambda: codes.extend(tricks(request)), daemon=True)
+    got = gather(request, started=early.start)  # the ones that are wrong on purpose are written at the same time
     tests = got["tests"]
     outs = run(got["programs"], tests)
     ran = list(zip(got["programs"], outs))
@@ -222,14 +229,15 @@ def main(argv):
         print(MODELS_WROTE + "\n" + gives)
         print_list(got["params"], outs, tests, order)
         try:
-            twist = twisted(request, outs, tests)
+            early.join()
+            twist = twisted(request, outs, tests, codes)
         except SystemExit as e:
             twist = say(e)
         if twist:
             print_twist(got["params"], outs, tests, twist)
         return say(f"This cost ${app.nebius.spent():.4f}.")
     total, answers, skipped, wrong, found = len(outs), {}, set(), {}, []
-    aside = threading.Thread(target=lambda every=outs: found.append(twisted(request, every, tests)), daemon=True)
+    aside = threading.Thread(target=lambda every=outs: early.join() or found.append(twisted(request, every, tests, codes)), daemon=True)
     aside.start()  # while you answer the first questions
     agreed = [j for j in range(len(tests)) if len({o[j] for o in outs}) == 1 and outs[0][j] != "!"][:2]  # so the sentence doesn't break what was fine
     say(f"{total} of {got['asked']} programs run. {clean(got['sig'].split('//')[0].strip())}\n{gives}")

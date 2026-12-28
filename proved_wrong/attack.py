@@ -22,7 +22,7 @@ Exit code: 0 nothing found, 1 other answers found or Spec refuses impl's own ans
 import argparse, itertools, json, os, re, shutil, signal, subprocess, sys, tempfile, time
 
 # One implementation of the answers, the Lean literals and the evaluator: the ones the experiment uses.
-from . import ROOT
+from . import ME, ROOT
 EXPERIMENT = os.environ.get("PROVED_WRONG_EXPERIMENT") or os.path.join(ROOT, "experiment")
 sys.path[:0] = [f"{EXPERIMENT}/lean/tool", f"{EXPERIMENT}/nebius"]
 import judge
@@ -254,7 +254,7 @@ def attack(path, model=None, limit=0.05, show=5, say=print):
 
 
 def main(argv=None):
-    a = argparse.ArgumentParser(prog="python3 -m proved_wrong attack", description="Find wrong answers that a Lean spec still accepts. "
+    a = argparse.ArgumentParser(prog=ME + " attack", description="Find wrong answers that a Lean spec still accepts. "
                                 "A Lean file can run code while it compiles: only use this on a file you would also open in your editor.")
     a.add_argument("file")
     a.add_argument("--ask-model", action="store_true", help="if nothing is found, send the file to a model on Nebius Token Factory and try its ideas too. Needs NEBIUS_API_KEY. Without this option nothing leaves your computer")

@@ -6,7 +6,7 @@ It never runs a program a model wrote: it passes them to the page, which runs th
 import argparse, contextlib, functools, http.server, json, os, re, sys, tempfile, threading, time, webbrowser
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, as_completed, wait
 
-from . import ROOT, picture as pictures
+from . import ME, ROOT, picture as pictures
 
 DOCS = os.path.join(ROOT, "docs")
 WRITER = "openai/gpt-oss-120b"
@@ -257,8 +257,12 @@ def twists(request):
     pool = ThreadPoolExecutor(len(TWIST) * len(TWISTERS))
     try:
         jobs = [pool.submit(program, m, request, shapes[request]["sig"], p, max_tokens=6000, reasoning_effort=e) for p in TWIST for m, e in TWISTERS]
-        ready = wait(jobs, TWIST_PATIENCE).done
-        yield from ({**f.result(), "type": "twist"} for f in jobs if f in ready and f.result()["type"] == "program")
+        left, end = set(jobs), time.monotonic() + TWIST_PATIENCE
+        while left and (ready := wait(left, max(0, end - time.monotonic()), FIRST_COMPLETED).done):
+            left -= ready
+            if len(left) <= len(jobs) // 5:
+                end = min(end, time.monotonic() + LAST_CALL)
+        yield from ({**f.result(), "type": "twist"} for f in jobs if f not in left and f.result()["type"] == "program")
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
 
@@ -444,8 +448,8 @@ def serve(port=0):
 
 
 def main():
-    a = argparse.ArgumentParser(prog="python3 -m proved_wrong", description="Opens Proved Wrong on your own machine.",
-                                epilog='Or ask in the terminal: python3 -m proved_wrong ask "split a full name"')
+    a = argparse.ArgumentParser(prog=ME, description="Opens Proved Wrong on your own machine.",
+                                epilog=f'Or ask in the terminal: {ME} ask "split a full name"')
     a.add_argument("--port", type=int, default=0, help="default: any free one")
     a.add_argument("--limit", type=float, default=0.5, help="the most to spend on Token Factory, in dollars, before it stops (default 0.50)")
     a.add_argument("--no-browser", action="store_true")
