@@ -49,7 +49,7 @@ That opens a page with saved examples. Your own requests cost about a cent each 
 
 - **In the terminal:** put `ask "split a full name"` at the end of the command. It needs Docker.
 - **With a picture:** show an input and the result you want, such as a receipt. Nemotron 3.5 Super VL and GLM-5.3-Flash [read it separately](experiment/pictures/RESULTS.md), and if they differ, nothing is filled in.
-- **For Lean:** put `attack YourSpec.lean` at the end, and it looks for [other answers that your spec accepts](experiment/nebius/attack-command). It needs Lean and a file like [this one](docs/lean/Bill.lean). Only use files you trust, because Lean can run their code.
+- **For Lean:** put `attack Your.lean` at the end, for a file with a function and theorems about it. It looks for other answers that the theorems still allow, and Lean checks every answer it shows. For [a sort that's proved to be sorted](docs/lean/Sort.lean), it finds that [for `[0]`, the empty list would fit, too](docs/lean/Sort.attack.txt). It needs Lean, but no key. Only use files you trust, because Lean can run their code.
 - **Without [uv](https://docs.astral.sh/uv/):** clone this repo and run `python3 -m proved_wrong`. Python 3.9 or later on macOS or Linux, no packages.
 
 The programs run without network or your files, in a sandboxed browser frame or, from the terminal, in Docker.
@@ -74,7 +74,7 @@ A proof tells you the code keeps its promises. It can't tell you whether they're
 
 No. We asked the same model 18 more times for just the program, and nobody ever paid everything. We also asked 18 times for a spec and a proof. 6 of those replies were cut off. In 7 of the other 12, one person pays everything, and Lean accepted 4 of those 7 proofs.
 
-To see what changes it, we asked gpt-oss-120b, which had done this in an earlier test, 100 new times for each row, always in Lean, with one reply each, so it never saw Lean's errors. It came with the proof and went with the word "evenly":
+To see what changes it, we asked gpt-oss-120b, which had done this in an earlier test, 100 new times for each row, always in Lean, with one reply each, so it never saw Lean's errors. The unfair split came with the proof and went with the word "evenly":
 
 | "Split an amount of cents into n shares." | One person pays everything, of 100 | of those, Lean accepted the proof |
 |---|---|---|
@@ -87,7 +87,7 @@ In 8 of the 18, the reasoning starts with an even split and then switches, and 6
 
 **We looked at 300 of this model's answers with a proof, the 200 from the table and 100 from the earlier test. In 60, the spec asks for an even split in its own words, and Lean accepted just one of those 60 proofs.** There, the leftover cents are lost.
 
-It accepted 78 of the 300 in all, without `sorry` or extra axioms. In 64 of them, the spec is just the program's formula again. The formula is right, so the split is fair, but it's like a test that copies the function it tests. In 12, one person pays everything, and in one, nobody pays anything. We only count the proof here: in 48 of the 78 files, Lean finds an error in another part we'd asked for. [How we sorted them](experiment/COUNTING.md#the-300-specs)
+Lean accepted 78 of the 300 in all, without `sorry` or extra axioms. In 64 of them, the spec is just the program's formula again. The formula is right, so the split is fair, but it's like a test that copies the function it tests. In 12, one person pays everything, in one, nobody pays anything, and the last is the one above. We only count the proof here: in 48 of the 78 files, Lean finds an error in another part we'd asked for. [How we sorted them](experiment/COUNTING.md#the-300-specs)
 
 It doesn't always happen. We tried three other requests, and it happened with one: 14 of 60 programs with a proof gave one worker all the tasks, and none of 60 without. Lean accepted 3 of those 14 proofs. [All the tests, and how we counted](experiment/COUNTING.md)
 

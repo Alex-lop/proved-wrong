@@ -1,0 +1,25 @@
+$ python3 -m proved_wrong attack docs/lean/Sort.lean   (Lean 4.36.0, 28 December 2026)
+I read `isort_sorted` as the spec of `isort`, like this:
+
+    abbrev In := List Nat
+    abbrev Out := List Nat
+    def impl : In → Out := fun a0 => isort a0
+    def Spec.isort_sorted : In → Out → Prop := fun xs y => y.Pairwise (· ≤ ·)
+    instance : ∀ x y, Decidable (Spec.isort_sorted x y) := fun xs y => inferInstanceAs (Decidable (y.Pairwise (· ≤ ·)))
+    def Spec (x : In) (y : Out) : Prop := Spec.isort_sorted x y
+    instance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by unfold Spec; infer_instance
+
+There are also theorems about `place`. Choose with --about NAME.
+Small changes to the right answer: 888 other answers tried, 621 accepted.
+
+`isort_sorted` also allows these answers, and `isort` gives another one. To check, paste the indented lines above and one of these under your file:
+
+example : Spec [] [0] ∧ ([0] : Out) ≠ impl [] := by decide
+example : Spec [0] [] ∧ ([] : Out) ≠ impl [0] := by decide
+example : Spec [1] [] ∧ ([] : Out) ≠ impl [1] := by decide
+example : Spec [2] [] ∧ ([] : Out) ≠ impl [2] := by decide
+example : Spec [3] [] ∧ ([] : Out) ≠ impl [3] := by decide
+
+I only read theorems. An `example`, a `#guard` or a proof inside a structure may rule some of these out, too.
+
+Whether they're wrong is your call: if another answer is fine too, the Spec is right.

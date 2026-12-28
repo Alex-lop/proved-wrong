@@ -84,7 +84,7 @@ These are the 100 replies with a proof from the 100 pairs, and the 200 from the 
 
 [`specs.py`](recount/specs.py) asks Lean about one bill, $1 for three people. A spec in the last group should accept that one person pays everything, and one in the first two shouldn't. Lean settles 194 of the 300, and none of them contradicts our groups. A few could be sorted differently. Of the 64, three describe the quotient and the remainder instead of using `/` and `%`, but they still build the same list.
 
-Of the 60 programs in the second group, 12 don't run and 46 split evenly. Lean accepted none of those 46 proofs.
+Of the 60 programs in the second group, 12 don't run and 46 split evenly. Lean accepted none of those 46 proofs. The other 2 lose the leftover cents, and one of them is the one it accepted.
 
 So Lean accepted 78 of the 300 proofs. It accepted 30 of the 300 as whole files, 17 of them as written. In the other 13 we removed two lines the model had repeated, the ones that define `In` and `Out`. In reply 69 of the third step (`i` is 68 in the files), the bill is $1 and nobody pays anything. Its spec asks for n shares and nothing else, and Lean accepted it as written.
 

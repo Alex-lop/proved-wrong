@@ -13,14 +13,14 @@
 <meta name="theme-color" content="#0d1117">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css?v=7f17e83d">
-<link rel="stylesheet" href="meant.css?v=031badee">
+<link rel="stylesheet" href="meant.css?v=ed9bf82c">
 </head>
 <body>
 <header class="wrap top"><a href="./">← Proved Wrong</a><a href="https://github.com/Alex-lop/proved-wrong">GitHub</a></header>
 <main>
 <div class="wrap intro">
   <h1>For people who read Lean</h1>
-  <p class="lede">The same experiments as <a href="./">the bill</a>, but closer to the specs and proofs. Every program and spec here comes from a model on Nebius Token Factory.</p>
+  <p class="lede">The same experiments as <a href="./">the bill</a>, but closer to the specs and proofs. Except for our sorting example, every program and spec here comes from a model on Nebius Token Factory.</p>
 </div>
 <!-- specs: tools/fair.py -->
 <section class="wrap fair specs" aria-labelledby="specs-title">
@@ -33,6 +33,15 @@
   <p class="small">100 tries with “Split an amount of cents into n shares.”, 100 with “evenly” in it, and 100 in an earlier test. The model’s first 18 tries aren’t in here, and it never saw Lean’s errors. Two AIs sorted the specs by reading. We noticed this after counting, and then ran all 78 programs on 488 bills each. <a href="https://github.com/Alex-lop/proved-wrong/blob/main/experiment/recount/proofs.json">Which ones</a>.</p>
 </section>
 <!-- /specs -->
+<section class="wrap fair own" aria-labelledby="own-title">
+  <h2 id="own-title">What does your own spec let through?</h2>
+  <p class="lede">Your file needs a function and theorems about it. This command looks for other answers that fit your theorems, with your own Lean and without any AI.</p>
+  <pre tabindex="0"><code>uvx --from git+https://github.com/Alex-lop/proved-wrong proved-wrong attack YourFile.lean</code></pre>
+  <p class="lede">Our example is <a href="lean/Sort.lean">insertion sort</a>, with a complete proof that the result is sorted:</p>
+  <pre tabindex="0"><code>theorem isort_sorted (xs : List Nat) : (isort xs).Pairwise (· ≤ ·)</code></pre>
+  <p class="lede"><b>The empty list fits, too.</b> The theorem never says that the numbers have to stay. <a href="lean/Sort.attack.txt">What the command says</a>.</p>
+  <p class="small">It names the theorems it couldn’t use, up to eight of them. It doesn’t see <code>example</code>, <code>#guard</code> or proofs inside a definition. We’ve tried it with Lean 4.33.1, 4.35.0 and 4.36.0.</p>
+</section>
 <section class="wrap lean" aria-labelledby="lean-title">
   <div class="game chores">
     <div class="brief">
@@ -839,13 +848,6 @@ instance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by
   <p class="small">All 12 come from <a href="https://github.com/locutusjs/locutus">locutus</a>, PHP’s functions written in JavaScript: 461,350 npm downloads from 20 December 2026 to 26 December 2026. We named the package before opening it and took the first 12 that passed a fixed filter. The right answer is whatever the original gives. One run each, so another run could differ. <a href="https://github.com/Alex-lop/proved-wrong/blob/main/experiment/RULES.md">The rules, fixed before the first result</a>, and <a href="https://github.com/Alex-lop/proved-wrong/blob/main/experiment/nebius/CHANGES.md">what we changed after that</a>. <a href="https://github.com/Alex-lop/proved-wrong/tree/main/experiment">Everything we ran</a>.</p></details>
 </section>
 <!-- /board -->
-<section class="wrap fair specs" aria-label="Attack your own spec">
-  <details><summary><h2>What does your own spec let through?</h2></summary>
-  <p class="lede">This command looks for other answers that your spec accepts, with your own Lean and without any AI. Your file needs an <code>impl</code> and a <code>Spec</code>.</p>
-  <pre tabindex="0"><code>uvx --from git+https://github.com/Alex-lop/proved-wrong proved-wrong attack YourSpec.lean</code></pre>
-  <p class="small">On <a href="lean/Bill.lean">the spec of the bill</a>, it tried 256 other answers, and <a href="lean/Bill.attack.txt">49 got through</a>. We’ve only tried it with Lean 4.36.0.</p>
-  </details>
-</section>
 <p class="wrap more"><a href="./">← Back to the bill</a></p>
 </main>
 <noscript><p class="wrap">This page needs JavaScript.</p></noscript>

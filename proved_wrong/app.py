@@ -521,7 +521,7 @@ def serve(port=0):
 
 def main():
     a = argparse.ArgumentParser(prog=ME, description="Opens Proved Wrong on your own machine.",
-                                epilog=f'Or ask in the terminal: {ME} ask "split a full name"')
+                                epilog=f'Or ask in the terminal: {ME} ask "split a full name"   For a Lean file: {ME} attack Your.lean')
     a.add_argument("--port", type=int, default=0, help="default: any free one")
     a.add_argument("--limit", type=float, default=0.5, help="the most to spend on Token Factory, in dollars, before it stops (default 0.50)")
     a.add_argument("--no-browser", action="store_true")
