@@ -1,6 +1,6 @@
-"""python3 -m proved_wrong attack MySpec.lean     find wrong answers that a Lean spec still accepts
+"""python3 -m proved_wrong attack MySpec.lean     find other answers that a Lean spec accepts, too
 
-The file defines In, Out, impl, Spec and a Decidable instance for Spec, all at the root:
+Without a file it takes docs/lean/Bill.lean, the split from the page. The file defines In, Out, impl, Spec and a Decidable instance for Spec, all at the root:
 
     abbrev In := Nat × Nat
     abbrev Out := Option (List Nat)
@@ -225,13 +225,13 @@ def attack(path, model=None, limit=0.05, show=5, say=print):
             seen, todo = set(), []
             for x, y in pairs:
                 if J([x, y]) not in seen: seen.add(J([x, y])); todo.append({"x": x, "y": y})
-            rs, h = evaluate(lean, todo); hung += h; n = 0
+            rs, h = evaluate(lean, todo); hung += h; n, before = 0, judged
             for p, r in zip(todo, rs):
                 if not r or "accepts" not in r or not r["valid"] or J(r["impl"]) == J(p["y"]): continue
                 judged += 1
                 if r["accepts"]: n += 1; found.append({**p, "right": r["impl"], "by": kind})
             done = sum(r is not None for r in rs); tried += done
-            say(f"{kind}: {done} answers tried, {n} accepted." + f" {len(todo) - done} not tried, because Lean took too long." * (done < len(todo)))
+            say(f"{kind}: {judged - before} other answers tried, {n} accepted." + f" {len(todo) - done} not tried, because Lean took too long." * (done < len(todo)))
         run("Small changes to the right answer", ((x, y) for x, right in base for y in itertools.islice(near(tout, right), 120)))
         if not found:
             run("Every small answer", itertools.islice(((x, y) for x, right in base[:14] for y in small(tout, atoms(tout, right, atoms(tin, x, {})), 3)), 7500))
@@ -254,9 +254,9 @@ def attack(path, model=None, limit=0.05, show=5, say=print):
 
 
 def main(argv=None):
-    a = argparse.ArgumentParser(prog=ME + " attack", description="Find wrong answers that a Lean spec still accepts. "
+    a = argparse.ArgumentParser(prog=ME + " attack", description="Find other answers that a Lean spec accepts, too. "
                                 "A Lean file can run code while it compiles: only use this on a file you would also open in your editor.")
-    a.add_argument("file")
+    a.add_argument("file", nargs="?", default=os.path.join(ROOT, "docs", "lean", "Bill.lean"), help="your Lean file. Without one: the split from the page")
     a.add_argument("--ask-model", action="store_true", help="if nothing is found, send the file to a model on Nebius Token Factory and try its ideas too. Needs NEBIUS_API_KEY. Without this option nothing leaves your computer")
     a.add_argument("--model", default=MODEL, help=f"which model --ask-model asks (default {MODEL})")
     a.add_argument("--limit", type=float, default=0.05, help="the most --ask-model may spend, in dollars (default 0.05)")
