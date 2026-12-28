@@ -1,0 +1,386 @@
+=== blind: DeepSeek-V4-Pro-0813/addslashes
+Small changes to the right answer: 617 other answers tried, 0 accepted.
+Every small answer: 213 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 830 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4-Pro-0813/bin2hex
+Small changes to the right answer: 1486 other answers tried, 0 accepted.
+Every small answer: 1015 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 2501 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4-Pro-0813/chr
+Small changes to the right answer: 15 other answers tried, 0 accepted.
+Every small answer: 5 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 20 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4-Pro-0813/hex2bin
+Small changes to the right answer: 69 other answers tried, 1 accepted.
+
+Your Spec accepts these answers, and impl gives another one. Paste a line under your file to check it:
+
+example : Spec [] none ∧ (none : Out) ≠ impl [] := by decide
+
+Whether they're wrong is your call: if another answer is fine too, the Spec is right.
+(exit 1)
+
+=== blind: DeepSeek-V4-Pro-0813/implode
+Small changes to the right answer: 656 other answers tried, 0 accepted.
+Every small answer: 119 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 775 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4-Pro-0813/lcfirst
+Small changes to the right answer: 617 other answers tried, 0 accepted.
+Every small answer: 213 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 830 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4-Pro-0813/nl2br
+Small changes to the right answer: 688 other answers tried, 0 accepted.
+Every small answer: 166 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 854 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4-Pro-0813/ord
+Small changes to the right answer: 117 other answers tried, 0 accepted.
+Every small answer: 42 other answers tried, 0 accepted.
+
+No other answer passes, for any valid input. Lean accepts this proof:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  intro x y hv h; grind [Spec, impl, Spec.answer_for_non_high_surrogate, Spec.answer_for_high_surrogate_single, Spec.answer_for_high_surrogate_pair, isHighSurrogateCode]
+
+That doesn't show that impl itself meets the Spec. It did on the 39 small inputs we tried.
+(exit 0)
+
+=== blind: DeepSeek-V4-Pro-0813/quoted_printable_decode
+Small changes to the right answer: 617 other answers tried, 0 accepted.
+Every small answer: 213 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 830 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4-Pro-0813/quotemeta
+Small changes to the right answer: 617 other answers tried, 0 accepted.
+Every small answer: 213 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 830 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4.1-Flash-1017/addslashes
+Small changes to the right answer: 617 other answers tried, 0 accepted.
+Every small answer: 213 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 830 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4.1-Flash-1017/bin2hex
+Small changes to the right answer: 1486 other answers tried, 0 accepted.
+Every small answer: 1015 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 2501 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4.1-Flash-1017/chr
+Small changes to the right answer: 15 other answers tried, 0 accepted.
+Every small answer: 5 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 20 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4.1-Flash-1017/chunk_split
+Small changes to the right answer: 563 other answers tried, 0 accepted.
+Every small answer: 569 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 1132 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4.1-Flash-1017/hex2bin
+Small changes to the right answer: 69 other answers tried, 0 accepted.
+Every small answer: 313 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 382 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4.1-Flash-1017/implode
+Small changes to the right answer: 656 other answers tried, 0 accepted.
+Every small answer: 119 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 775 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4.1-Flash-1017/lcfirst
+Small changes to the right answer: 617 other answers tried, 0 accepted.
+Every small answer: 213 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 830 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4.1-Flash-1017/ord
+Small changes to the right answer: 117 other answers tried, 0 accepted.
+Every small answer: 42 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 159 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4.1-Flash-1017/quoted_printable_decode
+Small changes to the right answer: 617 other answers tried, 0 accepted.
+Every small answer: 213 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 830 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== blind: DeepSeek-V4.1-Flash-1017/quotemeta
+Small changes to the right answer: 617 other answers tried, 0 accepted.
+Every small answer: 213 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 830 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/array-move
+Small changes to the right answer: 278 other answers tried, 0 accepted.
+Every small answer: 546 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 824 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/bisect-right
+Small changes to the right answer: 114 other answers tried, 0 accepted.
+Every small answer: 33 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 147 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/bitcoin-signature-check
+Small changes to the right answer: 57 other answers tried, 0 accepted.
+Every small answer: 14 other answers tried, 0 accepted.
+
+No other answer passes, for any valid input. Lean accepts this proof:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  intro x y hv h; grind [Spec, impl, Spec.true_only_if_layout, Spec.layout_implies_true, bip66Layout]
+
+That doesn't show that impl itself meets the Spec. It did on the 57 small inputs we tried.
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/chunk-boxes
+Small changes to the right answer: 327 other answers tried, 0 accepted.
+Every small answer: 7495 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 7822 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/cron-range-expand
+Small changes to the right answer: 642 other answers tried, 0 accepted.
+Every small answer: 1122 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 1764 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/der-strip-zeros
+Small changes to the right answer: 672 other answers tried, 0 accepted.
+Every small answer: 726 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 1398 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/drop-repeats
+Small changes to the right answer: 1133 other answers tried, 0 accepted.
+Every small answer: 6346 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 7479 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/list-difference
+Small changes to the right answer: 263 other answers tried, 0 accepted.
+Every small answer: 726 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 989 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/percentile-nearest-rank
+Small changes to the right answer: 114 other answers tried, 0 accepted.
+Every small answer: 47 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 161 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/pkcs7-unpad-js
+No small input worked: `valid` refuses them all, or impl didn't finish.
+(exit 2)
+
+=== picked: DeepSeek-V4.1-Flash-1017/redirect-clean-header
+Small changes to the right answer: 1089 other answers tried, 0 accepted.
+Every small answer: 7492 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 8581 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/swap-remove
+Small changes to the right answer: 774 other answers tried, 0 accepted.
+Every small answer: 7486 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 8260 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/swap16
+Small changes to the right answer: 353 other answers tried, 0 accepted.
+Every small answer: 740 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 1093 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/transpose-table
+Small changes to the right answer: 1177 other answers tried, 0 accepted.
+Every small answer: 7489 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 8666 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== picked: DeepSeek-V4.1-Flash-1017/varint-encode
+Small changes to the right answer: 30 other answers tried, 0 accepted.
+Every small answer: 285 other answers tried, 0 accepted.
+
+No other answer found. That's no proof: 315 answers were judged, on small inputs only. No model was asked.
+To be sure, prove this. A few general tactics didn't:
+
+theorem airtight : ∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x := by
+  sorry
+(exit 0)
+
+=== In all
+blind, no other answer found: 18
+blind, another answer found: 1 (DeepSeek-V4-Pro-0813/hex2bin)
+blind, only one answer passes, proved: 1 (DeepSeek-V4-Pro-0813/ord)
+picked, no other answer found: 13
+picked, only one answer passes, proved: 1 (DeepSeek-V4.1-Flash-1017/bitcoin-signature-check)
+picked, couldn't test it: 1 (DeepSeek-V4.1-Flash-1017/pkcs7-unpad-js)

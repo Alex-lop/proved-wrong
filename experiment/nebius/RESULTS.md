@@ -2,6 +2,7 @@
 
 We gave two DeepSeek models the same 12 small functions to rewrite in Lean, all from locutus, a library that copies PHP's functions in JavaScript. For each one they also had to write a Spec, which says what a right answer is. We then looked for
 different answers that the Spec would accept as well. **One of 20 Specs let one through.** We chose the 12 functions by a rule, before any result.
+An AI judge (Claude Fable 5.2), who wasn't told which answer was the original's, called this one wrong: the documentation returns false only for an odd length or for invalid characters. No proof was accepted for this Spec.
 
 | Written by | First Specs that worked | Let another answer through | Other answers tried |
 |---|---|---|---|

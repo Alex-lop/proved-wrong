@@ -22,7 +22,7 @@
 
 They disagree more often. With five tries each, programs from five models disagreed on 59 of 100 requests on average, and programs from gpt-oss-120b alone on 43 (Qwen3-30B alone: 14). The difference of 16 has a 95% interval of about 7 to 26.
 
-**That didn't give us more right programs.** After one answer, 86.9 of 100 were right on average with five models and 86 with gpt-oss-120b alone, which could be chance. We planned this comparison after the calls, but before counting anything: [EXTRA.md](EXTRA.md), `extra.py`, [test/extra.json](test/extra.json).
+**That didn't give us more right programs.** After one answer, 86.9 of 100 were right on average with five models and 86 with gpt-oss-120b alone, which could be chance. We planned this comparison after the calls, but before counting anything: [EXTRA.md](EXTRA.md), `extra.py`, [test/extra.json](test/extra.json). `EXTRA.sha256` has the plan's hash.
 
 ## Before the calls
 

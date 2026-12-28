@@ -1,7 +1,7 @@
 # Can a model read the result you meant from a picture? Two tests, 28 December 2026
 
 In a first test Nemotron got 15 of 20 pictures right and missed our limit of 16, four times because of our own reply format. In a second test with 30 new
-pictures, two models that had to agree got 19 of 20 examples right and none wrong. For the 10 pictures without a complete example, they made one up. The
+pictures, two models that had to agree got 19 of 20 examples right and none wrong. For 1 of the 10 pictures without a complete example, they made one up. The
 handwriting was a font and the photos were simulated, so real ones will be harder.
 
 **First test, failed** (`RULE.md`, `count-*.json`). 20 pictures with an example in them. A model passed with at least 16 right and at most 2 wrong.
@@ -23,7 +23,7 @@ if both models read the same? The limits: at least 16 of 20 right, none wrong, a
 | GLM-5.3-Flash alone | 19 | 1 | 0 | 2 |
 | Nemotron 3.5 Super VL alone | 20 | 0 | 0 | 1 |
 
-The app doesn't read pictures yet. This test doesn't show that two models read better than Nemotron alone.
+When we ran these tests, the app didn't read pictures yet. Now it uses both models. This test doesn't show that two models read better than Nemotron alone.
 
 **What this can't show.** All pictures are made up by Claude. The handwriting is a font and the photos are simulated, so real ones will be harder. 20 and 30
 pictures are few. "…" and three dots look the same in a picture, and we didn't test that.
