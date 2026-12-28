@@ -105,10 +105,9 @@ def terminal(request, typed, *options, docker=True):
     """The ask command. A stand-in for Docker runs the made-up programs above directly: this checks the command, not the sandbox."""
     home = tempfile.mkdtemp()
     shutil.copytree(os.path.join(ROOT, "proved_wrong"), os.path.join(home, "proved_wrong"), ignore=shutil.ignore_patterns("models.json", "__pycache__"))
-    if docker:
-        with open(os.path.join(home, "docker"), "w") as f:
-            f.write(f'#!/bin/sh\n[ "$1" = version ] && exit 0\nwhile [ "$1" != node ]; do shift; done; shift; exec "{shutil.which("node")}" "$@"\n')
-        os.chmod(f.name, 0o755)
+    with open(os.path.join(home, "docker"), "w") as f:  # without Docker: one that always fails, because a real one may be on the path
+        f.write(f'#!/bin/sh\n[ "$1" = version ] && exit 0\nwhile [ "$1" != node ]; do shift; done; shift; exec "{shutil.which("node")}" "$@"\n' if docker else "#!/bin/sh\nexit 1\n")
+    os.chmod(f.name, 0o755)
     env = {"PATH": home + ":" + os.defpath, "TMPDIR": home, "NEBIUS_API_KEY": KEY, "NEBIUS_BASE_URL": f"http://127.0.0.1:{fake.server_port}"}
     p = subprocess.run([sys.executable, "-m", "proved_wrong", "ask", *options, request], cwd=home, env=env, input=typed, capture_output=True, text=True, timeout=60)
     shutil.rmtree(home)
