@@ -12,7 +12,7 @@ A proof tells you the code keeps its promises. It can't tell you that you asked 
 
 ## What did you forget to say?
 
-You type "add a month to a date", and the AI decides what 31 January turns into. Here you see the choices first.
+You type "add a month to a date", and the AI decides what 31 January turns into. Here you see the choices first. It wouldn't have caught the bill: without a proof, all 20 programs split it evenly. It helps where programs disagree.
 
 ```
 git clone https://github.com/Alex-lop/proved-wrong

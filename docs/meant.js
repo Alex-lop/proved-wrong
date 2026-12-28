@@ -21,7 +21,7 @@ const KIND = {
     fields: [['The bill, in dollars', 'number', '47.50'], ['People', 'number', '3']], args: v => [+v[0], +v[1]], ok: a => a[0] >= 0 && Number.isInteger(a[1]) && a[1] > 0 && a[1] <= 50, penalty: a => (a[0] < 1 ? .5 : 0) + (a[1] > 4 ? .5 : 0) },
   'add a month to a date': { things: 'dates', input: a => `${day(a[0])}, plus one month`, out: day, fields: [['Your own date', 'date', '2026-01-31']], args: v => [v[0]] },
   'sort a list of file names': { things: 'lists', input: a => lines(a[0]), out: lines, fields: [['Your own file names, with commas between', 'text', 'img12.png, img2.png, Img3.png']], args: v => [v[0].split(',').map(s => s.trim()).filter(Boolean)], ok: a => a[0].length > 1 },
-  'shorten a text to fit': { things: 'texts', input: a => `“${spaces(a[0])}”\nin ${a[1]} characters`, out: v => spaces(String(v)), fields: [['Your own text', 'text', 'Good morning everyone'], ['Characters', 'number', '10']], args: v => [v[0], +v[1]], ok: a => a[0] && a[1] > 0 && a[1] <= 500 },
+  'shorten a text to fit': { things: 'texts', input: a => `“${spaces(a[0])}”\nin ${a[1]} characters`, out: v => `“${spaces(String(v))}”`, odd: v => String(v).endsWith('…') ? '… is one character' : '', fields: [['Your own text', 'text', 'Good morning everyone'], ['Characters', 'number', '10']], args: v => [v[0], +v[1]], ok: a => a[0] && a[1] > 0 && a[1] <= 500 },
 };
 // An ordinary input where the rule you just picked looks silly. Every answer shown is a saved one from the programs that agree with you.
 const BACKFIRE = {
@@ -33,7 +33,7 @@ const root = document.getElementById('meant'), left = el('div'), right = el('div
 const h1 = el('h2', '', 'What did you forget to say?'), lede = el('p', 'lede'), nav = el('nav', 'pick'); nav.setAttribute('aria-label', 'Requests'); h1.tabIndex = -1;
 left.append(h1, lede, nav);
 right.onpointermove = () => right.firstChild?.classList.remove('still'); // a new answer under a resting mouse shouldn't look picked
-let d, K, live, asked, ctl;
+let d, K, live, asked, ctl, drawn = 0; // drawn: the second tap of a double tap must not answer the next question
 
 // the input that leaves the fewest programs on average; short ones and the hand-written ones win near-ties
 function next(rs = live) {
@@ -55,11 +55,11 @@ function draw(moved) {
   const count = asked.length ? `${n} of ${total} programs agree with you${q ? ' so far' : ''}.` : `Each mark is a program. The ones that disagree with you will fall.`;
   if (q) {
     box.append(el('p', 'label', asked.length ? 'Got it. They still disagree here:' : 'You didn’t say. Which one did you mean?'), el('p', 'asked', K.input(d.tests[q.j])));
-    Object.entries(q.c).sort((x, y) => y[1] - x[1]).forEach(([o, k]) => { const b = btn('answer', answer(o, d.tests[q.j]), () => { asked.push([q.j, o]); live = live.filter(r => r.out[q.j] === o); draw(true); }); b.append(el('small', '', plural(k, 'program'))); box.append(b); });
+    Object.entries(q.c).sort((x, y) => y[1] - x[1]).forEach(([o, k]) => { const b = btn('answer', answer(o, d.tests[q.j]), () => { if (performance.now() - drawn < 400) return; asked.push([q.j, o]); live = live.filter(r => r.out[q.j] === o); draw(true); }); b.append(el('small', '', plural(k, 'program'))); box.append(b); });
     box.append(marks, el('p', 'note', count));
   } else end(box, live[0], n, total, marks);
   box.classList.add('still'); right.replaceChildren(box, tryBox());
-  if (moved) box.focus({ preventScroll: true });
+  if (moved) { drawn = performance.now(); box.focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 0) box.scrollIntoView(); }
 }
 // your answers as a test file for the program you end up with
 const testsOf = () => `// ${d.req}: what I meant\nimport assert from 'node:assert/strict';\n// ${d.sig.split('//')[0].trim()}\n` + asked.filter(([, o]) => o !== '!').map(([j, o]) => `assert.deepEqual(f(${d.tests[j].map(x => JSON.stringify(x)).join(', ')}), ${o});\n`).join('');
@@ -81,13 +81,13 @@ function end(box, r, n, total, marks) {
   else if (r.say) box.append(el('p', 'note', `The model’s sentence was “${r.say.s}”, but ${good.length ? `only ${good.length} of ${fresh.length}` : `none of the ${fresh.length}`} new programs did what you meant. So these are your own answers.`));
   else { const say = btn('btn btn-go', 'Turn that into one sentence', () => sentence(r)); box.append(el('p', 'note', 'These are your own answers. A model can turn them into one sentence, and new programs will test it.'), el('p', 'actions', say)); }
   const bf = d.kind ? null : BACKFIRE[d.req]?.(r);
-  if (bf) box.append(el('div', 'backfire', el('p', 'label', 'A program that agrees with you, on this one'), el('p', 'asked', bf[0]), el('p', 'result', bf[1]), el('p', 'note', 'If you didn’t mean that, there’s one more thing to say.')));
+  if (bf) box.append(el('div', 'backfire', el('p', 'label', 'The program you ended up with also does this'), el('p', 'asked', bf[0]), el('p', 'result', bf[1]), el('p', 'note', 'If you didn’t mean that, there’s one more thing to say.')));
   box.append(marks, el('p', 'note', `${n} of ${total} programs did it your way from the start.`));
   if (gap) box.append(gap);
   const code = el('details', '', el('summary', '', n === 1 ? 'The program that agrees with you' : `The ${n} programs that agree with you`)); d.programs.filter(p => d.readings[p.c] === r).forEach((p, i) => code.append(el('p', 'note', `${i + 1}. ${p.m}`), el('pre', '', p.code))); box.append(code);
   const nx = DATA[(DATA.indexOf(d) + 1) % DATA.length]; box.append(el('p', 'actions', btn('btn btn-go', 'Next: ' + nx.req, () => { start(nx, true); root.scrollIntoView(); }), btn('btn', 'Start again', () => start(d, true))));
   const ends = [s && ['Copy the sentence', s], ['Copy your answers as JavaScript tests', testsOf()]].filter(Boolean);
-  code.before(el('p', 'actions', ...ends.map(([label, text]) => { const b = btn('btn', label, () => navigator.clipboard.writeText(text).then(() => b.textContent = 'Copied', () => b.textContent = 'The browser said no')); return b; })));
+  code.before(el('p', 'actions', ...ends.map(([label, text]) => { const b = btn('btn', label, () => { b.style.minWidth = b.offsetWidth + 'px'; const say = t => { b.textContent = t; setTimeout(() => b.textContent = label, 2000); }; navigator.clipboard.writeText(text).then(() => say('Copied'), () => say('The browser said no')); }); return b; })));
 }
 // the visitor's own input: the saved programs run in runner.html, a sandboxed frame with no network
 let tried = null, turn = 0;
@@ -95,8 +95,9 @@ function tryBox() {
   const out = el('div'); out.setAttribute('role', 'status');
   const form = el('form', '', ...K.fields.map(([l, type, ph], i) => { const f = el('input'); f.type = type; f.required = true; if (type === 'number') f.step = i && !d.kind ? '1' : 'any'; if (type === 'date') f.value = ph; else f.placeholder = ph; if (tried) f.value = tried.raw[i]; return el('label', '', l, f); }));
   const go = el('button', 'btn', 'Run them'); go.type = 'submit'; form.append(go);
-  const show = () => { if (!tried) return; const c = {}; tried.res.forEach((r, i) => (c[r] ||= []).push(i));
-    out.replaceChildren(...Object.entries(c).sort((a, b) => b[1].length - a[1].length).map(([r, who]) => { const y = asked.length && who.some(i => live.includes(d.readings[d.programs[i].c]));
+  const show = () => { if (!tried) return; const c = {}; const key = r => r === '!' ? r : answer(r, tried.args).textContent; // rounding noise in the 16th digit isn't another answer
+    tried.res.forEach((r, i) => (c[key(r)] ||= []).push(i));
+    out.replaceChildren(...Object.entries(c).sort((a, b) => b[1].length - a[1].length).map(([, who]) => { const r = tried.res[who[0]], y = asked.length && who.some(i => live.includes(d.readings[d.programs[i].c]));
       return el('div', 'row' + (y ? ' yours' : ''), r === '!' ? el('span', '', '(crashed)') : answer(r, tried.args), el('small', '', plural(who.length, 'program') + (y ? ', yours' : ''))); })); };
   form.onsubmit = async e => { e.preventDefault(); const raw = [...form.querySelectorAll('input')].map(f => f.value), args = K.args(raw), me = ++turn;
     if (K.ok && !K.ok(args)) return out.replaceChildren(el('p', 'note', 'Those programs can’t use that. Try something closer to the example.'));

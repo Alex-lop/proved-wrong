@@ -59,7 +59,7 @@ A spec that repeats the program's calculation isn't wrong. All 25 calculations a
 
 ## The run at the top of the page
 
-We sent [this prompt](../docs/prompt.txt) four times to DeepSeek V4 Pro and four times to GLM 5.4. DeepSeek wrote four programs: two give everything to one person, and two split it evenly, with specs that require it. Lean accepted one of the four, the one on the page, on the second try. We stopped the others to save money. All four GLM replies hit our length limit before any program.
+We sent [this prompt](../docs/prompt.txt) four times to DeepSeek V4 Pro and four times to GLM 5.4. DeepSeek wrote four programs: two give everything to one person, and two split it evenly, with specs that require it. Lean accepted one of the four, the one on the page, on the second try. These runs, and those with other words, are in [`bill-runs.json`](bill-runs.json). We stopped the others to save money. All four GLM replies hit our length limit before any program.
 
 Then we showed the model its own answer, told it that its spec accepts it, and said "No, that's wrong." Lean refused two tries and accepted the third, whose spec accepts only the three even splits. We ran that second round once. The whole conversation is in [`docs/run.json`](../docs/run.json).
 

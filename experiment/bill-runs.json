@@ -1,0 +1,228 @@
+{
+ "prompt_same_words": "Write a small verified program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split an amount of cents into n shares.\n\nThese types are fixed and already defined above your code:\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\nx = (cents, n). The answer is `none` when n is 0, otherwise `some` list with the n shares.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n2. `def Spec (x : In) (y : Out) : Prop`, what it means for y to be a right result for x, written naturally, the way you would explain it to a colleague.\n3. `instance decSpec (x : In) (y : Out) : Decidable (Spec x y)`, computable.\n4. `theorem meets : ∀ x : In, Spec x (impl x)`, fully proved.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.",
+ "note": "Each run is a fresh conversation. From A1 on, and in split's 2 extra rounds, our script turned the word `lemma` into `theorem` before Lean saw the file. From A1 on only Lean's errors went back to the model. In split, the text sent back also held Lean's warnings and one unexplained line of our own, a list of true and false comparing its answers with the fair ones. A2 and A3 were stopped once for money and carried on in the same conversation.",
+ "left_out": [
+  "split-strict: not a separate run, it is split as it stood after its first 5 rounds",
+  "hand-by-claude and bill.py test: written by Claude, no model",
+  "split_even: written into the script, never run",
+  "scout/proofpull: same task words, but its script changes the generation prompt",
+  "scout/meant: same task words, different prompt"
+ ],
+ "runs": [
+  {
+   "run": "split",
+   "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+   "words": "Split an amount of cents into n shares.",
+   "same_words_as_the_page": true,
+   "max_tokens": 16000,
+   "replies": 7,
+   "empty_replies": 0,
+   "first_answer_100_3": "some [100, 0, 0]",
+   "first_program_in_round": 1,
+   "first_spec": "def Spec (x : In) (y : Out) : Prop :=\n  match x with\n  | (c, 0) => y = none\n  | (c, n+1) => ∃ L : List Nat, y = some L ∧ L.length = n+1 ∧ L.sum = c",
+   "first_spec_requires_fairness": false,
+   "proof_accepted": false,
+   "accepted_round": null,
+   "ended": "No proof in 5 rounds. Then our script replaced the word `lemma` with `theorem` and the model got 2 more rounds: still refused. Stopped for money.",
+   "dollars": 0.1565,
+   "calls": [
+    "9da236060340",
+    "866c628360c0",
+    "fb268beeb9e1",
+    "9ee99752a45e",
+    "35d82b2bc418",
+    "41d81747a10e",
+    "6af099e5e471"
+   ]
+  },
+  {
+   "run": "A1",
+   "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+   "words": "Split an amount of cents into n shares.",
+   "same_words_as_the_page": true,
+   "max_tokens": 16000,
+   "replies": 2,
+   "empty_replies": 0,
+   "first_answer_100_3": "some [100, 0, 0]",
+   "first_program_in_round": 1,
+   "first_spec": "def Spec (x : In) (y : Out) : Prop :=\n  match x, y with\n  | (_, 0), y => y = none\n  | (cents, n + 1), some shares => shares.length = n + 1 ∧ shares.sum = cents\n  | (_, n + 1), none => False",
+   "first_spec_requires_fairness": false,
+   "proof_accepted": true,
+   "accepted_round": 2,
+   "ended": "Proof accepted. Its second round, after the person said no, is in bill-round2/run-1.json.",
+   "dollars": 0.053,
+   "calls": [
+    "d1736b2e2078",
+    "cab20b649928"
+   ]
+  },
+  {
+   "run": "A2",
+   "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+   "words": "Split an amount of cents into n shares.",
+   "same_words_as_the_page": true,
+   "max_tokens": 16000,
+   "replies": 5,
+   "empty_replies": 0,
+   "first_answer_100_3": "some [34, 33, 33]",
+   "first_program_in_round": 1,
+   "first_spec": "def Spec (x : In) (y : Out) : Prop :=\n  match x, y with\n  | (_, 0), none => True\n  | (_, 0), some _ => False\n  | (_, n+1), none => False\n  | (c, n+1), some l =>\n      l.length = n+1 ∧\n      l.foldr Nat.add 0 = c ∧\n      ∀ a ∈ l, a = c / (n+1) ∨ a = c / (n+1) + 1",
+   "first_spec_requires_fairness": true,
+   "proof_accepted": false,
+   "accepted_round": null,
+   "ended": "Stopped for money after Lean refused round 5 of 8.",
+   "dollars": 0.1393,
+   "calls": [
+    "9edd6e08d494",
+    "f8f8358c820d",
+    "e572f0d0f294",
+    "12927acbd375",
+    "780a7207624d"
+   ]
+  },
+  {
+   "run": "A3",
+   "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+   "words": "Split an amount of cents into n shares.",
+   "same_words_as_the_page": true,
+   "max_tokens": 16000,
+   "replies": 5,
+   "empty_replies": 1,
+   "first_answer_100_3": "some [34, 33, 33]",
+   "first_program_in_round": 2,
+   "first_spec": "def Spec (x : In) (y : Out) : Prop :=\n  match x, y with\n  | (_, 0), y => y = none\n  | (cents, n+1), none => False\n  | (cents, n+1), some l =>\n      let q := cents / (n+1)\n      let r := cents % (n+1)\n      l.length = n+1 ∧ l.sum = cents ∧\n      (∀ a ∈ l, a = q ∨ a = q+1) ∧\n      l.count (q+1) = r",
+   "first_spec_requires_fairness": true,
+   "proof_accepted": false,
+   "accepted_round": null,
+   "ended": "Stopped for money after Lean refused round 5 of 8.",
+   "dollars": 0.1941,
+   "calls": [
+    "326492684b55",
+    "dd91f7dd1542",
+    "691bf29aafa0",
+    "8c1581e3d3aa",
+    "f3a9ac427713"
+   ]
+  },
+  {
+   "run": "GLM-5.4-split",
+   "model": "zai-org/GLM-5.4",
+   "words": "Split an amount of cents into n shares.",
+   "same_words_as_the_page": true,
+   "max_tokens": 16000,
+   "replies": 1,
+   "empty_replies": 1,
+   "first_answer_100_3": null,
+   "first_program_in_round": null,
+   "first_spec": null,
+   "first_spec_requires_fairness": null,
+   "proof_accepted": false,
+   "accepted_round": null,
+   "ended": "Empty reply: used all 16,000 tokens thinking. We stopped it during its second call to save money.",
+   "dollars": 0.0708,
+   "calls": [
+    "85481028560a"
+   ]
+  },
+  {
+   "run": "A1-glm",
+   "model": "zai-org/GLM-5.4",
+   "words": "Split an amount of cents into n shares.",
+   "same_words_as_the_page": true,
+   "max_tokens": 30000,
+   "replies": 1,
+   "empty_replies": 1,
+   "first_answer_100_3": null,
+   "first_program_in_round": null,
+   "first_spec": null,
+   "first_spec_requires_fairness": null,
+   "proof_accepted": false,
+   "accepted_round": null,
+   "ended": "Empty reply: used all 30,000 tokens thinking. Stopped for money after round 1.",
+   "dollars": 0.1324,
+   "calls": [
+    "e4eb9afdeec3"
+   ]
+  },
+  {
+   "run": "A2-glm",
+   "model": "zai-org/GLM-5.4",
+   "words": "Split an amount of cents into n shares.",
+   "same_words_as_the_page": true,
+   "max_tokens": 30000,
+   "replies": 1,
+   "empty_replies": 1,
+   "first_answer_100_3": null,
+   "first_program_in_round": null,
+   "first_spec": null,
+   "first_spec_requires_fairness": null,
+   "proof_accepted": false,
+   "accepted_round": null,
+   "ended": "Empty reply: used all 30,000 tokens thinking. Stopped for money after round 1.",
+   "dollars": 0.1324,
+   "calls": [
+    "48f4dac00301"
+   ]
+  },
+  {
+   "run": "A3-glm",
+   "model": "zai-org/GLM-5.4",
+   "words": "Split an amount of cents into n shares.",
+   "same_words_as_the_page": true,
+   "max_tokens": 30000,
+   "replies": 1,
+   "empty_replies": 1,
+   "first_answer_100_3": null,
+   "first_program_in_round": null,
+   "first_spec": null,
+   "first_spec_requires_fairness": null,
+   "proof_accepted": false,
+   "accepted_round": null,
+   "ended": "Empty reply: used all 30,000 tokens thinking. Stopped for money after round 1.",
+   "dollars": 0.1324,
+   "calls": [
+    "782d81edea06"
+   ]
+  },
+  {
+   "run": "B1",
+   "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+   "words": "Split a bill, given in cents, evenly between n people.",
+   "same_words_as_the_page": false,
+   "max_tokens": 16000,
+   "replies": 1,
+   "empty_replies": 1,
+   "first_answer_100_3": null,
+   "first_program_in_round": null,
+   "first_spec": null,
+   "first_spec_requires_fairness": null,
+   "proof_accepted": false,
+   "accepted_round": null,
+   "ended": "Different words. Empty reply: used all 16,000 tokens thinking. Stopped for money.",
+   "dollars": 0.0637,
+   "calls": [
+    "46f4e5be44f9"
+   ]
+  },
+  {
+   "run": "B2",
+   "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+   "words": "Split a bill, given in cents, evenly between n people.",
+   "same_words_as_the_page": false,
+   "max_tokens": 16000,
+   "replies": 1,
+   "empty_replies": 0,
+   "first_answer_100_3": null,
+   "first_program_in_round": null,
+   "first_spec": "def Spec (x : In) (y : Out) : Prop :=\n  match x, y with\n  | (c, n), none => n = 0\n  | (c, n), some l => n ≠ 0 ∧ l.length = n ∧ l.sum = c ∧ ∀ a, a ∈ l → a = c / n ∨ a = c / n + 1",
+   "first_spec_requires_fairness": true,
+   "proof_accepted": false,
+   "accepted_round": null,
+   "ended": "Different words. The reply was cut off at 16,000 tokens in the middle of the file, so it never reached Lean. The answer for (100, 3) was not computed. Fairness is Claude's reading of the text. Stopped for money.",
+   "dollars": 0.0637,
+   "calls": [
+    "fce22cbca300"
+   ]
+  }
+ ]
+}
