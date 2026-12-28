@@ -1,0 +1,33 @@
+# GitHub's own machines rebuild the tables from the models' raw replies, on every push.
+# No model is asked anything and no key is needed. Programs a model wrote only run in a container with no network.
+name: Recount
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: recount-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  recount:
+    name: ${{ matrix.test }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [bill-100, tasks-60, bill-18-v4pro, bill-18-three, bill-four, shorten-60, duplicates-60]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -u experiment/recount/recount.py ${{ matrix.test }}
+  page:
+    name: page and app
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node docs/check.mjs
+      - run: python3 tests/test_app.py
