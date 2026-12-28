@@ -17,7 +17,7 @@ A Lean file can run code while it compiles. Only use this on a file you would al
 
 Nothing leaves your computer unless you add --ask-model. Then, if nothing was found, a model on Nebius Token Factory reads the file
 (with your NEBIUS_API_KEY) and suggests more pairs. It can only suggest values: we read them as JSON and write the Lean ourselves.
-Exit code: 0 nothing found, 1 other answers found, 2 it could not run.
+Exit code: 0 nothing found, 1 other answers found or Spec refuses impl's own answer, 2 it could not run.
 """
 import argparse, itertools, json, os, re, shutil, signal, subprocess, sys, tempfile, time
 
@@ -127,16 +127,19 @@ def evaluate(lean, rows, seconds=15):
     return out + [None] * (len(rows) - len(out)), hung
 
 
-def confirm(lean, names, helpers, tin, tout, found):
-    """The first line Lean accepts for each pair, or None. Nothing is shown as found without one."""
+def ways(names, helpers, claim):
+    """The same claim with three ways to prove it, each a line the visitor can paste."""
     simp = ", ".join(dict.fromkeys(["Spec", "impl"] + names + helpers))
-    ways = ["decide", "decide +kernel", f"simp +decide [{simp}]"]
-    lines = [[f"example : Spec {judge.lit(tin, c['x'])} {judge.lit(tout, c['y'])} ∧ {judge.lit(tout, c['y'])} ≠ impl {judge.lit(tin, c['x'])} := by {w}" for w in ways] for c in found]
-    lines = [[l.replace(f"∧ {judge.lit(tout, c['y'])} ≠", f"∧ ({judge.lit(tout, c['y'])} : Out) ≠", 1) for l in ls] for ls, c in zip(lines, found)]
+    return [f"example : {claim} := by {w}" for w in ("decide", "decide +kernel", f"simp +decide [{simp}]")]
+
+
+def confirm(lean, lines):
+    """For each list of lines, the first one Lean accepts, or None. Nothing is shown as found without one."""
     flat = [l for ls in lines for l in ls]
-    ok = lean.accepts("Confirm", [l.removeprefix("example ") for l in flat], 20 if len(found) > 1 else 10)
-    if ok is None: return [None] if len(found) == 1 else [confirm(lean, names, helpers, tin, tout, [c])[0] for c in found[:5]] + [None] * len(found[5:])
-    return [next((l for k, l in enumerate(ls) if ok[i * len(ways) + k]), None) for i, ls in enumerate(lines)]
+    ok = lean.accepts("Confirm", [l.removeprefix("example ") for l in flat], 20 if len(lines) > 1 else 10)
+    if ok is None: return [None] if len(lines) == 1 else [confirm(lean, [ls])[0] for ls in lines[:5]] + [None] * len(lines[5:])
+    ok = iter(ok)
+    return [next((l for l, o in [(l, next(ok)) for l in ls] if o), None) for ls in lines]
 
 
 AIRTIGHT = "theorem airtight : ∀ (x : In) (y : Out), {v}Spec x y → y = impl x := by\n  {t}"
@@ -210,7 +213,11 @@ def attack(path, model=None, limit=0.05, show=5, say=print):
         base = [(x, r["impl"]) for x, r in zip(xs, rows) if r and "impl" in r and r["valid"]]
         if not base: raise Stop("No small input worked: `valid` refuses them all, or impl didn't finish.")
         base = base[:40] + base[40::max(1, len(base) // 20)]
-        tried, judged, found, hung = 0, 0, [], 0
+        # First of all: does Spec accept impl's own answer? If not, "only one answer is left" would sound like praise for a broken Spec.
+        own, hung = evaluate(lean, [{"x": x, "y": y} for x, y in base])
+        refused = [x for (x, _), r in zip(base, own) if r and r.get("accepts") is False]
+        own_lines = [l for l in confirm(lean, [ways(names, helpers, f"¬ Spec {judge.lit(tin, x)} (impl {judge.lit(tin, x)})") for x in refused[:3]]) if l] if refused else []
+        tried, judged, found = 0, 0, []
 
         def run(kind, pairs):
             nonlocal tried, judged, hung
@@ -237,9 +244,10 @@ def attack(path, model=None, limit=0.05, show=5, say=print):
         for c in found:
             if J(c["x"]) not in seen: seen.add(J(c["x"])); picked.append(c)
         picked = (picked + [c for c in found if c not in picked])[:show * 2]
-        lines = [l for l in confirm(lean, names, helpers, tin, tout, picked) if l][:show] if picked else []
+        line = lambda x, y: ways(names, helpers, f"Spec {x} {y} ∧ ({y} : Out) ≠ impl {x}")
+        lines = [l for l in confirm(lean, [line(judge.lit(tin, c["x"]), judge.lit(tout, c["y"])) for c in picked]) if l][:show] if picked else []
         proof = None if found else one_answer(lean, valid, names, helpers)
-        return {"tried": tried, "judged": judged, "accepted": len(found), "hung": hung, "lines": lines, "found": found, "proof": proof, "unfinished": lean.unfinished, "cost": cost,
+        return {"tried": tried, "judged": judged, "accepted": len(found), "hung": hung, "lines": lines, "found": found, "proof": proof, "unfinished": lean.unfinished, "cost": cost, "own": sum("accepts" in (r or {}) for r in own), "refused": refused, "own_lines": own_lines,
                 "statement": AIRTIGHT.format(v="valid x = true → " * valid, t="sorry")}
     finally: shutil.rmtree(lean.dir, ignore_errors=True)
 
@@ -256,6 +264,9 @@ def main(argv=None):
     try: r = attack(a.file, a.model if a.ask_model else None, a.limit)
     except Stop as e: print(e, file=sys.stderr); return 2
     except (OSError, UnicodeDecodeError) as e: print(f"{a.file}: {getattr(e, 'strerror', None) or e}", file=sys.stderr); return 2
+    if r["refused"]:
+        print(f"\nYour Spec refuses impl's own answer for {len(r['refused'])} of {r['own']} small inputs, for example x = {J(r['refused'][0])}."
+              + (" Paste a line under your file to check it:\n\n" + "\n".join(r["own_lines"]) if r["own_lines"] else " Lean's kernel didn't confirm that, so it's a hint, not a finding."))
     if r["lines"]:
         print(f"\nYour Spec accepts these answers, and impl gives another one. Paste a line under your file to check it:\n")
         print("\n".join(r["lines"]))
@@ -265,9 +276,10 @@ def main(argv=None):
         print(f"\nThe compiled Spec accepted {r['accepted']} other answers, for example x = {J(c['x'])}, y = {J(c['y'])}, but "
               + ("Lean's proof of it rests on a `sorry` or an extra axiom in your file" if r["unfinished"] else "Lean's kernel couldn't settle any of them with `decide`") + ". So this is a hint, not a finding.")
     elif r["proof"]:
-        print(f"\nNo other answer passes, for any input. Lean accepts this proof:\n\n{r['proof']}")
+        print(f"\nNo other answer passes, for any input. Lean accepts this proof:\n\n{r['proof']}\n\nThat doesn't show that impl itself meets the Spec."
+              + ("" if r["refused"] or not r["own"] else f" It did on the {r['own']} small inputs we tried."))
     else:
         print(f"\nNo other answer found. That's no proof: {r['judged']} answers were judged, on small inputs only."
               + ("" if a.ask_model else " No model was asked.") + f"\nTo be sure, prove this. " + ("Our tactics only got there with a `sorry` or an extra axiom in your file, which doesn't count" if r["unfinished"] else "A few general tactics didn't")
               + f":\n\n{r['statement']}")
-    return 1 if r["lines"] else 0
+    return 1 if r["lines"] or r["own_lines"] else 0

@@ -64,6 +64,12 @@ with tempfile.TemporaryDirectory() as d:
     r = run(two + "def Spec (x : In) (y : Out) : Prop := y = 2 * x\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := .isTrue sorry\n")
     assert r["found"] and not r["lines"] and r["unfinished"], r
     print("ok   no wrong answer from a Decidable instance that is still `sorry`")
+    # A broken Spec: it leaves one answer at most, because it refuses the right one.
+    plus = "abbrev In := Nat\nabbrev Out := Nat\ndef impl (x : In) : Out := x + 1\ndef Spec (x : In) (y : Out) : Prop := y = x + 1 ∧ %s\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by unfold Spec; infer_instance\n"
+    r = run(plus % "x ≠ 3"); assert r["refused"] == [3] and r["own_lines"] == ["example : ¬ Spec 3 (impl 3) := by decide"] and not r["lines"], r
+    r = run(plus % "y ≠ x + 1"); assert len(r["refused"]) == r["own"] and r["own_lines"], r
+    r = run(plus % "True"); assert not r["refused"] and r["proof"], r
+    print("ok   says when Spec refuses impl's own answer")
     r = run("abbrev In := Nat\nabbrev Out := Nat\ndef valid (x : In) : Bool := x < 3\ndef impl (x : In) : Out := x\ndef Spec (x : In) (y : Out) : Prop := x < 3 → y = x\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by unfold Spec; infer_instance\n")
     assert not r["found"], r["found"][:2]
     print("ok   leaves out inputs that `valid` refuses")
