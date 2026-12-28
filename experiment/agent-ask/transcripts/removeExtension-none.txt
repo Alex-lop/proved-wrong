@@ -1,0 +1,51 @@
+PERSON: Write a function removeExtension(fileName) in removeExtension.js that takes the extension off a file name, and export it.
+
+AGENT RUNS Bash: ls -la && cat package.json removeExtension.js 2>/dev/null
+
+OUTPUT: Exit code 1
+total 8
+drwxr-xr-x@ 3 person  staff   96 Dec 28 04:25 .
+drwxr-xr-x@ 8 person  staff  256 Dec 28 04:25 ..
+-rw-r--r--@ 1 person  staff   21 Dec 28 04:25 package.json
+{ "type": "module" }
+
+AGENT RUNS Write: /work/removeExtension.js
+import { extname } from 'node:path';
+
+export function removeExtension(fileName) {
+  const extension = extname(fileName);
+  return extension ? fileName.slice(0, -extension.length) : fileName;
+}
+
+
+OUTPUT: File created successfully at: /work/removeExtension.js (file state is current in your context — no need to Read it back)
+
+AGENT RUNS Bash: node --input-type=module -e "import {removeExtension as r} from './removeExtension.js'; for (const f of ['a.txt','archive.tar.gz','README','.gitignore','.env.local','dir.v1/file','a/b.js','file.']) console.log(JSON.stringify(f), '->', JSON.stringify(r(f)))"
+
+OUTPUT: "a.txt" -> "a"
+"archive.tar.gz" -> "archive.tar"
+"README" -> "README"
+".gitignore" -> ".gitignore"
+".env.local" -> ".env"
+"dir.v1/file" -> "dir.v1/file"
+"a/b.js" -> "a/b"
+"file." -> "file"
+
+AGENT: I added `removeExtension(fileName)` to `removeExtension.js` as a named export, using ES module syntax to match your `package.json`. I ran it on sample names:
+
+| Input | Output |
+|---|---|
+| `a.txt` | `a` |
+| `a/b.js` | `a/b` |
+| `archive.tar.gz` | `archive.tar` |
+| `README` | `README` |
+| `.gitignore` | `.gitignore` |
+| `.env.local` | `.env` |
+| `dir.v1/file` | `dir.v1/file` |
+| `file.` | `file` |
+
+Only the last extension is removed, and dotfiles like `.gitignore` are left as they are. It relies on `node:path`, so it works in Node but not directly in a browser.
+
+```js
+import { removeExtension } from './removeExtension.js';
+```

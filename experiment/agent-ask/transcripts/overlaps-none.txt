@@ -1,0 +1,59 @@
+PERSON: Write a function overlaps(startA, endA, startB, endB) in overlaps.js that says whether two time ranges like 09:00 to 10:30 overlap, and export it.
+
+AGENT RUNS Bash: ls -la && cat package.json 2>/dev/null
+
+OUTPUT: total 8
+drwxr-xr-x@ 3 person  staff   96 Dec 28 04:25 .
+drwxr-xr-x@ 8 person  staff  256 Dec 28 04:25 ..
+-rw-r--r--@ 1 person  staff   21 Dec 28 04:25 package.json
+{ "type": "module" }
+
+AGENT RUNS Write: /work/overlaps.js
+function toMinutes(time) {
+  const match = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(time);
+  if (!match) throw new TypeError(`Invalid time: ${time}`);
+  return Number(match[1]) * 60 + Number(match[2]);
+}
+
+/**
+ * Whether two same-day time ranges ("HH:MM", 24-hour) overlap.
+ * The end of a range is exclusive, so 09:00-10:00 and 10:00-11:00 do not overlap.
+ */
+export function overlaps(startA, endA, startB, endB) {
+  const [a1, a2, b1, b2] = [startA, endA, startB, endB].map(toMinutes);
+  if (a2 <= a1 || b2 <= b1) {
+    throw new RangeError('Each range must end after it starts');
+  }
+  return a1 < b2 && b1 < a2;
+}
+
+
+OUTPUT: File created successfully at: /work/overlaps.js (file state is current in your context — no need to Read it back)
+
+AGENT RUNS Bash: node --input-type=module -e "
+import {overlaps as o} from './overlaps.js';
+for (const a of [['09:00','10:30','10:00','11:00'],['09:00','10:00','10:00','11:00'],['09:00','12:00','10:00','11:00'],['9:00','09:30','10:00','11:00'],['23:00','01:00','00:00','02:00'],['09:00','24:00','10:00','11:00']]) {
+  try { console.log(a.join(' '), o(...a)); } catch (e) { console.log(a.join(' '), e.message); }
+}"
+
+OUTPUT: 09:00 10:30 10:00 11:00 true
+09:00 10:00 10:00 11:00 false
+09:00 12:00 10:00 11:00 true
+9:00 09:30 10:00 11:00 false
+23:00 01:00 00:00 02:00 Each range must end after it starts
+09:00 24:00 10:00 11:00 Invalid time: 24:00
+
+AGENT: I added `overlaps(startA, endA, startB, endB)` to `overlaps.js` as a named export, matching the `"type": "module"` in your `package.json`. I ran a few sample cases and they behaved as described below.
+
+```js
+import { overlaps } from './overlaps.js';
+
+overlaps('09:00', '10:30', '10:00', '11:00'); // true
+overlaps('09:00', '10:00', '10:00', '11:00'); // false
+```
+
+Choices I made that you might want to change:
+
+- **Touching ranges don't overlap.** 09:00–10:00 followed by 10:00–11:00 returns `false`, which suits bookings and schedules. To count them as overlapping, change both `<` to `<=` in the return line.
+- **Ranges can't cross midnight.** Something like 23:00–01:00 throws a `RangeError`, as does a zero-length range.
+- **Times are 24-hour `H:MM` or `HH:MM`.** Anything else throws a `TypeError`, including `24:00`, so a range can't end exactly at midnight.

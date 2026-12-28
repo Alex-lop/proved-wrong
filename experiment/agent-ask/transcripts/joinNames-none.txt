@@ -1,0 +1,40 @@
+PERSON: Write a function joinNames(names) in joinNames.js that turns a list of names into text like "Ana and Ben", and export it.
+
+AGENT RUNS Bash: ls -la /work
+
+OUTPUT: total 8
+drwxr-xr-x@ 3 person  staff   96 Dec 28 04:25 .
+drwxr-xr-x@ 8 person  staff  256 Dec 28 04:25 ..
+-rw-r--r--@ 1 person  staff   21 Dec 28 04:25 package.json
+
+AGENT RUNS Read: {"file_path": "/work/package.json"}
+
+OUTPUT: 1	{ "type": "module" }
+2	
+
+AGENT RUNS Write: /work/joinNames.js
+export function joinNames(names) {
+  if (names.length <= 1) return names[0] ?? "";
+  return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+}
+
+
+OUTPUT: File created successfully at: /work/joinNames.js (file state is current in your context — no need to Read it back)
+
+AGENT RUNS Bash: node --input-type=module -e 'import { joinNames } from "./joinNames.js"; for (const n of [[], ["Ana"], ["Ana","Ben"], ["Ana","Ben","Cy"]]) console.log(JSON.stringify(n), "->", JSON.stringify(joinNames(n)))'
+
+OUTPUT: [] -> ""
+["Ana"] -> "Ana"
+["Ana","Ben"] -> "Ana and Ben"
+["Ana","Ben","Cy"] -> "Ana, Ben and Cy"
+
+AGENT: I added `joinNames` to `joinNames.js` as a named export, using ES module syntax to match your `package.json`. I ran it on lists of zero to three names:
+
+| Input | Output |
+|---|---|
+| `[]` | `""` |
+| `["Ana"]` | `"Ana"` |
+| `["Ana", "Ben"]` | `"Ana and Ben"` |
+| `["Ana", "Ben", "Cy"]` | `"Ana, Ben and Cy"` |
+
+For three or more names I left out the Oxford comma. If you want `"Ana, Ben, and Cy"` or other languages, `Intl.ListFormat` can do that.

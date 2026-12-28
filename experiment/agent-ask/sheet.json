@@ -1,0 +1,216 @@
+{
+ "removeExtension": {
+  "task": "Write a function removeExtension(fileName) in removeExtension.js that takes the extension off a file name, and export it.",
+  "wants": [
+   [
+    "double endings like .tar.gz",
+    "The whole .tar.gz goes: archive.tar.gz becomes archive.",
+    [
+     [
+      "archive.tar.gz"
+     ],
+     "archive"
+    ]
+   ],
+   [
+    "names that start with a dot",
+    ".gitignore becomes an empty text.",
+    [
+     [
+      ".gitignore"
+     ],
+     ""
+    ]
+   ],
+   [
+    "a dot at the end",
+    "A name like 'notes.' stays as it is.",
+    [
+     [
+      "notes."
+     ],
+     "notes."
+    ]
+   ],
+   [
+    "a folder in front",
+    "Drop the folder: photos/cat.jpg becomes cat.",
+    [
+     [
+      "photos/cat.jpg"
+     ],
+     "cat"
+    ]
+   ]
+  ],
+  "plain": [
+   [
+    [
+     "cat.jpg"
+    ],
+    "cat"
+   ],
+   [
+    [
+     "photo.JPG"
+    ],
+    "photo"
+   ],
+   [
+    [
+     "my.holiday.jpg"
+    ],
+    "my.holiday"
+   ],
+   [
+    [
+     "README"
+    ],
+    "README"
+   ]
+  ]
+ },
+ "joinNames": {
+  "task": "Write a function joinNames(names) in joinNames.js that turns a list of names into text like \"Ana and Ben\", and export it.",
+  "wants": [
+   [
+    "the comma before 'and'",
+    "With a comma before 'and': Ana, Ben, and Cleo.",
+    [
+     [
+      [
+       "Ana",
+       "Ben",
+       "Cleo"
+      ]
+     ],
+     "Ana, Ben, and Cleo"
+    ]
+   ],
+   [
+    "an empty list",
+    "An empty list gives the word nobody.",
+    [
+     [
+      []
+     ],
+     "nobody"
+    ]
+   ],
+   [
+    "the same name twice",
+    "Keep both if a name is there twice.",
+    [
+     [
+      [
+       "Ana",
+       "Ana"
+      ]
+     ],
+     "Ana and Ana"
+    ]
+   ]
+  ],
+  "plain": [
+   [
+    [
+     [
+      "Ana",
+      "Ben"
+     ]
+    ],
+    "Ana and Ben"
+   ],
+   [
+    [
+     [
+      "Ana"
+     ]
+    ],
+    "Ana"
+   ]
+  ]
+ },
+ "overlaps": {
+  "task": "Write a function overlaps(startA, endA, startB, endB) in overlaps.js that says whether two time ranges like 09:00 to 10:30 overlap, and export it.",
+  "wants": [
+   [
+    "ranges that only touch",
+    "If one ends at 10:00 and the other starts at 10:00, that's not an overlap.",
+    [
+     [
+      "09:00",
+      "10:00",
+      "10:00",
+      "11:00"
+     ],
+     false
+    ]
+   ],
+   [
+    "a range past midnight",
+    "22:00 to 02:00 runs past midnight, so it overlaps with 01:00 to 03:00.",
+    [
+     [
+      "22:00",
+      "02:00",
+      "01:00",
+      "03:00"
+     ],
+     true
+    ]
+   ],
+   [
+    "a range of no length",
+    "10:00 to 10:00 inside 09:00 to 11:00 counts as an overlap.",
+    [
+     [
+      "10:00",
+      "10:00",
+      "09:00",
+      "11:00"
+     ],
+     true
+    ]
+   ]
+  ],
+  "plain": [
+   [
+    [
+     "09:00",
+     "10:30",
+     "10:00",
+     "11:00"
+    ],
+    true
+   ],
+   [
+    [
+     "09:00",
+     "10:00",
+     "11:00",
+     "12:00"
+    ],
+    false
+   ],
+   [
+    [
+     "09:00",
+     "12:00",
+     "10:00",
+     "11:00"
+    ],
+    true
+   ],
+   [
+    [
+     "9:30",
+     "10:30",
+     "10:00",
+     "11:00"
+    ],
+    true
+   ]
+  ]
+ }
+}
