@@ -44,7 +44,11 @@ class Fake(http.server.BaseHTTPRequestHandler):
         if self.stall and "Reply with only JSON" in prompt and sum("Reply with only JSON" in p for p in self.calls) % 2:
             time.sleep(self.stall)
         time.sleep(self.delay * (1 + n % 7) / 4 + (self.slow if n % 20 == 19 else 0))
-        if "Write it as one" in prompt:
+        if "genie" in prompt or "what they didn't say" in prompt:  # wrong on purpose
+            text = "```js\nfunction f(name) { return {first: name, last: name}; }\n```"
+        elif "keep to every word" in prompt:
+            text = "yes no" if 'asked: "split a full name"' in prompt else "No, no."
+        elif "Write it as one" in prompt:
             text = CODE[n % len(CODE)]
             if text is None:
                 return self.answer(400, {"error": "bad key " + self.headers["Authorization"]})
@@ -154,6 +158,20 @@ def test():
     Fake.delay = 0.0
     assert costs == sorted(costs), "the amount spent went down during a run"
 
+    # answers that are wrong on purpose, and the votes on them
+    Fake.calls.clear()
+    status, e = ask(p, name, "/api/twist")
+    assert status == 200 and [x["type"] for x in e] == ["twist"] * 10 + ["cost", "done"] and len(Fake.calls) == 10, e
+    check = {**name, "check": [{"args": ["Cher"], "out": '{"first":"Cher","last":"Cher"}'}] * 2}
+    votes = [x for x in ask(p, check, "/api/fits")[1] if x["type"] == "vote"]
+    assert votes == [{"type": "vote", "i": i, "words": 3, "unwanted": 3} for i in (0, 1)] and "result: {" in Fake.calls[-1], votes
+    assert [x["words"] for x in ask(p, {**check, "sentence": "Split it, with the last word as the last name."}, "/api/fits")[1] if x["type"] == "vote"] == [0, 0]
+    Fake.calls.clear()
+    for bad in (None, [], [1], [{"args": 1, "out": ""}], [{"args": [], "out": 2}], check["check"] * 11):
+        assert ask(p, {**name, "check": bad}, "/api/fits")[0] == 400, bad
+    assert ask(p, {**check, "sentence": 1}, "/api/fits")[0] == 400 and ask(p, check, "/api/fits", Origin="null")[0] == 403
+    assert ask(p, {"request": "never asked"}, "/api/twist")[1][-1]["type"] == "error" and not Fake.calls
+
     # one program that never comes doesn't hold up the other 19
     Fake.calls.clear()
     Fake.slow, t = 12, time.time()
@@ -233,6 +251,8 @@ def test():
         p = terminal("split a full name", "9\nx\n" + "1\n" * 9)
         assert p.returncode == 0 and "import assert from" in p.stdout and "assert.deepEqual(f(" in p.stdout and "$0.0" in p.stderr, p.stderr
         assert "this line would run" not in p.stdout + p.stderr, "a program's answer became code"
+        q = terminal("split a full name", "1\nx\n" + "1\n" * 3 + "n\n" * 9)
+        assert "wrong on purpose" in q.stderr and '{"first":"Ada Lovelace","last":"Ada Lovelace"}' in q.stderr, q.stderr
         name_js = p.stdout[p.stdout.index("//"):].replace("import assert", CODE[0] + "\nimport assert")
         ran = subprocess.run([shutil.which("node"), "--input-type=module", "-e", name_js], capture_output=True, text=True)
         assert ran.returncode == 0 or "AssertionError" in ran.stderr, "the tests it prints don't run: " + ran.stderr

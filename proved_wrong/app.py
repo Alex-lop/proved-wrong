@@ -34,11 +34,46 @@ That request left something out. What they really wanted behaves like this:
 %s
 
 Write the request again the way a person would say it to a colleague: keep their words, then add the missing rule in everyday words. ONE sentence, at most 22 words. State the rule itself, not the examples. No programming terms. Reply with only the sentence.'''
+# Programs that keep to the words and still get it wrong, on purpose. The person sees at most one of their answers, and only if every vote agrees.
+TWIST = ('''Someone asked for this: "%s"
+
+You are a genie who grants wishes to the letter. Write one self-contained JavaScript function with this signature that keeps to every word of the request, and still isn't what the person wanted:
+%s
+
+- Every word has to hold, for every input. If the person complains, you point at their own words and they have to admit: "All right, that is what I asked for."
+- On ordinary inputs they see at a glance that the result is no use to them.
+- So look for what the request leaves OPEN: how much, which one, who gets what, in what order, what happens to the rest. Choose the worst answer that the words still allow.
+- Don't cheat: no crash, no ignoring the input, no empty answer, nothing added that wasn't asked for.
+
+For example, for "pick a password with 8 characters" the genie gives "aaaaaaaa".
+
+Plain JavaScript, no imports, no comments. Reply with only the code, in one ```js block.''', '''Someone asked for this: "%s"
+Function: %s
+
+The person left something out, because it seemed too obvious to say. Find it, and write the function that does everything they SAID and misses what they didn't say.
+
+First list, for yourself: (1) what the words really promise, one by one; (2) what everybody would expect that the words don't promise. Then break one thing from list 2, as badly as you can, and keep everything in list 1. The person has to look at the result and say: "That does fit my words, but it's obviously not what I meant."
+
+Not allowed: breaking a promise from list 1, a crash, an empty answer, ignoring the input, adding things nobody asked for.
+For example, for "pick a password with 8 characters": the words promise 8 characters, and don't promise that it's hard to guess. So: "aaaaaaaa".
+
+Plain JavaScript, no imports, no comments. Reply with only the code, in one ```js block.''')
+TWISTERS = ((WRITER, "low"), (WRITER, "low"), (WRITER, "medium"), (WRITER, "medium"), ("zai-org/GLM-5.3-Flash", "low"))  # for each of the two
+FITS = '''Someone asked: "%s"
+
+They got this:
+%s
+
+Question 1: does this result keep to every word of the request, read literally? A result that only leaves out something the request never mentions still keeps to the words. A result that contradicts one of the words doesn't.
+Question 2: is this what the person obviously wanted?
+
+Reply with only two words: yes or no for question 1, then yes or no for question 2.'''
+VOTES, TWIST_PATIENCE = 3, 15
 
 NO_LONG_THINK = {"openai/": {"reasoning_effort": "low"}, "zai-org/": {"reasoning_effort": "low"},
                  "nvidia/": {"chat_template_kwargs": {"enable_thinking": False}}}  # someone is waiting
 
-running = threading.Lock()  # one paid run at a time
+running, aside = threading.Lock(), threading.Lock()  # one paid run at a time, and one for the answers that are wrong on purpose
 shapes = {}  # request -> its signature and tests, so a second round uses the same function
 nebius = None  # imported by load()
 
@@ -47,8 +82,8 @@ class Plain(Exception):
     """A message written for the visitor. Any other exception's text stays here."""
 
 
-def ask(model, prompt, max_tokens=2500):
-    extra = NO_LONG_THINK.get(model.split("/")[0] + "/", {})
+def ask(model, prompt, max_tokens=2500, **more):
+    extra = {**NO_LONG_THINK.get(model.split("/")[0] + "/", {}), **more}
     try:
         r = nebius.chat(model, [{"role": "user", "content": prompt}], max_tokens, who="app", timeout=PATIENCE, tries=2,
                         save_dir=os.path.dirname(nebius.LEDGER), temperature=1, **extra)
@@ -105,9 +140,9 @@ def shape(request):
     raise Plain("We couldn't turn that into a function. Try saying it another way.")
 
 
-def program(model, request, sig):
+def program(model, request, sig, prompt=PROGRAM, **more):
     try:
-        text = ask(model, PROGRAM % (request, sig))
+        text = ask(model, prompt % (request, sig), **more)
     except Plain as e:
         return {"type": "failed", "model": model, "why": str(e)}
     m = re.search(r"```\w*\s*\n(.*?)```", text, re.S)
@@ -122,7 +157,8 @@ def meant(request, answers):
     if answers:
         if not s:
             raise Plain("Ask for the programs first.")
-        lines = "\n".join(f"input {json.dumps(a['args'], ensure_ascii=False)} gives {json.dumps(a['out'], ensure_ascii=False)}" for a in answers)
+        lines = "\n".join(f"input {json.dumps(a['args'], ensure_ascii=False)} gives {json.dumps(a['out'], ensure_ascii=False)}"
+                          + (f" (not {json.dumps(a['not'], ensure_ascii=False)})" if "not" in a else "") for a in answers)
         prompt = SENTENCE % (request, s["sig"], lines)
         request, models = re.sub(r"\s+", " ", first(lambda: ask(WRITER, prompt))).strip(' "')[:400], AGAIN
         yield {"type": "sentence", "text": request}
@@ -149,6 +185,42 @@ def meant(request, answers):
         pool.shutdown(wait=False, cancel_futures=True)
     if not got:
         raise Plain(why)
+
+
+def twists(request):
+    """Programs for the same function that try to keep to every word and still be wrong."""
+    if request not in shapes:
+        raise Plain("Ask for the programs first.")
+    pool = ThreadPoolExecutor(len(TWIST) * len(TWISTERS))
+    try:
+        jobs = [pool.submit(program, m, request, shapes[request]["sig"], p, max_tokens=6000, reasoning_effort=e) for p in TWIST for m, e in TWISTERS]
+        ready = wait(jobs, TWIST_PATIENCE).done
+        yield from ({**f.result(), "type": "twist"} for f in jobs if f in ready and f.result()["type"] == "program")
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+
+
+def fits(request, check, sentence=None):
+    """For each answer: how many votes say that it keeps to the words, and how many that it isn't what the person wanted."""
+    if request not in shapes:
+        raise Plain("Ask for the programs first.")
+    names = [p["name"] for p in shapes[request]["params"]]
+
+    def vote(c):
+        given = "".join(f"{n}: {json.dumps(v, ensure_ascii=False)}\n" for n, v in zip(names, c["args"]))
+        try:
+            said = re.findall("yes|no", ask(WRITER, FITS % (sentence or request, f"{given}result: {c['out']}"), 1500).lower())[-2:]
+        except Plain:
+            said = []
+        return said if len(said) == 2 else ["no", "yes"]  # no vote: the answer isn't shown
+    pool = ThreadPoolExecutor(24)
+    try:
+        jobs = [[pool.submit(vote, c) for _ in range(VOTES)] for c in check]
+        for i, three in enumerate(jobs):
+            said = [f.result() for f in three]
+            yield {"type": "vote", "i": i, "words": sum(a == "yes" for a, _ in said), "unwanted": sum(b == "no" for _, b in said)}
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
 
 
 def guarded(events):
@@ -189,6 +261,16 @@ def read_body(raw):
     except (TypeError, ValueError, KeyError, AttributeError):
         pass
     raise Plain("Say what you want in 3 to 300 characters.")
+
+
+def read_check(raw):
+    """The answers to vote on, and the new sentence if that's what they are held against."""
+    d = json.loads(raw)
+    check, sentence = d.get("check"), d.get("sentence")
+    if (isinstance(check, list) and 0 < len(check) <= 20 and (sentence is None or isinstance(sentence, str) and len(sentence) <= 400)
+            and all(isinstance(c, dict) and isinstance(c.get("args"), list) and isinstance(c.get("out"), str) and len(c["out"]) <= 5000 for c in check)):
+        return check, sentence
+    raise Plain("There's nothing to vote on.")
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -240,22 +322,28 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if len(body) > 50_000:
                 raise Plain("That's too long.")
             request, answers = read_body(body)
-            if self.path != "/api/meant":
+            if self.path == "/api/meant":
+                lock, events = running, meant(request, answers)
+            elif self.path == "/api/twist":
+                lock, events = aside, twists(request)
+            elif self.path == "/api/fits":
+                lock, events = aside, fits(request, *read_check(body))
+            else:
                 raise Plain("That isn't available here.")
             if not has_key():
                 raise Plain("There's no usable NEBIUS_API_KEY, so only the saved runs work.")
         except (Plain, ValueError) as e:
             return self.reply(400, [{"type": "error", "message": str(e) if isinstance(e, Plain) else "That isn't a request."}])
-        if not running.acquire(blocking=False):
+        if not lock.acquire(blocking=False):
             return self.reply(409, [{"type": "error", "message": "One run at a time. Wait for the other one to finish."}])
-        events = guarded(meant(request, answers))
+        events = guarded(events)
         try:
             self.reply(200, events)
         except OSError:
             pass  # the visitor closed the page
         finally:
             events.close()
-            running.release()
+            lock.release()
 
     def list_directory(self, path):
         self.send_error(404)

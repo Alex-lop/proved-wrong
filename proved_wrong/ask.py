@@ -4,7 +4,7 @@ Up to 20 programs from several models, run on the same inputs. You're asked only
 and your answers as tests. Only those two go to standard output, so `... ask "split a full name" | pbcopy` works.
 A program a model wrote runs only in Docker, without network and without your files.
 """
-import argparse, collections, json, subprocess, sys
+import argparse, collections, json, subprocess, sys, threading
 from . import app
 
 IMAGE = "node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33"
@@ -35,6 +35,10 @@ def clean(s):
 
 def show(out):
     return "it crashes" if out == "!" else clean(out)
+
+
+def given(params, args):
+    return clean(", ".join(f"{p['name']} = {json.dumps(v, ensure_ascii=False)}" for p, v in zip(params, args)))
 
 
 def docker_or_exit():
@@ -82,10 +86,10 @@ def run(codes, tests):
 
 
 def gather(request, answers=()):
-    got = {"programs": [], "tests": [], "sentence": None, "asked": 0, "sig": ""}
+    got = {"programs": [], "tests": [], "sentence": None, "asked": 0, "sig": "", "params": []}
     for e in app.guarded(app.meant(request, list(answers))):
         if e["type"] == "start":
-            got.update(sig=e["sig"], asked=e["asked"])
+            got.update(sig=e["sig"], asked=e["asked"], params=e["params"])
         elif e["type"] == "sentence":
             got["sentence"] = clean(e["text"])
         elif e["type"] == "tests":
@@ -107,6 +111,28 @@ def question(outs, tests, skipped):
             if best is None or score < best[0]:
                 best = score, j, groups.most_common()
     return best and best[1:]
+
+
+def twisted(request, outs, tests):
+    """An answer that keeps to the words and is wrong on purpose: (input, answer), or None. The same rule as in docs/meant.js."""
+    codes, seen, check = [e["code"] for e in app.guarded(app.twists(request)) if e["type"] == "twist"], set(), []
+    for o in run(codes, tests) if codes else []:
+        if tuple(o) in seen or len(set(o)) < 2 or o.count("!") * 2 > len(o):
+            continue  # seen before, always the same answer, or it mostly crashes
+        seen.add(tuple(o))
+        new = [(j, x) for j, x in enumerate(o) if x not in ("!", "undefined", "null") and len(x) <= 500 and all(x != n[j] for n in outs)]
+        check += [c for c in new[:2] if c not in check]
+    votes = app.guarded(app.fits(request, [{"args": tests[j], "out": x} for j, x in check])) if check else []
+    agreed = [check[v["i"]] for v in votes if v["type"] == "vote" and v["words"] == v["unwanted"] == app.VOTES]
+    return min(agreed, key=lambda c: len(json.dumps(tests[c[0]])) + len(c[1]), default=None)
+
+
+def yes_or_no():
+    while True:
+        a = input().strip().lower()
+        if a in ("", "y", "yes", "n", "no"):
+            return a[:1] != "n"
+        say("y or n:")
 
 
 def choose(n):
@@ -139,13 +165,15 @@ def main(argv):
     outs = [o for o in run(got["programs"], tests) if any(x != "!" for x in o)]
     if not outs:
         sys.exit("None of the programs ran.")
-    total, answers, skipped = len(outs), {}, set()
+    total, answers, skipped, wrong, found = len(outs), {}, set(), {}, []
+    aside = threading.Thread(target=lambda every=outs: found.append(twisted(request, every, tests)), daemon=True)
+    aside.start()  # while you answer the first questions
     agreed = [j for j in range(len(tests)) if len({o[j] for o in outs}) == 1 and outs[0][j] != "!"][:2]  # so the sentence doesn't break what was fine
     say(f"{total} of {got['asked']} programs run. {clean(got['sig'].split('//')[0].strip())}")
     try:
         while q := question(outs, tests, skipped):
             j, groups = q
-            say("\nYou didn't say. " + clean(", ".join(json.dumps(v, ensure_ascii=False) for v in tests[j])))
+            say("\nYou didn't say. " + given(got["params"], tests[j]))
             for k, (out, n) in enumerate(groups, 1):
                 say(f"  {k}. {show(out)}   ({n} program{'s' * (n > 1)})")
             k = choose(len(groups))
@@ -154,6 +182,16 @@ def main(argv):
             else:
                 answers[j] = groups[k][0]
                 outs = [o for o in outs if o[j] == answers[j]]
+        aside.join(app.TWIST_PATIENCE)
+        if found and found[0]:
+            j, twist = found[0]
+            if len({o[j] for o in outs}) == 1 and outs[0][j] not in ("!", twist):
+                say("\nWe also asked for programs that keep to your words and are wrong on purpose. " + given(got["params"], tests[j]))
+                say(f"  {show(twist)}\nIs that OK, too? y or n:")
+                if yes_or_no():
+                    skipped.add(j)
+                else:
+                    answers[j], wrong[j] = outs[0][j], twist
     except EOFError:
         say("(no more answers)")
     except KeyboardInterrupt:
@@ -170,10 +208,14 @@ def main(argv):
             return out
     real = {j: o for j, o in answers.items() if o != "!"}
     if real:
-        new = gather(request, [{"args": tests[j], "out": value(o)} for j, o in [*real.items(), *((j, outs[0][j]) for j in agreed)]])
+        new = gather(request, [{"args": tests[j], "out": value(o), **({"not": value(wrong[j])} if j in wrong else {})}
+                               for j, o in [*real.items(), *((j, outs[0][j]) for j in agreed if j not in real)]])
         fresh = run(new["programs"], tests)
         good = sum(all(o[j] == want for j, want in answers.items()) for o in fresh)
-        if good * 2 > len(fresh):
+        still = [v["words"] for v in app.guarded(app.fits(request, [{"args": tests[j], "out": x} for j, x in wrong.items()], new["sentence"])) if v["type"] == "vote"] if wrong else []
+        if wrong and (len(still) < len(wrong) or max(still) * 2 > app.VOTES):
+            say(f"The model wrote \"{new['sentence']}\", but {show(next(iter(wrong.values())))} still fits those words. So here are your own answers.\n")
+        elif good * 2 > len(fresh):
             say(f"{good} of {len(fresh)} new programs, given only this sentence, answered the way you did.\n")
             print(new["sentence"] + "\n")
         else:
