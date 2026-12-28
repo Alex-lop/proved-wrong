@@ -2,7 +2,7 @@
 
 **An AI split the bill. You pay everything. Lean accepted the proof.**
 
-[![The first level: you drag the split to "you pay nothing" and the spec still accepts it. Then we tell the model it's wrong, it repairs its spec, and 5,151 accepted splits become 3.](docs/level-1.gif)](https://alex-lop.github.io/proved-wrong/)
+[![You drag the split to "you pay nothing" and the spec still accepts it. Then we tell the model it's wrong, it repairs its spec, and 5,151 accepted splits become 3.](docs/level-1.gif)](https://alex-lop.github.io/proved-wrong/)
 
 **[Play it in your browser](https://alex-lop.github.io/proved-wrong/).** No setup.
 
@@ -35,7 +35,7 @@ It needs Python 3.8 or later, on macOS or Linux, and stops at $0.50 unless you c
 
 **Does the question help? We couldn't tell.** On 100 small programming tasks (MBPP), the most common program was right 87 times before our question and 88 times after one answer. In only 3 tasks could an answer have helped: in 87 the most common program was right already, and in 10 no program was. [Rule, code and every result](experiment/mbpp).
 
-**Do you write Lean?** `python3 -m proved_wrong attack docs/lean/Bill.lean` looks for wrong answers that a spec accepts, with your own Lean. Try it on that file, the one from level 1, then on yours. Lean can run code from a file, so only use it on files you'd open in your editor.
+**Do you write Lean?** `python3 -m proved_wrong attack docs/lean/Bill.lean` looks for wrong answers that a spec accepts, with your own Lean. Try it on that file, the split from the page, then on yours. Lean can run code from a file, so only use it on files you'd open in your editor.
 
 ## Was the bill just bad luck?
 
@@ -56,7 +56,7 @@ gpt-oss-120b gave us 300 replies with a proof, 200 in the last two rows and 100 
 
 ## Check it yourself
 
-- `node docs/check.mjs` (needs Node) recomputes every Accepted and Refused on the three levels and recounts the four steps. `python3 tests/test_app.py` tests the app. Neither needs a key.
+- `node docs/check.mjs` (needs Node) recomputes every Accepted and Refused on the page and recounts the four versions. `python3 tests/test_app.py` tests the app. Neither needs a key.
 - `python3 experiment/recount/recount.py` (needs Docker, takes about a minute once Lean is downloaded) runs every program again, with no network, and rebuilds the numbers from the raw replies. Every rule and prompt is [next to them](experiment/recount).
 - `lean +leanprover/lean4:v4.36.0 docs/lean/Same.lean` (needs [elan](https://github.com/leanprover/elan)) proves that the picture on the page and the model's two specs accept the same splits, for any bill. Claude wrote that proof. [What Lean printed](docs/lean/Same.out.txt).
 

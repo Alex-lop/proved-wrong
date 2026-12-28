@@ -11,11 +11,17 @@
 | at least one of the programs | 90 |
 
 - **There was hardly any room.** In only 3 tasks was some program right while the most common one was wrong. That explains the result, but it doesn't show that the tool helps elsewhere.
-- **It asked too much:** in 75 of the 100 tasks, and in 65 of those the most common program was right already.
+- **It asked too much:** in 75 of the 100 tasks. In 65 of those the most common program already passed the tests, and about half of these questions were about odd inputs: negative numbers, fractions, emoji. But in 14 of the 65, that program and the author's solution disagree on the input we asked about, which MBPP's tests don't check. We looked at this after counting (`differ.py`).
 - **One program alone** was right 84.5% of the time with the best of the five models (Nemotron 3.5 Super VL, 245 of 290) and 82.1% over all five.
 - **The answers came from the task's own solution,** not from a person.
 
 [The rule](RULE.md) was public at 04:03 on 28 December 2026, before the first counted call. One thing came up that it doesn't cover, and [NOTES.md](NOTES.md) says how we handled it. Two Claude sessions counted with separate code and agree on all 100 tasks. [test/results.json](test/results.json) has the counts, and `test/<task>.json` has every program.
+
+## Do five models find more than one?
+
+They disagree more often. With five tries each, programs from five models disagreed on 59 of 100 requests, and programs from gpt-oss-120b alone on 43 (Qwen3-30B alone: 14). The difference of 16 has a 95% interval of about 7 to 26.
+
+**That didn't give us more right programs.** After one answer, 86.9 of 100 were right with five models and 86 with gpt-oss-120b alone, which could be chance. We planned this comparison after the calls, but before counting anything: [EXTRA.md](EXTRA.md), `extra.py`, [test/extra.json](test/extra.json).
 
 ## Before the calls
 
