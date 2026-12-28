@@ -21,7 +21,7 @@ SHAPE_REPLY = json.dumps(SHAPE).replace("], [", "],\n[").replace("]]", '],\n[und
 
 
 class Fake(http.server.BaseHTTPRequestHandler):
-    calls, delay, slow, stall, lock = [], 0.0, 0, 0, threading.Lock()
+    calls, delay, slow, stall, refuse, lock = [], 0.0, 0, 0, False, threading.Lock()
 
     def answer(self, status, d):
         self.send_response(status)
@@ -38,6 +38,8 @@ class Fake(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self):
         prompt = json.loads(self.rfile.read(int(self.headers["Content-Length"])))["messages"][0]["content"]
+        if self.refuse:
+            return self.answer(401, {"error": "bad key " + self.headers["Authorization"]})
         with self.lock:
             n = sum("Write it as one" in p for p in self.calls)
             self.calls.append(prompt)
@@ -97,7 +99,7 @@ var w = { postMessage: m => hear({ source: w, data: { id: m.id, out: [said] } })
 runPrograms([''], []).then(out => console.log(JSON.stringify(out[0])))"""
 
 
-def terminal(request, typed, docker=True):
+def terminal(request, typed, *options, docker=True):
     """The ask command. A stand-in for Docker runs the made-up programs above directly: this checks the command, not the sandbox."""
     home = tempfile.mkdtemp()
     shutil.copytree(os.path.join(ROOT, "proved_wrong"), os.path.join(home, "proved_wrong"), ignore=shutil.ignore_patterns("models.json", "__pycache__"))
@@ -106,7 +108,7 @@ def terminal(request, typed, docker=True):
             f.write(f'#!/bin/sh\n[ "$1" = version ] && exit 0\nwhile [ "$1" != node ]; do shift; done; shift; exec "{shutil.which("node")}" "$@"\n')
         os.chmod(f.name, 0o755)
     env = {"PATH": home + ":" + os.defpath, "TMPDIR": home, "NEBIUS_API_KEY": KEY, "NEBIUS_BASE_URL": f"http://127.0.0.1:{fake.server_port}"}
-    p = subprocess.run([sys.executable, "-m", "proved_wrong", "ask", request], cwd=home, env=env, input=typed, capture_output=True, text=True, timeout=60)
+    p = subprocess.run([sys.executable, "-m", "proved_wrong", "ask", *options, request], cwd=home, env=env, input=typed, capture_output=True, text=True, timeout=60)
     shutil.rmtree(home)
     assert KEY not in p.stdout + p.stderr and "Traceback" not in p.stderr, p.stderr
     return p
@@ -150,7 +152,7 @@ def test():
     status, e = ask(p, name)
     kinds = [x["type"] for x in e]
     assert status == 200 and kinds[:2] == ["start", "tests"] and kinds[-2:] == ["cost", "done"], kinds
-    assert e[0]["asked"] == 20 == kinds.count("program") + kinds.count("failed") and kinds.count("failed") >= 2, kinds
+    assert e[0]["returns"] == SHAPE["returns"] and e[0]["asked"] == 20 == kinds.count("program") + kinds.count("failed") and kinds.count("failed") >= 2, kinds
     assert e[1]["tests"] == SHAPE["tests"][:4], "a useless input got through, or one that isn't JSON broke the rest"
     assert 0 < e[-2]["spent"] < 0.01 and len(Fake.calls) == 22
     Fake.delay = 1.0  # calls overlap, so money is reserved while the first answers come back
@@ -171,6 +173,10 @@ def test():
         assert ask(p, {**name, "check": bad}, "/api/fits")[0] == 400, bad
     assert ask(p, {**check, "sentence": 1}, "/api/fits")[0] == 400 and ask(p, check, "/api/fits", Origin="null")[0] == 403
     assert ask(p, {"request": "never asked"}, "/api/twist")[1][-1]["type"] == "error" and not Fake.calls
+
+    Fake.refuse = True
+    assert ask(p, {"request": "a wrong key"})[1][-1] == {"type": "error", "message": "Token Factory didn't accept your key."}
+    Fake.refuse = False
 
     # one program that never comes doesn't hold up the other 19
     Fake.calls.clear()
@@ -238,6 +244,8 @@ def test():
         command.app.ask = lambda *a: json.dumps(reply)
         assert command.app.shape("remove the duplicates")["tests"] == [[v] for v in want], given
 
+    outs, tests = [["1", "1", "2", "5"], ["1", "1", "3", "5"], ["1", "1", "3", "5"], ["2", "9", "2", "5"]], [[1], [2], [3], [4]]
+    assert command.listed(outs, tests) == [(2, [("2", 2), ("3", 2)]), (0, [("1", 3), ("2", 1)])] and command.listed(outs[1:3], tests) == []  # input 2 adds nothing
     evil = ['2);console.log("x");(', "undefined", "undefined;x()", "NaN", "", "[1", '"a" + x()', "[" * 5000, '{"a": [1, null]}', "2"]
     good = ["!", "undefined", "!", "!", "!", "!", "!", "!", '{"a": [1, null]}', "2"]
     assert [command.checked(x) for x in evil] == good and command.checked(None) == "!"
@@ -251,6 +259,10 @@ def test():
         p = terminal("split a full name", "9\nx\n" + "1\n" * 9)
         assert p.returncode == 0 and "import assert from" in p.stdout and "assert.deepEqual(f(" in p.stdout and "$0.0" in p.stderr, p.stderr
         assert "this line would run" not in p.stdout + p.stderr, "a program's answer became code"
+        q = terminal("split a full name", "", "--list")
+        lines = q.stdout.splitlines()
+        assert q.returncode == 0 and lines[0].startswith("It gives back: an object with first and last. ") and lines[1] == "You didn't say:" and lines[2].startswith('1. name = "') and "(" in lines[3] and len(lines) <= 20, q.stdout
+        assert lines[-1].startswith('This fits your words, too: name = "Ada Lovelace" gives {"first":') and "1. " in q.stdout and "4. " not in q.stdout, q.stdout
         q = terminal("split a full name", "1\nx\n" + "1\n" * 3 + "n\n" * 9)
         assert "wrong on purpose" in q.stderr and '{"first":"Ada Lovelace","last":"Ada Lovelace"}' in q.stderr, q.stderr
         name_js = p.stdout[p.stdout.index("//"):].replace("import assert", CODE[0] + "\nimport assert")

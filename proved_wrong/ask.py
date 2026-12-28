@@ -2,6 +2,7 @@
 
 Up to 20 programs from several models, run on the same inputs. You're asked only where they disagree. At the end you get one sentence
 and your answers as tests. Only those two go to standard output, so `... ask "split a full name" | pbcopy` works.
+With --list it prints the open questions and stops: for an AI that's about to write the function, so it can ask you first.
 A program a model wrote runs only in Docker, without network and without your files.
 """
 import argparse, collections, json, subprocess, sys, threading
@@ -86,10 +87,10 @@ def run(codes, tests):
 
 
 def gather(request, answers=()):
-    got = {"programs": [], "tests": [], "sentence": None, "asked": 0, "sig": "", "params": []}
+    got = {"programs": [], "tests": [], "sentence": None, "asked": 0, "sig": "", "params": [], "returns": ""}
     for e in app.guarded(app.meant(request, list(answers))):
         if e["type"] == "start":
-            got.update(sig=e["sig"], asked=e["asked"], params=e["params"])
+            got.update(sig=e["sig"], asked=e["asked"], params=e["params"], returns=clean(e["returns"]))
         elif e["type"] == "sentence":
             got["sentence"] = clean(e["text"])
         elif e["type"] == "tests":
@@ -135,6 +136,36 @@ def yes_or_no():
         say("y or n:")
 
 
+def short(s, most=120):
+    return s if len(s) <= most else s[:most] + "…"
+
+
+def listed(outs, tests, most=3):
+    """The first three questions you'd get if you always picked the most common answer, with the counts of all programs."""
+    picked, left = [], outs
+    while len(picked) < most and (q := question(left, tests, ())):
+        picked.append((q[0], collections.Counter(o[q[0]] for o in outs).most_common()))
+        left = [o for o in left if o[q[0]] == q[1][0][0]]
+    return picked
+
+
+def print_list(params, outs, tests, twist):
+    questions = listed(outs, tests)
+    if questions:
+        print("You didn't say:")
+    else:
+        print(f"All {len(outs)} programs gave the same answers on {len(tests)} inputs, for example {short(show(outs[0][0]))} for {short(given(params, tests[0]))}. Another input could still split them.")
+    for i, (j, groups) in enumerate(questions, 1):
+        top = groups if len(groups) < 6 else groups[:4]
+        print(f"{i}. {short(given(params, tests[j]))}")
+        for out, n in top:
+            print(f"   {short(show(out))}  ({n} program{'s' * (n > 1)})")
+        if top is not groups:
+            print(f"   {len(groups) - 4} more answers  ({sum(n for _, n in groups[4:])} programs)")
+    if twist:
+        print(f"This fits your words, too: {short(given(params, tests[twist[0]]))} gives {short(show(twist[1]))}. Is that OK?")
+
+
 def choose(n):
     while True:
         say(f"Which one did you mean? 1 to {n}, or Enter if it doesn't matter:")
@@ -149,6 +180,7 @@ def main(argv):
     a = argparse.ArgumentParser(prog="python3 -m proved_wrong ask", description="Finds what your request leaves open, before an AI decides it for you.")
     a.add_argument("request", help='for example "split a full name"')
     a.add_argument("--limit", type=float, default=0.5, help="the most to spend on Token Factory, in dollars (default 0.50)")
+    a.add_argument("--list", action="store_true", help="print up to three open questions and stop, for example for a coding agent")
     a = a.parse_args(argv)
     if not app.has_key():
         sys.exit("Set NEBIUS_API_KEY to a Token Factory key first. Without one, `python3 -m proved_wrong` still plays the saved runs.")
@@ -165,11 +197,16 @@ def main(argv):
     outs = [o for o in run(got["programs"], tests) if any(x != "!" for x in o)]
     if not outs:
         sys.exit("None of the programs ran.")
+    gives = f"It gives back: {got['returns'].rstrip('.')}. Not what you want? Say it in your request."  # the first model decided this for you
+    if a.list:
+        print(gives)
+        print_list(got["params"], outs, tests, twisted(request, outs, tests))
+        return say(f"This cost ${app.nebius.spent():.4f}.")
     total, answers, skipped, wrong, found = len(outs), {}, set(), {}, []
     aside = threading.Thread(target=lambda every=outs: found.append(twisted(request, every, tests)), daemon=True)
     aside.start()  # while you answer the first questions
     agreed = [j for j in range(len(tests)) if len({o[j] for o in outs}) == 1 and outs[0][j] != "!"][:2]  # so the sentence doesn't break what was fine
-    say(f"{total} of {got['asked']} programs run. {clean(got['sig'].split('//')[0].strip())}")
+    say(f"{total} of {got['asked']} programs run. {clean(got['sig'].split('//')[0].strip())}\n{gives}")
     try:
         while q := question(outs, tests, skipped):
             j, groups = q

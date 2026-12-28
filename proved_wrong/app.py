@@ -91,6 +91,8 @@ def ask(model, prompt, max_tokens=2500, **more):
         raise Plain(f"This would go past the ${nebius.HARD_STOP:.2f} limit, so we didn't ask.") from None
     except nebius.NebiusError as e:
         code = re.match(r"HTTP (\d+)", str(e))
+        if code and code[1] in ("401", "403"):
+            raise Plain("Token Factory didn't accept your key.") from None
         raise Plain(f"Token Factory answered with error {code[1]}." if code else "Token Factory didn't answer.") from None
     if r["finish"] == "length":
         raise Plain("The reply was cut off.")
@@ -134,7 +136,7 @@ def shape(request):
         if 0 < len(params) < 6 and tests and all(re.fullmatch(r"[A-Za-z_]\w{0,30}", p["name"]) and p["type"] in TYPES for p in params):
             names, types = ", ".join(p["name"] for p in params), "; ".join(f'{p["name"]}: {p["type"]}' for p in params)
             returns = re.sub(r"\s+", " ", str(d["returns"]))[:200]
-            return {"sig": f"function f({names})  // {types}; returns {returns}", "params": params, "tests": tests}
+            return {"sig": f"function f({names})  // {types}; returns {returns}", "params": params, "returns": returns, "tests": tests}
     except (TypeError, ValueError, KeyError):
         pass
     raise Plain("We couldn't turn that into a function. Try saying it another way.")
@@ -165,7 +167,7 @@ def meant(request, answers):
     elif not s:
         s = shapes[request] = first(lambda: shape(request))
     jobs = [m for m, n in models.items() for _ in range(n)]
-    yield {"type": "start", "sig": s["sig"], "params": s["params"], "asked": len(jobs), "models": list(models)}
+    yield {"type": "start", "sig": s["sig"], "params": s["params"], "returns": s["returns"], "asked": len(jobs), "models": list(models)}
     yield {"type": "tests", "tests": s["tests"]}
     pool, got, why = ThreadPoolExecutor(len(jobs)), 0, "Every model was too slow."
     try:
