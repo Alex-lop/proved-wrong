@@ -30,7 +30,7 @@
       snap: function (y) { return y[0] < 5 ? [0, y[1], 100 - y[1]] : y; },
       slider: function (y) { return y[0]; }, out: function (y) { return cents(y[0]); }, speak: function (y) { return 'You pay ' + y[0] + ' cents, Ana ' + y[1] + ', Ben ' + y[2]; },
       fromSlider: function (v) { return [v].concat(split(100 - v, 2)); },
-      legend: ['accepted', 'refused', 'what the code gives'], noun: ['split passes', 'splits pass']
+      legend: ['accepted', 'refused', 'the AI’s answer'], noun: ['way to split $1 passes', 'ways to split $1 pass']
     },
     leap: {
       right: null, start: [2024], min: 1900, max: 2100, label: 'Year',
@@ -101,7 +101,7 @@
   function sayLeap() {
     var y = pick[0], says = game.accepts(pick), truth = calendar(y);
     if (says !== truth) {
-      verdict(stamp('Proved. And wrong.', true) + '<p class="big">' + y + ' was a leap year. The program says no.</p><p class="more">The spec refuses the right answer, because nobody wrote down the rule for years that 400 divides.</p>', true);
+      verdict(stamp('Proved. And wrong.', true) + '<p class="big">You found it. ' + y + ' was a leap year, and the program says no.</p><p class="more">The spec refuses the right answer, because nobody wrote down the rule for years that 400 divides.</p>', true);
       $('title').textContent = step.doneTitle; $('lede').textContent = step.doneLede; done(); return;
     }
     if (!moved) return verdict('<p class="big">Tap a year, or slide.</p>');
@@ -131,14 +131,14 @@
     $('chips').innerHTML = ''; if (!game.right || goal > 6 || goal === 1) return;
     var p = document.createElement('p'), box = document.createElement('div'); p.textContent = fine ? 'Still passing:' : step.ask; $('chips').append(p, box);
     marks.forEach(function (m) { if (m.want) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.y = m.y.join();
-      b.innerHTML = m.y.map(cents).join(' ') + '<small>' + (same(m.y, game.right) ? 'the code’s answer' : 'you, Ana, Ben') + '</small>'; b.onclick = function () { move(m.y); }; box.append(b); });
+      b.innerHTML = m.y.map(cents).join(' ') + '<small>' + (same(m.y, game.right) ? 'the AI’s answer' : 'you, Ana, Ben') + '</small>'; b.onclick = function () { move(m.y); reveal(); }; box.append(b); });
   }
   function promises() {
     var all = []; for (var i = L; i >= 0; i--) { all = LEVELS[i].adds.map(function (t) { return [t, i === L && !step.fresh]; }).concat(all); if (LEVELS[i].game) break; }
     $('promise-head').textContent = step.head;
-    $('promises').innerHTML = all.map(function (a) { return '<li>' + (a[1] && !step.game ? '<b>New</b>' : '') + a[0] + '</li>'; }).join('');
+    $('promises').innerHTML = all.map(function (a) { return '<li>' + (a[1] && !step.game && !fine ? '<b>New</b>' : '') + a[0] + '</li>'; }).join('');
   }
-  function stop() { fine = true; moved = false; count(2); chips(); $('title').textContent = step.fineTitle; $('lede').textContent = step.fineLede; say(); $('title').focus({ preventScroll: true }); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
+  function stop() { fine = true; moved = false; count(2); chips(); promises(); $('title').textContent = step.fineTitle; $('lede').textContent = step.fineLede; say(); $('title').focus({ preventScroll: true }); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
 
   function count(n) { $('level').innerHTML = 'Level ' + (n + 1) + ' of ' + LEVELS.length + '<span aria-hidden="true">' + LEVELS.map(function (_, i) { return '<i class="' + (i < n ? 'done' : i === n ? 'now' : '') + '"></i>'; }).join('') + '</span>'; }
   function go(n) {
@@ -153,11 +153,11 @@
     $('title').textContent = step.title; $('lede').innerHTML = step.lede; promises(); tally(); chips();
     var name = game === GAMES.leap ? 'leap' : 'split', K = ['up', 'down', 'sq'];
     var ai = [SAVED.real, SAVED.repair][n]; $('lean').textContent = ai ? '-- The model wrote every line below. We changed nothing.\n\n' + ai.source : SAVED[name].source;
-    $('legend').innerHTML = (goal > 6 ? game.legend : game.legend.slice(0, 2)).map(function (t, i) { return '<span><i class="k ' + K[i] + '"></i>' + t + '</span>'; }).join('');
+    $('legend').innerHTML = (goal > 6 ? game.legend : game.legend.slice(0, 2)).map(function (t, i) { return i === 1 && goal === marks.length ? '' : '<span><i class="k ' + K[i] + '"></i>' + t + '</span>'; }).join('');
     $('slide-label').textContent = game.label; $('slide').min = game.min; $('slide').max = game.max;
     $('source').innerHTML = !n ? 'A saved run of ' + SAVED.real.model + ' on Nebius Token Factory: ' + SAVED.real.seconds + ' seconds, $' + SAVED.real.dollars + '. The prompt asked for a spec “written naturally, the way you would explain it to a colleague”. ' + SAVED.real.odds + ' <a href="run.json">See the whole run</a>.'
-      : n === 1 ? 'The same conversation, saved: ' + SAVED.repair.seconds + ' more seconds, $' + SAVED.repair.dollars + '. We told the model what its program answers and that its spec accepts it, then “No, that’s wrong.” Lean refused two tries and accepted the third. We ran this second round once. <a href="run.json">See the whole run</a>.'
-      : name === 'split' ? 'Claude wrote this last promise and its proof by hand, not the model. Every accepted or refused mark is saved from Lean ' + SAVED.split.lean + '.'
+      : n === 1 ? 'The same conversation, saved: ' + SAVED.repair.seconds + ' more seconds, $' + SAVED.repair.dollars + '. We told the model what its program answers and that its spec accepts it, then “No, that’s wrong.” Lean refused two tries and accepted the third. We ran this second round once. The proof that only the order can change, on any bill, was written by Claude, another AI. <a href="run.json">See the whole run</a>.'
+      : name === 'split' ? 'DeepSeek didn’t write this last promise or its proof. Claude, another AI, did. Every accepted or refused mark is saved from Lean ' + SAVED.split.lean + '.'
       : 'Our own example, written to make this point. Lean ' + SAVED.leap.lean + ' checked the proofs. The right answers come from your browser’s calendar.';
     layout(); say();
     if (!first) { $('title').focus({ preventScroll: true }); if ($('level').getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
@@ -165,8 +165,10 @@
   function move(y) { if (same(y, pick)) return; pick = y.slice(); moved = true; tries++; say(); kick(); }
 
   /* ---- input ---- */
+  /* on a phone the verdict can sit below the screen: when a move ends, bring it in */
+  function reveal() { $('play').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); }
   $('slide').oninput = function () { move(game.fromSlider(+this.value)); };
-  $('slide').onchange = function () { this.focus({ preventScroll: true }); };
+  $('slide').onchange = function () { this.focus({ preventScroll: true }); reveal(); };
   function nearest(e) {
     var r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, best = marks[0], bd = 1e9;
     marks.forEach(function (m) { var d = (m.px - x) * (m.px - x) + (m.py - y) * (m.py - y); if (d < bd) { bd = d; best = m; } }); return game.snap ? game.snap(best.y) : best.y;
@@ -180,8 +182,8 @@
     if (held) { canvas.setPointerCapture(e.pointerId); if (e.pointerType !== 'touch') move(nearest(e)); }
   };
   canvas.onpointermove = function (e) { if (held) move(nearest(e)); };
-  canvas.onpointerup = function (e) { if (held) move(nearest(e)); held = false; }; canvas.onpointercancel = function () { held = false; };
-  canvas.onclick = function (e) { move(nearest(e)); };
+  canvas.onpointerup = function (e) { if (held) { move(nearest(e)); reveal(); } held = false; }; canvas.onpointercancel = function () { held = false; };
+  canvas.onclick = function (e) { move(nearest(e)); reveal(); };
   addEventListener('resize', layout);
   go(0);
 })();

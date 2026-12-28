@@ -1,0 +1,18 @@
+/* runPrograms(codes, tests) -> out[program][test], each the answer as JSON text, or '!' if it crashed or ran too long.
+   The programs run in runner.html, in a sandboxed frame: never in this page. */
+window.runPrograms = (function () {
+  'use strict';
+  var frame, ready, id = 0, waiting = {};
+  function start() {
+    return ready || (ready = new Promise(function (ok) {
+      frame = document.createElement('iframe'); frame.setAttribute('sandbox', 'allow-scripts'); frame.hidden = true; frame.title = 'Runs saved programs';
+      addEventListener('message', function (e) {
+        if (e.source !== frame.contentWindow) return;
+        if (e.data.ready) return ok();
+        var f = waiting[e.data.id]; delete waiting[e.data.id]; if (f && Array.isArray(e.data.out)) f(e.data.out);
+      });
+      frame.src = 'runner.html'; document.body.append(frame);
+    }));
+  }
+  return function (codes, tests) { return start().then(function () { return new Promise(function (ok) { waiting[++id] = ok; frame.contentWindow.postMessage({ id: id, codes: codes, tests: tests }, '*'); }); }); };
+})();

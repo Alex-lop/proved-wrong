@@ -5,13 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proved Wrong</title>
 <meta name="description" content="An AI split the bill. You pay everything. Lean accepted the proof. Try it yourself.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; frame-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="An AI split the bill. You pay everything.">
+<meta property="og:description" content="A proof checker accepted the proof. See what else it accepts.">
+<meta property="og:image" content="card.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1117">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="meant.css">
 </head>
 <body>
 <a class="skip" href="#play">Skip to your move</a>
-<main class="wrap game">
+<header class="wrap top"><a href="./">Proved Wrong</a><a href="https://github.com/Alex-lop/proved-wrong">GitHub</a></header>
+<main>
+<div class="wrap game">
   <section class="brief">
     <p class="eyebrow level" id="level"></p>
     <h1 id="title" tabindex="-1"></h1>
@@ -36,11 +44,16 @@
     <details><summary>Show the code, the spec and the proof</summary><pre><code id="lean"></code></pre></details>
     <a class="ask" id="ask" target="_blank" rel="noopener">Ask Lean about this answer yourself ↗</a>
   </section>
+</div>
+<div class="source"><p class="wrap" id="source"></p></div>
+<div class="wrap"><section id="meant" class="meant" aria-label="What did you forget to say?"></section></div>
 </main>
-<footer><div class="wrap"><p id="source"></p></div></footer>
 <noscript><p class="wrap">This page needs JavaScript.</p></noscript>
 <script src="data.js"></script>
 <script src="levels.js"></script>
 <script src="app.js"></script>
+<script src="runner.js"></script>
+<script src="meant-data.js"></script>
+<script src="meant.js"></script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>runner</title>
+<!-- Runs programs a model wrote. The page opens this in a sandboxed frame, so it has no origin, no storage and, by the
+     policy below, no network. Each program gets its own Worker and 1.5 seconds. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:">
+<script>
+var SRC = URL.createObjectURL(new Blob(["onmessage=function(e){var f,out=[];try{f=(0,eval)('(function(){'+e.data.code+'\\n;return f})')()}catch(x){}" +
+  "e.data.tests.forEach(function(a){var r;try{r=JSON.stringify(f.apply(null,a))}catch(x){r='!'}out.push(String(r).slice(0,5000))});postMessage(out)}"]));
+function one(code, tests) {
+  return new Promise(function (ok) {
+    var w = new Worker(SRC), end = function (r) { clearTimeout(t); w.terminate(); ok(r); }, none = function () { end(tests.map(function () { return '!'; })); }, t = setTimeout(none, 1500);
+    w.onmessage = function (e) { var r = e.data; Array.isArray(r) && r.length === tests.length ? end(r.map(function (x) { return String(x).slice(0, 5000); })) : none(); }; w.onerror = none;
+    w.postMessage({ code: String(code), tests: tests });
+  });
+}
+onmessage = async function (e) {
+  if (e.source !== parent) return;
+  var out = [], codes = e.data.codes;
+  for (var i = 0; i < codes.length; i += 6) out = out.concat(await Promise.all(codes.slice(i, i + 6).map(function (c) { return one(c, e.data.tests); })));
+  parent.postMessage({ id: e.data.id, out: out }, '*');
+};
+parent.postMessage({ ready: true }, '*');
+</script>
