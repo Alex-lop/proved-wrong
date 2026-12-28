@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "proved-wrong"
+version = "0.1.0"
+description = "Find out what you forgot to say before an AI writes the code."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+
+[project.scripts]
+proved-wrong = "proved_wrong.__main__:main"
+
+# the page and the parts of the experiment that the app uses, inside the package
+[tool.hatch.build.targets.wheel]
+packages = ["proved_wrong"]
+[tool.hatch.build.targets.wheel.force-include]
+"docs" = "proved_wrong/repo/docs"
+"experiment/lean/tool/judge.py" = "proved_wrong/repo/experiment/lean/tool/judge.py"
+"experiment/lean/tool/Eval.lean" = "proved_wrong/repo/experiment/lean/tool/Eval.lean"
+"experiment/nebius/answers.py" = "proved_wrong/repo/experiment/nebius/answers.py"

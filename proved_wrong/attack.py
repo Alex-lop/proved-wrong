@@ -22,7 +22,8 @@ Exit code: 0 nothing found, 1 other answers found or Spec refuses impl's own ans
 import argparse, itertools, json, os, re, shutil, signal, subprocess, sys, tempfile, time
 
 # One implementation of the answers, the Lean literals and the evaluator: the ones the experiment uses.
-EXPERIMENT = os.environ.get("PROVED_WRONG_EXPERIMENT") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiment")
+from . import ROOT
+EXPERIMENT = os.environ.get("PROVED_WRONG_EXPERIMENT") or os.path.join(ROOT, "experiment")
 sys.path[:0] = [f"{EXPERIMENT}/lean/tool", f"{EXPERIMENT}/nebius"]
 import judge
 from answers import atoms, near, small

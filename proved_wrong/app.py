@@ -6,7 +6,9 @@ It never runs a program a model wrote: it passes them to the page, which runs th
 import argparse, functools, http.server, json, os, re, sys, tempfile, threading, time, webbrowser
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, as_completed, wait
 
-DOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs")
+from . import ROOT
+
+DOCS = os.path.join(ROOT, "docs")
 WRITER = "openai/gpt-oss-120b"
 MODELS = {WRITER: 5, "Qwen/Qwen3-30B-A3B-Instruct-2507": 5, "nvidia/Nemotron-3_5-Lightning": 4,
           "nvidia/Nemotron-3.5-Super-VL": 3, "zai-org/GLM-5.3-Flash": 3}

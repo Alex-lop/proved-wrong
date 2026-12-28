@@ -31,3 +31,13 @@ jobs:
           persist-credentials: false
       - run: node docs/check.mjs
       - run: python3 tests/test_app.py
+  install:
+    name: one command, no clone
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      HERE: git+https://github.com/${{ github.repository }}@${{ github.sha }}
+    steps:
+      - run: pipx run --spec "$HERE" proved-wrong --help
+      - run: pipx install uv && uvx --from "$HERE" proved-wrong attack --help
