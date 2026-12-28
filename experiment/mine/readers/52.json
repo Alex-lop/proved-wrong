@@ -1,0 +1,39 @@
+{
+ "id": 12,
+ "k": 16,
+ "prompt": "An AI wrote this JavaScript function for a request. It may be right or wrong. Read it carefully. You can't run it.\n\nRequest: sort a given matrix in ascending order according to the sum of its rows\nParameters: M (json)\n\n```js\nfunction f(M) {\n  return M\n    .map((row, i) => ({ ...row, _sum: row.reduce((a, b) => a + b, 0), _idx: i }))\n    .sort((a, b) => a._sum - b._sum || a._idx - b._idx)\n    .map(({ _sum, _idx, ...rest }) => rest);\n}\n```\n\nIs there an input where this function does the wrong thing for the request? If so, name the one you're most sure about, and what should come out there. If you don't find one, say so. Naming a mistake that isn't one is as bad as missing one.\n\nEnd your reply with one line of JSON and nothing after it, either\n{\"input\": [the arguments in order], \"should_be\": the right result}\nor\n{\"input\": null}\n",
+ "tries": [
+  {
+   "text": "Yes, it's wrong for any matrix with at least one row. `{ ...row, _sum, _idx }` spreads each row array into a **plain object**, and the final `.map` returns `rest`, which is still an object. The rows are sorted in the right order, but they are no longer arrays.\n\nFor example, `f([[3,4],[1,2]])` returns `[{\"0\":1,\"1\":2},{\"0\":3,\"1\":4}]` instead of `[[1,2],[3,4]]`.\n\nA fix is to sort a copy of the matrix directly. JavaScript's sort is stable, so rows with equal sums keep their original order without an index:\n\n```js\nfunction f(M) {\n  const sum = row => row.reduce((a, b) => a + b, 0);\n  return [...M].sort((a, b) => sum(a) - sum(b));\n}\n```\n\n{\"input\": [[[3,4],[1,2]]], \"should_be\": [[1,2],[3,4]]}",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "turns": 1,
+   "note": null
+  }
+ ],
+ "said": {
+  "input": [
+   [
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  ],
+  "should_be": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ }
+}

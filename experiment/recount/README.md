@@ -1,6 +1,6 @@
 # The raw replies, and how to count them again
 
-`python3 experiment/recount/recount.py` compiles and runs every program below with Lean, in a Docker container with no network, and rebuilds the table of the four steps in the main README and the table of all the tests in [`COUNTING.md`](../COUNTING.md). It fails if a count, a p-value or the group of a single reply is different. Or name one folder: `recount.py bill-100`.
+`python3 experiment/recount/recount.py` compiles and runs every program below with Lean, in a Docker container with no network, and rebuilds the table of the four steps in the main README and the table of all the tests in [`COUNTING.md`](../COUNTING.md). The container image has Lean and takes 3.4 GB. It fails if a count, a p-value or the group of a single reply is different. Or name one folder: `recount.py bill-100`.
 
 `python3 experiment/recount/proofs.py` asks Lean about every proof and fails if one is accepted that isn't in [`proofs.json`](proofs.json), or the other way round. `specs.py` checks how we sorted the 300 specs, as far as Lean can settle it.
 

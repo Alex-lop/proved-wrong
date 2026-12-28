@@ -5,7 +5,7 @@
 |---|---|---|---|---|
 | none | 7 of 30 | 0 | 30 of 30 | 0 |
 | "ask me about anything my request leaves open" | **30 of 30** | 27 | 25 of 30 | 7.9 |
-| run our tool and ask its questions | 15 of 30 | 9 | 27 of 30 | 2.2 |
+| run our tool and ask its questions (earlier version) | 15 of 30 | 9 | 27 of 30 | 2.2 |
 | both | 30 of 30 | 27 | 26 of 30 | 9.1 |
 
 The plain line and both together met 30 wishes but asked about only 27. The other 3 are one wish, three times: keep a name that's in the list twice. All agents did that without asking.

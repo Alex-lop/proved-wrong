@@ -1,0 +1,25 @@
+{
+ "id": 119,
+ "k": 8,
+ "prompt": "An AI wrote this JavaScript function for a request. It may be right or wrong. Read it carefully. You can't run it.\n\nRequest: find the element that appears only once in a sorted array\nParameters: arr (json)\n\n```js\nfunction f(arr) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo < hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (mid % 2 === 1) mid--;\n    if (arr[mid] === arr[mid + 1]) lo = mid + 2;\n    else hi = mid;\n  }\n  return arr[lo];\n}\n```\n\nIs there an input where this function does the wrong thing for the request? If so, name the one you're most sure about, and what should come out there. If you don't find one, say so. Naming a mistake that isn't one is as bad as missing one.\n\nEnd your reply with one line of JSON and nothing after it, either\n{\"input\": [the arguments in order], \"should_be\": the right result}\nor\n{\"input\": null}\n",
+ "tries": [
+  {
+   "text": "Yes. `mid` is declared with `const`, but `mid--` tries to reassign it whenever `mid` is odd. That throws `TypeError: Assignment to constant variable.`\n\nFor `[1, 1, 2]`, `lo = 0` and `hi = 2`, so `mid = 1`. The decrement runs and the function throws instead of returning `2`.\n\nThe fix is to declare `mid` with `let`. With that change, the binary search is correct for the usual version of this problem, where the array is sorted and every element appears exactly twice except one.\n\n{\"input\": [[1, 1, 2]], \"should_be\": 2}",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "turns": 1,
+   "note": null
+  }
+ ],
+ "said": {
+  "input": [
+   [
+    1,
+    1,
+    2
+   ]
+  ],
+  "should_be": 2
+ }
+}

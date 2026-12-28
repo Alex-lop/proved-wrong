@@ -4,10 +4,9 @@ Two AIs sorted the specs by reading them. Here Lean gets one bill, $1 for three 
 the even split. A spec in the group "asks for less" has to accept the first, and one in the other two groups has to refuse it.
 Not every spec can be settled this way: some need a real proof, and we only try a few standard tactics. Needs what recount.py needs."""
 import collections, json, re, sys
-from recount import HERE, KINDS, ROOT, block, lean, mend
+from recount import HERE, KINDS, block, lean, mend
 
 GROUPS = ["repeats the program", "in its own words", "asks for less"]
-SETS = {2: ("bill-four", "proof"), 3: ("bill-four", "evenly"), 4: ("bill-100", "proof")}  # the numbers in docs/change-data.js
 HEAD = r"(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable )*"
 TRY = "first | decide | (simp [Spec] <;> decide) | (unfold Spec; decide) | (simp [Spec, impl] <;> decide) | (unfold Spec; simp <;> decide) | (unfold Spec impl; decide) | (simp (config := {decide := true}) [Spec, impl])"
 
@@ -19,7 +18,7 @@ def upto_spec(c):
 
 def ask(c, y): return f"{KINDS['bill']['types']}\n\n{upto_spec(c)}\nexample : Spec (100, 3) ({y}) := by {TRY}\n"
 
-sorted_as = {(*SETS[k], i): g for g, row in enumerate(json.loads(re.search(r"window\.THROUGH=(.*?);\s*(?:window|$)", open(ROOT + "/docs/change-data.js", encoding="utf-8").read(), re.S)[1])) for _, _, k, i in row}
+sorted_as = {(*k.split(), i): g for g, d in enumerate(json.load(open(HERE + "/specs.json")).values()) for k, v in d.items() for i in v}
 texts = {(t, r["arm"], r["i"]): mend(block(r["text"])) for t in ("bill-four", "bill-100") for r in map(json.loads, open(f"{HERE}/{t}/replies.jsonl")) if (t, r["arm"], r["i"]) in sorted_as}
 files = {}
 for k, key in enumerate(sorted(texts)):

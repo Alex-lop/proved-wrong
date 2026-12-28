@@ -65,7 +65,7 @@ function tabs() {
   return theirs.length ? ours.slice(0, 4).flatMap((t, i) => [t, theirs[i]]).filter(Boolean) : ours;
 }
 function bar() {
-  nav.replaceChildren(...tabs().map(t => { const b = btn('', t.req.length > 40 ? t.req.slice(0, 38) + '…' : t.req, () => t.open()); b.setAttribute('aria-current', t.on); return b; }));
+  nav.replaceChildren(...tabs().map(t => { const b = btn('', t.req.length > 40 ? t.req.slice(0, 38) + '…' : t.req, () => { const f = below.querySelector('[type=search]'); if (f?.value) { f.value = ''; f.oninput(); } t.open(); }); b.setAttribute('aria-current', t.on); return b; }));
   const c = nav.querySelector('[aria-current=true]'); if (c) nav.scrollLeft = c.offsetLeft - nav.offsetLeft - 18;
 }
 const nextTab = () => { const all = tabs(), t = all[(all.findIndex(t => t.on) + 1) % all.length]; return btn('btn', 'Next: ' + t.req, async () => { await t.open(true); root.scrollIntoView(); }); };
@@ -96,7 +96,7 @@ const early = e => e.isTrusted && performance.now() - drawn < 400;
 const twistFits = () => { const t = d.twist, o = t && live[0].out[t.j]; return !!t && !twist && !asked.some(([j]) => j === t.j) && o !== '!' && o !== t.out && live.every(r => r.out[t.j] === o); };
 function wrongOnPurpose(box) {
   const t = d.twist, n = live.reduce((s, r) => s + r.n, 0), code = el('details', '', el('summary', '', 'The program that does this'), el('pre', '', t.code));
-  box.append(el('p', 'label', 'One more question'), el('p', 'note', `We asked a model for something else your words allow. ${t.readers ? `Then we asked three other AI models: ${t.readers === 3 ? 'all 3 say' : `${t.readers} of them say`}` : 'Asked three times, a model says'} it keeps to your words.`), el('div', 'backfire', el('p', 'asked', K.input(d.tests[t.j])), el('p', 'note', `Your ${n === 1 ? 'program gives' : 'programs give'}`), el('p', 'right', K.out(parse(live[0].out[t.j]))), el('p', 'note', 'This one gives'), el('p', 'right', K.out(parse(t.out)))), el('p', 'say', 'Your words may also allow this. Is it what you meant?'),
+  box.append(el('p', 'label', 'One more question'), el('p', 'note', `We asked a model for something else your words allow. ${t.readers ? `Then we asked three other AI models: ${t.readers === 3 ? 'all 3 say' : `${t.readers} of them say`}` : 'We asked a model three times, and it says'} it keeps to your words.`), el('div', 'backfire', el('p', 'asked', K.input(d.tests[t.j])), el('p', 'note', `Your ${n === 1 ? 'program gives' : 'programs give'}`), el('p', 'right', K.out(parse(live[0].out[t.j]))), el('p', 'note', 'This one gives'), el('p', 'right', K.out(parse(t.out)))), el('p', 'say', 'Your words may also allow this. Is it what you meant?'),
     el('p', 'actions', btn('btn', 'No, that’s wrong', e => { if (early(e)) return; twist = 'no'; if (d.kind) live[0].say = null; // a sentence from before this answer doesn't count
       asked.push([t.j, live[0].out[t.j]]); draw(true); }), btn('btn', 'Either is fine', e => { if (early(e)) return; twist = 'yes'; draw(true); }), btn('btn', 'Yes, that’s what I meant', e => { if (!early(e)) none(flat(K.input(d.tests[t.j]))); })), t.code ? code : '');
 }
@@ -129,7 +129,7 @@ function end(box, r, n, total, marks) {
   let gap = null; const second = (r.say?.second || '').replace(/^0 of/, 'none of the'), own = asked.some(([, o]) => o !== '!');
   if (s) {
     const all = fresh.length === 2 ? 'both' : `all ${fresh.length}`, same = one ? fresh.filter(o => o.every((x, j) => x === r.out[j])).length : 0;
-    box.append(el('p', '', `${ex ? 'No single sentence did it. Your request with examples did' : 'We gave that sentence to models again'}: ${good.length === fresh.length ? all : `${good.length} of ${fresh.length}`} new programs ${same === fresh.length ? `gave the same answers as the ${n === 1 ? 'one' : n} that agreed with you, on all ${d.tests.length} ${K.things} we compared` : `gave your answers to the questions we asked${one ? `, and ${same || 'none'} of them did the same as ${n === 1 ? 'the program' : `the ${n}`} that agreed with you on all ${d.tests.length} ${K.things}` : ''}`}.${!d.kind && fresh.length === 2 ? ' We’d planned four, but our spending limit stopped two.' : ''}${tries}`));
+    box.append(el('p', '', `${ex ? 'No single sentence did it. Your request with examples did' : 'We gave that sentence to models again'}: ${good.length === fresh.length ? all : `${good.length} of ${fresh.length}`} new programs ${same === fresh.length ? `gave the same answers as the ${n === 1 ? 'one' : n} that agreed with you, on all ${d.tests.length} ${K.things} we compared` : `gave your answers to the questions we asked${one ? `. On all ${d.tests.length} ${K.things} we compared, ${same || 'none'} of them did the same as ${n === 1 ? 'the program' : `the ${n}`} that agreed with you` : ''}`}.${!d.kind && fresh.length === 2 ? ' We’d planned four, but our spending limit stopped two.' : ''}${tries}`));
     const differs = fresh.filter(mine).flatMap(o => o.map((x, j) => [j, x]).filter(([j, x]) => x !== r.out[j] && (!d.order || d.order.includes(j)))),
       off = differs.find(([j]) => !/^ | $|  /.test(String(d.tests[j][0]))) || differs[0]; // an ordinary input makes a better example than one with stray spaces
     if (off && one) { const j = off[0], c = {}; fresh.forEach(o => c[o[j]] = (c[o[j]] || 0) + 1);
@@ -142,13 +142,14 @@ function end(box, r, n, total, marks) {
   else if (r.say) box.append(el('p', 'note', `The model’s sentence was “${r.say.s}”, but ${still ? holds : (good.length ? `only ${good.length} of ${fresh.length}` : `none of the ${fresh.length}`) + ' new programs did what you meant'}.${second && ` Your request with your answers as examples didn’t do it either: ${second}.`} So these are your own answers.`));
   else if (d.title) box.append(el('p', 'note', 'These are your own answers. On your computer, the tool can turn them into one sentence and test it.'));
   else { const say = btn('btn btn-go', 'Turn that into one sentence', () => sentence(r)); box.append(el('p', 'note', 'These are your own answers. A model can turn them into one sentence, and new programs will test it.'), el('p', 'actions', say)); }
-  if (s) box.append(el('p', 'actions', copy([ex ? 'Copy the request' : 'Copy the sentence', s], r.say.but ? 'btn' : 'btn btn-go')));
+  const sure = s && !r.say.but && (!one || fresh.some(o => o.every((x, j) => x === r.out[j]))); // no new program does the same everywhere: then your tests are worth more than the sentence
+  if (s) box.append(el('p', 'actions', copy([ex ? 'Copy the request' : 'Copy the sentence', s], sure ? 'btn btn-go' : 'btn')));
   // the shortest of them, as in ask.py: there's always something to take away, also when no sentence works
   const agree = d.programs.filter(p => live.includes(d.readings[p.c])), best = agree.filter(p => p.file !== false).reduce((a, b) => a && a.code.length <= b.code.length ? a : b, null); // the saved ones have no file: all of them do the same in strict mode
   // where most of the others that agree with you do something else than the program we hand over
   const alone = p => { const o = d.readings[p.c].out, by = j => { const c = {}; live.forEach(r => c[r.out[j]] = (c[r.out[j]] || 0) + r.n); return Object.entries(c).sort((x, y) => y[1] - x[1])[0]; }, j = differ.find(j => !skipped.get(j) && by(j)[0] !== o[j] && by(j)[1] * 2 > n); if (j === undefined) return ''; const [top, k] = by(j), say = x => flat(answer(x, d.tests[j]).textContent); return ` For ${flat(K.input(d.tests[j]))} it gives ${say(o[j])}, but ${k} of the ${n} programs that agree with you give ${say(top)}.`; };
   if (own && !best) box.append(el('p', 'actions', copy(['Copy your answers as JavaScript tests', testsOf()])));
-  else if (own) { const pre = el('pre', '', best.code.trim()); pre.tabIndex = 0; box.append(el('p', 'label got', 'A program that gives all your answers'), pre, el('p', 'note', `A model wrote it, so read it before you use it.${alone(best)}`), el('p', 'actions', copy(['Copy it with your tests', `${best.code.trim()}\n\n${testsOf()}`], s && !r.say.but ? 'btn' : 'btn btn-go'))); }
+  else if (own) { const pre = el('pre', '', best.code.trim()); pre.tabIndex = 0; box.append(el('p', 'label got', 'A program that gives all your answers'), pre, el('p', 'note', `A model wrote it, so read it before you use it.${alone(best)}`), el('p', 'actions', copy(['Copy it with your tests', `${best.code.trim()}\n\n${testsOf()}`], sure ? 'btn' : 'btn btn-go'))); }
   const bf = d.kind || !one ? null : BACKFIRE[d.req]?.(r);
   if (bf) box.append(el('div', 'backfire', el('p', 'label', 'The program you ended up with also does this'), el('p', 'asked', bf[0]), el('p', 'result', bf[1]), el('p', 'note', 'If you didn’t mean that, say it in your request, too.')));
   box.append(marks, el('p', 'note', `${n} of ${total} programs did it your way from the start.`));
@@ -208,8 +209,8 @@ async function gather(body, title, onTests) {
   if (bad) { box.replaceChildren(el('p', 'label', 'That didn’t work'), el('p', 'say', bad), el('p', 'actions', btn('btn', 'Back', stay))); return null; }
   note.textContent = 'Running them…'; return got;
 }
-function kindOf(params) {
-  const field = p => [p.name, p.type === 'number' ? 'number' : 'text', p.type === 'boolean' ? 'true or false' : p.type === 'json' ? '["a", 1]' : ''];
+function kindOf(params, eg) { // eg: one input, as an example of what a JSON field takes
+  const field = (p, i) => [p.name, p.type === 'number' ? 'number' : 'text', p.type === 'boolean' ? 'true or false' : p.type === 'json' ? eg ? JSON.stringify(eg[i]).slice(0, 40) : '["a", 1]' : ''];
   const read = (p, v) => p.type === 'number' ? +v : p.type === 'string' ? v : JSON.parse(v);
   return { things: 'inputs', input: a => a.map((v, i) => `${params[i].name}: ${brief(v)}`).join('\n'), out: plain, fields: params.map(field),
     args: raw => { try { return raw.map((v, i) => read(params[i], v)); } catch { return null; } }, ok: a => a !== null };
@@ -285,7 +286,7 @@ async function away() {
 }
 async function load(q, focus) {
   const x = await fetch(`asked/${+q.id}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
-  if (x && x.programs.length) { x.kind = kindOf(x.params); start(x, focus); } // the lists are empty if it failed
+  if (x && x.programs.length) { x.kind = kindOf(x.params, x.tests[0]); start(x, focus); } // the lists are empty if it failed
   else { ctl?.abort(); right.replaceChildren(el('div', '', el('p', 'label', 'That didn’t work'), el('p', 'say', x ? x.result === 'not run' ? 'We didn’t get to this one.' : 'We asked, but got no programs we could compare.' : 'This one didn’t load. Are you offline?'), x?.failed ? el('p', 'note', `The tool said: ${x.failed}`) : '', x ? el('p', 'note', credit(x)) : '', el('p', 'actions', btn('btn', 'Back', () => start(d))))); }
 }
 if (!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) away();

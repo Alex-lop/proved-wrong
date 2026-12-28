@@ -1,0 +1,21 @@
+{
+ "id": 279,
+ "k": 4,
+ "prompt": "An AI wrote this JavaScript function for a request. It may be right or wrong. Read it carefully. You can't run it.\n\nRequest: find the nth decagonal number\nParameters: n (number)\n\n```js\nfunction f(n) {\n    return n * (7 * n - 5) / 2;\n}\n```\n\nIs there an input where this function does the wrong thing for the request? If so, name the one you're most sure about, and what should come out there. If you don't find one, say so. Naming a mistake that isn't one is as bad as missing one.\n\nEnd your reply with one line of JSON and nothing after it, either\n{\"input\": [the arguments in order], \"should_be\": the right result}\nor\n{\"input\": null}\n",
+ "tries": [
+  {
+   "text": "The function is wrong. `n * (7 * n - 5) / 2` is the formula for **nonagonal** (9-sided) numbers, not decagonal ones. The nth decagonal number is `n * (4 * n - 3)`, which gives 1, 10, 27, 52, …\n\nFor example, `f(2)` returns 9, but the 2nd decagonal number is 10. `f(1)` returns 1, which happens to be correct.\n\nThe fixed function:\n\n```js\nfunction f(n) {\n    return n * (4 * n - 3);\n}\n```\n\n{\"input\": [2], \"should_be\": 10}",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "turns": 1,
+   "note": null
+  }
+ ],
+ "said": {
+  "input": [
+   2
+  ],
+  "should_be": 10
+ }
+}

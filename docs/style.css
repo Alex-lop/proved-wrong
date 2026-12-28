@@ -181,6 +181,11 @@ figcaption { color: var(--muted); font: 400 .75rem/1.4 var(--mono); display: fle
   #steps .st-end { margin-top: 8px; min-height: 2.5em; font-size: 1.2rem; line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) { #steps.st-done .st-last .st-marks i::before { animation: none; } #steps .st-last .st-n { transition: none; } }
+#steps .st-any { margin: 14px 0 12px; color: var(--muted); font-size: .82rem; } #steps .st-any b { color: var(--ink); } #steps:not(.st-told) .st-last .st-any { visibility: hidden; }
+@media (min-width: 1131px) { #steps .st-step:has(.st-tip:not([hidden])) .st-aside { visibility: hidden; } } /* the answer box covers it */
+#steps .wrote { margin: 12px 0 18px; padding-left: 14px; border-left: 2px solid var(--red); } #steps .wrote .label { margin: 0 0 6px; color: var(--muted); font: 650 .75rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; } #steps .wrote blockquote { margin: 0; font: 400 clamp(.95rem, 1.5vw, 1.2rem)/1.5 var(--mono); overflow-wrap: anywhere; } #steps .wrote .small { margin: 8px 0 0; color: var(--muted); font-size: .82rem; }
+@media (max-width: 1130px) { #steps .st-step { grid-template: 'n h' auto 'n f' auto 'n a' auto / 58px 1fr; } #steps .st-any { grid-area: a; margin: 2px 0 4px; font-size: .78rem; } }
+.specs[aria-labelledby=specs-title] { padding-top: clamp(36px, 7vh, 64px); }
 
 /* the board */
 .board { padding-block: clamp(28px, 6vh, 56px) 0; } .board > h3 { max-width: 26em; margin: 0 0 10px; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; } .board .lede { max-width: 44em; }

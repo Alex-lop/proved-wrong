@@ -1,0 +1,21 @@
+{
+ "id": 268,
+ "k": 3,
+ "prompt": "An AI wrote this JavaScript function for a request. It may be right or wrong. Read it carefully. You can't run it.\n\nRequest: find the n'th star number\nParameters: n (number)\n\n```js\nfunction f(n) {\n  return n * (2 * n - 1) * 3;\n}\n```\n\nIs there an input where this function does the wrong thing for the request? If so, name the one you're most sure about, and what should come out there. If you don't find one, say so. Naming a mistake that isn't one is as bad as missing one.\n\nEnd your reply with one line of JSON and nothing after it, either\n{\"input\": [the arguments in order], \"should_be\": the right result}\nor\n{\"input\": null}\n",
+ "tries": [
+  {
+   "text": "Yes, the function is wrong. Star numbers (centered 12-pointed figurate numbers) follow the formula S(n) = 6n(n − 1) + 1, giving 1, 13, 37, 73, 121, …\n\nThe function computes 3n(2n − 1) instead, giving 3, 18, 45, 84, …. For n = 1, it returns 3, but the first star number is 1.\n\nThe corrected version is:\n\n```js\nfunction f(n) {\n  return 6 * n * (n - 1) + 1;\n}\n```\n\n{\"input\": [1], \"should_be\": 1}",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "turns": 1,
+   "note": null
+  }
+ ],
+ "said": {
+  "input": [
+   1
+  ],
+  "should_be": 1
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": 125,
+ "k": 19,
+ "prompt": "An AI wrote this JavaScript function for a request. It may be right or wrong. Read it carefully. You can't run it.\n\nRequest: find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string\nParameters: string (string)\n\n```js\nfunction f(s) {\n    let maxDiff = 0;\n    let minPrefix = 0;\n    let current = 0;\n    \n    for (let i = 0; i < s.length; i++) {\n        // Increment for '1' and decrement for '0'\n        if (s[i] === '1') {\n            current++;\n        } else {\n            current--;\n        }\n        \n        // The best sub-string ending at i has difference current - minPrefix\n        // We consider the absolute difference or just track the maximum gain\n        if (current - minPrefix > maxDiff) {\n            maxDiff = current - minPrefix;\n        }\n        \n        // Update the minimum prefix sum seen so far\n        if (current < minPrefix) {\n            minPrefix = current;\n        }\n    }\n    \n    return maxDiff;\n}\n```\n\nIs there an input where this function does the wrong thing for the request? If so, name the one you're most sure about, and what should come out there. If you don't find one, say so. Naming a mistake that isn't one is as bad as missing one.\n\nEnd your reply with one line of JSON and nothing after it, either\n{\"input\": [the arguments in order], \"should_be\": the right result}\nor\n{\"input\": null}\n",
+ "tries": [
+  {
+   "text": "Yes, the function is wrong. It adds 1 for each `'1'` and subtracts 1 for each `'0'`, so it only finds the largest surplus of **1s over 0s**. It never measures a surplus of 0s over 1s.\n\nFor `\"000\"`, the whole string has three 0s and no 1s, so the answer should be **3**. The function returns **0**: `current` goes -1, -2, -3, `minPrefix` follows it down, and `current - minPrefix` is -1 at every step before the update.\n\nThis is wrong whether \"difference\" means the absolute difference or 0s minus 1s (the usual form of this problem). To fix it for the absolute difference, also track `maxPrefix` and take the larger of `current - minPrefix` and `maxPrefix - current`.\n\n{\"input\": [\"000\"], \"should_be\": 3}",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "turns": 1,
+   "note": null
+  }
+ ],
+ "said": {
+  "input": [
+   "000"
+  ],
+  "should_be": 3
+ }
+}

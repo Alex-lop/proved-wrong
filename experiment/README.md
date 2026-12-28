@@ -11,6 +11,7 @@ These are the tests behind the numbers on the page and in the main README, each 
 | [`popular-titles/`](popular-titles) | Does the tool have something to ask about popular Stack Overflow titles? |
 | [`agent-ask/`](agent-ask) | Is our tool better than simply telling a coding agent to ask? |
 | [`notes/`](notes) | What did the models write to themselves before they answered? |
+| [`mine/`](mine) | You already have a function from an AI. Do 19 others show you its mistake? |
 | [`pictures/`](pictures/RESULTS.md) | Can a model read the result you meant from a picture? |
 | [`nebius/`](nebius/RESULTS.md) | Do specs that a model writes for real functions let other answers through? We call this one the board. Its rules are in [`RULES.md`](RULES.md). |
 

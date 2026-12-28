@@ -1,0 +1,3251 @@
+{
+ "summary": {
+  "all programs, comparing": {
+   "wrong: alarm": {
+    "programs": "166 of 296",
+    "average over tasks, %": 80.8,
+    "tasks": 45
+   },
+   "wrong: real mistake": {
+    "programs": "152 of 296",
+    "average over tasks, %": 77.9,
+    "tasks": 45
+   },
+   "wrong: and the others are right": {
+    "programs": "132 of 296",
+    "average over tasks, %": 73.4,
+    "tasks": 45
+   },
+   "right: alarm": {
+    "programs": "366 of 1544",
+    "average over tasks, %": 25.6,
+    "tasks": 89
+   },
+   "right: but the solution differs from yours there": {
+    "programs": "158 of 1544",
+    "average over tasks, %": 10.3,
+    "tasks": 89
+   },
+   "left out, crash on every input": 53
+  },
+  "all programs, without programs from the same model": {
+   "wrong: alarm": {
+    "programs": "178 of 296",
+    "average over tasks, %": 82.7,
+    "tasks": 45
+   },
+   "wrong: real mistake": {
+    "programs": "165 of 296",
+    "average over tasks, %": 81.2,
+    "tasks": 45
+   },
+   "wrong: and the others are right": {
+    "programs": "140 of 296",
+    "average over tasks, %": 76.0,
+    "tasks": 45
+   },
+   "right: alarm": {
+    "programs": "429 of 1544",
+    "average over tasks, %": 29.5,
+    "tasks": 89
+   },
+   "right: but the solution differs from yours there": {
+    "programs": "171 of 1544",
+    "average over tasks, %": 11.1,
+    "tasks": 89
+   },
+   "left out, crash on every input": 53
+  },
+  "all programs, the lead's first suggestion": {
+   "wrong: alarm": {
+    "programs": "169 of 296",
+    "average over tasks, %": 81.4,
+    "tasks": 45
+   },
+   "wrong: real mistake": {
+    "programs": "150 of 296",
+    "average over tasks, %": 74.5,
+    "tasks": 45
+   },
+   "wrong: and the others are right": {
+    "programs": "135 of 296",
+    "average over tasks, %": 70.6,
+    "tasks": 45
+   },
+   "right: alarm": {
+    "programs": "385 of 1544",
+    "average over tasks, %": 26.7,
+    "tasks": 89
+   },
+   "right: but the solution differs from yours there": {
+    "programs": "165 of 1544",
+    "average over tasks, %": 10.4,
+    "tasks": 89
+   },
+   "left out, crash on every input": 53
+  },
+  "the 60, comparing": {
+   "FOUND of 30": 25,
+   "and shows the right answer": 23,
+   "alarm on a wrong one": 27,
+   "FALSE ALARMS of 30": 9,
+   "of these the solution differs, too": 3,
+   "HANDLED RIGHT of 60": 46
+  },
+  "the 60, reading": {
+   "FOUND of 30": 24,
+   "and shows the right answer": 22,
+   "alarm on a wrong one": 25,
+   "FALSE ALARMS of 30": 8,
+   "of these the solution differs, too": 5,
+   "HANDLED RIGHT of 60": 46
+  },
+  "the 60, other models only": {
+   "FOUND of 30": 26,
+   "and shows the right answer": 25,
+   "alarm on a wrong one": 27,
+   "FALSE ALARMS of 30": 8,
+   "of these the solution differs, too": 3,
+   "HANDLED RIGHT of 60": 48
+  },
+  "the 60, lead": {
+   "FOUND of 30": 26,
+   "and shows the right answer": 25,
+   "alarm on a wrong one": 27,
+   "FALSE ALARMS of 30": 9,
+   "of these the solution differs, too": 3,
+   "HANDLED RIGHT of 60": 47
+  },
+  "mistakes only comparing found": [
+   2,
+   46
+  ],
+  "mistakes only reading found": [
+   53
+  ],
+  "only comparing right": 7,
+  "only reading right": 7,
+  "p": 1.0,
+  "a random input would find, of 30": 21.3,
+  "BUILD IT": false
+ },
+ "rows": [
+  {
+   "id": 86,
+   "k": 5,
+   "right": true,
+   "n": 0,
+   "request": "find nth centered hexagonal number",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 84,
+   "k": 19,
+   "right": false,
+   "n": 1,
+   "request": "find the nth number in the newman conway sequence",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1
+    ],
+    "yours": "undefined",
+    "should_be": "1",
+    "solution": "1",
+    "others": 18
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1
+    ],
+    "yours": "undefined",
+    "should_be": "1",
+    "solution": "1",
+    "others": 16
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1
+    ],
+    "yours": "undefined",
+    "should_be": "1",
+    "solution": "1",
+    "others": 18
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1
+    ],
+    "yours": "undefined",
+    "should_be": "1",
+    "solution": "1"
+   }
+  },
+  {
+   "id": 249,
+   "k": 12,
+   "right": false,
+   "n": 2,
+   "request": "find the intersection of two arrays",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      4,
+      5
+     ]
+    ],
+    "yours": "\"[3]\"",
+    "should_be": "[3]",
+    "solution": "[3]",
+    "others": 16
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      4,
+      5
+     ]
+    ],
+    "yours": "\"[3]\"",
+    "should_be": "[3]",
+    "solution": "[3]",
+    "others": 14
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      4,
+      5
+     ]
+    ],
+    "yours": "\"[3]\"",
+    "should_be": "[3]",
+    "solution": "[3]",
+    "others": 16
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 123,
+   "k": 6,
+   "right": false,
+   "n": 3,
+   "request": "sum all amicable numbers from 1 to a specified number",
+   "model": "zai-org/GLM-5.3-Flash",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     300
+    ],
+    "yours": "220",
+    "should_be": "504",
+    "solution": "504",
+    "others": 19
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     300
+    ],
+    "yours": "220",
+    "should_be": "504",
+    "solution": "504",
+    "others": 17
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     284
+    ],
+    "yours": "220",
+    "should_be": "504",
+    "solution": "504",
+    "others": 18
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     300
+    ],
+    "yours": "220",
+    "should_be": "504",
+    "solution": "504"
+   }
+  },
+  {
+   "id": 61,
+   "k": 7,
+   "right": true,
+   "n": 4,
+   "request": "count the number of substrings with the sum of digits equal to their length",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 11,
+   "k": 18,
+   "right": false,
+   "n": 5,
+   "request": "remove first and last occurrence of a given character from the string",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     "apple",
+     "p"
+    ],
+    "yours": "!",
+    "should_be": "\"ale\"",
+    "solution": "\"ale\"",
+    "others": 17
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     "apple",
+     "p"
+    ],
+    "yours": "!",
+    "should_be": "\"ale\"",
+    "solution": "\"ale\"",
+    "others": 16
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     "apple",
+     "p"
+    ],
+    "yours": "!",
+    "should_be": "\"ale\"",
+    "solution": "\"ale\"",
+    "others": 17
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     "hello world",
+     "o"
+    ],
+    "yours": "!",
+    "should_be": "\"hell wrld\"",
+    "solution": "\"hell wrld\""
+   }
+  },
+  {
+   "id": 268,
+   "k": 3,
+   "right": false,
+   "n": 6,
+   "request": "find the n'th star number",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1
+    ],
+    "yours": "3",
+    "should_be": "1",
+    "solution": "1",
+    "others": 18
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1
+    ],
+    "yours": "3",
+    "should_be": "1",
+    "solution": "1",
+    "others": 16
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     0
+    ],
+    "yours": "0",
+    "should_be": "1",
+    "solution": "1",
+    "others": 12
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1
+    ],
+    "yours": "3",
+    "should_be": "1",
+    "solution": "1"
+   }
+  },
+  {
+   "id": 100,
+   "k": 9,
+   "right": false,
+   "n": 7,
+   "request": "find the next smallest palindrome of a specified integer, returned as an integer",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     100
+    ],
+    "yours": "1001",
+    "should_be": "101",
+    "solution": "101",
+    "others": 15
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     100
+    ],
+    "yours": "1001",
+    "should_be": "101",
+    "solution": "101",
+    "others": 11
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     99
+    ],
+    "yours": "1001",
+    "should_be": "101",
+    "solution": "101",
+    "others": 11
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     99
+    ],
+    "yours": "1001",
+    "should_be": "101",
+    "solution": "101"
+   }
+  },
+  {
+   "id": 69,
+   "k": 3,
+   "right": false,
+   "n": 8,
+   "request": "check whether a list contains the given sublist or not",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 19
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 17
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 19
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true"
+   }
+  },
+  {
+   "id": 113,
+   "k": 13,
+   "right": true,
+   "n": 9,
+   "request": "check if a string represents an integer or not",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 100,
+   "k": 3,
+   "right": true,
+   "n": 10,
+   "request": "find the next smallest palindrome of a specified integer, returned as an integer",
+   "model": "zai-org/GLM-5.3-Flash",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 277,
+   "k": 9,
+   "right": true,
+   "n": 11,
+   "request": "Write a function that takes in a dictionary and integer n and filters the dictionary to only include entries with values greater than or equal to n",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     {
+      "hasOwnProperty": 5
+     },
+     1
+    ],
+    "yours": "!",
+    "should_be": "{\"hasOwnProperty\": 5}",
+    "solution": "{\"hasOwnProperty\": 5}"
+   }
+  },
+  {
+   "id": 123,
+   "k": 14,
+   "right": true,
+   "n": 12,
+   "request": "sum all amicable numbers from 1 to a specified number",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     220
+    ],
+    "yours": "0",
+    "should_be": "220",
+    "solution": "220"
+   }
+  },
+  {
+   "id": 89,
+   "k": 13,
+   "right": true,
+   "n": 13,
+   "request": "find the closest smaller number than n",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     3.14
+    ],
+    "yours": "3",
+    "should_be": "2.14",
+    "solution": "2.14",
+    "others": 12
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     3.14
+    ],
+    "yours": "3",
+    "should_be": "2.14",
+    "solution": "2.14",
+    "others": 12
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     3.14
+    ],
+    "yours": "3",
+    "should_be": "2.14",
+    "solution": "2.14",
+    "others": 12
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 142,
+   "k": 8,
+   "right": true,
+   "n": 14,
+   "request": "count number items that are identical in the same position of three given lists",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      [
+       1,
+       2
+      ]
+     ],
+     [
+      [
+       1,
+       2
+      ]
+     ],
+     [
+      [
+       1,
+       2
+      ]
+     ]
+    ],
+    "yours": "0",
+    "should_be": "1",
+    "solution": "1"
+   }
+  },
+  {
+   "id": 247,
+   "k": 16,
+   "right": true,
+   "n": 15,
+   "request": "find the length of the longest palindromic subsequence in the given string",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     ""
+    ],
+    "yours": "!",
+    "should_be": "0",
+    "solution": null
+   }
+  },
+  {
+   "id": 279,
+   "k": 4,
+   "right": false,
+   "n": 16,
+   "request": "find the nth decagonal number",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     2
+    ],
+    "yours": "9",
+    "should_be": "10",
+    "solution": "10",
+    "others": 18
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     2
+    ],
+    "yours": "9",
+    "should_be": "10",
+    "solution": "10",
+    "others": 16
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     2
+    ],
+    "yours": "9",
+    "should_be": "10",
+    "solution": "10",
+    "others": 18
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     2
+    ],
+    "yours": "9",
+    "should_be": "10",
+    "solution": "10"
+   }
+  },
+  {
+   "id": 18,
+   "k": 14,
+   "right": true,
+   "n": 17,
+   "request": "remove characters from the first string which are present in the second string",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     "😊👍🏽",
+     "👍"
+    ],
+    "yours": "\"😊🏽\"",
+    "should_be": "\"😊👍🏽\"",
+    "solution": null,
+    "others": 9
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     "😊👍🏽",
+     "👍"
+    ],
+    "yours": "\"😊🏽\"",
+    "should_be": "\"😊👍🏽\"",
+    "solution": null,
+    "others": 9
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 229,
+   "k": 8,
+   "right": false,
+   "n": 18,
+   "request": "Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved",
+   "model": "zai-org/GLM-5.3-Flash",
+   "comparing": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     [
+      -3,
+      2,
+      -1,
+      4,
+      5
+     ],
+     10
+    ],
+    "yours": "[-3,-1,2,4,5,null,null,null,null,null]",
+    "should_be": "[-3,-1,2,4,5]",
+    "solution": null,
+    "others": 12
+   },
+   "other models only": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     [
+      -3,
+      2,
+      -1,
+      4,
+      5
+     ],
+     10
+    ],
+    "yours": "[-3,-1,2,4,5,null,null,null,null,null]",
+    "should_be": "[-3,-1,2,4,5]",
+    "solution": null,
+    "others": 11
+   },
+   "lead": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     [
+      -3,
+      2,
+      -1,
+      4,
+      5
+     ],
+     10
+    ],
+    "yours": "[-3,-1,2,4,5,null,null,null,null,null]",
+    "should_be": "[-3,-1,2,4,5]",
+    "solution": null,
+    "others": 12
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 71,
+   "k": 18,
+   "right": true,
+   "n": 19,
+   "request": "sort a list of elements",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     [
+      "10",
+      "2",
+      "1"
+     ]
+    ],
+    "yours": "[\"1\",\"10\",\"2\"]",
+    "should_be": "[\"1\",\"2\",\"10\"]",
+    "solution": "[\"1\", \"10\", \"2\"]",
+    "others": 15
+   },
+   "other models only": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     [
+      "Cherry",
+      "banana",
+      "apple"
+     ]
+    ],
+    "yours": "[\"Cherry\",\"apple\",\"banana\"]",
+    "should_be": "[\"Cherry\",\"banana\",\"apple\"]",
+    "solution": "[\"Cherry\", \"apple\", \"banana\"]",
+    "others": 14
+   },
+   "lead": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     [
+      "Cherry",
+      "banana",
+      "apple"
+     ]
+    ],
+    "yours": "[\"Cherry\",\"apple\",\"banana\"]",
+    "should_be": "[\"Cherry\",\"banana\",\"apple\"]",
+    "solution": "[\"Cherry\", \"apple\", \"banana\"]",
+    "others": 14
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 167,
+   "k": 0,
+   "right": true,
+   "n": 20,
+   "request": "find the smallest power of 2 greater than or equal to n",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 265,
+   "k": 12,
+   "right": false,
+   "n": 21,
+   "request": "Write a function that takes in a list and an integer n and splits a list for every nth element, returning a list of the resulting lists",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     0
+    ],
+    "yours": "!",
+    "should_be": "[]",
+    "solution": "[]",
+    "others": 5
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     0
+    ],
+    "yours": "!",
+    "should_be": "[]",
+    "solution": "[]",
+    "others": 4
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     0
+    ],
+    "yours": "!",
+    "should_be": "[]",
+    "solution": "[]",
+    "others": 5
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     3
+    ],
+    "yours": "[[1,2,3],[4,5,6]]",
+    "should_be": "[[1, 4], [2, 5], [3, 6]]",
+    "solution": "[[1, 4], [2, 5], [3, 6]]"
+   }
+  },
+  {
+   "id": 105,
+   "k": 9,
+   "right": true,
+   "n": 22,
+   "request": "count true booleans in the given list",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 131,
+   "k": 14,
+   "right": true,
+   "n": 23,
+   "request": "reverse only the vowels of a given string (where y is not a vowel)",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 138,
+   "k": 9,
+   "right": true,
+   "n": 24,
+   "request": "check whether the given number can be represented as sum of non-zero powers of 2 or not",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "false",
+    "others": 9
+   },
+   "other models only": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "false",
+    "others": 8
+   },
+   "lead": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "false",
+    "others": 9
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 264,
+   "k": 15,
+   "right": false,
+   "n": 25,
+   "request": "calculate a dog's age in dog's years",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     0.5
+    ],
+    "yours": "7.5",
+    "should_be": "5.25",
+    "solution": "5.25",
+    "others": 13
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     0.5
+    ],
+    "yours": "7.5",
+    "should_be": "5.25",
+    "solution": "5.25",
+    "others": 12
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     0.5
+    ],
+    "yours": "7.5",
+    "should_be": "5.25",
+    "solution": "5.25",
+    "others": 13
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": false,
+    "input": [
+     2
+    ],
+    "yours": "33",
+    "should_be": "24",
+    "solution": "21.0"
+   }
+  },
+  {
+   "id": 77,
+   "k": 9,
+   "right": true,
+   "n": 26,
+   "request": "find whether a number is divisible by 11",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 83,
+   "k": 1,
+   "right": false,
+   "n": 27,
+   "request": "find the character made by adding the ASCII value of all the characters of the given string modulo 26",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 128,
+   "k": 8,
+   "right": false,
+   "n": 28,
+   "request": "find words that are longer than n characters from a given list of words",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     5,
+     "apple banana cherry"
+    ],
+    "yours": "[\"apple banana cherry\"]",
+    "should_be": "[\"banana\",\"cherry\"]",
+    "solution": "[\"banana\", \"cherry\"]",
+    "others": 18
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     5,
+     "apple banana cherry"
+    ],
+    "yours": "[\"apple banana cherry\"]",
+    "should_be": "[\"banana\",\"cherry\"]",
+    "solution": "[\"banana\", \"cherry\"]",
+    "others": 16
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     5,
+     "apple banana cherry"
+    ],
+    "yours": "[\"apple banana cherry\"]",
+    "should_be": "[\"banana\",\"cherry\"]",
+    "solution": "[\"banana\", \"cherry\"]",
+    "others": 18
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": false,
+    "input": [
+     3,
+     "cat, dog"
+    ],
+    "yours": "[\" dog\"]",
+    "should_be": "[]",
+    "solution": "[\"cat,\"]"
+   }
+  },
+  {
+   "id": 253,
+   "k": 2,
+   "right": false,
+   "n": 29,
+   "request": "Write a function that returns the number of integer elements in a given list",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": false,
+    "input": [
+     [
+      1.0,
+      2.5,
+      3
+     ]
+    ],
+    "yours": "3",
+    "should_be": "2",
+    "solution": "1",
+    "others": 19
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": false,
+    "input": [
+     [
+      1.0,
+      2.5,
+      3
+     ]
+    ],
+    "yours": "3",
+    "should_be": "2",
+    "solution": "1",
+    "others": 16
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": false,
+    "input": [
+     [
+      1.0,
+      2.5,
+      3
+     ]
+    ],
+    "yours": "3",
+    "should_be": "2",
+    "solution": "1",
+    "others": 19
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      "hello",
+      2
+     ]
+    ],
+    "yours": "3",
+    "should_be": "2",
+    "solution": "2"
+   }
+  },
+  {
+   "id": 58,
+   "k": 16,
+   "right": false,
+   "n": 30,
+   "request": "check whether the given two integers have opposite sign or not",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1,
+     -1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 19
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1,
+     -1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 15
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1,
+     -1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 19
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1,
+     -1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true"
+   }
+  },
+  {
+   "id": 14,
+   "k": 5,
+   "right": true,
+   "n": 31,
+   "request": "find the volume of a triangular prism",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     0.1,
+     0.2,
+     0.3
+    ],
+    "yours": "0.0030000000000000005",
+    "should_be": "0.003",
+    "solution": "0.0030000000000000005",
+    "others": 9
+   },
+   "other models only": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     0.1,
+     0.2,
+     0.3
+    ],
+    "yours": "0.0030000000000000005",
+    "should_be": "0.003",
+    "solution": "0.0030000000000000005",
+    "others": 8
+   },
+   "lead": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     0.1,
+     0.2,
+     0.3
+    ],
+    "yours": "0.0030000000000000005",
+    "should_be": "0.003",
+    "solution": "0.0030000000000000005",
+    "others": 9
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 103,
+   "k": 1,
+   "right": false,
+   "n": 32,
+   "request": "find the Eulerian number a(n, m)",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1,
+     0
+    ],
+    "yours": "0",
+    "should_be": "1",
+    "solution": "1",
+    "others": 10
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1,
+     0
+    ],
+    "yours": "0",
+    "should_be": "1",
+    "solution": "1",
+    "others": 10
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1,
+     0
+    ],
+    "yours": "0",
+    "should_be": "1",
+    "solution": "1",
+    "others": 10
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1,
+     0
+    ],
+    "yours": "0",
+    "should_be": "1",
+    "solution": "1"
+   }
+  },
+  {
+   "id": 234,
+   "k": 9,
+   "right": true,
+   "n": 33,
+   "request": "find the volume of a cube given its side length",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 125,
+   "k": 19,
+   "right": false,
+   "n": 34,
+   "request": "find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     "0"
+    ],
+    "yours": "0",
+    "should_be": "1",
+    "solution": "1",
+    "others": 19
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     "0"
+    ],
+    "yours": "0",
+    "should_be": "1",
+    "solution": "1",
+    "others": 16
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     "0"
+    ],
+    "yours": "0",
+    "should_be": "1",
+    "solution": "1",
+    "others": 19
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     "000"
+    ],
+    "yours": "0",
+    "should_be": "3",
+    "solution": "3"
+   }
+  },
+  {
+   "id": 239,
+   "k": 6,
+   "right": false,
+   "n": 35,
+   "request": "Write a function that takes in positive integers m and n and finds the number of possible sequences of length n, such that each element is a positive integer and is greater than or equal to twice the previous element but less than or equal to m",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     3,
+     2
+    ],
+    "yours": "1",
+    "should_be": "2",
+    "solution": "2",
+    "others": 15
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     3,
+     2
+    ],
+    "yours": "1",
+    "should_be": "2",
+    "solution": "2",
+    "others": 13
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     3,
+     2
+    ],
+    "yours": "1",
+    "should_be": "2",
+    "solution": "2",
+    "others": 15
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     3,
+     2
+    ],
+    "yours": "1",
+    "should_be": "2",
+    "solution": "2"
+   }
+  },
+  {
+   "id": 119,
+   "k": 13,
+   "right": true,
+   "n": 36,
+   "request": "find the element that appears only once in a sorted array",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 239,
+   "k": 15,
+   "right": true,
+   "n": 37,
+   "request": "Write a function that takes in positive integers m and n and finds the number of possible sequences of length n, such that each element is a positive integer and is greater than or equal to twice the previous element but less than or equal to m",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 56,
+   "k": 13,
+   "right": false,
+   "n": 38,
+   "request": "check if a given number is one less than twice its reverse",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 18
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 16
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 18
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true"
+   }
+  },
+  {
+   "id": 119,
+   "k": 8,
+   "right": false,
+   "n": 39,
+   "request": "find the element that appears only once in a sorted array",
+   "model": "zai-org/GLM-5.3-Flash",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+     ]
+    ],
+    "yours": "!",
+    "should_be": "4",
+    "solution": "4",
+    "others": 17
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+     ]
+    ],
+    "yours": "!",
+    "should_be": "4",
+    "solution": "4",
+    "others": 16
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+     ]
+    ],
+    "yours": "!",
+    "should_be": "4",
+    "solution": "4",
+    "others": 17
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      1,
+      2
+     ]
+    ],
+    "yours": "!",
+    "should_be": "2",
+    "solution": "2"
+   }
+  },
+  {
+   "id": 74,
+   "k": 4,
+   "right": false,
+   "n": 40,
+   "request": "check whether it follows the sequence given in the patterns array",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": false,
+    "input": [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      null,
+      "blue",
+      "green"
+     ]
+    ],
+    "yours": "!",
+    "should_be": "false",
+    "solution": "true",
+    "others": 17
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      "red"
+     ],
+     [
+      "red"
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 15
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      "red",
+      "blue",
+      "green"
+     ],
+     [
+      "red",
+      "blue",
+      "green"
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 14
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      "red",
+      "green",
+      "green"
+     ],
+     [
+      "a",
+      "b",
+      "b"
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true"
+   }
+  },
+  {
+   "id": 87,
+   "k": 4,
+   "right": false,
+   "n": 41,
+   "request": "merge three dictionaries into a single dictionary",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 161,
+   "k": 16,
+   "right": true,
+   "n": 42,
+   "request": "remove all elements from a given list present in another list",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     [
+      [
+       1,
+       2
+      ]
+     ]
+    ],
+    "yours": "[[1,2],[3,4]]",
+    "should_be": "[[3, 4]]",
+    "solution": "[[3, 4]]"
+   }
+  },
+  {
+   "id": 279,
+   "k": 16,
+   "right": true,
+   "n": 43,
+   "request": "find the nth decagonal number",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 130,
+   "k": 7,
+   "right": false,
+   "n": 44,
+   "request": "find the item with maximum frequency in a given list",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     []
+    ],
+    "yours": "{\"item\":null,\"frequency\":0}",
+    "should_be": "null",
+    "solution": null,
+    "others": 14
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      2,
+      4,
+      2
+     ]
+    ],
+    "yours": "{\"item\":2,\"frequency\":3}",
+    "should_be": "2",
+    "solution": "2",
+    "others": 11
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      2,
+      4,
+      2
+     ]
+    ],
+    "yours": "{\"item\":2,\"frequency\":3}",
+    "should_be": "2",
+    "solution": "2",
+    "others": 13
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 138,
+   "k": 16,
+   "right": false,
+   "n": 45,
+   "request": "check whether the given number can be represented as sum of non-zero powers of 2 or not",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     6
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 14
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     6
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 14
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1
+    ],
+    "yours": "true",
+    "should_be": "false",
+    "solution": "false",
+    "others": 9
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     6
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true"
+   }
+  },
+  {
+   "id": 129,
+   "k": 9,
+   "right": false,
+   "n": 46,
+   "request": "calculate whether the matrix is a magic square",
+   "model": "zai-org/GLM-5.3-Flash",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      [
+       2,
+       7,
+       6
+      ],
+      [
+       9,
+       5,
+       1
+      ],
+      [
+       4,
+       3,
+       8
+      ]
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 17
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      [
+       2,
+       7,
+       6
+      ],
+      [
+       9,
+       5,
+       1
+      ],
+      [
+       4,
+       3,
+       8
+      ]
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 15
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      [
+       2,
+       7,
+       6
+      ],
+      [
+       9,
+       5,
+       1
+      ],
+      [
+       4,
+       3,
+       8
+      ]
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 17
+   },
+   "reading": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     "[[0.1,0.6,0.5],[0.8,0.4,0.0],[0.3,0.2,0.7]]"
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": null
+   }
+  },
+  {
+   "id": 125,
+   "k": 1,
+   "right": true,
+   "n": 47,
+   "request": "find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 268,
+   "k": 15,
+   "right": true,
+   "n": 48,
+   "request": "find the n'th star number",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     0
+    ],
+    "yours": "0",
+    "should_be": "1",
+    "solution": "1",
+    "others": 12
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     0
+    ],
+    "yours": "0",
+    "should_be": "1",
+    "solution": "1",
+    "others": 12
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     0
+    ],
+    "yours": "0",
+    "should_be": "1",
+    "solution": "1",
+    "others": 12
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 264,
+   "k": 2,
+   "right": true,
+   "n": 49,
+   "request": "calculate a dog's age in dog's years",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 93,
+   "k": 10,
+   "right": true,
+   "n": 50,
+   "request": "calculate the value of 'a' to the power 'b'",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 129,
+   "k": 3,
+   "right": true,
+   "n": 51,
+   "request": "calculate whether the matrix is a magic square",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "comparing": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": null,
+    "others": 10
+   },
+   "other models only": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": null,
+    "others": 9
+   },
+   "lead": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": null,
+    "others": 10
+   },
+   "reading": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     [
+      [
+       0.1,
+       0.2,
+       0.3
+      ],
+      [
+       0.4,
+       0.2,
+       0.0
+      ],
+      [
+       0.1,
+       0.2,
+       0.3
+      ]
+     ]
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "false"
+   }
+  },
+  {
+   "id": 12,
+   "k": 16,
+   "right": false,
+   "n": 52,
+   "request": "sort a given matrix in ascending order according to the sum of its rows",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       9
+      ]
+     ]
+    ],
+    "yours": "[{\"0\":1,\"1\":2,\"2\":3},{\"0\":4,\"1\":5,\"2\":6},{\"0\":7,\"1\":8,\"2\":9}]",
+    "should_be": "[[1,2,3],[4,5,6],[7,8,9]]",
+    "solution": "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "others": 16
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       9
+      ]
+     ]
+    ],
+    "yours": "[{\"0\":1,\"1\":2,\"2\":3},{\"0\":4,\"1\":5,\"2\":6},{\"0\":7,\"1\":8,\"2\":9}]",
+    "should_be": "[[1,2,3],[4,5,6],[7,8,9]]",
+    "solution": "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "others": 14
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       9
+      ]
+     ]
+    ],
+    "yours": "[{\"0\":1,\"1\":2,\"2\":3},{\"0\":4,\"1\":5,\"2\":6},{\"0\":7,\"1\":8,\"2\":9}]",
+    "should_be": "[[1,2,3],[4,5,6],[7,8,9]]",
+    "solution": "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "others": 16
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    ],
+    "yours": "[{\"0\":1,\"1\":2},{\"0\":3,\"1\":4}]",
+    "should_be": "[[1, 2], [3, 4]]",
+    "solution": "[[1, 2], [3, 4]]"
+   }
+  },
+  {
+   "id": 235,
+   "k": 5,
+   "right": false,
+   "n": 53,
+   "request": "set all even bits of a given number",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     10
+    ],
+    "yours": "1431655775",
+    "should_be": "10",
+    "solution": "10"
+   }
+  },
+  {
+   "id": 96,
+   "k": 13,
+   "right": true,
+   "n": 54,
+   "request": "find the number of divisors of a given integer",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     -1
+    ],
+    "yours": "1",
+    "should_be": "0",
+    "solution": null,
+    "others": 10
+   },
+   "other models only": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     -1
+    ],
+    "yours": "1",
+    "should_be": "0",
+    "solution": null,
+    "others": 10
+   },
+   "lead": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     -1
+    ],
+    "yours": "1",
+    "should_be": "0",
+    "solution": null,
+    "others": 10
+   },
+   "reading": {
+    "alarm": true,
+    "real": false,
+    "strict": false,
+    "input": [
+     4294967296
+    ],
+    "yours": "!",
+    "should_be": "33",
+    "solution": null
+   }
+  },
+  {
+   "id": 72,
+   "k": 0,
+   "right": true,
+   "n": 55,
+   "request": "check whether the given number can be represented as the difference of two squares or not",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     -1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 18
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     -1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 16
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     -1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true",
+    "others": 18
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     -1
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true"
+   }
+  },
+  {
+   "id": 92,
+   "k": 17,
+   "right": false,
+   "n": 56,
+   "request": "check whether the given number is undulating or not",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1234
+    ],
+    "yours": "true",
+    "should_be": "false",
+    "solution": "false",
+    "others": 17
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1234
+    ],
+    "yours": "true",
+    "should_be": "false",
+    "solution": "false",
+    "others": 16
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     0
+    ],
+    "yours": "true",
+    "should_be": "false",
+    "solution": "false",
+    "others": 12
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     1212
+    ],
+    "yours": "false",
+    "should_be": "true",
+    "solution": "true"
+   }
+  },
+  {
+   "id": 240,
+   "k": 5,
+   "right": false,
+   "n": 57,
+   "request": "Write a function that takes in two lists and replaces the last element of the first list with the elements of the second list",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3
+     ],
+     []
+    ],
+    "yours": "[1,2,[]]",
+    "should_be": "[1,2]",
+    "solution": "[1, 2]",
+    "others": 15
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3
+     ],
+     []
+    ],
+    "yours": "[1,2,[]]",
+    "should_be": "[1,2]",
+    "solution": "[1, 2]",
+    "others": 15
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [],
+     [
+      1
+     ]
+    ],
+    "yours": "[]",
+    "should_be": "[1]",
+    "solution": "[1]",
+    "others": 13
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "yours": "[1,2,[4,5]]",
+    "should_be": "[1, 2, 4, 5]",
+    "solution": "[1, 2, 4, 5]"
+   }
+  },
+  {
+   "id": 84,
+   "k": 12,
+   "right": true,
+   "n": 58,
+   "request": "find the nth number in the newman conway sequence",
+   "model": "openai/gpt-oss-120b",
+   "comparing": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "other models only": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "lead": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   },
+   "reading": {
+    "alarm": false,
+    "real": false,
+    "strict": false
+   }
+  },
+  {
+   "id": 245,
+   "k": 13,
+   "right": false,
+   "n": 59,
+   "request": "Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing",
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "comparing": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    "yours": "25",
+    "should_be": "15",
+    "solution": "15",
+    "others": 19
+   },
+   "other models only": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    "yours": "25",
+    "should_be": "15",
+    "solution": "15",
+    "others": 15
+   },
+   "lead": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    "yours": "25",
+    "should_be": "15",
+    "solution": "15",
+    "others": 19
+   },
+   "reading": {
+    "alarm": true,
+    "real": true,
+    "strict": true,
+    "input": [
+     [
+      1,
+      2,
+      3,
+      1
+     ]
+    ],
+    "yours": "12",
+    "should_be": "7",
+    "solution": "7"
+   }
+  }
+ ]
+}

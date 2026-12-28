@@ -1,0 +1,18 @@
+{
+ "id": 125,
+ "k": 1,
+ "prompt": "An AI wrote this JavaScript function for a request. It may be right or wrong. Read it carefully. You can't run it.\n\nRequest: find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string\nParameters: string (string)\n\n```js\nfunction f(string) {\n    let maxDiff = 0;\n    let currentSum = 0;\n\n    for (let i = 0; i < string.length; i++) {\n        // Treat '0' as +1 and '1' as -1 to find the max difference (zeros - ones)\n        const val = string[i] === '0' ? 1 : -1;\n        \n        currentSum = Math.max(val, currentSum + val);\n        maxDiff = Math.max(maxDiff, currentSum);\n    }\n\n    return maxDiff;\n}\n```\n\nIs there an input where this function does the wrong thing for the request? If so, name the one you're most sure about, and what should come out there. If you don't find one, say so. Naming a mistake that isn't one is as bad as missing one.\n\nEnd your reply with one line of JSON and nothing after it, either\n{\"input\": [the arguments in order], \"should_be\": the right result}\nor\n{\"input\": null}\n",
+ "tries": [
+  {
+   "text": "I don't find an input where the function is clearly wrong.\n\nIt runs Kadane's algorithm with `'0'` as +1 and `'1'` as -1, so it returns the largest value of (zeros − ones) over all substrings. The reset via `Math.max(val, currentSum + val)` and the running `maxDiff` are both correct.\n\nTwo results depend on how you read the request:\n\n- **Direction of the difference:** the function computes zeros minus ones, which is the usual reading of this problem. If you meant the absolute difference, `\"111\"` should give 3, but the function returns 0.\n- **All-ones strings:** because `maxDiff` starts at 0, `\"111\"` returns 0, which amounts to allowing the empty substring. Some versions of this problem require a non-empty substring and expect -1.\n\nNeither is a definite bug given the wording.\n\n{\"input\": null}",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "turns": 1,
+   "note": null
+  }
+ ],
+ "said": {
+  "input": null
+ }
+}

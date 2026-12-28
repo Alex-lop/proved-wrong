@@ -1,0 +1,21 @@
+{
+ "id": 92,
+ "k": 17,
+ "prompt": "An AI wrote this JavaScript function for a request. It may be right or wrong. Read it carefully. You can't run it.\n\nRequest: check whether the given number is undulating or not\nParameters: n (number)\n\n```js\nfunction f(n) {\n    if (n < 10) return true; // Single digit numbers are trivially undulating\n    \n    const s = n.toString();\n    \n    // Check if there are at least 3 digits\n    if (s.length < 3) return false;\n    \n    let pattern = null; // 'up' or 'down'\n    \n    for (let i = 1; i < s.length - 1; i++) {\n        const a = parseInt(s[i - 1]);\n        const b = parseInt(s[i]);\n        const c = parseInt(s[i + 1]);\n        \n        const diff1 = b - a;\n        const diff2 = c - b;\n        \n        // Check for consecutive same digits (violates undulating property)\n        if (diff1 === 0 || diff2 === 0) return false;\n        \n        const currentPattern = diff1 > 0 ? 'up' : 'down';\n        \n        if (pattern === null) {\n            pattern = currentPattern;\n        } else if (pattern !== currentPattern) {\n            return false; // Pattern changed, not undulating\n        }\n    }\n    \n    return true;\n}\n```\n\nIs there an input where this function does the wrong thing for the request? If so, name the one you're most sure about, and what should come out there. If you don't find one, say so. Naming a mistake that isn't one is as bad as missing one.\n\nEnd your reply with one line of JSON and nothing after it, either\n{\"input\": [the arguments in order], \"should_be\": the right result}\nor\n{\"input\": null}\n",
+ "tries": [
+  {
+   "text": "**Yes, it fails on ordinary undulating numbers with four or more digits.** For `n = 1212`, the function returns `false`, but it should return `true`.\n\n- At `i = 1`, the digits are 1, 2, 1. `diff1 = +1`, so `pattern = 'up'`.\n- At `i = 2`, the digits are 2, 1, 2. `diff1 = -1`, so `currentPattern = 'down'`.\n- The two differ, so the function returns `false`.\n\nThe logic is backwards. In an undulating number the direction **should** flip at every step, but the code rejects any flip. 1212 is undulating both in the strict sense (two alternating digits, ABAB) and in the looser sense (digits alternately rising and falling).\n\nThe check also never compares `diff1` with `diff2` to confirm that they have opposite signs, so a number like 123 is wrongly accepted.\n\n{\"input\": [1212], \"should_be\": true}",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "turns": 1,
+   "note": null
+  }
+ ],
+ "said": {
+  "input": [
+   1212
+  ],
+  "should_be": true
+ }
+}
