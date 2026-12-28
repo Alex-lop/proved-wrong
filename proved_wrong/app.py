@@ -211,7 +211,7 @@ def fits(request, check, sentence=None):
     def vote(c):
         given = "".join(f"{n}: {json.dumps(v, ensure_ascii=False)}\n" for n, v in zip(names, c["args"]))
         try:
-            said = re.findall("yes|no", ask(WRITER, FITS % (sentence or request, f"{given}result: {c['out']}"), 1500).lower())[-2:]
+            said = re.findall(r"\b(?:yes|no)\b", ask(WRITER, FITS % (sentence or request, f"{given}result: {c['out']}"), 1500).lower())[-2:]
         except Plain:
             said = []
         return said if len(said) == 2 else ["no", "yes"]  # no vote: the answer isn't shown
