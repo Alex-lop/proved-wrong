@@ -49,7 +49,7 @@ That opens a page with saved examples. Your own requests cost about a cent each 
 
 - **In the terminal:** put `ask "split a full name"` at the end of the command. It needs Docker.
 - **With a picture:** show an input and the result you want, such as a receipt. Nemotron 3.5 Super VL and GLM-5.3-Flash [read it separately](experiment/pictures/RESULTS.md), and if they differ, nothing is filled in.
-- **For Lean:** put `attack Your.lean` at the end, for a file with a function and theorems about it. It looks for other answers that the theorems still allow, and Lean checks every answer it shows. For [a sort that's proved to be sorted](docs/lean/Sort.lean), it finds that [for `[0]`, the empty list would fit, too](docs/lean/Sort.attack.txt). It needs Lean, but no key. Only use files you trust, because Lean can run their code.
+- **For Lean:** put `attack Your.lean` at the end, for a file with a function and theorems about it. It looks for other answers that the theorems still allow, and Lean checks every answer it shows. For [an insertion sort with a proof that the result is sorted](docs/lean/Sort.lean), it finds that [for `[0]`, the empty list would fit, too](docs/lean/Sort.attack.txt). It needs Lean, but no key. Only use files you trust, because Lean can run their code.
 - **Without [uv](https://docs.astral.sh/uv/):** clone this repo and run `python3 -m proved_wrong`. Python 3.9 or later on macOS or Linux, no packages.
 
 The programs run without network or your files, in a sandboxed browser frame or, from the terminal, in Docker.
