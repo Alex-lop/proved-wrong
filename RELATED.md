@@ -2,6 +2,8 @@
 
 None of the parts are new. For most of the papers we read the abstract, not the whole text.
 
+- **[VerifyThisBench](https://arxiv.org/abs/2505.19271)** is very close to the bill: models write the spec, the program and the proof from a description. Some pass the verifier, but across 1,078 pairs of a task and a tool, people confirmed only 42 answers that do what the task meant. Here we compare the same task with and without a proof.
+- **[A benchmark for vericoding](https://arxiv.org/abs/2509.22908)** gives models the spec. In a sample of solved tasks that the authors checked by hand, about 9% of the specs were too weak. In Dafny, models then gave trivial answers, which those specs allow.
 - **[IronSpec](https://www.usenix.org/conference/osdi24/presentation/goldweber)** tests the specs of verified systems with sanity checks and mutations, and found ten spec bugs in six real systems.
 - **[LeetProof](https://arxiv.org/abs/2604.16584)** tests Lean specs with random values before writing any code, to catch ones that are too weak or too strong.
 - **[DafnyCert](https://arxiv.org/abs/2611.15548)** gives checkable certificates that a Dafny spec is weak or strong.

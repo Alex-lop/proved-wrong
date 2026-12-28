@@ -9,7 +9,7 @@ window.runPrograms = (function () {
   var frame, ready, id = 0, waiting = {};
   function start() {
     return ready || (ready = new Promise(function (ok) {
-      frame = document.createElement('iframe'); frame.setAttribute('sandbox', 'allow-scripts'); frame.hidden = true; frame.title = 'Runs saved programs';
+      frame = document.createElement('iframe'); frame.setAttribute('sandbox', 'allow-scripts'); frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true'); frame.setAttribute('style', 'position:fixed;left:0;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none'); /* not hidden: Chrome lets timers in a hidden frame fire only once a second */ frame.title = 'Runs saved programs';
       addEventListener('message', function (e) {
         if (e.source !== frame.contentWindow) return;
         if (e.data.ready) return ok();

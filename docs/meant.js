@@ -175,7 +175,7 @@ document.getElementById('run-copy')?.append(copy(['Copy the command', document.g
 let tried = null, turn = 0;
 function tryBox() {
   const out = el('div'); out.setAttribute('role', 'status');
-  const form = el('form', '', ...K.fields.map(([l, type, ph], i) => { const f = el('input'); f.type = type; f.required = true; if (type === 'number') f.step = i && !d.kind ? '1' : 'any'; if (type === 'date') f.value = ph; else f.placeholder = ph; if (tried) f.value = tried.raw[i]; return el('label', '', K.fields.length === 1 && /^Your own [^,]+$/.test(l) ? el('span', 'sr', l) : l, f); })); // the heading above already says it
+  const form = el('form', '', ...K.fields.map(([l, type, ph], i) => { const f = el('input'); f.type = type; f.required = true; if (type === 'number') f.step = i && !d.kind ? '1' : 'any'; if (type === 'date' || !d.kind) f.value = ph; else f.placeholder = ph; if (!d.kind) f.onfocus = () => f.select(); if (tried) f.value = tried.raw[i]; return el('label', '', K.fields.length === 1 && /^Your own [^,]+$/.test(l) ? el('span', 'sr', l) : l, f); })); // the heading above already says it
   const go = el('button', 'btn', 'Run them'); go.type = 'submit'; form.append(go);
   const show = () => { if (!tried) return; const c = {}; const key = r => r === '!' ? r : answer(r, tried.args).textContent; // rounding noise in the 16th digit isn't another answer
     tried.res.forEach((r, i) => (c[key(r)] ||= []).push(i));

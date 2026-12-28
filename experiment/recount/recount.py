@@ -1,4 +1,4 @@
-"""Rebuild the numbers in "Does AI just split badly?" from the models' raw replies.
+"""Rebuild the numbers in "Was the bill just bad luck?" from the models' raw replies.
 
     python3 experiment/recount/recount.py              every test
     python3 experiment/recount/recount.py bill-100     one test

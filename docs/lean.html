@@ -6,14 +6,14 @@
 <title>Proved Wrong, for people who read Lean</title>
 <meta name="description" content="What 78 accepted proofs show, a spec that accepts exactly one answer, and one that let another answer through.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; frame-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<meta property="og:title" content="An AI split the bill. You pay everything.">
-<meta property="og:description" content="Nobody said evenly. A proof checker accepted the proof.">
+<meta property="og:title" content="What do 78 accepted proofs show?">
+<meta property="og:description" content="In 64 of them, the spec is just the program’s formula again.">
 <meta property="og:image" content="https://alex-lop.github.io/proved-wrong/card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1117">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css?v=7f17e83d">
-<link rel="stylesheet" href="meant.css?v=2e269440">
+<link rel="stylesheet" href="meant.css?v=031badee">
 </head>
 <body>
 <header class="wrap top"><a href="./">← Proved Wrong</a><a href="https://github.com/Alex-lop/proved-wrong">GitHub</a></header>
@@ -25,7 +25,7 @@
 <!-- specs: tools/fair.py -->
 <section class="wrap fair specs" aria-labelledby="specs-title">
   <h2 id="specs-title">What do 78 accepted proofs show?</h2>
-  <p class="lede"><b>We looked at 300 of gpt-oss-120b’s answers with a proof, and Lean accepted 78 of the proofs. Not one of those specs says both that the shares add up and that they’re even.</b> In 64, the split is fair, but the spec is just the program’s formula again, so it’s no independent check. In 12, one person pays everything. In one, nobody pays anything, and in one, the leftover cents are lost.</p>
+  <p class="lede"><b>We looked at 300 of gpt-oss-120b’s answers with a proof, and Lean accepted 78 of the proofs. In 64, the spec is just the program’s formula again.</b> The formula is right, so the split is fair, but the proof is no independent check. In 12, one person pays everything, and in one, nobody pays anything. In the last one, the leftover cents are lost. It’s the only accepted proof among the 60 specs that ask for an even split in their own words.</p>
   <p class="st-key"><span>Each mark is one accepted proof. Tap one to read the file.</span> <span><i class="k-ok"></i>fair, but the spec is the program’s formula again</span> <span><i class="k-bad"></i>one person pays everything, or it doesn’t add up</span></p>
   <div class="tries got" tabindex="0" role="group" aria-label="78 accepted proofs, 14 of them for a program where one person pays everything or the shares don’t add up. The arrow keys open one after another."><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div>
   <div class="reply" id="spec" hidden><p class="which" role="status"></p><pre tabindex="0"><code></code></pre></div>

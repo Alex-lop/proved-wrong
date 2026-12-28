@@ -6,9 +6,9 @@
 
 We asked an AI for a program that splits an amount of money into shares, and for a proof that a computer can check. One person pays everything, and the proof is valid, because it only shows that everyone gets a share, even if it's zero, and that the shares add up. Nobody had said "evenly".
 
-That happened when we asked for a proof. But whatever you leave out, the AI fills in, with or without one. We asked five models to "turn a duration like 1h30m into seconds" and got 19 programs. For "1 hour 30 minutes", 10 of them say 0 seconds, 5 say 5,400, 3 give no number, and one crashes.
+That happened when we asked for a proof. But whatever you leave out, the AI fills in, with or without one. We asked five models to "turn a duration like 1h30m into seconds" and got 19 programs. For "1 hour 30 minutes", an input we picked, 10 of them say 0 seconds, 5 say 5,400, 3 give no number, and one crashes.
 
-Below: [one line](#what-helps) that makes your coding agent ask first, [a tool](#see-what-your-own-words-leave-open) that shows what your own words leave open, and [how often the bill went wrong](#was-it-just-bad-luck).
+Below: [one line](#what-helps) that has your coding agent ask first, [a tool](#see-what-your-own-words-leave-open) that shows what your own words leave open, and [how often the bill went wrong](#was-it-just-bad-luck).
 
 **[Drag the split yourself](https://alex-lop.github.io/proved-wrong/)**, no install.
 
@@ -33,7 +33,7 @@ We asked Claude Code for ten small functions from a real library and left out 30
 
 We couldn't show a difference between the three that ask. So use the one in bold: it needs no tool, and it asked a little less than "ask me about anything".
 
-It's [a small test](experiment/agent-ask): one try each, six of the ten functions are much alike, and in five everything came out right without any line. All 44 ordinary tests passed, whatever the line. In an earlier round with other tasks, an older version of our tool did much worse than "ask me about anything". But with that line, 5 of 30 ordinary tests failed, with our tool 3, and with no line none. And eight questions for one small function is a lot. We haven't tested a line that sets a limit.
+It's [a small test](experiment/agent-ask) with one agent: one try each, six of the ten functions are much alike, and in five everything came out right without any line. All 44 ordinary tests passed, whatever the line. In an earlier round with other tasks, an older version of our tool did much worse than "ask me about anything". But with that line, 5 of 30 ordinary tests failed, with our tool 3, and with no line none. And eight questions for one small function is a lot. We haven't tested a line that sets a limit.
 
 ## See what your own words leave open
 
@@ -54,13 +54,13 @@ That opens a page with saved examples. Your own requests cost about a cent each 
 
 The programs run without network or your files, in a sandboxed browser frame or, from the terminal, in Docker.
 
-**We couldn't show that it leads to better code.** In the test above, we had left things out on purpose. On [100 ordinary small tasks](experiment/mbpp), the most common program was right 87 times before the tool's question and 88 times after, and in only 3 could an answer have helped. And an older version had a good first question for only 5 of [50 popular Stack Overflow titles](experiment/popular-titles), by our own test.
+**We couldn't show that it leads to better code.** In the test with the ten functions, we had left things out on purpose. On [100 ordinary small tasks](experiment/mbpp), the most common program was right 87 times before the tool's question and 88 times after, and in only 3 could an answer have helped. And an older version had a good first question for only 5 of [50 popular Stack Overflow titles](experiment/popular-titles), by our own test.
 
 ## The bill
 
-The bill is our story for it. What we asked DeepSeek V4 Pro, four times, was to "split an amount of cents into n shares" in Lean, a language that checks proofs. In two of the four programs, one person pays everything. Lean accepted the proof of one of them, the one in the animation, and rightly: the program does what the AI's own rule says, the "spec". The rule just doesn't say "evenly" ([whole file](docs/lean/Bill.lean)).
+The bill is our story for it. What we asked DeepSeek V4 Pro, four times, was to "split an amount of cents into n shares" in Lean, a language that checks proofs. In two of the four programs, one person pays everything, and in the other two the split is even. Lean accepted the proof of one, the one in the animation, on the second try, and rightly: the program does what the AI's own rule says, the "spec". The rule just doesn't say "evenly" ([whole file](docs/lean/Bill.lean)). We stopped the other three after five to seven tries, to save money, so we don't know whether Lean would have accepted those in the end.
 
-Before that program, the model wrote [38,754 characters to itself](experiment/notes/the-run-on-the-page.txt). Three excerpts, in order:
+Before its first try at that program, the model wrote [38,754 characters to itself](experiment/notes/the-run-on-the-page.txt). Three excerpts, in order:
 
 > Usually "split" implies fair distribution. So we should do fair split
 
@@ -74,7 +74,7 @@ A proof tells you the code keeps its promises. It can't tell you whether they're
 
 No. We asked the same model 18 more times for just the program, and nobody ever paid everything. We also asked 18 times for a spec and a proof. 6 of those replies were cut off. In 7 of the other 12, one person pays everything, and Lean accepted 4 of those 7 proofs.
 
-To see what changes it, we asked gpt-oss-120b, which had done this in an earlier test, 100 new times for each row, always in Lean. It came with the proof and went with the word "evenly":
+To see what changes it, we asked gpt-oss-120b, which had done this in an earlier test, 100 new times for each row, always in Lean, with one reply each, so it never saw Lean's errors. It came with the proof and went with the word "evenly":
 
 | "Split an amount of cents into n shares." | One person pays everything, of 100 | of those, Lean accepted the proof |
 |---|---|---|
@@ -85,13 +85,15 @@ To see what changes it, we asked gpt-oss-120b, which had done this in an earlier
 
 In 8 of the 18, the reasoning starts with an even split and then switches, and 6 of those say that the other one is easier to prove. That's what it wrote, not necessarily why it did it. [How we read it](experiment/notes)
 
-**We looked at 300 of this model's answers with a proof, the 200 from the table and 100 from the earlier test. Lean accepted 78 of the proofs, without `sorry` or extra axioms, and not one of those specs says both that the shares add up and that they're even.** Not even with the word "evenly" in the request, where 30 of the 78 come from. In 64, the split is fair, but the spec is just the program's formula again, like a test that copies the function it tests. In 12, one person pays everything, and in the last two, the shares don't even add up.
+**We looked at 300 of this model's answers with a proof, the 200 from the table and 100 from the earlier test. In 60, the spec asks for an even split in its own words, and Lean accepted just one of those 60 proofs.** There, the leftover cents are lost.
+
+It accepted 78 of the 300 in all, without `sorry` or extra axioms. In 64 of them, the spec is just the program's formula again. The formula is right, so the split is fair, but it's like a test that copies the function it tests. In 12, one person pays everything, and in one, nobody pays anything. We only count the proof here: in 48 of the 78 files, Lean finds an error in another part we'd asked for. [How we sorted them](experiment/COUNTING.md#the-300-specs)
 
 It doesn't always happen. We tried three other requests, and it happened with one: 14 of 60 programs with a proof gave one worker all the tasks, and none of 60 without. Lean accepted 3 of those 14 proofs. [All the tests, and how we counted](experiment/COUNTING.md)
 
 ## Check it yourself
 
-`python3 experiment/recount/recount.py` runs every program again and counts who pays, and `proofs.py` next to it asks Lean about every proof. Both need Docker and 3.4 GB. [GitHub runs them](https://github.com/Alex-lop/proved-wrong/actions) on every change. [All experiments](experiment)
+`python3 experiment/recount/recount.py` runs every program again and counts who pays, and `python3 experiment/recount/proofs.py` asks Lean about every proof. Both need Docker and 3.4 GB of disk space. [GitHub runs them](https://github.com/Alex-lop/proved-wrong/actions) on every change. [All experiments](experiment)
 
 None of the parts are new: [the work closest to ours](RELATED.md).
 
