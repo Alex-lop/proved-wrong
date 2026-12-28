@@ -1,0 +1,183 @@
+"""The local app against a fake Token Factory: no key, no network, no cost.
+
+    python3 tests/test_app.py          run the checks
+    python3 tests/test_app.py serve    open the app with the fake behind it, to work on the page
+"""
+import atexit, http.client, http.server, json, os, shutil, subprocess, sys, tempfile, threading, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KEY = "test-key.not-real_123"
+CODE = [  # five ways to split a name, then a crash, an endless loop, an error that repeats the key, and no program at all
+    "function f(name) { const [a, ...b] = name.split(' '); return {first: a, last: b.join(' ')}; }",
+    "function f(name) { const p = name.split(' '); const l = p.pop(); return {first: p.join(' '), last: l}; }",
+    "const f = name => { const p = name.trim().split(/\\s+/); return {first: p[0], last: p[p.length - 1]}; };",
+    "function f(name) { const p = name.split(' '); return {first: p[0], last: p.length > 1 ? p[p.length - 1] : ''}; }",
+    "function f(name) { const [a, b] = name.split(' '); return {first: a, last: b}; }",
+    "function f(name) { return name.no.such; }", "function f(name) { for (;;); }", None, "I'd rather not."]
+SHAPE = {"params": [{"name": "name", "type": "string"}], "returns": "an object with first and last",
+         "tests": [["Ada Lovelace"], ["Cher"], ["Mary Ann Smith"], ["Ludwig van Beethoven"], ["wrong", "count"], ["stray  spaces"], [""]]}
+
+
+class Fake(http.server.BaseHTTPRequestHandler):
+    calls, delay, slow, lock = [], 0.0, 0, threading.Lock()
+
+    def answer(self, status, d):
+        self.send_response(status)
+        self.end_headers()
+        self.wfile.write(json.dumps(d).encode())
+
+    def do_GET(self):
+        self.answer(200, {"data": [{"id": m, "pricing": {"prompt": "0.000001", "completion": "0.000001"}} for m in
+                                   ("openai/gpt-oss-120b", "Qwen/Qwen3-30B-A3B-Instruct-2507", "nvidia/Nemotron-3_5-Lightning",
+                                    "nvidia/Nemotron-3.5-Super-VL", "zai-org/GLM-5.3-Flash")]})
+
+    def do_POST(self):
+        prompt = json.loads(self.rfile.read(int(self.headers["Content-Length"])))["messages"][0]["content"]
+        with self.lock:
+            n = sum("Write it as one" in p for p in self.calls)
+            self.calls.append(prompt)
+        time.sleep(self.delay * (1 + n % 7) / 4 + (self.slow if n % 20 == 19 else 0))
+        if "Write it as one" in prompt:
+            text = CODE[n % len(CODE)]
+            if text is None:
+                return self.answer(400, {"error": "bad key " + self.headers["Authorization"]})
+            text = f"```js\n{text}\n```" if "f(" in text or "f =" in text else text
+        else:
+            text = json.dumps(SHAPE) if "Reply with only JSON" in prompt else '"Split a full name, with the last word as the last name."'
+        self.answer(200, {"choices": [{"message": {"content": text}, "finish_reason": "stop"}], "usage": {"prompt_tokens": 100, "completion_tokens": 100}})
+
+    def log_message(self, *a):
+        pass
+
+
+def start(key=KEY, limit="0.50", port="0"):
+    """The real app, from a copy, so the fake prices never land in the real cache. Only what's listed here reaches it."""
+    home = tempfile.mkdtemp()
+    for d in ("proved_wrong", "docs"):
+        shutil.copytree(os.path.join(ROOT, d), os.path.join(home, d), ignore=shutil.ignore_patterns("models.json", "__pycache__", "spend.jsonl"))
+    env = {"PATH": os.defpath, "TMPDIR": home, "NEBIUS_API_KEY": key, "NEBIUS_BASE_URL": f"http://127.0.0.1:{fake.server_port}"}
+    p = subprocess.Popen([sys.executable, "-m", "proved_wrong", "--no-browser", "--limit", limit, "--port", port], cwd=home, env=env,
+                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    atexit.register(p.kill)
+    p.port = int(p.stdout.readline().split("127.0.0.1:")[1].split("/")[0])
+    p.home = home
+    return p
+
+
+def http_(p, method, path, body=None, **headers):
+    c = http.client.HTTPConnection("127.0.0.1", p.port, timeout=20)
+    me = f"127.0.0.1:{p.port}"
+    h = {"Host": me, **({"Origin": "http://" + me, "Content-Type": "application/json"} if method == "POST" else {}), **{k.replace("_", "-"): v for k, v in headers.items()}}
+    c.request(method, path, None if body is None else json.dumps(body), {k: v for k, v in h.items() if v is not None})
+    return c.getresponse()
+
+
+def ask(p, body, path="/api/meant", **headers):
+    r = http_(p, "POST", path, body, **headers)
+    raw = r.read().decode()
+    assert KEY not in raw, "the key reached the page"
+    return r.status, [json.loads(x) for x in raw.splitlines()]
+
+
+def stop(p):
+    p.terminate()
+    out = p.communicate(timeout=5)[0]
+    assert KEY not in out, "the key reached the terminal"
+    shutil.rmtree(p.home)
+    return out
+
+
+def test():
+    name = {"request": "split a full name"}
+    p = start()
+    r = http_(p, "GET", "/")
+    assert r.status == 200 and b"<html" in r.read().lower() and "frame-ancestors 'self'" in r.getheader("Content-Security-Policy")
+    assert json.loads(http_(p, "GET", "/api/status").read()) == {"key": True, "spent": 0, "limit": 0.5}
+    for bad in ("/../proved_wrong/app.py", "/%2e%2e/proved_wrong/app.py", "/lean/", "/spend.jsonl"):
+        assert http_(p, "GET", bad).status == 404, bad
+
+    # another website, however it tries
+    me = f"127.0.0.1:{p.port}"
+    for h in ({"Origin": "null"}, {"Origin": "https://evil.example"}, {"Origin": None}, {"Origin": f"http://127.0.0.1:{p.port + 1}"},
+              {"Origin": f"https://{me}"}, {"Origin": f"http://localhost:{p.port}"}, {"Host": f"evil.example:{p.port}"}, {"Host": "127.0.0.1"},
+              {"Host": f"evil.example:{p.port}", "Origin": f"http://evil.example:{p.port}"},
+              {"Content_Type": "text/plain"}, {"Content_Type": "application/x-www-form-urlencoded"}, {"Content_Type": None}):
+        assert ask(p, name, **h)[0] == 403, h
+    for h in ({"Host": f"evil.example:{p.port}"}, {"Origin": "null"}, {"Origin": "https://evil.example"}):
+        assert http_(p, "GET", "/api/status", **h).status == 403 and http_(p, "GET", "/", **h).status == 403, h
+    for bad in ({}, [], {"request": 7}, {"request": "a"}, {"request": "x" * 301}, {**name, "answers": [{"args": 1, "out": 2}]}, {**name, "answers": 3}):
+        status, e = ask(p, bad)
+        assert status == 400 and e[-1]["type"] == "error", bad
+    assert ask(p, name, "/api/prove")[1][-1]["type"] == "error"
+    assert not Fake.calls, "a refused request still cost money"
+
+    # one real run
+    status, e = ask(p, name)
+    kinds = [x["type"] for x in e]
+    assert status == 200 and kinds[:2] == ["start", "tests"] and kinds[-2:] == ["cost", "done"], kinds
+    assert e[0]["asked"] == 20 == kinds.count("program") + kinds.count("failed") and kinds.count("failed") >= 2, kinds
+    assert e[1]["tests"] == SHAPE["tests"][:4], "a useless input got through"
+    assert 0 < e[-2]["spent"] < 0.01 and len(Fake.calls) == 21
+
+    # one program that never comes doesn't hold up the other 19
+    Fake.calls.clear()
+    Fake.slow, t = 12, time.time()
+    e = ask(p, name)[1]
+    assert e[-1]["type"] == "done" and time.time() - t < 8 and [x["why"] for x in e if x["type"] == "failed"].count("Too slow.") == 1
+    Fake.slow = 0
+
+    # the second round: the sentence first, and the programs see only the sentence
+    assert ask(p, {"request": "never asked", "answers": [{"args": ["x"], "out": 1}]})[1][-1]["type"] == "error"
+    Fake.calls.clear()
+    e = ask(p, {**name, "answers": [{"args": ["Mary Ann Smith"], "out": {"first": "Mary Ann", "last": "Smith"}}]})[1]
+    assert [x["type"] for x in e[:3]] == ["sentence", "start", "tests"] and e[1]["asked"] == 4 and e[-1]["type"] == "done"
+    assert "Mary Ann" in Fake.calls[0] and all(e[0]["text"] in c and "Mary Ann" not in c for c in Fake.calls[1:])
+
+    # one at a time, and closing the page frees it
+    Fake.delay = 1.0
+    first = http_(p, "POST", "/api/meant", name)
+    first.fp.readline()
+    assert ask(p, name)[0] == 409
+    first.close()
+    end = time.time() + 15
+    while ask(p, name)[0] == 409:
+        assert time.time() < end, "still busy after the page closed"
+        time.sleep(0.3)
+    Fake.delay = 0.0
+    assert "Traceback" not in stop(p)
+
+    # the limit stops a call before it's made
+    p = start(limit="0.009")
+    Fake.calls.clear()
+    e = ask(p, name)[1]
+    spent = json.loads(http_(p, "GET", "/api/status").read())["spent"]
+    assert spent <= 0.009, spent
+    for _ in range(4):  # a full run costs about $0.004
+        e = ask(p, name)[1]
+    n = len(Fake.calls)
+    assert "limit" in e[-1]["message"] and e[-2]["spent"] <= 0.009
+    assert ask(p, {"request": "another one"})[1][-1]["type"] == "error" and len(Fake.calls) == n
+    stop(p)
+
+    # no key, or a key that could show up in an error text
+    for key in ("", "two\nlines-of-key", 'quo"te-in-the-key'):
+        p = start(key=key)
+        Fake.calls.clear()
+        assert json.loads(http_(p, "GET", "/api/status").read())["key"] is False and http_(p, "GET", "/").status == 200
+        assert ask(p, name)[0] == 400 and not Fake.calls
+        stop(p)
+    print("ok")
+
+
+fake = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Fake)
+threading.Thread(target=fake.serve_forever, daemon=True).start()
+if sys.argv[1:] == ["serve"]:
+    Fake.delay = 3.0
+    p = start(port="8399")
+    print(f"http://127.0.0.1:{p.port}/  the real app with a fake Token Factory behind it (Ctrl+C stops both)", flush=True)
+    try:
+        p.wait()
+    finally:
+        p.terminate()
+else:
+    test()

@@ -1,0 +1,267 @@
+"""The local app: python3 -m proved_wrong
+
+Serves docs/ on 127.0.0.1. With NEBIUS_API_KEY set, it also lets you type your own request.
+It never runs a program a model wrote: it passes them to the page, which runs them in a sandboxed frame.
+"""
+import argparse, functools, http.server, json, os, re, sys, tempfile, threading, time, webbrowser
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+
+DOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs")
+WRITER = "openai/gpt-oss-120b"
+MODELS = {WRITER: 5, "Qwen/Qwen3-30B-A3B-Instruct-2507": 5, "nvidia/Nemotron-3_5-Lightning": 4,
+          "nvidia/Nemotron-3.5-Super-VL": 3, "zai-org/GLM-5.3-Flash": 3}
+AGAIN = {WRITER: 2, "Qwen/Qwen3-30B-A3B-Instruct-2507": 2}  # new programs, written from the longer sentence only
+PATIENCE, LAST_CALL = 30, 4  # seconds to wait for a program, and for the last few once most are in
+TYPES = ("string", "number", "boolean", "json")
+
+SIGNATURE = '''Someone asked a programmer for this: "%s"
+Design the JavaScript function they need. Reply with only JSON, like this answer to "is it the weekend":
+{"params": [{"name": "date", "type": "string"}], "returns": "true or false", "tests": [["2026-12-25"], ["2026-12-26"]]}
+
+"params": the plain values the function works on, never the request itself or a sentence to be understood. Types: string, number, boolean or json (a list or an object).
+"returns": only the kind of value, such as a number, a string, a list of strings, or an object with its field names. Don't settle anything the request leaves open.
+"tests": 25 different inputs from ordinary life, short, where two sensible programmers might give different answers because the request didn't say. Each is a list with one value per parameter.'''
+PROGRAM = '''Someone asked for this: "%s"
+
+Write it as one self-contained JavaScript function with this signature:
+%s
+
+Plain JavaScript, no imports. Reply with only the code, in one ```js block.'''
+SENTENCE = '''Someone asked a programmer: "%s"
+Function: %s
+
+That request left something out. What they really wanted behaves like this:
+%s
+
+Write the request again the way a person would say it to a colleague: keep their words, then add the missing rule in everyday words. ONE sentence, at most 22 words. State the rule itself, not the examples. No programming terms. Reply with only the sentence.'''
+
+NO_LONG_THINK = {"openai/": {"reasoning_effort": "low"}, "zai-org/": {"reasoning_effort": "low"},
+                 "nvidia/": {"chat_template_kwargs": {"enable_thinking": False}}}  # someone is waiting
+
+running = threading.Lock()  # one paid run at a time
+shapes = {}  # request -> its signature and tests, so a second round uses the same function
+nebius = None  # imported by main(), once the ledger and the limit are set
+
+
+class Plain(Exception):
+    """A message written for the visitor. Any other exception's text stays here."""
+
+
+def ask(model, prompt, max_tokens=2500):
+    extra = NO_LONG_THINK.get(model.split("/")[0] + "/", {})
+    try:
+        r = nebius.chat(model, [{"role": "user", "content": prompt}], max_tokens, who="app", timeout=PATIENCE, tries=2,
+                        save_dir=os.path.dirname(nebius.LEDGER), temperature=1, **extra)
+    except nebius.HardStop:
+        raise Plain(f"This would go past the ${nebius.HARD_STOP:.2f} limit, so we didn't ask.") from None
+    except nebius.NebiusError as e:
+        code = re.match(r"HTTP (\d+)", str(e))
+        raise Plain(f"Token Factory answered with error {code[1]}." if code else "Token Factory didn't answer.") from None
+    if r["finish"] == "length":
+        raise Plain("The reply was cut off.")
+    return r["text"]
+
+
+def shape(request):
+    """The function's parameters and some inputs, chosen by a model and checked here."""
+    for _ in range(2):
+        try:
+            d = json.loads(re.search(r"\{.*\}", ask(WRITER, SIGNATURE % request, 5000), re.S)[0])
+            params = [{"name": p["name"], "type": p["type"]} for p in d["params"]]
+            tests = [t for t in d["tests"] if isinstance(t, list) and len(t) == len(params)
+                     and not any(isinstance(v, str) and re.search(r"^\s|\s$|\s\s|^$", v) for v in t)][:40]  # nobody means a stray space
+            if 0 < len(params) < 6 and tests and all(re.fullmatch(r"[A-Za-z_]\w{0,30}", p["name"]) and p["type"] in TYPES for p in params):
+                names, types = ", ".join(p["name"] for p in params), "; ".join(f'{p["name"]}: {p["type"]}' for p in params)
+                returns = re.sub(r"\s+", " ", str(d["returns"]))[:200]
+                return {"sig": f"function f({names})  // {types}; returns {returns}", "params": params, "tests": tests}
+        except (TypeError, ValueError, KeyError):
+            pass
+    raise Plain("We couldn't turn that into a function. Try saying it another way.")
+
+
+def program(model, request, sig):
+    try:
+        text = ask(model, PROGRAM % (request, sig))
+    except Plain as e:
+        return {"type": "failed", "model": model, "why": str(e)}
+    m = re.search(r"```\w*\s*\n(.*?)```", text, re.S)
+    if m or re.search(r"\bf\b", text):
+        return {"type": "program", "model": model, "code": m[1] if m else text}
+    return {"type": "failed", "model": model, "why": "No program in the reply."}
+
+
+def meant(request, answers):
+    """~20 programs for one request. With answers: first the sentence that was missing, then programs written from it."""
+    s, models = shapes.get(request), MODELS
+    if answers:
+        if not s:
+            raise Plain("Ask for the programs first.")
+        lines = "\n".join(f"input {json.dumps(a['args'], ensure_ascii=False)} gives {json.dumps(a['out'], ensure_ascii=False)}" for a in answers)
+        request, models = re.sub(r"\s+", " ", ask(WRITER, SENTENCE % (request, s["sig"], lines))).strip(' "')[:400], AGAIN
+        yield {"type": "sentence", "text": request}
+    elif not s:
+        s = shapes[request] = shape(request)
+    jobs = [m for m, n in models.items() for _ in range(n)]
+    yield {"type": "start", "sig": s["sig"], "params": s["params"], "asked": len(jobs), "models": list(models)}
+    yield {"type": "tests", "tests": s["tests"]}
+    pool, got, why = ThreadPoolExecutor(len(jobs)), 0, "Every model was too slow."
+    try:
+        waiting, end = {pool.submit(program, m, request, s["sig"]): m for m in jobs}, time.monotonic() + PATIENCE
+        while waiting and (ready := wait(waiting, max(0, end - time.monotonic()), FIRST_COMPLETED).done):
+            for f in ready:
+                waiting.pop(f)
+                e = f.result()
+                got, why = got + (e["type"] == "program"), e.get("why", why)
+                yield e
+            yield cost()
+            if len(waiting) <= len(jobs) // 4:
+                end = min(end, time.monotonic() + LAST_CALL)
+        for m in waiting.values():
+            yield {"type": "failed", "model": m, "why": "Too slow."}
+    finally:  # also when the visitor closes the page: nothing that hasn't started will start
+        pool.shutdown(wait=False, cancel_futures=True)
+    if not got:
+        raise Plain(why)
+
+
+def guarded(events):
+    """The same events, and always "done" or "error" at the end."""
+    last = {"type": "done"}
+    try:
+        for e in events:
+            if e["type"] in ("done", "error"):
+                last = e
+                break
+            yield e
+    except Plain as e:
+        last = {"type": "error", "message": str(e)}
+    except Exception as e:
+        print("error:", type(e).__name__, file=sys.stderr)  # the type only: its text could hold anything
+        last = {"type": "error", "message": "Something went wrong on our side."}
+    finally:
+        events.close()
+    yield cost()
+    yield last
+
+
+def cost():
+    return {"type": "cost", "spent": round(nebius.spent(), 4), "limit": nebius.HARD_STOP}
+
+
+def has_key():
+    # a key with a line break or a quote in it could show up, escaped, in an error text that we can't recognise
+    return bool(re.fullmatch(r"[\w.~+/=:-]{8,}", os.environ.get("NEBIUS_API_KEY", "").strip(), re.A))
+
+
+def read_body(raw):
+    try:
+        d = json.loads(raw)
+        request, answers = re.sub(r"\s+", " ", d["request"]).strip(), d.get("answers") or []
+        if 2 < len(request) <= 300 and len(answers) <= 40 and all(isinstance(a["args"], list) and "out" in a for a in answers):
+            return request, answers
+    except (TypeError, ValueError, KeyError, AttributeError):
+        pass
+    raise Plain("Say what you want in 3 to 300 characters.")
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    timeout = 30  # for a browser that stops reading or never sends its request
+
+    def refused(self):
+        """Another website must not be able to use this server: that would spend the user's money."""
+        own = {f"{h}:{self.server.server_port}" for h in ("127.0.0.1", "localhost")}
+        host, origin = self.headers.get_all("Host") or [], self.headers.get_all("Origin") or []
+        post = self.command == "POST"
+        ok = (len(host) == 1 and host[0] in own and len(origin) <= 1
+              and (origin[0] == "http://" + host[0] if origin else not post)
+              and (not post or self.headers.get_content_type() == "application/json"))
+        if not ok:
+            self.reply(403, [{"type": "error", "message": "Only this app's own page can ask."}])
+        return not ok
+
+    def reply(self, status, events):
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json" if status == 200 and self.command != "POST" else "application/x-ndjson")
+        self.end_headers()
+        for e in events:
+            self.wfile.write(nebius.scrub(json.dumps(e, ensure_ascii=False)).encode(errors="replace") + b"\n")
+            self.wfile.flush()
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Security-Policy", "frame-ancestors 'self'")
+        super().end_headers()
+
+    def do_GET(self):
+        if self.refused():
+            return
+        if self.path == "/api/status":
+            c = cost()
+            return self.reply(200, [{"key": has_key(), "spent": c["spent"], "limit": c["limit"]}])
+        super().do_GET()
+
+    def do_HEAD(self):
+        self.refused() or super().do_HEAD()
+
+    def do_POST(self):
+        if self.refused():
+            return
+        try:
+            size = int(self.headers.get("Content-Length") or 0)
+            if not 0 < size <= 50_000:
+                raise Plain("That's too long.")
+            request, answers = read_body(self.rfile.read(size))
+            if self.path != "/api/meant":
+                raise Plain("That isn't available here.")
+            if not has_key():
+                raise Plain("There's no usable NEBIUS_API_KEY, so only the saved runs work.")
+        except (Plain, ValueError) as e:
+            return self.reply(400, [{"type": "error", "message": str(e) if isinstance(e, Plain) else "That isn't a request."}])
+        if not running.acquire(blocking=False):
+            return self.reply(409, [{"type": "error", "message": "One run at a time. Wait for the other one to finish."}])
+        events = guarded(meant(request, answers))
+        try:
+            self.reply(200, events)
+        except OSError:
+            pass  # the visitor closed the page
+        finally:
+            events.close()
+            running.release()
+
+    def list_directory(self, path):
+        self.send_error(404)
+
+    def log_message(self, *a):
+        pass
+
+
+def serve(port=0, limit=0.5):
+    global nebius
+    if nebius is None:
+        os.environ["SPEND_LEDGER"] = os.path.join(tempfile.mkdtemp(prefix="proved-wrong-"), "spend.jsonl")
+        os.environ["SPEND_LIMIT_USD"] = str(limit)
+        from . import nebius
+    http.server.ThreadingHTTPServer.daemon_threads = True
+    return http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(Handler, directory=DOCS))
+
+
+def main():
+    a = argparse.ArgumentParser(prog="python3 -m proved_wrong", description="Opens Proved Wrong on your own machine.")
+    a.add_argument("--port", type=int, default=0, help="default: any free one")
+    a.add_argument("--limit", type=float, default=0.5, help="the most to spend on Token Factory, in dollars, before it stops (default 0.50)")
+    a.add_argument("--no-browser", action="store_true")
+    a = a.parse_args()
+    if not 0 <= a.limit <= 18:
+        sys.exit("--limit must be between 0 and 18")
+    server = serve(a.port, a.limit)
+    url = f"http://127.0.0.1:{server.server_port}/"
+    print(f"Proved Wrong is at {url}  (Ctrl+C stops it)")
+    print(f"NEBIUS_API_KEY found: you can type your own request, up to ${a.limit:.2f}." if has_key()
+          else "No usable NEBIUS_API_KEY: the saved runs work, your own requests don't.", flush=True)
+    if not a.no_browser:
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
