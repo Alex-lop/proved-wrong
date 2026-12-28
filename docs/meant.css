@@ -26,5 +26,5 @@
 .meant .backfire { margin: 28px 0; padding: 18px 16px 4px; border: 1px solid var(--hair-strong); background: var(--bg-raised); } .meant .backfire .asked { margin-bottom: 8px; font-size: 1.35rem; }
 .meant .backfire .result { margin: 0 0 14px; color: var(--red); font: 620 1.35rem/1.35 var(--sans); white-space: pre-wrap; }
 @media (max-width: 900px) { .meant { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding-block: 20px 36px; } .meant h2 { font-size: 1.6rem; margin-bottom: 8px; } .meant .pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 14px calc(-1 * var(--pad)) 0; padding: 0 var(--pad) 4px; } .meant .pick button { white-space: nowrap; } .meant .marks { gap: 3px; } }
-.meant .own { display: grid; gap: 10px; justify-items: start; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--hair); } .meant .own label { width: 100%; } .meant .own .note { margin: 0; }
+.meant .own { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; justify-items: start; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--hair); } .meant .own label { width: 100%; } .meant .own .note { margin: 0; } .meant p.own { display: block; }
 .meant .actions + details { margin-top: 18px; }

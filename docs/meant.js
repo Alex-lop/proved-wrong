@@ -153,8 +153,11 @@ async function sentence(r) {
   const mine = ctl, fresh = await window.runPrograms(got.programs.map(p => p.code), d.tests); if (mine !== ctl) return;
   r.say = { s: got.sentence, fresh }; draw(true);
 }
-if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) fetch('/api/status').then(r => r.ok ? r.json() : {}).then(st => {
-  if (!st.key) return;
+const hint = (...t) => left.append(el('p', 'note own', ...t)), away = () => { const a = el('a', '', 'run it on your computer'); a.href = 'https://github.com/Alex-lop/proved-wrong#try-your-own-request'; hint('Type your own request: ', a, '.'); };
+if (!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) away();
+else fetch('/api/status').then(r => r.ok ? r.json() : null).catch(() => null).then(st => {
+  if (!st || !('key' in st)) return away(); // a plain web server, not the local app
+  if (!st.key) return hint('Set NEBIUS_API_KEY and start it again to type your own request.');
   const f = el('input'); f.type = 'text'; f.required = true; f.minLength = 3; f.maxLength = 300; f.placeholder = 'round a price'; const go = el('button', 'btn btn-go', 'Ask the models'); go.type = 'submit';
   const form = el('form', 'own', el('label', '', 'Your own request', f), go, el('p', 'note', `About 20 programs from 5 models, on your key. It stops at $${st.limit.toFixed(2)}.`));
   form.onsubmit = e => { e.preventDefault(); own(f.value.trim()); }; left.append(form);

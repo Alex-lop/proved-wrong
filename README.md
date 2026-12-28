@@ -21,7 +21,7 @@ A proof tells you the code keeps its promises. It can't tell you that you asked 
 
 No. We asked DeepSeek V4 Pro to "split an amount of cents into n shares" again, and never said evenly. Asked for just the program, it split evenly 18 times out of 18. Asked for a spec and a proof too, it made one person pay everything 7 times out of 18. Six more replies were cut off at our length limit, the same for both, and we don't count those as one person paying.
 
-We didn't check those proofs, only what the programs do. It's one request to one model, and it can't tell us why. Every try is in [`docs/fair.json`](docs/fair.json). [Vero](https://arxiv.org/abs/2608.13522) and [AlgoVeri](https://arxiv.org/abs/2602.09464) have seen models pick easier programs when they also have to prove them.
+In all seven, the spec doesn't ask for an even split either, so a proof can't catch it. Does asking for a proof make AI worse? We don't know. This is one request and one model. Every try is in [`docs/fair.json`](docs/fair.json). [Vero](https://arxiv.org/abs/2608.13522) and [AlgoVeri](https://arxiv.org/abs/2602.09464) have seen models pick easier programs when they also have to prove them.
 
 ## What did you forget to say?
 
