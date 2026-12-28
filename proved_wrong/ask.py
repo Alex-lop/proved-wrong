@@ -7,6 +7,7 @@ A program a model wrote runs only in Docker, without network and without your fi
 """
 import argparse, collections, json, os, re, subprocess, sys, threading
 from . import app
+from .app import clean, literal
 
 IMAGE = "node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33"
 DOCKER = ["docker", "run", "--rm", "-i", "--network", "none", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
@@ -27,11 +28,6 @@ const one = code => new Promise(ok => { const none = tests.map(() => '!'), w = n
 
 def say(*a):
     print(*a, file=sys.stderr, flush=True)
-
-
-def clean(s):
-    """Nothing a model wrote may move the cursor or color your terminal."""
-    return "".join(c if c.isprintable() else "\N{REPLACEMENT CHARACTER}" for c in s)
 
 
 def show(out):
@@ -61,11 +57,6 @@ def checked(out):
         return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True) if "{" in out else out  # {"a":1,"b":2} and {"b":2,"a":1} are one answer
     except (ValueError, TypeError, RecursionError):
         return "!"
-
-
-def literal(v):
-    """v as JavaScript, on one line and with nothing invisible in it."""
-    return "".join(c if c.isprintable() else json.dumps(c)[1:-1] for c in json.dumps(v, ensure_ascii=False))
 
 
 def run(codes, tests):
@@ -221,7 +212,7 @@ def main(argv):
     got = gather(request)
     tests = got["tests"]
     outs = run(got["programs"], tests)
-    codes = {tuple(o): code for code, o in sorted(zip(got["programs"], outs), key=lambda x: -len(x[0]))}  # the shortest one for each set of answers
+    ran = list(zip(got["programs"], outs))
     outs = [o for o in outs if any(x != "!" for x in o)]
     if not outs:
         sys.exit("None of the programs ran.")
@@ -305,9 +296,16 @@ def main(argv):
                     say(f"That didn't work either: {good} of {of} new programs follow it.\n")
         except SystemExit as e:
             say(f"{e}\n")  # you answered the questions, so you get the program and the tests in any case
-    code = min((codes[tuple(o)] for o in outs), key=len).strip().expandtabs(4)
-    say(f"Here is the shortest of the {len(outs)} programs that gave all your answers, with your answers as tests. A model wrote it, so read it before you use it.\n")
-    print(f"// {clean(request)}: what I meant\nimport assert from 'node:assert/strict';\n\n" + "\n".join(map(clean, code.split("\n"))) + "\n")
+    # Only a program we can print letter for letter, and that still gives your answers as part of a file: there JavaScript is stricter.
+    left = sorted((c for c, o in ran if o in outs and all(x.isprintable() or x in "\n\t" for x in c)), key=len)
+    try:
+        strict = run(['"use strict";\n' + c for c in left], tests) if left else []
+    except SystemExit:
+        strict = []
+    code = next((c.strip("\n") for c, o in zip(left, strict) if all(o[j] == want for j, want in real.items())), None)
+    say(f"{len(outs)} of {total} programs gave all your answers. " + ("Here is the shortest that also runs as a file, with your answers as tests. A model wrote it, so read it before you use it.\n" if code
+        else "None of them can be printed as a file that runs, so here are only your answers as tests.\n"))
+    print(f"// {clean(request)}: what I meant\nimport assert from 'node:assert/strict';\n\n{code or '// ' + got['sig'].split('//')[0].strip()}\n")
     for j, o in real.items():
         print(f"assert.deepEqual(f({', '.join(literal(v) for v in tests[j])}), {o if o == 'undefined' else literal(json.loads(o))});")
     if order and (left := [j for j in range(len(tests)) if j not in order and len({o[j] for o in outs}) > 1]):

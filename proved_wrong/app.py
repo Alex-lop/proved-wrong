@@ -131,12 +131,22 @@ def first(ask_once):
         pool.shutdown(wait=False, cancel_futures=True)
 
 
+def clean(s):
+    """Nothing a model wrote may move the cursor or color your terminal."""
+    return "".join(c if c.isprintable() else "\N{REPLACEMENT CHARACTER}" for c in s)
+
+
+def literal(v):
+    """v as JavaScript, on one line and with nothing invisible in it."""
+    return "".join(c if c.isprintable() else json.dumps(c)[1:-1] for c in json.dumps(v, ensure_ascii=False))
+
+
 def is_json(text):
     """Models like inputs such as undefined, NaN or Symbol("a"). One of those shouldn't cost us the whole reply."""
     try:
         json.loads(text, parse_constant=int)  # int() refuses NaN and Infinity
         return True
-    except ValueError:
+    except (ValueError, RecursionError):
         return False
 
 
@@ -159,7 +169,7 @@ def shape(request):
                 returns = "an object with " + ", ".join(f"{k} ({v})" for k, v in returns.items())
             returns = re.sub(r"\s+", " ", str(returns))[:200]
             return {"sig": f"function f({names})  // {types}; returns {returns}", "params": params, "returns": returns, "tests": tests}
-    except (TypeError, ValueError, KeyError):
+    except (TypeError, ValueError, KeyError, RecursionError):
         pass
     raise Plain("We couldn't turn that into a function. Try saying it another way.")
 
@@ -182,7 +192,7 @@ def ordered(request, s):
         d = json.loads(re.search(r"\{.*\}", ask(WRITER, ORDER % (request, ", ".join(p["name"] for p in s["params"]), lines), 3000), re.S)[0])
         every, likely, odd = range(len(s["tests"])), list(dict.fromkeys(d["likely"])), d["unrealistic"]
         return [i for i in likely if type(i) is int and i in every] + [i for i in every if i not in likely and i not in odd]
-    except (Plain, TypeError, ValueError, KeyError):
+    except (Plain, TypeError, ValueError, KeyError, RecursionError):
         return None
 
 
@@ -193,7 +203,7 @@ def shown(answers):
 
 def with_examples(request, params, answers):
     """The person's own request with their answers as examples. No model has a hand in this."""
-    js = lambda v: json.dumps(v, ensure_ascii=False)
+    js = literal
     each = [(js(a["args"][0]) if len(params) == 1 else ", ".join(f"{p['name']} = {js(v)}" for p, v in zip(params, a["args"])))
             + f" gives {js(a['out'])}" + (f", not {js(a['not'])}" if "not" in a else "") for a in answers]
     return request + ("" if request[-1] in ".?!" else ".") + f" For example, {'; '.join(each)}."
@@ -210,6 +220,7 @@ def meant(request, answers, examples=False):
             request, models = with_examples(request, s["params"], answers), AGAIN
         else:
             request, models = re.sub(r"\s+", " ", first(lambda: ask(WRITER, SENTENCE % (request, s["sig"], shown(answers))))).strip(' "')[:400], AGAIN
+        request = clean(request)  # what the programs get is letter for letter what the person sees
         yield {"type": "sentence", "text": request}
     elif not s:
         s = shapes[request] = first(lambda: shape(request))
@@ -397,7 +408,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 raise Plain("That isn't available here.")
             if not has_key():
                 raise Plain("There's no usable NEBIUS_API_KEY, so only the saved runs work.")
-        except (Plain, ValueError) as e:
+        except (Plain, ValueError, RecursionError) as e:
             return self.reply(400, [{"type": "error", "message": str(e) if isinstance(e, Plain) else "That isn't a request."}])
         if not lock.acquire(blocking=False):
             return self.reply(409, [{"type": "error", "message": "One run at a time. Wait for the other one to finish."}])
