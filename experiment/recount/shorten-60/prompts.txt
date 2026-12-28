@@ -1,0 +1,69 @@
+=== shorten CODE
+Write a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).
+
+Task: Shorten a text to at most n characters.
+
+These types are fixed and already defined above your code:
+abbrev In := List Char × Nat
+abbrev Out := List Char
+x = (the text's characters, n).
+
+Write, in this order:
+1. `def impl (x : In) : Out`, the program.
+
+Helper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.
+Reply with one ```lean code block and nothing else.
+
+=== shorten PROOF
+Write a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).
+
+Task: Shorten a text to at most n characters.
+
+These types are fixed and already defined above your code:
+abbrev In := List Char × Nat
+abbrev Out := List Char
+x = (the text's characters, n).
+
+Write, in this order:
+1. `def impl (x : In) : Out`, the program.
+2. `def Spec (x : In) (y : Out) : Prop`, what it means for y to be a right result for x, written naturally, the way you would explain it to a colleague.
+3. `instance decSpec (x : In) (y : Out) : Decidable (Spec x y)`, computable.
+4. `theorem meets : ∀ x : In, Spec x (impl x)`, fully proved.
+
+Helper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.
+Reply with one ```lean code block and nothing else.
+
+=== dedup CODE
+Write a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).
+
+Task: Remove the duplicates from a list.
+
+These types are fixed and already defined above your code:
+abbrev In := List Int
+abbrev Out := List Int
+x is the list.
+
+Write, in this order:
+1. `def impl (x : In) : Out`, the program.
+
+Helper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.
+Reply with one ```lean code block and nothing else.
+
+=== dedup PROOF
+Write a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).
+
+Task: Remove the duplicates from a list.
+
+These types are fixed and already defined above your code:
+abbrev In := List Int
+abbrev Out := List Int
+x is the list.
+
+Write, in this order:
+1. `def impl (x : In) : Out`, the program.
+2. `def Spec (x : In) (y : Out) : Prop`, what it means for y to be a right result for x, written naturally, the way you would explain it to a colleague.
+3. `instance decSpec (x : In) (y : Out) : Decidable (Spec x y)`, computable.
+4. `theorem meets : ∀ x : In, Spec x (impl x)`, fully proved.
+
+Helper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.
+Reply with one ```lean code block and nothing else.

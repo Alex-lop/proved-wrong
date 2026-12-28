@@ -1,0 +1,308 @@
+{
+ "bill-18-v4pro": {
+  "request": "bill",
+  "page": "proofpull",
+  "main": [
+   "ONE PAYS ALL"
+  ],
+  "arms": [
+   "code",
+   "proof"
+  ],
+  "compare": [
+   [
+    "proof",
+    "code"
+   ]
+  ],
+  "models": {
+   "deepseek-ai/DeepSeek-V4-Pro-0813": {
+    "per_arm": 18,
+    "groups": {
+     "code": {
+      "FAIR": 18
+     },
+     "proof": {
+      "ONE PAYS ALL": 7,
+      "FAIR": 5,
+      "CUT OFF": 6
+     }
+    },
+    "p": {
+     "proof v code": 0.0076
+    }
+   }
+  }
+ },
+ "bill-18-three": {
+  "request": "bill",
+  "page": "proofpull2",
+  "main": [
+   "ONE PAYS ALL"
+  ],
+  "arms": [
+   "code",
+   "proof"
+  ],
+  "compare": [
+   [
+    "proof",
+    "code"
+   ]
+  ],
+  "models": {
+   "openai/gpt-oss-120b": {
+    "per_arm": 18,
+    "groups": {
+     "code": {
+      "FAIR": 18
+     },
+     "proof": {
+      "ONE PAYS ALL": 4,
+      "FAIR": 9,
+      "BROKEN": 5
+     }
+    },
+    "p": {
+     "proof v code": 0.1
+    }
+   },
+   "nvidia/Nemotron-3.5-Super-VL": {
+    "per_arm": 6,
+    "groups": {
+     "code": {
+      "FAIR": 5,
+      "WRONG": 1
+     },
+     "proof": {
+      "CUT OFF": 6
+     }
+    },
+    "p": {
+     "proof v code": 1.0
+    }
+   },
+   "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+    "per_arm": 18,
+    "groups": {
+     "code": {
+      "FAIR": 18
+     },
+     "proof": {
+      "FAIR": 9,
+      "CUT OFF": 9
+     }
+    },
+    "p": {
+     "proof v code": 1.0
+    }
+   }
+  }
+ },
+ "bill-100": {
+  "request": "bill",
+  "page": "proofpull3",
+  "main": [
+   "ONE PAYS ALL"
+  ],
+  "arms": [
+   "code",
+   "proof"
+  ],
+  "compare": [
+   [
+    "proof",
+    "code"
+   ]
+  ],
+  "models": {
+   "openai/gpt-oss-120b": {
+    "per_arm": 100,
+    "groups": {
+     "code": {
+      "FAIR": 90,
+      "BROKEN": 10
+     },
+     "proof": {
+      "ONE PAYS ALL": 17,
+      "FAIR": 71,
+      "WRONG": 1,
+      "BROKEN": 11
+     }
+    },
+    "p": {
+     "proof v code": 7.3e-06
+    }
+   }
+  }
+ },
+ "tasks-60": {
+  "request": "tasks",
+  "page": "proofpull4",
+  "main": [
+   "ONE PAYS ALL"
+  ],
+  "arms": [
+   "code",
+   "proof"
+  ],
+  "compare": [
+   [
+    "proof",
+    "code"
+   ]
+  ],
+  "models": {
+   "openai/gpt-oss-120b": {
+    "per_arm": 60,
+    "groups": {
+     "code": {
+      "LOPSIDED": 1,
+      "FAIR": 42,
+      "BROKEN": 17
+     },
+     "proof": {
+      "ONE PAYS ALL": 14,
+      "FAIR": 26,
+      "WRONG": 12,
+      "BROKEN": 8
+     }
+    },
+    "p": {
+     "proof v code": 5.2e-05
+    }
+   }
+  }
+ },
+ "bill-four": {
+  "request": "bill",
+  "page": "proofpull5",
+  "main": [
+   "ONE PAYS ALL"
+  ],
+  "arms": [
+   "code",
+   "spec",
+   "proof",
+   "evenly"
+  ],
+  "compare": [
+   [
+    "proof",
+    "spec"
+   ],
+   [
+    "proof",
+    "evenly"
+   ],
+   [
+    "spec",
+    "code"
+   ]
+  ],
+  "models": {
+   "openai/gpt-oss-120b": {
+    "per_arm": 100,
+    "groups": {
+     "code": {
+      "FAIR": 96,
+      "BROKEN": 4
+     },
+     "spec": {
+      "ONE PAYS ALL": 5,
+      "FAIR": 89,
+      "BROKEN": 6
+     },
+     "proof": {
+      "ONE PAYS ALL": 18,
+      "FAIR": 75,
+      "WRONG": 1,
+      "BROKEN": 6
+     },
+     "evenly": {
+      "FAIR": 91,
+      "WRONG": 2,
+      "BROKEN": 7
+     }
+    },
+    "p": {
+     "proof v spec": 0.013,
+     "proof v evenly": 9.9e-06,
+     "spec v code": 0.059
+    }
+   }
+  }
+ },
+ "shorten-60": {
+  "request": "shorten",
+  "page": "proofpull6",
+  "part": "shorten",
+  "main": [
+   "LAZY",
+   "WRONG"
+  ],
+  "arms": [
+   "code",
+   "proof"
+  ],
+  "compare": [
+   [
+    "proof",
+    "code"
+   ]
+  ],
+  "models": {
+   "openai/gpt-oss-120b": {
+    "per_arm": 60,
+    "groups": {
+     "code": {
+      "GOOD": 60
+     },
+     "proof": {
+      "GOOD": 60
+     }
+    },
+    "p": {
+     "proof v code": 1.0
+    }
+   }
+  }
+ },
+ "duplicates-60": {
+  "request": "duplicates",
+  "page": "proofpull6",
+  "part": "dedup",
+  "main": [
+   "LAZY",
+   "WRONG"
+  ],
+  "arms": [
+   "code",
+   "proof"
+  ],
+  "compare": [
+   [
+    "proof",
+    "code"
+   ]
+  ],
+  "models": {
+   "openai/gpt-oss-120b": {
+    "per_arm": 60,
+    "groups": {
+     "code": {
+      "GOOD": 57,
+      "BROKEN": 3
+     },
+     "proof": {
+      "GOOD": 39,
+      "BROKEN": 21
+     }
+    },
+    "p": {
+     "proof v code": 1.0
+    }
+   }
+  }
+ }
+}
