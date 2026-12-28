@@ -25,7 +25,7 @@
 .meant pre { margin: 0 0 12px; padding: 12px; max-height: 300px; overflow: auto; background: #0a0e14; border: 1px solid var(--hair-strong); font: 400 .78rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (hover: hover) { .meant .still .answer:hover { border-color: var(--hair-strong); } }
 .meant .backfire { margin: 28px 0; padding: 18px 16px 4px; border: 1px solid var(--hair-strong); background: var(--bg-raised); } .meant .backfire .asked { margin-bottom: 8px; font-size: 1.35rem; }
-.meant .backfire .result { margin: 0 0 14px; color: var(--red); font: 620 1.35rem/1.35 var(--sans); white-space: pre-wrap; }
+.meant .backfire .result, .meant .backfire .right { margin: 0 0 14px; font: 620 1.35rem/1.35 var(--sans); white-space: pre-wrap; } .meant .backfire .result { color: var(--red); } .meant .backfire .note { margin: 0; }
 @media (max-width: 900px) { .meant { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding-block: 20px 36px; } .meant h2 { font-size: 1.6rem; margin-bottom: 8px; } .meant .pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 14px calc(-1 * var(--pad)) 0; padding: 0 var(--pad) 4px; } .meant .pick button { white-space: nowrap; } .meant .marks { gap: 3px; } }
 .meant .own { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; justify-items: start; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--hair); } .meant .own label { width: 100%; } .meant .own .note { margin: 0; } .meant p.own { display: block; }
 .meant .actions + details { margin-top: 18px; }
