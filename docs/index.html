@@ -12,8 +12,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1117">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=46b3b739">
-<link rel="stylesheet" href="meant.css?v=a11eede8">
+<link rel="stylesheet" href="style.css?v=e777ebe9">
+<link rel="stylesheet" href="meant.css?v=99e4fc21">
 </head>
 <body>
 <a class="skip" href="#play">Skip to your move</a>
@@ -21,7 +21,7 @@
 <main>
 <div class="wrap game">
   <section class="brief">
-    <p class="eyebrow level" id="level"></p>
+    <a class="who" href="#meant">Handing coding tasks to an AI? Find out what you forgot to say ↓</a>
     <h1 id="title" tabindex="-1"></h1>
     <p class="lede" id="lede"></p>
     <div class="promises">
@@ -36,20 +36,19 @@
       <figcaption id="legend"></figcaption>
     </figure>
     <label class="slide"><span id="slide-label"></span><input id="slide" type="range"><output id="slide-out"></output></label>
-    <div id="hand" class="hand" role="group" aria-label="Hand out the tasks" hidden></div>
     <div class="verdict" id="verdict" role="status" aria-live="polite" aria-atomic="true"></div>
     <div id="chips" class="chips"></div>
     <p class="actions" id="actions"></p>
   </section>
-  <section class="peek" aria-label="Behind this level">
+  <section class="peek" aria-label="Behind this answer">
     <details><summary>Show the code, the spec and the proof</summary><pre><code id="lean"></code></pre></details>
     <a class="ask" id="ask" target="_blank" rel="noopener">Ask Lean about this answer yourself ↗</a>
   </section>
 </div>
 <div class="source"><p class="wrap" id="source"></p></div>
-<div class="wrap"><p class="who">For anyone who hands coding tasks to an AI: find out what you forgot to say before the code gets written.</p><section id="meant" class="meant" aria-label="What did you forget to say?"></section></div>
+<!-- chart: tools/fair.py -->
 <section class="wrap fair" aria-labelledby="fair-title">
-  <h2 id="fair-title" tabindex="-1">Was the request just too vague?</h2>
+  <h2 id="fair-title" tabindex="-1">Was that bad luck?</h2>
   <p class="lede">With the same words and no proof asked for, 96 of 100 programs split it evenly. The other 4 don’t run. This is another model, gpt-oss-120b on Nebius Token Factory. We picked it because it had already done this in 17 of 100. Four versions of the request, 100 replies each.</p>
   <div id="steps">
     <h3 class="st-q">How often does <span class="st-red">one person pay everything</span>?</h3>
@@ -63,18 +62,6 @@
   </div>
   <p class="bridge"><b>We don’t know why.</b> It happened with two of the four requests we tried on this model, and with a second model. With two more models it didn’t, but half or all of their replies with a proof were cut off. This counts what the programs do: Lean accepted only 3 of these 18 proofs.</p>
   <p class="bridge">In all 23 cases where one person pays everything, <b>the spec doesn’t ask for an even split</b>, so a proof can’t catch it.</p>
-  <p class="passed">We asked for a program with a proof 300 times. Lean accepted 30. In 25 of those, the spec only repeats the program’s own calculation.</p>
-  <p class="bridge from">The 300 are the last two columns and 100 replies from an earlier test.</p>
-  <details class="through"><summary>See all 300 specs</summary>
-  <p>Each mark is one spec, with one try each. Tap one to read it.</p>
-  <ul class="kinds">
-    <li><div><p class="kind">It repeats the program’s own calculation.</p><p class="n">25 <span>of 94</span></p><p>All 25 split evenly. The calculation is right, but the proof only compares it with itself.</p></div><div class="tries got" tabindex="0" role="group" aria-label="94 specs, Lean accepted 25. The arrow keys open one after another."><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
-    <li><div><p class="kind">It asks for an even split in its own words.</p><p class="n">0 <span>of 60</span></p><p>Lean accepted none of them. Five forget the total.</p></div><div class="tries got" tabindex="0" role="group" aria-label="60 specs, Lean accepted 0. The arrow keys open one after another."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
-    <li><div><p class="kind">It asks for less than an even split.</p><p class="n">5 <span>of 146</span></p><p>In 4, one person pays everything. In 1, the bill is $1 and nobody pays anything.</p></div><div class="tries got" tabindex="0" role="group" aria-label="146 specs, Lean accepted 5. The arrow keys open one after another."><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
-  </ul>
-  <div class="reply" id="spec" hidden><p class="which" role="status"></p><pre tabindex="0"><code></code></pre></div>
-  <p class="small">One model, one try each, and it never saw Lean’s errors. 100 of the 300 requests said “evenly”. Two AIs sorted the specs by reading. Lean could check 220 of them on one bill and agreed each time. We noticed the pattern afterwards. 17 of the 30 passed as written. In 13 we removed two lines the model had repeated.</p>
-  </details>
   <details><summary>The other tests, and how we counted</summary>
     <div class="scroll"><table><thead><tr><th>One person or worker gets everything</th><th>Just the program</th><th>With a spec and a proof</th><th>Cut off, with a proof</th></tr></thead><tbody><tr><th>gpt-oss-120b</th><td>0 of 100</td><td>17 of 100</td><td>0</td></tr><tr><th>gpt-oss-120b, splitting tasks</th><td>0 of 60</td><td>14 of 60</td><td>0</td></tr><tr><th>DeepSeek V4 Pro</th><td>0 of 18</td><td>7 of 18</td><td>6</td></tr><tr><th>gpt-oss-120b, first 18</th><td>0 of 18</td><td>4 of 18</td><td>0</td></tr><tr><th>DeepSeek V4.1 Flash</th><td>0 of 18</td><td>0 of 18</td><td>9</td></tr><tr><th>gpt-oss-120b, shortening a text (gives nothing back)</th><td>0 of 60</td><td>0 of 60</td><td>0</td></tr><tr><th>gpt-oss-120b, removing duplicates (gives nothing back)</th><td>0 of 60</td><td>0 of 60</td><td>0</td></tr></tbody></table></div>
     <p class="small">62 of the 100 specs with a proof ask for less than an even split, and 40 of those programs still split evenly. With “evenly”, it’s 20 specs. We counted that afterwards, by reading.</p>
@@ -89,12 +76,52 @@
     <p class="small">Others have seen models write simpler programs than the ones asked for, in tasks that need a proof: <a href="https://arxiv.org/abs/2608.13522">Vero</a> (Appendix H) and <a href="https://arxiv.org/abs/2602.09464">AlgoVeri</a> (section 3). In Vero they were still correct, only slower.</p>
   </details>
 </section>
+<!-- /chart -->
+<div class="wrap"><section id="meant" class="meant" aria-label="What did you forget to say?"></section></div>
+<section class="wrap lean" aria-labelledby="lean-title">
+  <h2 id="lean-title">For people who read Lean</h2>
+  <div class="game chores">
+    <div class="brief">
+      <h3>This spec accepts exactly one answer. It’s wrong.</h3>
+      <p class="lede">We asked gpt-oss-120b 60 times to “split a list of tasks between n workers”, with a proof. Lean accepted 5 of the 60 files as written. In this one, everybody gets every task.</p>
+      <div class="promises"><h4>The spec: all this proof promises</h4><ul><li>The answer is whatever the program gives.<br><code>y = impl x</code></li></ul></div>
+    </div>
+    <div class="play plain">
+      <div id="hand" class="hand" role="group" aria-label="Hand out the tasks"></div>
+      <div class="verdict" id="t-verdict" role="status" aria-live="polite" aria-atomic="true"></div>
+      <p class="actions" id="t-actions"></p>
+    </div>
+    <div class="peek">
+      <details><summary>Show the code, the spec and the proof</summary><pre tabindex="0"><code id="t-lean"></code></pre></details>
+      <a class="ask" id="t-ask" target="_blank" rel="noopener">Ask Lean about this answer yourself ↗</a>
+      <p class="small">A saved reply. We changed nothing in it. Lean judged all 512 ways to press the nine buttons. <a href="fair.json">See all 60</a>.</p>
+    </div>
+  </div>
+</section>
+<!-- specs: tools/fair.py -->
+<section class="wrap fair specs" aria-label="300 specs">
+  <p class="passed">We asked for a program with a proof 300 times. Lean accepted 30. In 25 of those, the spec only repeats the program’s own calculation.</p>
+  <p class="bridge from">The 300 are the last two columns and 100 replies from an earlier test.</p>
+  <details class="through"><summary>See all 300 specs</summary>
+  <p>Each mark is one spec, with one try each. Tap one to read it.</p>
+  <ul class="kinds">
+    <li><div><p class="kind">It repeats the program’s own calculation.</p><p class="n">25 <span>of 94</span></p><p>All 25 split evenly. The calculation is right, but the proof only compares it with itself.</p></div><div class="tries got" tabindex="0" role="group" aria-label="94 specs, Lean accepted 25. The arrow keys open one after another."><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+    <li><div><p class="kind">It asks for an even split in its own words.</p><p class="n">0 <span>of 60</span></p><p>Lean accepted none of them. Five forget the total.</p></div><div class="tries got" tabindex="0" role="group" aria-label="60 specs, Lean accepted 0. The arrow keys open one after another."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+    <li><div><p class="kind">It asks for less than an even split.</p><p class="n">5 <span>of 146</span></p><p>In 4, one person pays everything. In 1, the bill is $1 and nobody pays anything.</p></div><div class="tries got" tabindex="0" role="group" aria-label="146 specs, Lean accepted 5. The arrow keys open one after another."><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+  </ul>
+  <div class="reply" id="spec" hidden><p class="which" role="status"></p><pre tabindex="0"><code></code></pre></div>
+  <p class="small">One model, one try each, and it never saw Lean’s errors. 100 of the 300 requests said “evenly”. Two AIs sorted the specs by reading. Lean could check 220 of them on one bill and agreed each time. We noticed the pattern afterwards. 17 of the 30 passed as written. In 13 we removed two lines the model had repeated.</p>
+  </details>
+</section>
+<!-- /specs -->
+<!-- board: data/pack_board.py -->
+<!-- /board -->
 </main>
 <noscript><p class="wrap">This page needs JavaScript.</p></noscript>
 <script src="data.js?v=b36c65a3"></script>
 <script src="tasks-data.js?v=aad17f41"></script>
-<script src="levels.js?v=22934141"></script>
-<script src="app.js?v=55c57704"></script>
+<script src="levels.js?v=9fa0c78e"></script>
+<script src="app.js?v=15880a6d"></script>
 <script src="runner.js?v=0b87bd4d"></script>
 <script src="change.js?v=eb94f68b"></script>
 <script src="meant-data.js?v=0457fa15"></script>

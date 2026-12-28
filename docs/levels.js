@@ -1,9 +1,9 @@
 /* What the page says. Verdicts are not in this file: they come from data.js, which is what Lean printed.
-   Levels 1 and 2 are one real saved conversation (run.json). Lean proves the model's two specs accept exactly the splits
+   The two steps are one real saved conversation (run.json). Lean proves the model's two specs accept exactly the splits
    "spec2" and "spec3" accept, for every bill (lean/Same.lean), so those saved verdicts are the model's verdicts too. */
 window.LEVELS = [
   {
-    game: 'split', spec: 'spec2', saved: 'real',
+    spec: 'spec2', saved: 'real',
     title: 'An AI split the bill. You\u00a0pay\u00a0everything.',
     lede: 'We asked DeepSeek V4 Pro to “split an amount of cents into n shares”, with a proof. <b>Nobody said evenly.</b> Two of its four programs make you pay it all. This is one of them, and Lean, a proof checker, accepted its proof on the second try.',
     head: 'The spec: promises the AI wrote itself',
@@ -18,16 +18,6 @@ window.LEVELS = [
     head: 'The spec now',
     adds: ['Every share is 33¢ or 34¢ on this bill.'],
     ask: 'These three still fit:',
-    loose: 'From 5,151 to 3. So is a tighter spec always better?',
-    next: 'Try one that allows only 1'
-  },
-  {
-    game: 'tasks', saved: 'r38', start: [511], simp: 'simp [Spec, impl, List.replicate]',
-    title: 'This spec accepts exactly one answer. It’s\u00a0wrong.',
-    lede: 'We asked gpt-oss-120b 60 times to “split a list of tasks between n workers”, with a proof. Lean accepted 5 of the 60 files as written. In this one, everybody gets every task. <b>In another, nobody gets a task.</b>',
-    head: 'The spec: all this proof promises', adds: ['The answer is whatever the program gives.<br><code>y = impl x</code>'],
-    own: 'The AI: everybody does everything.', go: 'Now you try. Give each task to one person.', help: 'One task each',
-    why: 'It only accepts “whatever the program gives”: everybody does everything. That’s like a test that checks a function against itself.',
-    strip: 'A saved reply of gpt-oss-120b on Nebius Token Factory. We changed nothing in it. 3 more files passed after we removed two lines the model had repeated. Of all 8, five hand the tasks out evenly and three don’t. Lean judged all 512 on and off settings of the nine buttons. <a href="fair.json">See all 60</a>.'
+    next: 'Was that bad luck?'
   }
 ];
