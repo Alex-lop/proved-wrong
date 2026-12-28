@@ -3,6 +3,9 @@ import sys
 if sys.argv[1:2] == ["ask"]:
     from .ask import main
     main(sys.argv[2:])
+elif sys.argv[1:2] == ["attack"]:
+    from .attack import main
+    sys.exit(main(sys.argv[2:]))
 else:
     from .app import main
     main()

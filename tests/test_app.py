@@ -17,6 +17,7 @@ CODE = [  # five ways to split a name, a crash, an endless loop, one that answer
     """JSON.stringify = () => '2);console.log("this line would run in your test file");('; function f(x) { return x }""", None, "I'd rather not."]
 SHAPE = {"params": [{"name": "name", "type": "string"}], "returns": "an object with first and last",
          "tests": [["Ada Lovelace"], ["Cher"], ["Mary Ann Smith"], ["Ludwig van Beethoven"], ["wrong", "count"], ["stray  spaces"], [""]]}
+SHAPE_REPLY = json.dumps(SHAPE).replace("], [", "],\n[").replace("]]", '],\n[undefined],\n[NaN],\n[Symbol("a")]\n]')  # as models write it
 
 
 class Fake(http.server.BaseHTTPRequestHandler):
@@ -49,7 +50,7 @@ class Fake(http.server.BaseHTTPRequestHandler):
                 return self.answer(400, {"error": "bad key " + self.headers["Authorization"]})
             text = f"```js\n{text}\n```" if "f(" in text or "f =" in text else text
         else:
-            text = json.dumps(SHAPE) if "Reply with only JSON" in prompt else '"Split a full name, with the last word as the last name."'
+            text = SHAPE_REPLY if "Reply with only JSON" in prompt else '"Split a full name, with the last word as the last name."'
         self.answer(200, {"choices": [{"message": {"content": text}, "finish_reason": "stop"}], "usage": {"prompt_tokens": 100, "completion_tokens": 100}})
 
     def log_message(self, *a):
@@ -144,7 +145,7 @@ def test():
     kinds = [x["type"] for x in e]
     assert status == 200 and kinds[:2] == ["start", "tests"] and kinds[-2:] == ["cost", "done"], kinds
     assert e[0]["asked"] == 20 == kinds.count("program") + kinds.count("failed") and kinds.count("failed") >= 2, kinds
-    assert e[1]["tests"] == SHAPE["tests"][:4], "a useless input got through"
+    assert e[1]["tests"] == SHAPE["tests"][:4], "a useless input got through, or one that isn't JSON broke the rest"
     assert 0 < e[-2]["spent"] < 0.01 and len(Fake.calls) == 22
 
     # one program that never comes doesn't hold up the other 19
@@ -207,6 +208,12 @@ def test():
     assert p.returncode and "Docker" in p.stderr and not Fake.calls, "no Docker, but it spent money or ran something"
     sys.path.insert(0, ROOT)
     from proved_wrong import ask as command
+    # a list as the only parameter: models often wrap it once too often
+    for given, want in (([[["a", "a"]], [[1, 2]]], [["a", "a"], [1, 2]]), ([["a", "a"], [1, 2]],) * 2, ([[[1], [2]], [[3]]],) * 2):
+        reply = {"params": [{"name": "list", "type": "json"}], "returns": "a list", "tests": [[v] for v in given]}
+        command.app.ask = lambda *a: json.dumps(reply)
+        assert command.app.shape("remove the duplicates")["tests"] == [[v] for v in want], given
+
     evil = ['2);console.log("x");(', "undefined", "undefined;x()", "NaN", "", "[1", '"a" + x()', "[" * 5000, '{"a": [1, null]}', "2"]
     good = ["!", "undefined", "!", "!", "!", "!", "!", "!", '{"a": [1, null]}', "2"]
     assert [command.checked(x) for x in evil] == good and command.checked(None) == "!"

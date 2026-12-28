@@ -76,13 +76,26 @@ def first(ask_once):
         pool.shutdown(wait=False, cancel_futures=True)
 
 
+def is_json(text):
+    """Models like inputs such as undefined, NaN or Symbol("a"). One of those shouldn't cost us the whole reply."""
+    try:
+        json.loads(text, parse_constant=int)  # int() refuses NaN and Infinity
+        return True
+    except ValueError:
+        return False
+
+
 def shape(request):
     """The function's parameters and some inputs, chosen by a model and checked here."""
     try:
-        d = json.loads(re.search(r"\{.*\}", ask(WRITER, SIGNATURE % request, 5000), re.S)[0])
+        text = re.search(r"\{.*\}", ask(WRITER, SIGNATURE % request, 5000), re.S)[0]
+        lines = [l for l in text.split("\n") if not re.fullmatch(r"\s*\[.*\],?\s*", l) or is_json(l.strip().rstrip(","))]
+        d = json.loads(re.sub(r",(\s*\])", r"\1", "\n".join(lines)), parse_constant=int)
         params = [{"name": p["name"], "type": p["type"]} for p in d["params"]]
         tests = [t for t in d["tests"] if isinstance(t, list) and len(t) == len(params)
                  and not any(isinstance(v, str) and re.search(r"^\s|\s$|\s\s|^$", v) for v in t)][:40]  # nobody means a stray space
+        if len(params) == 1 and tests and all(isinstance(v, list) and len(v) == 1 and isinstance(v[0], list) for v, in tests):
+            tests = [v for v, in tests]  # one list, wrapped once too often in every input
         if 0 < len(params) < 6 and tests and all(re.fullmatch(r"[A-Za-z_]\w{0,30}", p["name"]) and p["type"] in TYPES for p in params):
             names, types = ", ".join(p["name"] for p in params), "; ".join(f'{p["name"]}: {p["type"]}' for p in params)
             returns = re.sub(r"\s+", " ", str(d["returns"]))[:200]
