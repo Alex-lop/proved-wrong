@@ -1,0 +1,491 @@
+{
+ "req": "JavaScript equivalent to printf/String.Format",
+ "sig": "function f(format, args)  // format: string; args: json; returns a formatted string",
+ "params": [
+  {
+   "name": "format",
+   "type": "string"
+  },
+  {
+   "name": "args",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   "Hello, %s!",
+   [
+    "World"
+   ]
+  ],
+  [
+   "%d + %d = %d",
+   [
+    2,
+    3,
+    5
+   ]
+  ],
+  [
+   "Balance: $%.2f",
+   [
+    1234.5
+   ]
+  ],
+  [
+   "%s %s",
+   [
+    "foo"
+   ]
+  ],
+  [
+   "%s %s",
+   []
+  ],
+  [
+   "%d%% complete",
+   [
+    85
+   ]
+  ],
+  [
+   "Value: %x",
+   [
+    255
+   ]
+  ],
+  [
+   "%05d",
+   [
+    42
+   ]
+  ],
+  [
+   "%+d",
+   [
+    7
+   ]
+  ],
+  [
+   "% -5s",
+   [
+    "hi"
+   ]
+  ],
+  [
+   "%s",
+   [
+    null
+   ]
+  ],
+  [
+   "%s",
+   [
+    true
+   ]
+  ],
+  [
+   "%s",
+   [
+    false
+   ]
+  ],
+  [
+   "%s",
+   [
+    {}
+   ]
+  ],
+  [
+   "%s",
+   [
+    {
+     "a": 1
+    }
+   ]
+  ],
+  [
+   "%j",
+   [
+    {
+     "a": 1
+    }
+   ]
+  ],
+  [
+   "%o",
+   [
+    {
+     "x": 10
+    }
+   ]
+  ],
+  [
+   "%o",
+   [
+    null
+   ]
+  ],
+  [
+   "%s",
+   [
+    "%"
+   ]
+  ],
+  [
+   "%%",
+   []
+  ],
+  [
+   "%5.2f",
+   [
+    3.14159
+   ]
+  ],
+  [
+   "%-10s",
+   [
+    "left"
+   ]
+  ],
+  [
+   "%#x",
+   [
+    255
+   ]
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "\"Hello, %s!\"",
+    "\"%d + %d = %d\"",
+    "\"Balance: $%.2f\"",
+    "\"%s %s\"",
+    "\"%s %s\"",
+    "\"%d%% complete\"",
+    "\"Value: %x\"",
+    "\"%05d\"",
+    "\"%+d\"",
+    "\"% -5s\"",
+    "\"%s\"",
+    "\"%s\"",
+    "\"%s\"",
+    "\"%s\"",
+    "\"%s\"",
+    "\"%j\"",
+    "\"%o\"",
+    "\"%o\"",
+    "\"%s\"",
+    "\"%%\"",
+    "\"%5.2f\"",
+    "\"%-10s\"",
+    "\"%#x\""
+   ],
+   "n": 13,
+   "say": null
+  },
+  {
+   "out": [
+    "\"Hello, World!\"",
+    "\"%d + %d = %d\"",
+    "\"Balance: $%.2f\"",
+    "\"foo %s\"",
+    "\"%s %s\"",
+    "\"%d%% complete\"",
+    "\"Value: %x\"",
+    "\"%05d\"",
+    "\"%+d\"",
+    "\"% -5s\"",
+    "\"null\"",
+    "\"true\"",
+    "\"false\"",
+    "\"[object Object]\"",
+    "\"[object Object]\"",
+    "\"%j\"",
+    "\"%o\"",
+    "\"%o\"",
+    "\"%\"",
+    "\"%%\"",
+    "\"%5.2f\"",
+    "\"%-10s\"",
+    "\"%#x\""
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "\"Hello, World!\"",
+    "\"%d + %d = %d\"",
+    "\"Balance: $%.2f\"",
+    "\"foo \"",
+    "\" \"",
+    "\"%d%% complete\"",
+    "\"Value: %x\"",
+    "\"%05d\"",
+    "\"%+d\"",
+    "\"% -5s\"",
+    "\"null\"",
+    "\"true\"",
+    "\"false\"",
+    "\"[object Object]\"",
+    "\"[object Object]\"",
+    "\"%j\"",
+    "\"%o\"",
+    "\"%o\"",
+    "\"%\"",
+    "\"%%\"",
+    "\"%5.2f\"",
+    "\"%-10s\"",
+    "\"%#x\""
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "\"Hello, World!\"",
+    "\"2 + 3 = 5\"",
+    "\"Balance: $%.2f\"",
+    "\"foo undefined\"",
+    "\"undefined undefined\"",
+    "\"85% complete\"",
+    "\"Value: %x\"",
+    "\"%05d\"",
+    "\"%+d\"",
+    "\"% -5s\"",
+    "\"null\"",
+    "\"true\"",
+    "\"false\"",
+    "\"[object Object]\"",
+    "\"[object Object]\"",
+    "\"{\\\"a\\\":1}\"",
+    "\"%o\"",
+    "\"%o\"",
+    "\"%\"",
+    "\"%\"",
+    "\"%5.2f\"",
+    "\"%-10s\"",
+    "\"%#x\""
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "\"Hello, World!\"",
+    "\"2 + 3 = 5\"",
+    "\"Balance: $%.2f\"",
+    "\"foo undefined\"",
+    "\"undefined undefined\"",
+    "\"85%% complete\"",
+    "\"Value: %x\"",
+    "\"%05d\"",
+    "\"%+d\"",
+    "\"% -5s\"",
+    "\"null\"",
+    "\"true\"",
+    "\"false\"",
+    "\"[object Object]\"",
+    "\"[object Object]\"",
+    "\"%j\"",
+    "\"%o\"",
+    "\"%o\"",
+    "\"%\"",
+    "\"%%\"",
+    "\"%5.2f\"",
+    "\"%-10s\"",
+    "\"%#x\""
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "\"Hello, World!\"",
+    "\"2 + 3 = 5\"",
+    "\"Balance: $1234.50\"",
+    "\"foo undefined\"",
+    "\"undefined undefined\"",
+    "\"85% complete\"",
+    "\"Value: %x\"",
+    "\"   42\"",
+    "\"%+d\"",
+    "\"% -5s\"",
+    "\"null\"",
+    "\"true\"",
+    "\"false\"",
+    "\"[object Object]\"",
+    "\"[object Object]\"",
+    "\"{\\\"a\\\":1}\"",
+    "\"{\\n  \\\"x\\\": 10\\n}\"",
+    "\"null\"",
+    "\"%\"",
+    "\"%\"",
+    "\" 3.14\"",
+    "\"left      \"",
+    "\"%#x\""
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "\"Hello, World!\"",
+    "\"2 + 3 = 5\"",
+    "\"Balance: $1234.50\"",
+    "\"foo \"",
+    "\" \"",
+    "\"85% complete\"",
+    "\"Value: %x\"",
+    "\"   42\"",
+    "\"%+d\"",
+    "\"% -5s\"",
+    "\"\"",
+    "\"true\"",
+    "\"false\"",
+    "\"[object Object]\"",
+    "\"[object Object]\"",
+    "\"%j\"",
+    "\"%o\"",
+    "\"%o\"",
+    "\"%\"",
+    "\"%\"",
+    "\" 3.14\"",
+    "\"left      \"",
+    "\"%#x\""
+   ],
+   "n": 1,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(format, args) {\n    return format.replace(/{(\\d+)}/g, (match, index) => args[index] !== undefined ? args[index] : match);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(format, args) {\n    return format.replace(/%s/g, function () {\n        var arg = args.shift();\n        if (typeof arg === \"undefined\") {\n            return \"%s\";\n        }\n        return String(arg);\n    });\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(format, args) {\n    return format.replace(/{(\\w+)}/g, (match, key) => args[key] !== undefined ? args[key] : match);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(format, args) {\n    return format.replace(/{(\\d+)}/g, (match, index) => args[index] !== undefined ? args[index] : match);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(format, args) {\n    return format.replace(/{(\\d+)}/g, (match, index) => args[index] !== undefined ? args[index] : match);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(format, args) {\n  if (typeof format !== 'string') return '';\n  return format.replace(/\\{(.*?)\\}/g, function (_, key) {\n    var trimmedKey = key.trim();\n    return args !== null && typeof args === 'object' && trimmedKey in args\n      ? String(args[trimmedKey])\n      : '{' + key + '}';\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(format, args) {\n    return format.replace(/{(\\d+)}/g, (match, index) => {\n        const value = args[index];\n        return value !== undefined ? value : match;\n    });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(format, args) {\n    return format.replace(/{([^}]+)}/g, (match, key) => {\n        const value = args[key];\n        return value !== undefined ? String(value) : match;\n    });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(format, args) {\n  return format.replace(/\\{(\\w+)\\}/g, function (match, key) {\n    return args[key] !== undefined ? String(args[key]) : match;\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(format, args) {\n    return format.replace(/{(\\d+)}/g, (match, index) => args[index] !== undefined ? args[index] : match);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(format, args) {\n    return format.replace(/%s/g, function () {\n        var arg = args.shift();\n        return typeof arg === 'undefined' ? '' : String(arg);\n    });\n}\n",
+   "c": 2
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(format, args) {\n    // If args is not an object/array, wrap it into an array for ease of use\n    if (args == null) args = {};\n    const isArray = Array.isArray(args);\n    // Helper to fetch a value by key or index\n    const get = (key) => {\n        if (isArray) return args[key];\n        return args.hasOwnProperty(key) ? args[key] : undefined;\n    };\n    // Replace {key} or {index} placeholders\n    return format.replace(/\\{([^}]+)\\}/g, (_, key) => {\n        const val = get(key);\n        return val !== undefined ? val : `{${key}}`;\n    });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(format, args) {\n  // Allow args to be an array (positional) or an object (named)\n  const isArray = Array.isArray(args);\n  // Replace {key} or {index} placeholders\n  return format.replace(/\\{([^}]+)\\}/g, (_, key) => {\n    // Trim possible whitespace\n    key = key.trim();\n    if (isArray) {\n      // Numeric index for array arguments\n      const idx = Number(key);\n      return idx in args ? args[idx] : '';\n    } else {\n      // Property lookup for object arguments (supports dot notation)\n      const parts = key.split('.');\n      let value = args;\n      for (let p of parts) {\n        if (value != null && p in value) {\n          value = value[p];\n        } else {\n          return '';\n        }\n      }\n      return value;\n    }\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(format, args) {\n  // Helper: get value by index or name\n  const get = (key) => {\n    if (Array.isArray(args)) return args[key];\n    return args.hasOwnProperty(key) ? args[key] : undefined;\n  };\n\n  // Replace {index} or {name} placeholders\n  const replaceCurly = format.replace(/\\{(\\w+?)\\}/g, (_, key) => {\n    const val = get(key);\n    return val !== undefined ? val : `{${key}}`;\n  });\n\n  // Replace printf\u2011style specifiers (%s, %d, %f, %j, %%)\n  let i = 0; // positional arg index for % specifiers\n  return replaceCurly.replace(/%([sdjf%])/g, (_, spec) => {\n    if (spec === \"%\") return \"%\";\n    const val = Array.isArray(args) ? args[i++] : get(i++);\n    switch (spec) {\n      case \"s\": return String(val);\n      case \"d\":\n      case \"f\": return Number(val).toString();\n      case \"j\": return JSON.stringify(val);\n      default:  return \"\";\n    }\n  });\n}\n",
+   "c": 3
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(format, args) {\n  // Allow args to be an array, an arguments\u2011like object, or a plain object.\n  // If it's not an object (e.g., a single primitive) wrap it in an array.\n  if (args == null) args = {};\n  const isArray = Array.isArray(args) || (typeof args.length === \"number\" && typeof args !== \"function\");\n  const data = isArray ? args : args;\n\n  // RegExp matches {key} where key is either a number (array index) or a property name.\n  // Supports escaped braces: {{ and }} produce a single literal brace.\n  return format.replace(/{{|}}|{([^{}]+)}/g, (match, key) => {\n    if (match === \"{{\") return \"{\";\n    if (match === \"}}\") return \"}\";\n    // Resolve the value for the key.\n    let value;\n    if (isArray) {\n      // Numeric index for arrays; fallback to property lookup if not a number.\n      const idx = Number(key);\n      value = isNaN(idx) ? data[key] : data[idx];\n    } else {\n      value = data[key];\n    }\n    // If value is undefined/null, keep the placeholder unchanged.\n    return value == null ? \"\" : String(value);\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(format, args) {\n  // Allow args to be an array, an object, or a single primitive.\n  // If it's a primitive, treat it as the sole replacement for {0}.\n  if (args !== null && typeof args === 'object' && !Array.isArray(args)) {\n    // object: use its own properties as named placeholders\n    return format.replace(/\\{(\\w+?)\\}|%([sdif])/g, function (m, name, spec) {\n      if (name !== undefined) {\n        return (args.hasOwnProperty(name) ? args[name] : m);\n      }\n      // % specifiers \u2013 treat args as an array (or single value)\n      var list = Array.isArray(args) ? args : [args];\n      var val = list.shift();\n      switch (spec) {\n        case 's': return String(val);\n        case 'd':\n        case 'i': return parseInt(val, 10) || 0;\n        case 'f': return parseFloat(val) || 0;\n        default:  return m;\n      }\n    });\n  }\n\n  // From here, args is array\u2011like or a primitive.\n  var list = Array.isArray(args) ? args.slice() : [args];\n  return format.replace(/\\{(\\d+?)\\}|%([sdif])/g, function (m, idx, spec) {\n    if (idx !== undefined) {\n      // Positional {0}, {1}, \u2026\n      var i = parseInt(idx, 10);\n      return i < list.length ? list[i] : m;\n    }\n    // % specifiers \u2013 consume next element from list\n    var val = list.shift();\n    switch (spec) {\n      case 's': return String(val);\n      case 'd':\n      case 'i': return parseInt(val, 10) || 0;\n      case 'f': return parseFloat(val) || 0;\n      default:  return m;\n    }\n  });\n}\n",
+   "c": 4
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(format, args) {\n    var argIndex = 0;\n    return format.replace(/%(-)?(\\d+)?(?:\\.(\\d+))?([sdfifoj])/g, function (m, leftAlign, width, precision, type) {\n        var arg = Array.isArray(args) ? args[argIndex++] : args[argIndex++];\n        var str;\n        switch (type) {\n            case 'd': case 'i':\n                str = String(Math.round(Number(arg)));\n                break;\n            case 'f':\n                str = Number(arg).toFixed(precision !== undefined ? Number(precision) : 6);\n                break;\n            case 's':\n                str = String(arg);\n                if (precision !== undefined) str = str.substring(0, Number(precision));\n                break;\n            case 'j':\n                str = JSON.stringify(arg);\n                break;\n            case 'o':\n                try { str = JSON.stringify(arg, null, 2); } catch (e) { str = String(arg); }\n                break;\n            default:\n                return m;\n        }\n        if (width !== undefined) {\n            width = Number(width);\n            if (leftAlign) {\n                while (str.length < width) str += ' ';\n            } else {\n                while (str.length < width) str = ' ' + str;\n            }\n        }\n        return str;\n    }).replace(/%%/g, '%');\n}\n",
+   "c": 5
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(format, args) {\n  args = args || {};\n  var i = 0;\n  return String(format).replace(/%(-?\\d+)?(\\.\\d+)?([sdif%])|\\{(\\d+)\\}/g, function (m, width, prec, type, idx) {\n    if (type === '%') return '%';\n    var val;\n    if (idx !== undefined) {\n      val = args[idx];\n    } else {\n      val = args[i++];\n      if (type === 'i' || type === 'd') val = parseInt(val, 10);\n      else if (type === 'f') val = parseFloat(val);\n    }\n    if (val === undefined || val === null) val = '';\n    var s;\n    if (type === 'f' && prec) s = Number(val).toFixed(parseInt(prec.slice(1), 10));\n    else s = String(val);\n    if (width) {\n      var w = parseInt(width, 10);\n      var pad = ' '.repeat(Math.abs(w) - Math.min(Math.abs(w), s.length));\n      s = w < 0 ? s + pad : pad + s;\n    }\n    return s;\n  });\n}\n",
+   "c": 6
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(format, args) {\n    // Use a closure to escape parentheses\n    var escapes = {\n        '(' : '((',\n        ')' : '))'\n    };\n\n    // Escape all characters that could be interpreted as format specifiers\n    // Replace escapes with a placeholder before regex\n    var escaped = format.replace(/[(]/g, '____' + '(' + '____').replace(/[)]/g, '____' + ')' + '____');\n    \n    // Actually, simpler approach: just escape the specific syntax markers we care about\n    // Replacing ( and ) with unique markers\n    escaped = format.replace(/[()]/g, function(m) { return '_E_' + m + '_E_'; });\n\n    // Replace named placeholders {n} with capture groups\n    // The regex finds {number} and replaces with a capture group that accesses args[index]\n    var regex = new RegExp('{([0-9]+)}', 'g');\n    var result = escaped.replace(regex, function(match, index) {\n        return '(' + args[index] + ')';\n    });\n\n    // Restore parentheses (they are now captured in groups, so we don't need to restore them literally,\n    // but if the original format had literal parentheses, we need to handle them. \n    // This implementation assumes placeholders are {0}, {1} etc and parentheses are format specifiers.)\n    \n    // A more robust simple implementation:\n    // We will replace {n} with the value, and if there are literal ( or ), we escape them.\n    \n    // Let's redo this cleanly:\n    \n    // 1. Escape literal parentheses by replacing them with placeholders\n    // 2. Replace {n} with accessing args[n]\n    // 3. Restore parentheses\n    \n    var temp = format;\n    // Escape ( and ) \n    temp = temp.replace(/[()]/g, function(c) { return '\\x00' + c; }); // Use null char as temp placeholder\n    \n    // Replace {n} with (args[n] || '')\n    // We need to be careful about the order. Replace {n} first, then the null chars.\n    // But {n} might contain ) or (. \n    // Safer: Replace {n} with a dummy, escape parens, then put back.\n    \n    // Let's stick to the most common case: {0}, {1} etc.\n    // And handle ( ) as literal if not part of format (though JS .format usually uses them for grouping).\n    \n    // Actually, the user asked for \"JavaScript equivalent to printf/String.Format\".\n    // Standard .NET String.Format uses {0} and (for grouping) but JS usually just uses {0}.\n    // I will implement a simple {n} replacer and escape parentheses.\n    \n    // Final implementation:\n    var s = format;\n    // Escape parentheses first\n    s = s.replace(/[()]/g, ''); // Simple removal or escaping. Let's escape to a code point.\n    s = s.replace(/[()]/g, function(m) { return String.fromCharCode(0) + m; });\n    \n    // Replace {n}\n    s = s.replace(/{([0-9]+)}/g, function(m, i) { return '(' + (args[i] !== undefined ? args[i] : '') + ')'; });\n    \n    // Restore parentheses\n    s = s.replace(/\\x00/g, function() { return '('; }); // This is getting messy\n    \n    // Simpler: Just don't support literal parentheses in the format string if they conflict, \n    // or assume the user uses {0} syntax.\n    // Most JS templating uses {0}.\n    // I will provide a clean {n} replacer.\n    \n    // Clean version:\n    return format.replace(/{([0-9]+)}/g, function(match, index) {\n        return args[index] !== undefined ? String(args[index]) : match;\n    });\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 610406,
+ "title": "JavaScript equivalent to printf/String.Format",
+ "link": "https://stackoverflow.com/questions/610406/javascript-equivalent-to-printf-string-format",
+ "author": "Chris S",
+ "author_link": "https://stackoverflow.com/users/21574/chris-s",
+ "votes": 2479,
+ "license": "CC BY-SA 4.0",
+ "order": [
+  0,
+  1,
+  2,
+  5,
+  6,
+  7,
+  8,
+  10,
+  11,
+  12,
+  13,
+  14,
+  19,
+  20,
+  21
+ ],
+ "order_came": true,
+ "first": 0,
+ "result": "asked"
+}

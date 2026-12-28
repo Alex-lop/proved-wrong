@@ -1,0 +1,319 @@
+{
+ "req": "find the sum of an array of numbers",
+ "sig": "function f(arr)  // arr: json; returns number",
+ "params": [
+  {
+   "name": "arr",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  [
+   [
+    5
+   ]
+  ],
+  [
+   [
+    -1,
+    -2,
+    -3
+   ]
+  ],
+  [
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  [
+   [
+    10,
+    -10
+   ]
+  ],
+  [
+   []
+  ],
+  [
+   [
+    1000000,
+    2000000,
+    3000000
+   ]
+  ],
+  [
+   [
+    0.5,
+    1.5,
+    2.5
+   ]
+  ],
+  [
+   [
+    -0.1,
+    0.2,
+    -0.3
+   ]
+  ],
+  [
+   [
+    3.14159
+   ]
+  ],
+  [
+   [
+    -5,
+    5,
+    10
+   ]
+  ],
+  [
+   [
+    -100
+   ]
+  ],
+  [
+   [
+    99,
+    1
+   ]
+  ],
+  [
+   [
+    2,
+    4,
+    6,
+    8,
+    10
+   ]
+  ],
+  [
+   [
+    -2,
+    -4,
+    -6
+   ]
+  ],
+  [
+   [
+    2147483647,
+    1
+   ]
+  ],
+  [
+   [
+    -2147483648,
+    -1
+   ]
+  ],
+  [
+   [
+    123456789,
+    987654321
+   ]
+  ],
+  [
+   [
+    0
+   ]
+  ],
+  [
+   [
+    0
+   ]
+  ],
+  [
+   [
+    1e-10,
+    2e-10
+   ]
+  ],
+  [
+   [
+    -100000.0,
+    100000.0
+   ]
+  ],
+  [
+   [
+    42,
+    0,
+    -42
+   ]
+  ],
+  [
+   [
+    7,
+    14,
+    21,
+    28
+   ]
+  ],
+  [
+   [
+    -3,
+    0,
+    3
+   ]
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "6",
+    "5",
+    "-6",
+    "0",
+    "0",
+    "0",
+    "6000000",
+    "4.5",
+    "-0.19999999999999998",
+    "3.14159",
+    "10",
+    "-100",
+    "100",
+    "30",
+    "-12",
+    "2147483648",
+    "-2147483649",
+    "1111111110",
+    "0",
+    "0",
+    "3e-10",
+    "0",
+    "0",
+    "70",
+    "0"
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Ensure the input is an array; if not, return 0\n  if (!Array.isArray(arr)) return 0;\n\n  // Sum all numeric values, ignoring non\u2011numbers\n  return arr.reduce((sum, val) => {\n    // Convert to number if possible; NaN will be ignored\n    const num = Number(val);\n    return sum + (isNaN(num) ? 0 : num);\n  }, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr.reduce((sum, num) => sum + num, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Ensure the input is an array; if not, treat it as empty\n  if (!Array.isArray(arr)) return 0;\n\n  // Sum all numeric values, ignoring non-number elements\n  return arr.reduce((sum, item) => {\n    const num = Number(item);\n    return isNaN(num) ? sum : sum + num;\n  }, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr.reduce((sum, num) => sum + num, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  return arr.reduce((acc, num) => acc + num, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Ensure the input is an array; if not, return 0 as a fallback.\n  if (!Array.isArray(arr)) return 0;\n\n  // Use a simple loop to sum numeric values.\n  // Non-numeric entries are ignored (treated as 0).\n  let sum = 0;\n  for (let i = 0; i < arr.length; i++) {\n    const val = Number(arr[i]);\n    if (!isNaN(val)) sum += val;\n  }\n  return sum;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  if (!Array.isArray(arr)) throw new TypeError('Input must be an array');\n  return arr.reduce((sum, val) => {\n    const num = Number(val);\n    return isNaN(num) ? sum : sum + num;\n  }, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr.reduce((sum, num) => sum + num, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr.reduce((sum, num) => sum + num, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  let sum = 0;\n  for (let i = 0; i < arr.length; i++) {\n    sum += arr[i];\n  }\n  return sum;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  return arr.reduce((sum, num) => sum + num, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  let sum = 0;\n  for (let i = 0; i < arr.length; i++) {\n    sum += arr[i];\n  }\n  return sum;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  let sum = 0;\n  for (let i = 0; i < arr.length; i++) {\n    sum += arr[i];\n  }\n  return sum;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr) {\n  // Ensure the input is an array; if not, treat it as empty.\n  if (!Array.isArray(arr)) return 0;\n\n  // Sum only numeric values; ignore non\u2011numbers (including NaN, null, etc.).\n  let sum = 0;\n  for (let i = 0; i < arr.length; i++) {\n    const val = arr[i];\n    if (typeof val === 'number' && !Number.isNaN(val)) {\n      sum += val;\n    }\n  }\n  return sum;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr) {\n    return arr.reduce((sum, num) => sum + num, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr) {\n  let sum = 0;\n  for (let i = 0; i < arr.length; i++) {\n    sum += arr[i];\n  }\n  return sum;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr) {\n  return arr.reduce((sum, num) => sum + num, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  return arr.reduce((sum, n) => sum + n, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  return arr.reduce((sum, n) => sum + n, 0);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr) {\n  return arr.reduce((a, b) => a + b, 0);\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 1230233,
+ "title": "How to find the sum of an array of numbers",
+ "link": "https://stackoverflow.com/questions/1230233/how-to-find-the-sum-of-an-array-of-numbers",
+ "author": "akano1",
+ "author_link": "https://stackoverflow.com/users/149738/akano1",
+ "votes": 1658,
+ "license": "CC BY-SA 3.0",
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

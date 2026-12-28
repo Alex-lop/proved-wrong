@@ -1,0 +1,297 @@
+{
+ "req": "Remove duplicate values from a JavaScript array",
+ "sig": "function f(array)  // array: json; returns list of values (json)",
+ "params": [
+  {
+   "name": "array",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   []
+  ],
+  [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  [
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   [
+    1,
+    2,
+    1,
+    3,
+    2
+   ]
+  ],
+  [
+   [
+    "a",
+    "b",
+    "a",
+    "c"
+   ]
+  ],
+  [
+   [
+    "",
+    "",
+    " "
+   ]
+  ],
+  [
+   [
+    true,
+    false,
+    true
+   ]
+  ],
+  [
+   [
+    {},
+    {}
+   ]
+  ],
+  [
+   [
+    {
+     "id": 1
+    },
+    {
+     "id": 1
+    }
+   ]
+  ],
+  [
+   [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ]
+  ],
+  [
+   [
+    1,
+    "1",
+    1
+   ]
+  ],
+  [
+   [
+    true,
+    "true",
+    true
+   ]
+  ],
+  [
+   [
+    false,
+    0,
+    "false"
+   ]
+  ],
+  [
+   [
+    {},
+    {
+     "a": 1
+    },
+    {}
+   ]
+  ],
+  [
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    5,
+    4,
+    3,
+    2,
+    1
+   ]
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "[]",
+    "[1,2,3]",
+    "[1]",
+    "[1,2,3]",
+    "[\"a\",\"b\",\"c\"]",
+    "[\"\",\" \"]",
+    "[true,false]",
+    "[{},{}]",
+    "[{\"id\":1},{\"id\":1}]",
+    "[[1],[1],[2]]",
+    "[1,\"1\"]",
+    "[true,\"true\"]",
+    "[false,0,\"false\"]",
+    "[{},{\"a\":1},{}]",
+    "[1,2,3,4,5]"
+   ],
+   "n": 17,
+   "say": null
+  },
+  {
+   "out": [
+    "[]",
+    "[1,2,3]",
+    "[1]",
+    "[1,2,3]",
+    "[\"a\",\"b\",\"c\"]",
+    "[\"\",\" \"]",
+    "[true,false]",
+    "[{}]",
+    "[{\"id\":1}]",
+    "[[1],[2]]",
+    "[1,\"1\"]",
+    "[true,\"true\"]",
+    "[false,0,\"false\"]",
+    "[{},{\"a\":1}]",
+    "[1,2,3,4,5]"
+   ],
+   "n": 3,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array) {\n    return Array.from(new Set(array));\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array) {\n    return Array.from(new Set(array));\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array) {\n    return Array.from(new Set(array));\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array) {\n    return [...new Set(array)];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(array) {\n  return Array.from(new Set(array));\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(array) {\n    return [...new Set(array)];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(array) {\n  // Ensure the input is an array; if not, return an empty array\n  if (!Array.isArray(array)) return [];\n\n  const seen = new Set();\n  const result = [];\n\n  for (const item of array) {\n    // Use JSON.stringify for deep comparison of objects/arrays\n    const key = typeof item === 'object' && item !== null ? JSON.stringify(item) : item;\n    if (!seen.has(key)) {\n      seen.add(key);\n      result.push(item);\n    }\n  }\n\n  return result;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(array) {\n    return Array.from(new Set(array));\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(array) {\n    // Ensure the input is an array; if not, return an empty array.\n    if (!Array.isArray(array)) return [];\n\n    // Use a Set to filter out duplicate entries.\n    // For JSON values that are objects or arrays, we stringify them to compare.\n    const seen = new Set();\n    const result = [];\n\n    for (const item of array) {\n        // Primitive types can be stored directly.\n        // For objects/arrays, use JSON.stringify as a simple deep comparison.\n        const key = (item !== null && typeof item === 'object')\n            ? JSON.stringify(item)\n            : item;\n\n        if (!seen.has(key)) {\n            seen.add(key);\n            result.push(item);\n        }\n    }\n\n    return result;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(array) {\n  return Array.from(new Set(array));\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(array) {\n  return Array.from(new Set(array));\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(array) {\n    // Ensure the input is an array; if not, return an empty array.\n    if (!Array.isArray(array)) return [];\n\n    // Use a Set to filter out duplicate values while preserving order.\n    const seen = new Set();\n    const result = [];\n\n    for (const item of array) {\n        // For objects/arrays, JSON.stringify creates a stable representation.\n        // Primitive values are used directly.\n        const key = (item !== null && typeof item === 'object')\n            ? JSON.stringify(item)\n            : item;\n\n        if (!seen.has(key)) {\n            seen.add(key);\n            result.push(item);\n        }\n    }\n\n    return result;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(array) {\n  // Ensure the input is an array; if not, return an empty array.\n  if (!Array.isArray(array)) return [];\n\n  // Use a Set to filter out duplicate values while preserving order.\n  const seen = new Set();\n  const result = [];\n\n  for (const item of array) {\n    if (!seen.has(item)) {\n      seen.add(item);\n      result.push(item);\n    }\n  }\n\n  return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(array) {\n  const seen = new Set();\n  return array.filter(item => {\n    if (seen.has(item)) {\n      return false;\n    }\n    seen.add(item);\n    return true;\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(array) {\n  const seen = new Set();\n  return array.filter(item => {\n    if (seen.has(item)) {\n      return false;\n    }\n    seen.add(item);\n    return true;\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(array) {\n    // Ensure the input is an array; if not, return an empty array\n    if (!Array.isArray(array)) return [];\n\n    // Use a Set to filter out duplicate values while preserving order\n    const seen = new Set();\n    const result = [];\n\n    for (let i = 0; i < array.length; i++) {\n        const val = array[i];\n        if (!seen.has(val)) {\n            seen.add(val);\n            result.push(val);\n        }\n    }\n\n    return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(array) {\n  return [...new Set(array)];\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(array) {\n  return Array.from(new Set(array));\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(array) {\n  return Array.from(new Set(array));\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(array) {\n  return Array.from(new Set(array));\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": {
+  "j": 5,
+  "out": "[\" \",\"\"]"
+ },
+ "twist_ran": true,
+ "id": 9229645,
+ "title": "Remove duplicate values from a JavaScript array",
+ "link": "https://stackoverflow.com/questions/9229645/remove-duplicate-values-from-a-javascript-array",
+ "author": "kramden88",
+ "author_link": "https://stackoverflow.com/users/814908/kramden88",
+ "votes": 2549,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": 7,
+ "result": "asked"
+}

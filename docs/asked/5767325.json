@@ -1,0 +1,436 @@
+{
+ "req": "remove a specific item from an array",
+ "sig": "function f(arr, item)  // arr: json; item: json; returns json (array)",
+ "params": [
+  {
+   "name": "arr",
+   "type": "json"
+  },
+  {
+   "name": "item",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   [
+    "a",
+    "b",
+    "c"
+   ],
+   "b"
+  ],
+  [
+   [
+    "a",
+    "b",
+    "c"
+   ],
+   "d"
+  ],
+  [
+   [
+    1,
+    2,
+    3,
+    2,
+    4
+   ],
+   2
+  ],
+  [
+   [
+    1,
+    2,
+    3,
+    2,
+    4
+   ],
+   "2"
+  ],
+  [
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   2
+  ],
+  [
+   [],
+   "any"
+  ],
+  [
+   [
+    "x",
+    "x",
+    "x"
+   ],
+   "x"
+  ],
+  [
+   [
+    true,
+    false,
+    true
+   ],
+   true
+  ],
+  [
+   [
+    null,
+    null,
+    5
+   ],
+   null
+  ],
+  [
+   [
+    "apple",
+    "banana",
+    "apple"
+   ],
+   "apple"
+  ],
+  [
+   [
+    {
+     "id": 1
+    },
+    {
+     "id": 2
+    },
+    {
+     "id": 1
+    }
+   ],
+   {
+    "id": 1
+   }
+  ],
+  [
+   [
+    {
+     "a": 1
+    },
+    {
+     "a": "1"
+    }
+   ],
+   {
+    "a": 1
+   }
+  ],
+  [
+   [
+    0,
+    false,
+    "0"
+   ],
+   0
+  ],
+  [
+   [
+    true,
+    1,
+    "true"
+   ],
+   true
+  ],
+  [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   [
+    [
+     [
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ]
+    ]
+   ],
+   [
+    [
+     1
+    ]
+   ]
+  ],
+  [
+   [
+    "2021-01-01",
+    "2022-01-01"
+   ],
+   "2021-01-01"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "[\"a\",\"c\"]",
+    "[\"a\",\"b\",\"c\"]",
+    "[1,3,4]",
+    "[1,2,3,2,4]",
+    "[\"1\",\"2\",\"3\"]",
+    "[]",
+    "[]",
+    "[false]",
+    "[5]",
+    "[\"banana\"]",
+    "[{\"id\":1},{\"id\":2},{\"id\":1}]",
+    "[{\"a\":1},{\"a\":\"1\"}]",
+    "[false,\"0\"]",
+    "[1,\"true\"]",
+    "[[1,2],[3,4],[1,2]]",
+    "[[[1]],[[1]]]",
+    "[\"2022-01-01\"]"
+   ],
+   "n": 13,
+   "say": null
+  },
+  {
+   "out": [
+    "[\"a\",\"c\"]",
+    "[\"a\",\"b\",\"c\"]",
+    "[1,3,2,4]",
+    "[1,2,3,2,4]",
+    "[\"1\",\"2\",\"3\"]",
+    "[]",
+    "[\"x\",\"x\"]",
+    "[false,true]",
+    "[null,5]",
+    "[\"banana\",\"apple\"]",
+    "[{\"id\":1},{\"id\":2},{\"id\":1}]",
+    "[{\"a\":1},{\"a\":\"1\"}]",
+    "[false,\"0\"]",
+    "[1,\"true\"]",
+    "[[1,2],[3,4],[1,2]]",
+    "[[[1]],[[1]]]",
+    "[\"2022-01-01\"]"
+   ],
+   "n": 4,
+   "say": null
+  },
+  {
+   "out": [
+    "[\"a\",\"c\"]",
+    "[\"a\",\"b\",\"c\"]",
+    "[1,3,4]",
+    "[1,2,3,2,4]",
+    "[\"1\",\"2\",\"3\"]",
+    "[]",
+    "[]",
+    "[false]",
+    "[5]",
+    "[\"banana\"]",
+    "[{\"id\":2}]",
+    "[{\"a\":\"1\"}]",
+    "[false,\"0\"]",
+    "[1,\"true\"]",
+    "[[3,4]]",
+    "[]",
+    "[\"2022-01-01\"]"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "[\"a\",\"c\"]",
+    "[\"a\",\"b\",\"c\"]",
+    "[1,3,4]",
+    "[1,2,3,2,4]",
+    "[\"1\",\"2\",\"3\"]",
+    "[]",
+    "[]",
+    "[false]",
+    "[5]",
+    "[\"banana\"]",
+    "[{\"id\":2}]",
+    "[{\"a\":\"1\"}]",
+    "[false,\"0\"]",
+    "[1,\"true\"]",
+    "[[3,4]]",
+    "[[[1]],[[1]]]",
+    "[\"2022-01-01\"]"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "[\"a\",\"c\"]",
+    "[\"a\",\"b\",\"c\"]",
+    "[1,3,2,4]",
+    "[1,2,3,2,4]",
+    "[\"1\",\"2\",\"3\"]",
+    "[]",
+    "[\"x\",\"x\"]",
+    "[false,true]",
+    "[null,5]",
+    "[\"banana\",\"apple\"]",
+    "[{\"id\":2},{\"id\":1}]",
+    "[{\"a\":\"1\"}]",
+    "[false,\"0\"]",
+    "[1,\"true\"]",
+    "[[3,4],[1,2]]",
+    "[[[1]]]",
+    "[\"2022-01-01\"]"
+   ],
+   "n": 1,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, item) {\n    return arr.filter(element => element !== item);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, item) {\n    return arr.filter(element => element !== item);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, item) {\n    return arr.filter(el => el !== item);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr, item) {\n  // Ensure we are working with an array; if not, return an empty array\n  if (!Array.isArray(arr)) return [];\n\n  // Use strict equality to match the exact item to remove.\n  // Filter out only the first occurrence of the item.\n  let removed = false;\n  return arr.filter(element => {\n    if (!removed && element === item) {\n      removed = true;\n      return false; // skip this element\n    }\n    return true; // keep all others\n  });\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, item) {\n    return arr.filter(el => el !== item);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr, item) {\n  // Ensure we are working with an array; if not, return an empty array\n  if (!Array.isArray(arr)) return [];\n\n  // Use strict equality to match the exact item.\n  // For objects/arrays, JSON.stringify provides a simple deep comparison.\n  const isPrimitive = (v) => (v === null) || (typeof v !== 'object');\n  const serialize = (v) => isPrimitive(v) ? v : JSON.stringify(v);\n\n  const target = serialize(item);\n  return arr.filter(el => serialize(el) !== target);\n}\n",
+   "c": 2
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(arr, item) {\n    return arr.filter(x => x !== item);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr, item) {\n  // Ensure we work with a copy to avoid mutating the original array\n  const result = [];\n  for (let i = 0; i < arr.length; i++) {\n    if (arr[i] !== item) result.push(arr[i]);\n  }\n  return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, item) {\n  const index = arr.indexOf(item);\n  if (index === -1) return arr;\n  return [...arr.slice(0, index), ...arr.slice(index + 1)];\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, item) {\n  return arr.filter((x) => x !== item);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, item) {\n  return arr.filter(function(element) {\n    return element !== item;\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, item) {\n  const idx = arr.indexOf(item);\n  if (idx !== -1) arr.splice(idx, 1);\n  return arr;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr, item) {\n  // Ensure we work with a shallow copy to avoid mutating the original array\n  const result = [];\n  for (let i = 0; i < arr.length; i++) {\n    // Use strict equality to match the exact item; for objects this checks reference equality\n    if (arr[i] !== item) result.push(arr[i]);\n  }\n  return result;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(arr, item) {\n  return arr.filter(function(element) {\n    return element !== item;\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, item) {\n  return arr.filter(function(a) {\n    return !(a === item || (typeof a === \"object\" && typeof item === \"object\" && Object.keys(a).every(function(k) { return a[k] === item[k]; })));\n  });\n}\n",
+   "c": 3
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(arr, item) {\n  const idx = arr.indexOf(item);\n  if (idx > -1) arr.splice(idx, 1);\n  return arr;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(arr, item) {\n  // Ensure we are working with an array; if not, return an empty array\n  if (!Array.isArray(arr)) return [];\n\n  // Use strict equality to match the exact item.\n  // For objects/arrays, JSON.stringify provides a simple deep comparison.\n  const isPrimitive = (v) => (v === null) || (typeof v !== 'object');\n\n  const match = isPrimitive(item)\n    ? (elem) => elem === item\n    : (elem) => {\n        try {\n          return JSON.stringify(elem) === JSON.stringify(item);\n        } catch (_) {\n          return false;\n        }\n      };\n\n  // Build a new array without the first occurrence of the matching item\n  const result = [];\n  let removed = false;\n  for (const elem of arr) {\n    if (!removed && match(elem)) {\n      removed = true; // skip this element\n      continue;\n    }\n    result.push(elem);\n  }\n  return result;\n}\n",
+   "c": 4
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, item) {\n  return arr.filter(function (x) {\n    return x !== item;\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, item) {\n  return Array.isArray(arr) ? arr.filter(x => x !== item) : arr;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(arr, item) {\n  if (!Array.isArray(arr)) return arr;\n  return arr.filter(function (x) {\n    return x !== item;\n  });\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": {
+  "j": 0,
+  "out": "[\"c\",\"a\"]"
+ },
+ "twist_ran": true,
+ "id": 5767325,
+ "title": "How can I remove a specific item from an array in JavaScript?",
+ "link": "https://stackoverflow.com/questions/5767325/how-can-i-remove-a-specific-item-from-an-array-in-javascript",
+ "author": "Walker",
+ "author_link": "https://stackoverflow.com/users/364969/walker",
+ "votes": 12262,
+ "license": "CC BY-SA 4.0",
+ "order": [
+  0,
+  1,
+  2,
+  5,
+  6,
+  7,
+  8,
+  9,
+  12,
+  13,
+  16
+ ],
+ "order_came": true,
+ "first": 2,
+ "result": "asked"
+}

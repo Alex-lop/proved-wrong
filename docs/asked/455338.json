@@ -1,0 +1,266 @@
+{
+ "req": "check if an object has a key",
+ "sig": "function f(obj, key)  // obj: json; key: string; returns boolean",
+ "params": [
+  {
+   "name": "obj",
+   "type": "json"
+  },
+  {
+   "name": "key",
+   "type": "string"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   {
+    "a": 1,
+    "b": 2
+   },
+   "a"
+  ],
+  [
+   {
+    "a": 1,
+    "b": 2
+   },
+   "c"
+  ],
+  [
+   {},
+   "any"
+  ],
+  [
+   {
+    "null": null
+   },
+   "null"
+  ],
+  [
+   {
+    "true": true
+   },
+   "true"
+  ],
+  [
+   {
+    "false": false
+   },
+   "false"
+  ],
+  [
+   {
+    "nested": {
+     "x": 10
+    }
+   },
+   "nested"
+  ],
+  [
+   {
+    "nested": {
+     "x": 10
+    }
+   },
+   "x"
+  ],
+  [
+   {
+    "0": "zero",
+    "": "empty"
+   },
+   "0"
+  ],
+  [
+   {
+    "": ""
+   },
+   "missing"
+  ],
+  [
+   {
+    "list": [
+     1,
+     2,
+     3
+    ]
+   },
+   "list"
+  ],
+  [
+   {
+    "list": [
+     1,
+     2,
+     3
+    ]
+   },
+   "0"
+  ],
+  [
+   {
+    "a": null
+   },
+   "a"
+  ],
+  [
+   {
+    "a": 0
+   },
+   "a"
+  ],
+  [
+   {
+    "a": false
+   },
+   "a"
+  ],
+  [
+   {
+    "a": "value"
+   },
+   "a"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "true",
+    "false",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure obj is an object (excluding null) and key is a string\n  if (obj === null || typeof obj !== 'object' || typeof key !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) enumerable properties\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure obj is an object (excluding null) and key is a string\n  if (obj === null || typeof obj !== 'object' || typeof key !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) keys\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  return key in obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, key) {\n    return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  return key in obj;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure obj is an object (excluding null) and key is a string\n  if (obj === null || typeof obj !== 'object' || typeof key !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) enumerable properties\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure obj is an object (excluding null) and key is a string\n  if (obj === null || typeof obj !== 'object' || typeof key !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) enumerable properties\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, key) {\n  // Ensure obj is an object (excluding null) and key is a string\n  if (obj === null || typeof obj !== 'object' || typeof key !== 'string') {\n    return false;\n  }\n  // Use hasOwnProperty to check only own enumerable properties\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key) {\n  return obj !== null && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key) {\n  return obj !== null && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, key) {\n  return obj !== null && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, key) {\n  return obj != null && Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key) {\n  if (obj === null || typeof obj !== \"object\") return false;\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key) {\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, key) {\n  if (obj === null || typeof obj !== \"object\") return false;\n  return Object.prototype.hasOwnProperty.call(obj, key);\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 455338,
+ "title": "How do I check if an object has a key in JavaScript?",
+ "link": "https://stackoverflow.com/questions/455338/how-do-i-check-if-an-object-has-a-key-in-javascript",
+ "author": "kevin",
+ "author_link": null,
+ "votes": 2032,
+ "license": null,
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

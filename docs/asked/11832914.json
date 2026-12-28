@@ -1,0 +1,264 @@
+{
+ "req": "round to at most 2 decimal places, if necessary",
+ "sig": "function f(value)  // value: number; returns number",
+ "params": [
+  {
+   "name": "value",
+   "type": "number"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   1.2
+  ],
+  [
+   1.23
+  ],
+  [
+   1.234
+  ],
+  [
+   1.235
+  ],
+  [
+   1.236
+  ],
+  [
+   1.999
+  ],
+  [
+   2.005
+  ],
+  [
+   2.0049
+  ],
+  [
+   0.005
+  ],
+  [
+   0.0049
+  ],
+  [
+   -1.234
+  ],
+  [
+   -0.001
+  ],
+  [
+   -0.005
+  ],
+  [
+   123456.78901
+  ],
+  [
+   1.0
+  ],
+  [
+   1.0
+  ],
+  [
+   1.0001
+  ],
+  [
+   1.9999
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "0",
+    "1",
+    "1.2",
+    "1.23",
+    "1.23",
+    "1.24",
+    "1.24",
+    "2",
+    "2",
+    "2",
+    "0.01",
+    "0",
+    "-1.23",
+    "0",
+    "-0.01",
+    "123456.79",
+    "1",
+    "1",
+    "1",
+    "2"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "0",
+    "1",
+    "1.2",
+    "1.23",
+    "1.23",
+    "1.24",
+    "1.24",
+    "2",
+    "2.01",
+    "2",
+    "0.01",
+    "0",
+    "-1.23",
+    "0",
+    "0",
+    "123456.79",
+    "1",
+    "1",
+    "1",
+    "2"
+   ],
+   "n": 19,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return +value.toFixed(2);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Return NaN for non\u2011numeric inputs\n  if (typeof value !== 'number' || !Number.isFinite(value)) return NaN;\n  // Round to two decimal places; if the number already has \u22642 decimals,\n  // this leaves it unchanged.\n  return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  const rounded = Math.round(value * 100) / 100;\n  return Number(rounded.toFixed(2));\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // If the input is not a finite number, just return it unchanged\n  if (!Number.isFinite(value)) return value;\n  // Round to two decimal places\n  return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Return the original value for non\u2011finite numbers.\n  if (!Number.isFinite(value)) return value;\n  // Round to two decimal places.\n  const rounded = Math.round(value * 100) / 100;\n  return rounded;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Ensure the input is a valid number\n  if (typeof value !== 'number' || !Number.isFinite(value)) return NaN;\n  // Round to two decimal places; if fewer decimals exist, the value remains unchanged\n  return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Ensure the input is a valid number; otherwise return NaN\n  if (typeof value !== 'number' || !Number.isFinite(value)) return NaN;\n  // Round to at most two decimal places\n  return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Math.round((value + Number.EPSILON) * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Math.round(value * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Math.round((value + Number.EPSILON) * 100) / 100;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Math.round((value + Number.EPSILON) * 100) / 100;\n}\n",
+   "c": 1
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 11832914,
+ "title": "How to round to at most 2 decimal places, if necessary",
+ "link": "https://stackoverflow.com/questions/11832914/how-to-round-to-at-most-2-decimal-places-if-necessary",
+ "author": "stinkycheeseman",
+ "author_link": "https://stackoverflow.com/users/360705/stinkycheeseman",
+ "votes": 4338,
+ "license": "CC BY-SA 4.0",
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "order_came": true,
+ "first": 8,
+ "result": "asked"
+}

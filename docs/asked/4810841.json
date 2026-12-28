@@ -1,0 +1,393 @@
+{
+ "req": "pretty-print JSON",
+ "sig": "function f(input)  // input: json; returns a formatted JSON string",
+ "params": [
+  {
+   "name": "input",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   {
+    "a": 1
+   }
+  ],
+  [
+   {
+    "a": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  [
+   {
+    "nested": {
+     "x": true,
+     "y": null
+    }
+   }
+  ],
+  [
+   {
+    "emptyArray": []
+   }
+  ],
+  [
+   {
+    "emptyObject": {}
+   }
+  ],
+  [
+   {
+    "longString": "abcdefghijklmnopqrstuvwxyz"
+   }
+  ],
+  [
+   {
+    "number": 1234567890
+   }
+  ],
+  [
+   {
+    "bool": false
+   }
+  ],
+  [
+   {
+    "mixed": [
+     1,
+     "two",
+     null,
+     true,
+     {
+      "k": "v"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "unicode": "\ud83d\ude00\ud83d\ude80"
+   }
+  ],
+  [
+   {
+    "spaced keys": {
+     "a b": 1
+    }
+   }
+  ],
+  [
+   {
+    "newline\nkey": "value"
+   }
+  ],
+  [
+   {
+    "duplicate": {
+     "a": 2
+    }
+   }
+  ],
+  [
+   {
+    "arrayOfObjects": [
+     {
+      "id": 1
+     },
+     {
+      "id": 2
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "deep": {
+     "a": {
+      "b": {
+       "c": {
+        "d": 4
+       }
+      }
+     }
+    }
+   }
+  ],
+  [
+   {
+    "date": "2026-12-28T12:34:56Z"
+   }
+  ],
+  [
+   {
+    "html": "<div>test</div>"
+   }
+  ],
+  [
+   {
+    "escaped": "Line1\\nLine2"
+   }
+  ],
+  [
+   {
+    "bigNumber": 1e+30
+   }
+  ],
+  [
+   {
+    "nullValue": null
+   }
+  ],
+  [
+   {
+    "booleanString": "true"
+   }
+  ],
+  [
+   {
+    "singleQuote": "'single quotes'"
+   }
+  ],
+  [
+   {
+    "mixedTypes": {
+     "num": 42,
+     "str": "text",
+     "arr": [
+      1,
+      "2"
+     ],
+     "obj": {
+      "k": null
+     }
+    }
+   }
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "\"{\\n    \\\"a\\\": 1\\n}\"",
+    "\"{\\n    \\\"a\\\": [\\n        1,\\n        2,\\n        3\\n    ]\\n}\"",
+    "\"{\\n    \\\"nested\\\": {\\n        \\\"x\\\": true,\\n        \\\"y\\\": null\\n    }\\n}\"",
+    "\"{\\n    \\\"emptyArray\\\": []\\n}\"",
+    "\"{\\n    \\\"emptyObject\\\": {}\\n}\"",
+    "\"{\\n    \\\"longString\\\": \\\"abcdefghijklmnopqrstuvwxyz\\\"\\n}\"",
+    "\"{\\n    \\\"number\\\": 1234567890\\n}\"",
+    "\"{\\n    \\\"bool\\\": false\\n}\"",
+    "\"{\\n    \\\"mixed\\\": [\\n        1,\\n        \\\"two\\\",\\n        null,\\n        true,\\n        {\\n            \\\"k\\\": \\\"v\\\"\\n        }\\n    ]\\n}\"",
+    "\"{\\n    \\\"unicode\\\": \\\"\ud83d\ude00\ud83d\ude80\\\"\\n}\"",
+    "\"{\\n    \\\"spaced keys\\\": {\\n        \\\"a b\\\": 1\\n    }\\n}\"",
+    "\"{\\n    \\\"newline\\\\nkey\\\": \\\"value\\\"\\n}\"",
+    "\"{\\n    \\\"duplicate\\\": {\\n        \\\"a\\\": 2\\n    }\\n}\"",
+    "\"{\\n    \\\"arrayOfObjects\\\": [\\n        {\\n            \\\"id\\\": 1\\n        },\\n        {\\n            \\\"id\\\": 2\\n        }\\n    ]\\n}\"",
+    "\"{\\n    \\\"deep\\\": {\\n        \\\"a\\\": {\\n            \\\"b\\\": {\\n                \\\"c\\\": {\\n                    \\\"d\\\": 4\\n                }\\n            }\\n        }\\n    }\\n}\"",
+    "\"{\\n    \\\"date\\\": \\\"2026-12-28T12:34:56Z\\\"\\n}\"",
+    "\"{\\n    \\\"html\\\": \\\"<div>test</div>\\\"\\n}\"",
+    "\"{\\n    \\\"escaped\\\": \\\"Line1\\\\\\\\nLine2\\\"\\n}\"",
+    "\"{\\n    \\\"bigNumber\\\": 1e+30\\n}\"",
+    "\"{\\n    \\\"nullValue\\\": null\\n}\"",
+    "\"{\\n    \\\"booleanString\\\": \\\"true\\\"\\n}\"",
+    "\"{\\n    \\\"singleQuote\\\": \\\"'single quotes'\\\"\\n}\"",
+    "\"{\\n    \\\"mixedTypes\\\": {\\n        \\\"num\\\": 42,\\n        \\\"str\\\": \\\"text\\\",\\n        \\\"arr\\\": [\\n            1,\\n            \\\"2\\\"\\n        ],\\n        \\\"obj\\\": {\\n            \\\"k\\\": null\\n        }\\n    }\\n}\""
+   ],
+   "n": 2,
+   "say": null
+  },
+  {
+   "out": [
+    "\"{\\n  \\\"a\\\": 1\\n}\"",
+    "\"{\\n  \\\"a\\\": [\\n    1,\\n    2,\\n    3\\n  ]\\n}\"",
+    "\"{\\n  \\\"nested\\\": {\\n    \\\"x\\\": true,\\n    \\\"y\\\": null\\n  }\\n}\"",
+    "\"{\\n  \\\"emptyArray\\\": []\\n}\"",
+    "\"{\\n  \\\"emptyObject\\\": {}\\n}\"",
+    "\"{\\n  \\\"longString\\\": \\\"abcdefghijklmnopqrstuvwxyz\\\"\\n}\"",
+    "\"{\\n  \\\"number\\\": 1234567890\\n}\"",
+    "\"{\\n  \\\"bool\\\": false\\n}\"",
+    "\"{\\n  \\\"mixed\\\": [\\n    1,\\n    \\\"two\\\",\\n    null,\\n    true,\\n    {\\n      \\\"k\\\": \\\"v\\\"\\n    }\\n  ]\\n}\"",
+    "\"{\\n  \\\"unicode\\\": \\\"\ud83d\ude00\ud83d\ude80\\\"\\n}\"",
+    "\"{\\n  \\\"spaced keys\\\": {\\n    \\\"a b\\\": 1\\n  }\\n}\"",
+    "\"{\\n  \\\"newline\\\\nkey\\\": \\\"value\\\"\\n}\"",
+    "\"{\\n  \\\"duplicate\\\": {\\n    \\\"a\\\": 2\\n  }\\n}\"",
+    "\"{\\n  \\\"arrayOfObjects\\\": [\\n    {\\n      \\\"id\\\": 1\\n    },\\n    {\\n      \\\"id\\\": 2\\n    }\\n  ]\\n}\"",
+    "\"{\\n  \\\"deep\\\": {\\n    \\\"a\\\": {\\n      \\\"b\\\": {\\n        \\\"c\\\": {\\n          \\\"d\\\": 4\\n        }\\n      }\\n    }\\n  }\\n}\"",
+    "\"{\\n  \\\"date\\\": \\\"2026-12-28T12:34:56Z\\\"\\n}\"",
+    "\"{\\n  \\\"html\\\": \\\"<div>test</div>\\\"\\n}\"",
+    "\"{\\n  \\\"escaped\\\": \\\"Line1\\\\\\\\nLine2\\\"\\n}\"",
+    "\"{\\n  \\\"bigNumber\\\": 1e+30\\n}\"",
+    "\"{\\n  \\\"nullValue\\\": null\\n}\"",
+    "\"{\\n  \\\"booleanString\\\": \\\"true\\\"\\n}\"",
+    "\"{\\n  \\\"singleQuote\\\": \\\"'single quotes'\\\"\\n}\"",
+    "\"{\\n  \\\"mixedTypes\\\": {\\n    \\\"num\\\": 42,\\n    \\\"str\\\": \\\"text\\\",\\n    \\\"arr\\\": [\\n      1,\\n      \\\"2\\\"\\n    ],\\n    \\\"obj\\\": {\\n      \\\"k\\\": null\\n    }\\n  }\\n}\""
+   ],
+   "n": 16,
+   "say": null
+  },
+  {
+   "out": [
+    "\"{\\\"a\\\":\\n  1\\n}\"",
+    "\"{\\\"a\\\":\\n  ,[\\\"0\\\":\\n    1,\\\"1\\\":\\n    2,\\\"2\\\":\\n    3\\n  ]\\n}\"",
+    "\"{\\\"nested\\\":\\n  ,{\\\"x\\\":\\n    true,\\\"y\\\":\\n    null\\n  }\\n}\"",
+    "\"{\\\"emptyArray\\\":\\n  ,[\\n  ]\\n}\"",
+    "\"{\\\"emptyObject\\\":\\n  ,{\\n  }\\n}\"",
+    "\"{\\\"longString\\\":\\n  \\\"abcdefghijklmnopqrstuvwxyz\\\"\\n}\"",
+    "\"{\\\"number\\\":\\n  1234567890\\n}\"",
+    "\"{\\\"bool\\\":\\n  false\\n}\"",
+    "\"{\\\"mixed\\\":\\n  ,[\\\"0\\\":\\n    1,\\\"1\\\":\\n    \\\"two\\\",\\\"2\\\":\\n    null,\\\"3\\\":\\n    true,\\\"4\\\":\\n    ,{\\\"k\\\":\\n      \\\"v\\\"\\n    }\\n  ]\\n}\"",
+    "\"{\\\"unicode\\\":\\n  \\\"\ud83d\ude00\ud83d\ude80\\\"\\n}\"",
+    "\"{\\\"spaced keys\\\":\\n  ,{\\\"a b\\\":\\n    1\\n  }\\n}\"",
+    "\"{\\\"newline\\\\nkey\\\":\\n  \\\"value\\\"\\n}\"",
+    "\"{\\\"duplicate\\\":\\n  ,{\\\"a\\\":\\n    2\\n  }\\n}\"",
+    "\"{\\\"arrayOfObjects\\\":\\n  ,[\\\"0\\\":\\n    ,{\\\"id\\\":\\n      1\\n    },\\\"1\\\":\\n    ,{\\\"id\\\":\\n      2\\n    }\\n  ]\\n}\"",
+    "\"{\\\"deep\\\":\\n  ,{\\\"a\\\":\\n    ,{\\\"b\\\":\\n      ,{\\\"c\\\":\\n        ,{\\\"d\\\":\\n          4\\n        }\\n      }\\n    }\\n  }\\n}\"",
+    "\"{\\\"date\\\":\\n  \\\"2026-12-28T12:34:56Z\\\"\\n}\"",
+    "\"{\\\"html\\\":\\n  \\\"<div>test</div>\\\"\\n}\"",
+    "\"{\\\"escaped\\\":\\n  \\\"Line1\\\\\\\\nLine2\\\"\\n}\"",
+    "\"{\\\"bigNumber\\\":\\n  1e+30\\n}\"",
+    "\"{\\\"nullValue\\\":\\n  null\\n}\"",
+    "\"{\\\"booleanString\\\":\\n  \\\"true\\\"\\n}\"",
+    "\"{\\\"singleQuote\\\":\\n  \\\"'single quotes'\\\"\\n}\"",
+    "\"{\\\"mixedTypes\\\":\\n  ,{\\\"num\\\":\\n    42,\\\"str\\\":\\n    \\\"text\\\",\\\"arr\\\":\\n    ,[\\\"0\\\":\\n      1,\\\"1\\\":\\n      \\\"2\\\"\\n    ],\\\"obj\\\":\\n    ,{\\\"k\\\":\\n      null\\n    }\\n  }\\n}\""
+   ],
+   "n": 1,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input) {\n    return JSON.stringify(input, null, 4);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input) {\n    return JSON.stringify(input, null, 2);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input) {\n    return JSON.stringify(input, null, 4);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(input) {\n  // Ensure we have a string representation of JSON\n  let jsonStr;\n  if (typeof input === 'string') {\n    jsonStr = input.trim();\n  } else {\n    try {\n      jsonStr = JSON.stringify(input);\n    } catch (e) {\n      throw new Error('Invalid input: unable to convert to JSON string');\n    }\n  }\n\n  // Parse the JSON to verify it's valid and to work with its structure\n  let data;\n  try {\n    data = JSON.parse(jsonStr);\n  } catch (e) {\n    throw new Error('Invalid JSON input');\n  }\n\n  // Use built\u2011in JSON.stringify with spacing for pretty\u2011printing\n  // 2 spaces indentation is a common default; adjust as needed.\n  return JSON.stringify(data, null, 2);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input) {\n    return JSON.stringify(input, null, 2);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(input) {\n  return JSON.stringify(input, null, 2);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(input) {\n    return JSON.stringify(input, null, 2);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(input) {\n  return JSON.stringify(input, null, 2);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(input) {\n  return JSON.stringify(input, null, 2);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(input) {\n  // If input is a JSON string, parse it; otherwise assume it's already an object.\n  let obj;\n  if (typeof input === 'string') {\n    try {\n      obj = JSON.parse(input);\n    } catch (e) {\n      // If parsing fails, just return the original string (could be plain text).\n      return input;\n    }\n  } else {\n    obj = input;\n  }\n  // Pretty\u2011print with 2 spaces indentation.\n  return JSON.stringify(obj, null, 2);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(input) {\n  if (typeof input === 'string') {\n    try {\n      input = JSON.parse(input);\n    } catch (e) {\n      return input;\n    }\n  }\n  return JSON.stringify(input, null, 2);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(input) {\n  return JSON.stringify(input, null, 2);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(input) {\n  let data;\n  if (typeof input === 'string') {\n    data = JSON.parse(input);\n  } else {\n    data = input;\n  }\n  return JSON.stringify(data, null, 2);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(input) {\n  try {\n    return JSON.stringify(JSON.parse(input), null, 2);\n  } catch (e) {\n    return JSON.stringify(input, null, 2);\n  }\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(input) {\n  // Parse the input if it's a string, otherwise assume it's already an object\n  const obj = typeof input === 'string' ? JSON.parse(input) : input;\n\n  // Helper to repeat indentation\n  const repeat = (str, times) => new Array(times + 1).join(str);\n\n  const INDENT = '  '; // two spaces per level\n\n  const stringify = (value, depth) => {\n    if (value === null) return 'null';\n    const type = typeof value;\n\n    if (type === 'number' || type === 'boolean') {\n      return String(value);\n    }\n\n    if (type === 'string') {\n      // JSON-escape the string\n      return JSON.stringify(value);\n    }\n\n    if (Array.isArray(value)) {\n      if (value.length === 0) return '[]';\n      const items = value.map(v => stringify(v, depth + 1));\n      const indent = repeat(INDENT, depth + 1);\n      const closingIndent = repeat(INDENT, depth);\n      return '[\\n' + indent + items.join(',\\n' + indent) + '\\n' + closingIndent + ']';\n    }\n\n    // It's an object\n    const keys = Object.keys(value);\n    if (keys.length === 0) return '{}';\n    const indent = repeat(INDENT, depth + 1);\n    const closingIndent = repeat(INDENT, depth);\n    const entries = keys.map(k => {\n      const keyPart = JSON.stringify(k) + ': ';\n      const valPart = stringify(value[k], depth + 1);\n      return indent + keyPart + valPart;\n    });\n    return '{\\n' + entries.join(',\\n') + '\\n' + closingIndent + '}';\n  };\n\n  return stringify(obj, 0);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(input) {\n  let obj;\n  if (typeof input === 'string') {\n    try {\n      obj = JSON.parse(input);\n    } catch (e) {\n      return String(input);\n    }\n  } else {\n    obj = input;\n  }\n  return JSON.stringify(obj, null, 2);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(input) {\n  // If input is already a string, parse it; otherwise assume it's an object/value.\n  let obj;\n  try {\n    obj = typeof input === 'string' ? JSON.parse(input) : input;\n  } catch (e) {\n    // If parsing fails, just return the original input as a string.\n    return String(input);\n  }\n\n  // Recursive pretty\u2011printer.\n  const INDENT = '  '; // two spaces per level\n  const seen = new WeakSet(); // handle circular references gracefully\n\n  function serialize(value, depth) {\n    if (value === null) return 'null';\n    const type = typeof value;\n\n    if (type === 'number' || type === 'boolean') return String(value);\n    if (type === 'string') return JSON.stringify(value); // adds quotes & escapes\n\n    if (type === 'object') {\n      // Detect circular structures\n      if (seen.has(value)) return '\"[Circular]\"';\n\n      seen.add(value);\n\n      if (Array.isArray(value)) {\n        if (value.length === 0) return '[]';\n        const items = value.map(v => serialize(v, depth + 1));\n        const indent = INDENT.repeat(depth + 1);\n        const closingIndent = INDENT.repeat(depth);\n        return '[\\n' + indent + items.join(',\\n' + indent) + '\\n' + closingIndent + ']';\n      } else {\n        const keys = Object.keys(value);\n        if (keys.length === 0) return '{}';\n        const indent = INDENT.repeat(depth + 1);\n        const closingIndent = INDENT.repeat(depth);\n        const entries = keys.map(k => {\n          const keyPart = JSON.stringify(k) + ': ';\n          const valPart = serialize(value[k], depth + 1);\n          return indent + keyPart + valPart;\n        });\n        return '{\\n' + entries.join(',\\n') + '\\n' + closingIndent + '}';\n      }\n    }\n\n    // Functions, undefined, etc. are not valid JSON \u2013 represent them as null.\n    return 'null';\n  }\n\n  return serialize(obj, 0);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(input) {\n    // If input is already a string, parse it; otherwise assume it's an object/value.\n    let obj;\n    try {\n        if (typeof input === 'string') {\n            // Trim to avoid errors with leading/trailing whitespace.\n            obj = JSON.parse(input.trim());\n        } else {\n            obj = input;\n        }\n    } catch (e) {\n        // If parsing fails, just return the original input as a string.\n        return String(input);\n    }\n\n    // Recursive pretty-printer.\n    const INDENT = '  '; // two spaces per level\n    function serialize(value, depth) {\n        const type = typeof value;\n\n        // null is object in JS, handle specially\n        if (value === null) return 'null';\n\n        if (type === 'number' || type === 'boolean') {\n            return String(value);\n        }\n\n        if (type === 'string') {\n            // Escape characters per JSON spec\n            return '\"' + value.replace(/[\\\\\"\\u0000-\\u001F]/g, function (ch) {\n                switch (ch) {\n                    case '\"':  return '\\\\\"';\n                    case '\\\\': return '\\\\\\\\';\n                    case '\\b': return '\\\\b';\n                    case '\\f': return '\\\\f';\n                    case '\\n': return '\\\\n';\n                    case '\\r': return '\\\\r';\n                    case '\\t': return '\\\\t';\n                    default:\n                        const code = ch.charCodeAt(0);\n                        return '\\\\u' + code.toString(16).padStart(4, '0');\n                }\n            }) + '\"';\n        }\n\n        if (Array.isArray(value)) {\n            if (value.length === 0) return '[]';\n            const items = value.map(item => serialize(item, depth + 1));\n            const indent = INDENT.repeat(depth + 1);\n            const closingIndent = INDENT.repeat(depth);\n            return '[\\n' + indent + items.join(',\\n' + indent) + '\\n' + closingIndent + ']';\n        }\n\n        // Object case\n        const keys = Object.keys(value);\n        if (keys.length === 0) return '{}';\n        const indent = INDENT.repeat(depth + 1);\n        const closingIndent = INDENT.repeat(depth);\n        const entries = keys.map(k => {\n            const serializedKey = '\"' + k.replace(/[\\\\\"\\u0000-\\u001F]/g, function (ch) {\n                switch (ch) {\n                    case '\"':  return '\\\\\"';\n                    case '\\\\': return '\\\\\\\\';\n                    case '\\b': return '\\\\b';\n                    case '\\f': return '\\\\f';\n                    case '\\n': return '\\\\n';\n                    case '\\r': return '\\\\r';\n                    case '\\t': return '\\\\t';\n                    default:\n                        const code = ch.charCodeAt(0);\n                        return '\\\\u' + code.toString(16).padStart(4, '0');\n                }\n            }) + '\"';\n            return serializedKey + ': ' + serialize(value[k], depth + 1);\n        });\n        return '{\\n' + indent + entries.join(',\\n' + indent) + '\\n' + closingIndent + '}';\n    }\n\n    return serialize(obj, 0);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(input) {\n  var result = [];\n  var indent = 0;\n  \n  var walk = function(node) {\n    if (node === null || typeof node === 'undefined') {\n      result.push(node === null ? 'null' : '');\n      return;\n    }\n    \n    var isObj = typeof node === 'object';\n    var isArr = Array.isArray(node);\n    \n    if (isObj || isArr) {\n      if (result.length > 0) result.push(',');\n      if (isArr) result.push('[');\n      else result.push('{');\n      \n      indent++;\n      var first = true;\n      \n      for (var key in node) {\n        if (!node.hasOwnProperty(key)) continue;\n        var val = node[key];\n        \n        if (!first) result.push(',');\n        first = false;\n        \n        // Handle string keys for objects\n        if (isObj) {\n          var keyStr = typeof key === 'string' ? JSON.stringify(key) : String(key);\n          result.push(keyStr + ':');\n        }\n        \n        // Indent and add value\n        result.push('\\n' + '  '.repeat(indent));\n        walk(val);\n      }\n      \n      indent--;\n      \n      if (isArr) result.push('\\n' + '  '.repeat(indent) + ']');\n      else result.push('\\n' + '  '.repeat(indent) + '}');\n    } else {\n      // Primitive values\n      if (typeof node === 'string') {\n        result.push(JSON.stringify(node));\n      } else if (typeof node === 'number' || typeof node === 'boolean') {\n        result.push(String(node));\n      }\n    }\n  };\n  \n  walk(input);\n  return result.join('');\n}\n",
+   "c": 2
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 4810841,
+ "title": "pretty-print JSON using JavaScript",
+ "link": "https://stackoverflow.com/questions/4810841/pretty-print-json-using-javascript",
+ "author": "Mark",
+ "author_link": "https://stackoverflow.com/users/298406/mark",
+ "votes": 3557,
+ "license": "CC BY-SA 4.0",
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  22
+ ],
+ "order_came": true,
+ "first": 0,
+ "result": "asked"
+}

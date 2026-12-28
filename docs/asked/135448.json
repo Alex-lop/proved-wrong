@@ -1,0 +1,365 @@
+{
+ "req": "check if an object has a specific property",
+ "sig": "function f(obj, prop)  // obj: json; prop: string; returns boolean",
+ "params": [
+  {
+   "name": "obj",
+   "type": "json"
+  },
+  {
+   "name": "prop",
+   "type": "string"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   {},
+   "a"
+  ],
+  [
+   {
+    "a": 1
+   },
+   "a"
+  ],
+  [
+   {
+    "a": null
+   },
+   "a"
+  ],
+  [
+   {
+    "a": 0
+   },
+   "a"
+  ],
+  [
+   {
+    "a": false
+   },
+   "a"
+  ],
+  [
+   {
+    "a": ""
+   },
+   "a"
+  ],
+  [
+   {
+    "a": {}
+   },
+   "a"
+  ],
+  [
+   {
+    "a": []
+   },
+   "a"
+  ],
+  [
+   {
+    "a": {
+     "b": 2
+    }
+   },
+   "b"
+  ],
+  [
+   {
+    "a": {
+     "b": 2
+    }
+   },
+   "a"
+  ],
+  [
+   {
+    "a": 1,
+    "b": 2
+   },
+   "c"
+  ],
+  [
+   {
+    "toString": 123
+   },
+   "toString"
+  ],
+  [
+   {
+    "hasOwnProperty": 123
+   },
+   "hasOwnProperty"
+  ],
+  [
+   {
+    "a": 1
+   },
+   "toString"
+  ],
+  [
+   {
+    "__proto__": {
+     "x": 1
+    }
+   },
+   "__proto__"
+  ],
+  [
+   {
+    "__proto__": {
+     "x": 1
+    }
+   },
+   "x"
+  ],
+  [
+   {
+    "a": 1,
+    "b": null
+   },
+   "b"
+  ],
+  [
+   {
+    "0": "zero"
+   },
+   "0"
+  ],
+  [
+   null,
+   "a"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "n": 7,
+   "say": null
+  },
+  {
+   "out": [
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "true",
+    "!"
+   ],
+   "n": 9,
+   "say": null
+  },
+  {
+   "out": [
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "false",
+    "true",
+    "true",
+    "null"
+   ],
+   "n": 1,
+   "say": null
+  },
+  {
+   "out": [
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "false",
+    "true",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "false",
+    "true",
+    "true",
+    "!"
+   ],
+   "n": 2,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an object (excluding null) and prop is a string\n  if (obj === null || typeof obj !== 'object' || typeof prop !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) properties\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an object (excluding null) and prop is a string\n  if (obj === null || typeof obj !== \"object\" || typeof prop !== \"string\") {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) properties\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return obj !== null && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an object (excluding null) and prop is a string\n  if (obj === null || typeof obj !== 'object' || typeof prop !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) properties\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an object (excluding null) and prop is a string\n  if (obj === null || typeof obj !== 'object' || typeof prop !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (not inherited) properties\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  return obj && typeof obj === 'object' && prop in obj;\n}\n",
+   "c": 2
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(obj, prop) {\n  // Ensure obj is an object (excluding null) and prop is a string\n  if (obj === null || typeof obj !== 'object' || typeof prop !== 'string') {\n    return false;\n  }\n  // hasOwnProperty checks only own (non\u2011inherited) properties\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  return prop in obj;\n}\n",
+   "c": 3
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, prop) {\n  return obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(obj, prop) {\n    return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, prop) {\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(obj, prop) {\n  return prop in obj;\n}\n",
+   "c": 3
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, prop) {\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(obj, prop) {\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 1
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(obj, prop) {\n  return Object.prototype.hasOwnProperty.call(obj, prop);\n}\n",
+   "c": 1
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 135448,
+ "title": "How do I check if an object has a specific property in JavaScript?",
+ "link": "https://stackoverflow.com/questions/135448/how-do-i-check-if-an-object-has-a-specific-property-in-javascript",
+ "author": "sheats",
+ "author_link": "https://stackoverflow.com/users/4915/sheats",
+ "votes": 1913,
+ "license": "CC BY-SA 4.0",
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  13,
+  16,
+  17
+ ],
+ "order_came": true,
+ "first": 13,
+ "result": "asked"
+}

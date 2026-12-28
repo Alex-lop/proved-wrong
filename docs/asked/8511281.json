@@ -1,0 +1,183 @@
+{
+ "req": "Check if a value is an object",
+ "sig": "function f(value)  // value: json; returns true if the value is a non\u2011null object (including arrays, dates, regular expressions, etc.), false otherwise",
+ "params": [
+  {
+   "name": "value",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   null
+  ],
+  [
+   true
+  ],
+  [
+   false
+  ],
+  [
+   42
+  ],
+  [
+   -3.14
+  ],
+  [
+   "hello"
+  ],
+  [
+   {}
+  ],
+  [
+   {
+    "a": 1
+   }
+  ],
+  [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  [
+   []
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value !== null && typeof value === 'object';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value !== null && typeof value === 'object';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return typeof value === 'object' && value !== null;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value !== null && typeof value === 'object';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, typeof null === \"object\", so we need an explicit null check.\n  // Everything else that typeof returns \"object\" (including arrays, dates, RegExp, etc.)\n  // should be considered a non\u2011null object.\n  return value !== null && typeof value === \"object\";\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JSON, objects, arrays, dates, RegExp etc. are all of type \"object\"\n  // Exclude null which also reports as \"object\"\n  return typeof value === 'object' && value !== null;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, typeof null is \"object\", so we need an explicit null check.\n  // Everything else where typeof returns \"object\" (including arrays, dates,\n  // RegExp, plain objects, etc.) should be considered an object.\n  return value !== null && typeof value === \"object\";\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return value !== null && typeof value === 'object';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JSON, objects are represented as plain objects, arrays, dates, RegExp, etc.\n  // We consider anything that typeof is \"object\" (or \"function\" for host objects like RegExp)\n  // but explicitly exclude null, which is also typeof \"object\".\n  return value !== null && (typeof value === \"object\" || typeof value === \"function\");\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, typeof null is \"object\", so we need to explicitly exclude null.\n  // For all other values, typeof will be \"object\" for objects, arrays, dates, RegExp, etc.\n  return value !== null && typeof value === 'object';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return typeof value === 'object' && value !== null;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return typeof value === 'object' && value !== null;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return typeof value === 'object' && value !== null;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return value !== null && typeof value === 'object';\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 8511281,
+ "title": "Check if a value is an object in JavaScript",
+ "link": "https://stackoverflow.com/questions/8511281/check-if-a-value-is-an-object-in-javascript",
+ "author": "Danny Fox",
+ "author_link": "https://stackoverflow.com/users/1091828/danny-fox",
+ "votes": 2340,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

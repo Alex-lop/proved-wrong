@@ -87,7 +87,7 @@
     }
     if (!game.accepts(pick)) verdict(stamp('Refused') + '<p class="big">You ' + cents(pick[0]) + ', Ana ' + cents(pick[1]) + ', Ben ' + cents(pick[2]) + '.</p><p class="more">That breaks a promise: ' + step.adds[0] + '</p>');
     else verdict(stamp('Accepted') + '<p class="big">' + (same(pick, game.right) ? 'That’s the AI’s answer now.' : 'Also fair.') + '</p><p class="more">It keeps every promise.</p>');
-    button(step.next, true, function () { var h = $('fair-title'); h.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); }); button('Start again', false, function () { go(0); });
+    button('What did you forget to say?', true, function () { $('meant').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); $('meant').querySelector('h2').focus({ preventScroll: true }); }); button(step.next, false, function () { var h = $('fair-title'); h.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); });
   }
 
   /* the model's file with the visitor's answer as one more theorem, opened in Lean's own web editor */
@@ -123,7 +123,7 @@
     $('lean').textContent = TYPES + '\n\n-- The model wrote every line below. We changed nothing.\n\n' + SAVED[step.saved].source;
     $('legend').innerHTML = (goal > 6 ? game.legend : game.legend.slice(0, 2)).map(function (t, i) { return i === 1 && goal === marks.length ? '' : '<span><i class="k ' + K[i] + '"></i>' + t + '</span>'; }).join('');
     $('slide-label').textContent = game.label; $('slide').min = game.min; $('slide').max = game.max;
-    $('source').innerHTML = !n ? 'We asked DeepSeek V4 Pro four times to “split an amount of cents into n shares”. Two of the four programs make you pay it all. Lean accepted this one’s proof on the second try, and judged all 5,151 splits. <a href="run.json">See the whole run</a>.'
+    $('source').innerHTML = !n ? 'We asked DeepSeek V4 Pro four times to “split an amount of cents into n shares”. The bill and the names are ours. Two of the four programs make you pay it all. Lean accepted this one’s proof on the second try, and judged all 5,151 splits. <a href="run.json">See the whole run</a>.'
       : 'The same conversation, saved. We told the model what its program answers and that its spec accepts it, then “No, that’s wrong.” Lean refused two tries and accepted the third. We ran this second round once. <a href="run.json">See the whole run</a>.';
     layout(); say();
     if (!first) { $('title').focus({ preventScroll: true }); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
@@ -164,11 +164,13 @@
     var one = function (sets) { return sets.every(function (m) { m &= now; return m && !(m & (m - 1)); }); }; // exactly one bit of each set
     function press(m) { now = m; tell(); }
     function tell() {
-      var yes = ai.says[now] === '1', all = one([73, 146, 292]), act = $('t-actions');
+      var yes = ai.says[now] === '1', all = one([73, 146, 292]), hog = PEOPLE.filter(function (_, p) { return now === 7 << 3 * p; })[0], // hog: one person does everything
+         act = $('t-actions');
       $('t-verdict').innerHTML = yes ? stamp('Accepted') + '<p class="big">The AI: everybody does everything.</p><p class="more">Now you try. Give each task to one person.</p>'
+        : hog ? stamp('Refused') + '<p class="big">' + (hog === 'You' ? 'You do' : hog + ' does') + ' everything.</p><p class="more">The spec refuses that. Now split the work.</p>'
         : all ? stamp('Refused', true) + '<p class="big">Proved. And wrong.</p><p class="more">' + (one([7, 56, 448]) ? 'One task each' : 'Every task has one person') + ', and the spec refuses it. It only accepts “whatever the program gives”: everybody does everything. That’s like a test that checks a function against itself.</p>'
         : stamp('Refused') + '<p class="big">The spec refuses that.</p><p class="more">Now give each task to one person.</p>';
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (all && !yes ? '' : ' btn-go'); b.textContent = all && !yes ? 'Back to the AI’s answer' : 'One task each'; b.onclick = function () { press(all && !yes ? 511 : 273); act.firstChild.focus({ preventScroll: true }); }; act.replaceChildren(b);
+      var b = document.createElement('button'), fair; b.type = 'button'; fair = all && !hog && !yes; b.className = 'btn' + (fair ? '' : ' btn-go'); b.textContent = fair ? 'Back to the AI’s answer' : 'One task each'; b.onclick = function () { press(fair ? 511 : 273); act.firstChild.focus({ preventScroll: true }); }; act.replaceChildren(b);
       [].forEach.call($('hand').querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', !!(now & c.dataset.bit)); });
       $('t-ask').href = askLean(ai, types, 'Spec ([' + TASKS.map(quote).join(', ') + '], 3) (some [' + PEOPLE.map(function (_, p) { return '[' + TASKS.filter(function (_, t) { return now >> 3 * p + t & 1; }).map(quote).join(', ') + ']'; }).join(', ') + '])', yes, 'simp [Spec, impl, List.replicate]');
     }

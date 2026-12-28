@@ -1,0 +1,221 @@
+{
+ "req": "check if a variable is an array",
+ "sig": "function f(value)  // value: json; returns true or false",
+ "params": [
+  {
+   "name": "value",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   []
+  ],
+  [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  [
+   [
+    {
+     "a": 1
+    }
+   ]
+  ],
+  [
+   [
+    "string"
+   ]
+  ],
+  [
+   [
+    null
+   ]
+  ],
+  [
+   [
+    true
+   ]
+  ],
+  [
+   [
+    false
+   ]
+  ],
+  [
+   [
+    42
+   ]
+  ],
+  [
+   [
+    ""
+   ]
+  ],
+  [
+   [
+    " "
+   ]
+  ],
+  [
+   [
+    {}
+   ]
+  ],
+  [
+   [
+    {
+     "0": "a",
+     "1": "b",
+     "length": 2
+    }
+   ]
+  ],
+  [
+   [
+    0
+   ]
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In JavaScript, the only reliable way to check for a true Array (and not\n  // an array-like object) is to use Array.isArray, which works across\n  // different execution contexts (iframes, workers, etc.).\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // In plain JavaScript, the most reliable way to test for an array\n  // is using Array.isArray, which works across realms.\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return Array.isArray(value);\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 767486,
+ "title": "How do I check if a variable is an array in JavaScript?",
+ "link": "https://stackoverflow.com/questions/767486/how-do-i-check-if-a-variable-is-an-array-in-javascript",
+ "author": "Andy McCluggage",
+ "author_link": "https://stackoverflow.com/users/3362/andy-mccluggage",
+ "votes": 2185,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

@@ -1,0 +1,236 @@
+{
+ "req": "check if a string \"StartsWith\" another string",
+ "sig": "function f(str, prefix)  // str: string; prefix: string; returns boolean",
+ "params": [
+  {
+   "name": "str",
+   "type": "string"
+  },
+  {
+   "name": "prefix",
+   "type": "string"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   "hello world",
+   "hello"
+  ],
+  [
+   "Hello World",
+   "hello"
+  ],
+  [
+   "Hello World",
+   "Hello"
+  ],
+  [
+   "caseSensitive",
+   "cases"
+  ],
+  [
+   "caseSensitive",
+   "Case"
+  ],
+  [
+   "\ud83e\udde1\u2764\ufe0f\ud83d\udc9b",
+   "\ud83e\udde1"
+  ],
+  [
+   "emoji\ud83d\udc4d",
+   "emoji"
+  ],
+  [
+   "emoji\ud83d\udc4d",
+   "emoji\ud83d\udc4d\ud83c\udffb"
+  ],
+  [
+   "newline\nnext",
+   "newline"
+  ],
+  [
+   "special!@#",
+   "special!"
+  ],
+  [
+   "special!@#",
+   "!@"
+  ],
+  [
+   "12345",
+   "123"
+  ],
+  [
+   "00123",
+   "00"
+  ],
+  [
+   "00123",
+   "0"
+  ],
+  [
+   "\u00dfuper",
+   "\u00df"
+  ],
+  [
+   "\u00dfuper",
+   "ss"
+  ],
+  [
+   "caf\u00e9",
+   "caf\u00e9"
+  ],
+  [
+   "caf\u00e9",
+   "caf"
+  ],
+  [
+   "caf\u00e9",
+   "Caf\u00e9"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "true",
+    "false",
+    "true",
+    "false",
+    "false",
+    "true",
+    "true",
+    "false",
+    "true",
+    "true",
+    "false",
+    "true",
+    "true",
+    "true",
+    "true",
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(str, prefix) {\n    // Ensure inputs are strings\n    str = String(str);\n    prefix = String(prefix);\n    // If prefix is longer than the string, it can't be a prefix\n    if (prefix.length > str.length) return false;\n    // Compare the start of the string with the prefix\n    return str.slice(0, prefix.length) === prefix;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(str, prefix) {\n  // Ensure both arguments are strings\n  if (typeof str !== 'string' || typeof prefix !== 'string') {\n    throw new TypeError('Both arguments must be strings');\n  }\n  // If the prefix is longer than the string, it can't be a prefix\n  if (prefix.length > str.length) return false;\n  // Compare the beginning of str with prefix\n  return str.slice(0, prefix.length) === prefix;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(str, prefix) {\n    // Ensure inputs are strings\n    if (typeof str !== 'string' || typeof prefix !== 'string') {\n        return false;\n    }\n    // If prefix is longer than the string, it can't be a prefix\n    if (prefix.length > str.length) {\n        return false;\n    }\n    // Compare the beginning of str with prefix\n    return str.slice(0, prefix.length) === prefix;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(str, prefix) {\n  // Ensure both arguments are strings\n  if (typeof str !== 'string' || typeof prefix !== 'string') return false;\n  \n  // Quick length check: a longer prefix can never match\n  if (prefix.length > str.length) return false;\n  \n  // Compare characters one by one to avoid creating intermediate substrings\n  for (let i = 0; i < prefix.length; i++) {\n    if (str[i] !== prefix[i]) return false;\n  }\n  return true;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(str, prefix) {\n  // Ensure both arguments are strings\n  if (typeof str !== 'string' || typeof prefix !== 'string') {\n    throw new TypeError('Both arguments must be strings');\n  }\n\n  // Quick length check \u2013 if prefix is longer, it can't be a prefix\n  if (prefix.length > str.length) return false;\n\n  // Compare the beginning of `str` with `prefix`\n  return str.slice(0, prefix.length) === prefix;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str, prefix) {\n  return str.startsWith(prefix);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(str, prefix) {\n    return str.startsWith(prefix);\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 646628,
+ "title": "How to check if a string \"StartsWith\" another string?",
+ "link": "https://stackoverflow.com/questions/646628/how-to-check-if-a-string-startswith-another-string",
+ "author": "sol",
+ "author_link": null,
+ "votes": 1826,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

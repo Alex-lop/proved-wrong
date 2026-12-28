@@ -1,0 +1,158 @@
+{
+ "say": "shorten a text to fit, adding '...' when it exceeds the limit, otherwise leaving it unchanged.",
+ "codes": [
+  "function f(text, max) {\n  // Ensure max is a non‑negative integer\n  max = Math.max(0, Math.floor(max));\n  // If the text fits within the limit, return it unchanged\n  if (text.length <= max) return text;\n  // Otherwise truncate and add an ellipsis.\n  // Subtract 3 to account for the '...' characters.\n  // If max is less than 3, just return the truncated string without ellipsis.\n  if (max < 3) return text.slice(0, max);\n  return text.slice(0, max - 3) + '...';\n}\n",
+  "function f(text, max) {\n  // If max is not a positive integer, just return an empty string.\n  if (typeof max !== 'number' || max < 0) return '';\n  // Ensure text is a string.\n  text = String(text);\n  // If the text length is within the limit, return it unchanged.\n  if (text.length <= max) return text;\n  // Otherwise truncate and add an ellipsis.\n  // If max is less than 3, we can't add the full \"...\" without exceeding the limit,\n  // so we return a truncated string of exactly max characters.\n  if (max < 3) return text.slice(0, max);\n  return text.slice(0, max - 3) + '...';\n}\n",
+  "function f(text, max) {\n  return text.length <= max ? text : text.slice(0, max) + '...';\n}\n",
+  "function f(text, max) {\n  return text.length <= max ? text : text.slice(0, max) + '...';\n}\n"
+ ],
+ "tests": [
+  [
+   "hello world",
+   8
+  ],
+  [
+   "hello",
+   5
+  ],
+  [
+   "hello world",
+   5
+  ],
+  [
+   "one two three",
+   10
+  ],
+  [
+   "Hello world",
+   5
+  ],
+  [
+   "Good morning",
+   12
+  ],
+  [
+   "1234567890",
+   8
+  ],
+  [
+   "OpenAI GPT",
+   7
+  ],
+  [
+   "Click here",
+   4
+  ],
+  [
+   "Welcome!",
+   10
+  ],
+  [
+   "Thank you",
+   6
+  ],
+  [
+   "Error: file not found",
+   15
+  ],
+  [
+   "Your balance: $100",
+   14
+  ],
+  [
+   "Password123",
+   8
+  ],
+  [
+   "Read more...",
+   9
+  ],
+  [
+   "Update available",
+   13
+  ],
+  [
+   "Contact us",
+   9
+  ],
+  [
+   "New version 2.0",
+   11
+  ],
+  [
+   "Sale ends today",
+   13
+  ],
+  [
+   "Tomorrow's weather",
+   12
+  ],
+  [
+   "Free trial",
+   9
+  ],
+  [
+   "Join now!",
+   5
+  ],
+  [
+   "Subscribe",
+   6
+  ],
+  [
+   "Download",
+   4
+  ],
+  [
+   "See details",
+   7
+  ],
+  [
+   "Latest news",
+   6
+  ],
+  [
+   "Profile",
+   4
+  ],
+  [
+   "Settings",
+   5
+  ],
+  [
+   "Logout",
+   3
+  ]
+ ],
+ "out": [
+  "\"hello wo...\"",
+  "\"hello\"",
+  "\"hello...\"",
+  "\"one two th...\"",
+  "\"Hello...\"",
+  "\"Good morning\"",
+  "\"12345678...\"",
+  "\"OpenAI ...\"",
+  "\"Clic...\"",
+  "\"Welcome!\"",
+  "\"Thank ...\"",
+  "\"Error: file not...\"",
+  "\"Your balance: ...\"",
+  "\"Password...\"",
+  "\"Read more...\"",
+  "\"Update availa...\"",
+  "\"Contact u...\"",
+  "\"New version...\"",
+  "\"Sale ends tod...\"",
+  "\"Tomorrow's w...\"",
+  "\"Free tria...\"",
+  "\"Join ...\"",
+  "\"Subscr...\"",
+  "\"Down...\"",
+  "\"See det...\"",
+  "\"Latest...\"",
+  "\"Prof...\"",
+  "\"Setti...\"",
+  "\"Log...\""
+ ]
+}

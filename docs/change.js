@@ -1,11 +1,11 @@
 /* "Was the request just too vague?": four versions of one request, 100 saved replies each, one mark a reply. The letters and answers are on each .st-step.
-   "See all 300 specs": 300 saved specs. The programs and the specs are in change-data.js, fetched only when someone opens one. */
+   "Lean accepted 30 of 300": 300 saved specs. The programs and the specs are in change-data.js, fetched only when someone opens one. */
 (function () {
   'use strict';
   var root = document.getElementById('steps'); if (!root) return;
   var $ = function (s, e) { return (e || root).querySelector(s); }, list = function (s, e) { return [].slice.call((e || root).querySelectorAll(s)); };
   var SAYS = { a: 'It makes one person pay everything.', w: 'The shares don’t add up to the bill.', b: 'It doesn’t run.', x: 'It doesn’t run.', e: 'It splits it evenly.' };
-  var loading; function load() { return loading = loading || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'change-data.js?v=c431040f'; s.onload = ok; s.onerror = function () { loading = null; no(); }; document.head.append(s); }); }
+  var loading; function load() { return loading = loading || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'change-data.js?v=cb63d0c0'; s.onload = ok; s.onerror = function () { loading = null; no(); }; document.head.append(s); }); }
   // a row of marks: a click opens one. It is one stop for the Tab key, and the arrows walk through it
   function walk(row, box, fill) {
     var marks = list('i', row), at = -1, wanted;
@@ -26,7 +26,7 @@
   }
   function read(k, i, el) { // the program behind a mark, right below the marks it belongs to
     var now = wanted = {}; load().then(function () { return window.CHANGE[k][i] || 'This reply is empty.'; }, function () { return 'The saved replies didn’t load.'; }).then(function (text) {
-      if (now !== wanted) return; el.after(reply); $('.which').textContent = 'Reply ' + (i + 1) + ' of 100. ' + SAYS[el.dataset.tries[i]] + (el.dataset.ok ? [' Lean didn’t accept its proof.', ' Lean accepted its proof.', ' Lean accepted its proof, but not the part that lets a program check the spec.'][el.dataset.ok[i]] : ''); $('code').textContent = text; reply.hidden = false; toImpl($('pre')); reply.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+      if (now !== wanted) return; el.after(reply); $('.which').textContent = 'Reply ' + (i + 1) + ' of 100, a program in Lean. ' + SAYS[el.dataset.tries[i]] + (el.dataset.ok ? [' Lean didn’t accept the file.', ' Lean accepted the proof, but another part of the file doesn’t compile.', ' Lean accepted the whole file.'][el.dataset.ok[i]] : ''); $('code').textContent = text; reply.hidden = false; toImpl($('pre')); reply.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
     });
   }
   /* One field: the marks, a range input for the keyboard, and a readout of what the chosen program answers.
@@ -71,13 +71,13 @@
     setTimeout(function () {
       if (leave !== rest) rest();
       root.classList.add('st-told'); if (!calm.matches) end.animate([{ opacity: 0 }, { opacity: 1 }], 500);
-      $('.st-n', steps[3]).textContent = says.split('a').length - 1; $('b', end).textContent = 'With one more word, it never happened in 100 tries.';
+      $('.st-n', steps[3]).textContent = says.split('a').length - 1; $('b', end).textContent = 'With one more word, it never happened in 100 tries. 91 split it evenly, 7 don’t run and 2 lose a few cents.';
     }, calm.matches ? 0 : 2700);
   };
 
   var box = document.getElementById('spec'), rows = list('.got', document), closers = rows.map(function (row, k) {
     return walk(row, box, function (i) { var t = window.THROUGH[k][i]; closers.forEach(function (c, j) { if (j !== k) c(); }); row.parentNode.append(box);
-      return [['Lean didn’t accept this one. ', 'Lean accepted this one. ', 'Lean accepted this one, after we removed two repeated lines. ', 'Lean accepted the proof, but not the part that lets a program check the spec. '][t[1]] + SAYS[t[0]], window.CHANGE[t[2]][t[3]] || 'This reply is empty.', toImpl]; });
+      return [['', 'Lean accepted the whole file. ', 'Lean accepted the whole file, after we removed two repeated lines. ', 'Lean accepted the proof, but another part of the file doesn’t compile. '][t[1]] + SAYS[t[0]], window.CHANGE[t[2]][t[3]] || 'This reply is empty.', toImpl]; });
   });
 
   // the board: a button for each function, with its panel below. In one panel you can try answers; each button carries what Lean said about it

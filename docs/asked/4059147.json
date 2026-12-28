@@ -1,0 +1,179 @@
+{
+ "req": "Check if a variable is a string",
+ "sig": "function f(value)  // value: json; returns boolean",
+ "params": [
+  {
+   "name": "value",
+   "type": "json"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   "Hello, world!"
+  ],
+  [
+   "12345"
+  ],
+  [
+   12345
+  ],
+  [
+   0
+  ],
+  [
+   null
+  ],
+  [
+   true
+  ],
+  [
+   false
+  ],
+  [
+   [
+    "array",
+    "of",
+    "strings"
+   ]
+  ],
+  [
+   {
+    "key": "value"
+   }
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "true",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "n": 20,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n    return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Primitive strings\n  if (typeof value === 'string') return true;\n  // String objects (e.g., new String('abc'))\n  if (value instanceof String) return true;\n  return false;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n    // returns true if value is a string primitive or a String object\n    return typeof value === 'string' || value instanceof String;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(value) {\n  // Returns true if value is a string primitive or a String object\n  return typeof value === 'string' || value instanceof String;\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(value) {\n    return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return typeof value === 'string';\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(value) {\n  return typeof value === 'string' || value instanceof String;\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": null,
+ "twist_ran": true,
+ "id": 4059147,
+ "title": "Check if a variable is a string in JavaScript",
+ "link": "https://stackoverflow.com/questions/4059147/check-if-a-variable-is-a-string-in-javascript",
+ "author": "Olical",
+ "author_link": "https://stackoverflow.com/users/455137/olical",
+ "votes": 2882,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": null,
+ "result": "agreed"
+}

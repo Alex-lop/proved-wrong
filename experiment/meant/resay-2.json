@@ -1,0 +1,284 @@
+{
+ "say": "shorten a text to fit, but only add ellipsis if truncating removes at least three characters.",
+ "codes": [
+  "function f(text, max) {\n  if (max <= 0) return '';\n  const len = text.length;\n  if (len <= max) return text;\n\n  const removed = len - max;\n  // If we can afford the ellipsis and removing at least 3 chars, use it\n  if (max >= 3 && removed >= 3) {\n    return text.slice(0, max - 3) + '...';\n  }\n  // Otherwise just truncate without ellipsis\n  return text.slice(0, max);\n}\n",
+  "function f(text, max) {\n    // If the text already fits, return it unchanged.\n    if (text.length <= max) return text;\n\n    // If max is too small to accommodate an ellipsis, just truncate.\n    if (max <= 3) return text.slice(0, max);\n\n    // Number of characters that would be removed by a simple cut.\n    const removed = text.length - max;\n\n    // Remove at least three characters → replace with ellipsis.\n    if (removed >= 3) {\n        return text.slice(0, max - 3) + '...';\n    }\n\n    // Otherwise just cut without ellipsis.\n    return text.slice(0, max);\n}\n",
+  "function f(text, max) {\n  if (text.length <= max) return text;\n  const truncationLength = text.length - max;\n  if (truncationLength < 3) return text;\n  return text.slice(0, max - 3) + '...';\n}\n",
+  "function f(text, max) {\n  if (text.length <= max) return text;\n  const truncation = text.slice(0, max - 3);\n  return truncation + '...';\n}\n"
+ ],
+ "tests": [
+  [
+   "hello world",
+   8
+  ],
+  [
+   "hello",
+   5
+  ],
+  [
+   "hello world",
+   5
+  ],
+  [
+   "one two three",
+   10
+  ],
+  [
+   "Hello world",
+   5
+  ],
+  [
+   "Good morning",
+   12
+  ],
+  [
+   "1234567890",
+   8
+  ],
+  [
+   "OpenAI GPT",
+   7
+  ],
+  [
+   "Click here",
+   4
+  ],
+  [
+   "Welcome!",
+   10
+  ],
+  [
+   "Thank you",
+   6
+  ],
+  [
+   "Error: file not found",
+   15
+  ],
+  [
+   "Your balance: $100",
+   14
+  ],
+  [
+   "Password123",
+   8
+  ],
+  [
+   "Read more...",
+   9
+  ],
+  [
+   "Update available",
+   13
+  ],
+  [
+   "Contact us",
+   9
+  ],
+  [
+   "New version 2.0",
+   11
+  ],
+  [
+   "Sale ends today",
+   13
+  ],
+  [
+   "Tomorrow's weather",
+   12
+  ],
+  [
+   "Free trial",
+   9
+  ],
+  [
+   "Join now!",
+   5
+  ],
+  [
+   "Subscribe",
+   6
+  ],
+  [
+   "Download",
+   4
+  ],
+  [
+   "See details",
+   7
+  ],
+  [
+   "Latest news",
+   6
+  ],
+  [
+   "Profile",
+   4
+  ],
+  [
+   "Settings",
+   5
+  ],
+  [
+   "Logout",
+   3
+  ]
+ ],
+ "out": [
+  "\"hello wo...\"",
+  "\"hello\"",
+  "\"hello...\"",
+  "\"one two th...\"",
+  "\"Hello...\"",
+  "\"Good morning\"",
+  "\"12345678...\"",
+  "\"OpenAI ...\"",
+  "\"Clic...\"",
+  "\"Welcome!\"",
+  "\"Thank ...\"",
+  "\"Error: file not...\"",
+  "\"Your balance: ...\"",
+  "\"Password...\"",
+  "\"Read more...\"",
+  "\"Update availa...\"",
+  "\"Contact u...\"",
+  "\"New version...\"",
+  "\"Sale ends tod...\"",
+  "\"Tomorrow's w...\"",
+  "\"Free tria...\"",
+  "\"Join ...\"",
+  "\"Subscr...\"",
+  "\"Down...\"",
+  "\"See det...\"",
+  "\"Latest...\"",
+  "\"Prof...\"",
+  "\"Setti...\"",
+  "\"Log...\""
+ ],
+ "fresh": [
+  [
+   "\"hello...\"",
+   "\"hello\"",
+   "\"he...\"",
+   "\"one two...\"",
+   "\"He...\"",
+   "\"Good morning\"",
+   "\"12345678\"",
+   "\"Open...\"",
+   "\"C...\"",
+   "\"Welcome!\"",
+   "\"Tha...\"",
+   "\"Error: file ...\"",
+   "\"Your balanc...\"",
+   "\"Passw...\"",
+   "\"Read m...\"",
+   "\"Update ava...\"",
+   "\"Contact u\"",
+   "\"New vers...\"",
+   "\"Sale ends tod\"",
+   "\"Tomorrow'...\"",
+   "\"Free tria\"",
+   "\"Jo...\"",
+   "\"Sub...\"",
+   "\"D...\"",
+   "\"See ...\"",
+   "\"Lat...\"",
+   "\"P...\"",
+   "\"Se...\"",
+   "\"...\""
+  ],
+  [
+   "\"hello...\"",
+   "\"hello\"",
+   "\"he...\"",
+   "\"one two...\"",
+   "\"He...\"",
+   "\"Good morning\"",
+   "\"12345678\"",
+   "\"Open...\"",
+   "\"C...\"",
+   "\"Welcome!\"",
+   "\"Tha...\"",
+   "\"Error: file ...\"",
+   "\"Your balanc...\"",
+   "\"Passw...\"",
+   "\"Read m...\"",
+   "\"Update ava...\"",
+   "\"Contact u\"",
+   "\"New vers...\"",
+   "\"Sale ends tod\"",
+   "\"Tomorrow'...\"",
+   "\"Free tria\"",
+   "\"Jo...\"",
+   "\"Sub...\"",
+   "\"D...\"",
+   "\"See ...\"",
+   "\"Lat...\"",
+   "\"P...\"",
+   "\"Se...\"",
+   "\"Log\""
+  ],
+  [
+   "\"hello...\"",
+   "\"hello\"",
+   "\"he...\"",
+   "\"one two...\"",
+   "\"He...\"",
+   "\"Good morning\"",
+   "\"1234567890\"",
+   "\"Open...\"",
+   "\"C...\"",
+   "\"Welcome!\"",
+   "\"Tha...\"",
+   "\"Error: file ...\"",
+   "\"Your balanc...\"",
+   "\"Passw...\"",
+   "\"Read m...\"",
+   "\"Update ava...\"",
+   "\"Contact us\"",
+   "\"New vers...\"",
+   "\"Sale ends today\"",
+   "\"Tomorrow'...\"",
+   "\"Free trial\"",
+   "\"Jo...\"",
+   "\"Sub...\"",
+   "\"D...\"",
+   "\"See ...\"",
+   "\"Lat...\"",
+   "\"P...\"",
+   "\"Se...\"",
+   "\"...\""
+  ],
+  [
+   "\"hello...\"",
+   "\"hello\"",
+   "\"he...\"",
+   "\"one two...\"",
+   "\"He...\"",
+   "\"Good morning\"",
+   "\"12345...\"",
+   "\"Open...\"",
+   "\"C...\"",
+   "\"Welcome!\"",
+   "\"Tha...\"",
+   "\"Error: file ...\"",
+   "\"Your balanc...\"",
+   "\"Passw...\"",
+   "\"Read m...\"",
+   "\"Update ava...\"",
+   "\"Contac...\"",
+   "\"New vers...\"",
+   "\"Sale ends ...\"",
+   "\"Tomorrow'...\"",
+   "\"Free t...\"",
+   "\"Jo...\"",
+   "\"Sub...\"",
+   "\"D...\"",
+   "\"See ...\"",
+   "\"Lat...\"",
+   "\"P...\"",
+   "\"Se...\"",
+   "\"...\""
+  ]
+ ]
+}

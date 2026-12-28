@@ -9,7 +9,7 @@ for (const f of ['change.js', 'runner.js', 'index.html']) { // index.html last: 
   const now = here(f).replace(/(["'])([\w-]+\.(?:js|css|html))(\?v=\w*)?(?=\1)/g, (_, q, name) => (loaded++, `${q}${name}?v=${createHash('sha256').update(here(name)).digest('hex').slice(0, 8)}`));
   if (process.argv[2] === '--stamp') writeFileSync(new URL(f, import.meta.url), now); else assert.ok(now === here(f), f + ' loads a file that has changed since. Run: node docs/check.mjs --stamp');
 }
-assert.equal(loaded, 12);
+assert.equal(loaded, 13);
 const window = {}; new Function('window', here('data.js') + here('tasks-data.js') + here('levels.js'))(window);
 const { split, real } = window.SAVED, run = JSON.parse(here('run.json')), count = {};
 const spread = y => Math.max(...y) - Math.min(...y);

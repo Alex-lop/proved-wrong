@@ -1,0 +1,340 @@
+{
+ "req": "From an array of objects, extract value of a property as array",
+ "sig": "function f(items, prop)  // items: json; prop: string; returns list of values (any type)",
+ "params": [
+  {
+   "name": "items",
+   "type": "json"
+  },
+  {
+   "name": "prop",
+   "type": "string"
+  }
+ ],
+ "asked": 20,
+ "tests": [
+  [
+   [
+    {
+     "id": 1,
+     "name": "A"
+    },
+    {
+     "id": 2,
+     "name": "B"
+    }
+   ],
+   "name"
+  ],
+  [
+   [
+    {
+     "id": 1,
+     "value": 10
+    },
+    {
+     "id": 2,
+     "value": 20
+    }
+   ],
+   "value"
+  ],
+  [
+   [
+    [
+     {
+      "x": true
+     },
+     {
+      "x": false
+     },
+     {
+      "y": null
+     }
+    ]
+   ],
+   "x"
+  ],
+  [
+   [
+    [
+     {
+      "a": 1
+     },
+     {
+      "a": 2
+     },
+     {
+      "a": 3
+     }
+    ]
+   ],
+   "a"
+  ],
+  [
+   [
+    [
+     {
+      "a": 1
+     },
+     {
+      "b": 2
+     },
+     {
+      "a": 3
+     }
+    ]
+   ],
+   "a"
+  ],
+  [
+   [
+    [
+     {
+      "a": null
+     },
+     {
+      "a": "test"
+     },
+     {
+      "a": false
+     }
+    ]
+   ],
+   "a"
+  ],
+  [
+   [
+    [
+     {
+      "a": {
+       "inner": 5
+      }
+     },
+     {
+      "a": {
+       "inner": 10
+      }
+     }
+    ]
+   ],
+   "a"
+  ],
+  [
+   [
+    [
+     {
+      "a": 5
+     },
+     {
+      "a": null
+     },
+     {
+      "a": 7
+     }
+    ]
+   ],
+   "a"
+  ],
+  [
+   [
+    [
+     {
+      "a": 5
+     },
+     {
+      "b": 6
+     },
+     {
+      "c": 7
+     }
+    ]
+   ],
+   "a"
+  ],
+  [
+   [
+    [
+     {
+      "a": 5
+     },
+     {
+      "a": 6
+     },
+     {
+      "a": null
+     }
+    ]
+   ],
+   "a"
+  ],
+  [
+   [
+    [
+     {
+      "A": 1
+     },
+     {
+      "A": 2
+     }
+    ]
+   ],
+   "A"
+  ]
+ ],
+ "hand": 0,
+ "readings": [
+  {
+   "out": [
+    "[\"A\",\"B\"]",
+    "[10,20]",
+    "[null]",
+    "[null]",
+    "[null]",
+    "[null]",
+    "[null]",
+    "[null]",
+    "[null]",
+    "[null]",
+    "[null]"
+   ],
+   "n": 15,
+   "say": null
+  },
+  {
+   "out": [
+    "[\"A\",\"B\"]",
+    "[10,20]",
+    "[]",
+    "[]",
+    "[]",
+    "[]",
+    "[]",
+    "[]",
+    "[]",
+    "[]",
+    "[]"
+   ],
+   "n": 5,
+   "say": null
+  }
+ ],
+ "programs": [
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.map(item => item[prop]);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.map(item => item[prop]);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  if (!Array.isArray(items)) return [];\n\n  const result = [];\n  for (let i = 0; i < items.length; i++) {\n    const item = items[i];\n    // Skip non\u2011object entries (null, undefined, primitives)\n    if (item !== null && typeof item === 'object' && prop in item) {\n      result.push(item[prop]);\n    }\n  }\n  return result;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  if (!Array.isArray(items)) return [];\n  const result = [];\n  for (let i = 0; i < items.length; i++) {\n    const item = items[i];\n    if (item != null && Object.prototype.hasOwnProperty.call(item, prop)) {\n      result.push(item[prop]);\n    }\n  }\n  return result;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.map(item => item[prop]);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  if (!Array.isArray(items)) return [];\n\n  const result = [];\n  for (let i = 0; i < items.length; i++) {\n    const item = items[i];\n    // Skip non\u2011objects (null, undefined, primitives)\n    if (item !== null && typeof item === 'object' && prop in item) {\n      result.push(item[prop]);\n    }\n  }\n  return result;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  if (!Array.isArray(items)) return [];\n  const result = [];\n  for (let i = 0; i < items.length; i++) {\n    const item = items[i];\n    if (item != null && Object.prototype.hasOwnProperty.call(item, prop)) {\n      result.push(item[prop]);\n    }\n  }\n  return result;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, prop) {\n  return items.map(o => o[prop]);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, prop) {\n  return items.map(item => item[prop]);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.map(item => item[prop]);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "openai/gpt-oss-120b",
+   "code": "function f(items, prop) {\n  if (!Array.isArray(items)) return [];\n  return items.map(item => (item != null && typeof item === 'object') ? item[prop] : undefined);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(items, prop) {\n  return items.map(function(item) {\n    return item[prop];\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, prop) {\n  return items.map(function(item) {\n    return item[prop];\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "code": "function f(items, prop) {\n    return items.map(item => item[prop]);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3_5-Lightning",
+   "code": "function f(items, prop) {\n  const result = [];\n  for (const item of items) {\n    if (prop in item) {\n      result.push(item[prop]);\n    }\n  }\n  return result;\n}\n",
+   "c": 1
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(items, prop) {\n  return items.map(function (item) {\n    return item[prop];\n  });\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(items, prop) {\n  return items.map(item => item[prop]);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "nvidia/Nemotron-3.5-Super-VL",
+   "code": "function f(items, prop) {\n  return items.map(item => item[prop]);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(items, prop) {\n  return items.map(item => item[prop]);\n}\n",
+   "c": 0
+  },
+  {
+   "m": "zai-org/GLM-5.3-Flash",
+   "code": "function f(items, prop) {\n  return items.map(item => item[prop]);\n}\n",
+   "c": 0
+  }
+ ],
+ "twist": {
+  "j": 0,
+  "out": "[\"B\",\"A\"]"
+ },
+ "twist_ran": true,
+ "id": 19590865,
+ "title": "From an array of objects, extract value of a property as array",
+ "link": "https://stackoverflow.com/questions/19590865/from-an-array-of-objects-extract-value-of-a-property-as-array",
+ "author": "hyde",
+ "author_link": "https://stackoverflow.com/users/1717300/hyde",
+ "votes": 1976,
+ "license": "CC BY-SA 4.0",
+ "order": null,
+ "order_came": true,
+ "first": 10,
+ "result": "asked"
+}

@@ -1,0 +1,284 @@
+{
+ "say": "Shorten a text to fit, cutting at the last whole word that fits (or the first word) and then append “…”.",
+ "codes": [
+  "function f(text, max) {\n  // If the whole text already fits, return it unchanged.\n  if (text.length <= max) return text;\n\n  // Find the last space within the limit.\n  let cut = text.lastIndexOf(' ', max);\n  \n  // If there is a space before max, cut there (preserving whole words).\n  // Otherwise, fall back to cutting at max (i.e., the first word is too long).\n  if (cut <= 0) cut = max;\n\n  // Trim any trailing whitespace just in case and add the ellipsis.\n  return text.slice(0, cut).trimEnd() + '…';\n}\n",
+  "function f(text, max) {\n  // If the text already fits, return it unchanged.\n  if (text.length <= max) return text;\n\n  // Trim any leading/trailing spaces for consistent behavior.\n  text = text.trim();\n\n  // Find the substring that fits within max characters.\n  let cut = text.slice(0, max);\n\n  // If the character at position max is a space, we can safely cut here.\n  if (text[max] === ' ') return cut.trimEnd() + '…';\n\n  // Look for the last space inside the cut region.\n  const lastSpace = cut.lastIndexOf(' ');\n  if (lastSpace > -1) {\n    // Cut at the last whole word that fits.\n    return cut.slice(0, lastSpace).trimEnd() + '…';\n  }\n\n  // No spaces found in the slice → the first word itself exceeds max.\n  // Return the first word (up to max characters) plus ellipsis.\n  const firstSpace = text.indexOf(' ');\n  if (firstSpace === -1) {\n    // Single long word: just truncate it.\n    return cut.trimEnd() + '…';\n  }\n  // Return the whole first word (which may be longer than max, but we can't split it).\n  return text.slice(0, firstSpace).trimEnd() + '…';\n}\n",
+  "function f(text, max) {\n  if (text.length <= max) return text;\n  const words = text.split(' ');\n  let result = '';\n  for (const word of words) {\n    if (result.length + word.length + 1 > max) break;\n    result += (result ? ' ' : '') + word;\n  }\n  return result + '...';\n}\n",
+  "function f(text, max) {\n  if (text.length <= max) return text;\n  const words = text.split(' ');\n  let result = '';\n  for (const word of words) {\n    if (result.length + word.length + 1 > max) break;\n    result += (result ? ' ' : '') + word;\n  }\n  return result + '...';\n}\n"
+ ],
+ "tests": [
+  [
+   "hello world",
+   8
+  ],
+  [
+   "hello",
+   5
+  ],
+  [
+   "hello world",
+   5
+  ],
+  [
+   "one two three",
+   10
+  ],
+  [
+   "Hello world",
+   5
+  ],
+  [
+   "Good morning",
+   12
+  ],
+  [
+   "1234567890",
+   8
+  ],
+  [
+   "OpenAI GPT",
+   7
+  ],
+  [
+   "Click here",
+   4
+  ],
+  [
+   "Welcome!",
+   10
+  ],
+  [
+   "Thank you",
+   6
+  ],
+  [
+   "Error: file not found",
+   15
+  ],
+  [
+   "Your balance: $100",
+   14
+  ],
+  [
+   "Password123",
+   8
+  ],
+  [
+   "Read more...",
+   9
+  ],
+  [
+   "Update available",
+   13
+  ],
+  [
+   "Contact us",
+   9
+  ],
+  [
+   "New version 2.0",
+   11
+  ],
+  [
+   "Sale ends today",
+   13
+  ],
+  [
+   "Tomorrow's weather",
+   12
+  ],
+  [
+   "Free trial",
+   9
+  ],
+  [
+   "Join now!",
+   5
+  ],
+  [
+   "Subscribe",
+   6
+  ],
+  [
+   "Download",
+   4
+  ],
+  [
+   "See details",
+   7
+  ],
+  [
+   "Latest news",
+   6
+  ],
+  [
+   "Profile",
+   4
+  ],
+  [
+   "Settings",
+   5
+  ],
+  [
+   "Logout",
+   3
+  ]
+ ],
+ "out": [
+  "\"hello wo...\"",
+  "\"hello\"",
+  "\"hello...\"",
+  "\"one two th...\"",
+  "\"Hello...\"",
+  "\"Good morning\"",
+  "\"12345678...\"",
+  "\"OpenAI ...\"",
+  "\"Clic...\"",
+  "\"Welcome!\"",
+  "\"Thank ...\"",
+  "\"Error: file not...\"",
+  "\"Your balance: ...\"",
+  "\"Password...\"",
+  "\"Read more...\"",
+  "\"Update availa...\"",
+  "\"Contact u...\"",
+  "\"New version...\"",
+  "\"Sale ends tod...\"",
+  "\"Tomorrow's w...\"",
+  "\"Free tria...\"",
+  "\"Join ...\"",
+  "\"Subscr...\"",
+  "\"Down...\"",
+  "\"See det...\"",
+  "\"Latest...\"",
+  "\"Prof...\"",
+  "\"Setti...\"",
+  "\"Log...\""
+ ],
+ "fresh": [
+  [
+   "\"hello…\"",
+   "\"hello\"",
+   "\"hello…\"",
+   "\"one two…\"",
+   "\"Hello…\"",
+   "\"Good morning\"",
+   "\"12345678…\"",
+   "\"OpenAI…\"",
+   "\"Clic…\"",
+   "\"Welcome!\"",
+   "\"Thank…\"",
+   "\"Error: file not…\"",
+   "\"Your balance:…\"",
+   "\"Password…\"",
+   "\"Read…\"",
+   "\"Update…\"",
+   "\"Contact…\"",
+   "\"New version…\"",
+   "\"Sale ends…\"",
+   "\"Tomorrow's…\"",
+   "\"Free…\"",
+   "\"Join…\"",
+   "\"Subscr…\"",
+   "\"Down…\"",
+   "\"See…\"",
+   "\"Latest…\"",
+   "\"Prof…\"",
+   "\"Setti…\"",
+   "\"Log…\""
+  ],
+  [
+   "\"hello…\"",
+   "\"hello\"",
+   "\"hello…\"",
+   "\"one two…\"",
+   "\"Hello…\"",
+   "\"Good morning\"",
+   "\"12345678…\"",
+   "\"OpenAI…\"",
+   "\"Click…\"",
+   "\"Welcome!\"",
+   "\"Thank…\"",
+   "\"Error: file not…\"",
+   "\"Your balance:…\"",
+   "\"Password…\"",
+   "\"Read…\"",
+   "\"Update…\"",
+   "\"Contact…\"",
+   "\"New version…\"",
+   "\"Sale ends…\"",
+   "\"Tomorrow's…\"",
+   "\"Free…\"",
+   "\"Join…\"",
+   "\"Subscr…\"",
+   "\"Down…\"",
+   "\"See…\"",
+   "\"Latest…\"",
+   "\"Prof…\"",
+   "\"Setti…\"",
+   "\"Log…\""
+  ],
+  [
+   "\"hello...\"",
+   "\"hello\"",
+   "\"...\"",
+   "\"one two...\"",
+   "\"...\"",
+   "\"Good morning\"",
+   "\"...\"",
+   "\"OpenAI...\"",
+   "\"...\"",
+   "\"Welcome!\"",
+   "\"Thank...\"",
+   "\"Error: file not...\"",
+   "\"Your balance:...\"",
+   "\"...\"",
+   "\"Read...\"",
+   "\"Update...\"",
+   "\"Contact...\"",
+   "\"New version...\"",
+   "\"Sale ends...\"",
+   "\"Tomorrow's...\"",
+   "\"Free...\"",
+   "\"Join...\"",
+   "\"...\"",
+   "\"...\"",
+   "\"See...\"",
+   "\"...\"",
+   "\"...\"",
+   "\"...\"",
+   "\"...\""
+  ],
+  [
+   "\"hello...\"",
+   "\"hello\"",
+   "\"...\"",
+   "\"one two...\"",
+   "\"...\"",
+   "\"Good morning\"",
+   "\"...\"",
+   "\"OpenAI...\"",
+   "\"...\"",
+   "\"Welcome!\"",
+   "\"Thank...\"",
+   "\"Error: file not...\"",
+   "\"Your balance:...\"",
+   "\"...\"",
+   "\"Read...\"",
+   "\"Update...\"",
+   "\"Contact...\"",
+   "\"New version...\"",
+   "\"Sale ends...\"",
+   "\"Tomorrow's...\"",
+   "\"Free...\"",
+   "\"Join...\"",
+   "\"...\"",
+   "\"...\"",
+   "\"See...\"",
+   "\"...\"",
+   "\"...\"",
+   "\"...\"",
+   "\"...\""
+  ]
+ ]
+}

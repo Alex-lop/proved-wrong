@@ -18,6 +18,6 @@ window.LEVELS = [
     head: 'The spec now',
     adds: ['Every share is 33¢ or 34¢ on this bill.'],
     ask: 'These three still fit:',
-    next: 'Was that bad luck?'
+    next: 'Was that just bad luck?'
   }
 ];

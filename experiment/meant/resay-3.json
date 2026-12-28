@@ -1,0 +1,284 @@
+{
+ "say": "shorten a text to fit, but only add an ellipsis when truncating would cut a whole word.",
+ "codes": [
+  "function f(text, max) {\n  // If the text already fits, return it unchanged\n  if (text.length <= max) return text;\n\n  // Find the last space before the max limit\n  let cut = text.lastIndexOf(' ', max);\n  // If no space found (i.e., a single long word), truncate at max\n  if (cut === -1) cut = max;\n\n  // If cutting would split a word exactly at a space, no ellipsis needed\n  // Otherwise we are truncating a word, so add ellipsis\n  const needsEllipsis = cut < text.length && text[cut] !== ' ';\n  const result = text.slice(0, cut);\n\n  return needsEllipsis ? result + '…' : result;\n}\n",
+  "function f(text, max) {\n  // If the text already fits, return it unchanged.\n  if (text.length <= max) return text;\n\n  // Slice up to the max length.\n  const slice = text.slice(0, max);\n\n  // If the character right after the slice is a space or undefined,\n  // we are not cutting a word – just return the slice.\n  const nextChar = text.charAt(max);\n  if (nextChar === '' || nextChar === ' ') {\n    return slice;\n  }\n\n  // Otherwise we are in the middle of a word.\n  // Find the last space inside the slice.\n  const lastSpace = slice.lastIndexOf(' ');\n  // If there is no space, we can't keep any whole word;\n  // return just an ellipsis.\n  if (lastSpace === -1) return '…';\n\n  // Return the text up to the last full word plus an ellipsis.\n  return slice.slice(0, lastSpace) + '…';\n}\n",
+  "function f(text, max) {\n  if (text.length <= max) return text;\n  const truncated = text.slice(0, max - 3);\n  const lastSpace = truncated.lastIndexOf(' ');\n  if (lastSpace === -1) return truncated + '...';\n  return truncated.slice(0, lastSpace) + '...';\n}\n",
+  "function f(text, max) {\n  if (text.length <= max) return text;\n  const truncated = text.slice(0, max - 3);\n  const lastSpace = truncated.lastIndexOf(' ');\n  if (lastSpace === -1) return text.slice(0, max - 3) + '...';\n  return truncated.slice(0, lastSpace) + '...';\n}\n"
+ ],
+ "tests": [
+  [
+   "hello world",
+   8
+  ],
+  [
+   "hello",
+   5
+  ],
+  [
+   "hello world",
+   5
+  ],
+  [
+   "one two three",
+   10
+  ],
+  [
+   "Hello world",
+   5
+  ],
+  [
+   "Good morning",
+   12
+  ],
+  [
+   "1234567890",
+   8
+  ],
+  [
+   "OpenAI GPT",
+   7
+  ],
+  [
+   "Click here",
+   4
+  ],
+  [
+   "Welcome!",
+   10
+  ],
+  [
+   "Thank you",
+   6
+  ],
+  [
+   "Error: file not found",
+   15
+  ],
+  [
+   "Your balance: $100",
+   14
+  ],
+  [
+   "Password123",
+   8
+  ],
+  [
+   "Read more...",
+   9
+  ],
+  [
+   "Update available",
+   13
+  ],
+  [
+   "Contact us",
+   9
+  ],
+  [
+   "New version 2.0",
+   11
+  ],
+  [
+   "Sale ends today",
+   13
+  ],
+  [
+   "Tomorrow's weather",
+   12
+  ],
+  [
+   "Free trial",
+   9
+  ],
+  [
+   "Join now!",
+   5
+  ],
+  [
+   "Subscribe",
+   6
+  ],
+  [
+   "Download",
+   4
+  ],
+  [
+   "See details",
+   7
+  ],
+  [
+   "Latest news",
+   6
+  ],
+  [
+   "Profile",
+   4
+  ],
+  [
+   "Settings",
+   5
+  ],
+  [
+   "Logout",
+   3
+  ]
+ ],
+ "out": [
+  "\"hello wo...\"",
+  "\"hello\"",
+  "\"hello...\"",
+  "\"one two th...\"",
+  "\"Hello...\"",
+  "\"Good morning\"",
+  "\"12345678...\"",
+  "\"OpenAI ...\"",
+  "\"Clic...\"",
+  "\"Welcome!\"",
+  "\"Thank ...\"",
+  "\"Error: file not...\"",
+  "\"Your balance: ...\"",
+  "\"Password...\"",
+  "\"Read more...\"",
+  "\"Update availa...\"",
+  "\"Contact u...\"",
+  "\"New version...\"",
+  "\"Sale ends tod...\"",
+  "\"Tomorrow's w...\"",
+  "\"Free tria...\"",
+  "\"Join ...\"",
+  "\"Subscr...\"",
+  "\"Down...\"",
+  "\"See det...\"",
+  "\"Latest...\"",
+  "\"Prof...\"",
+  "\"Setti...\"",
+  "\"Log...\""
+ ],
+ "fresh": [
+  [
+   "\"hello\"",
+   "\"hello\"",
+   "\"hello\"",
+   "\"one two\"",
+   "\"Hello\"",
+   "\"Good morning\"",
+   "\"12345678…\"",
+   "\"OpenAI\"",
+   "\"Clic…\"",
+   "\"Welcome!\"",
+   "\"Thank\"",
+   "\"Error: file not\"",
+   "\"Your balance:\"",
+   "\"Password…\"",
+   "\"Read\"",
+   "\"Update\"",
+   "\"Contact\"",
+   "\"New version\"",
+   "\"Sale ends\"",
+   "\"Tomorrow's\"",
+   "\"Free\"",
+   "\"Join\"",
+   "\"Subscr…\"",
+   "\"Down…\"",
+   "\"See\"",
+   "\"Latest\"",
+   "\"Prof…\"",
+   "\"Setti…\"",
+   "\"Log…\""
+  ],
+  [
+   "\"hello…\"",
+   "\"hello\"",
+   "\"hello\"",
+   "\"one two…\"",
+   "\"Hello\"",
+   "\"Good morning\"",
+   "\"…\"",
+   "\"OpenAI…\"",
+   "\"…\"",
+   "\"Welcome!\"",
+   "\"Thank…\"",
+   "\"Error: file not\"",
+   "\"Your balance:…\"",
+   "\"…\"",
+   "\"Read…\"",
+   "\"Update…\"",
+   "\"Contact…\"",
+   "\"New version\"",
+   "\"Sale ends…\"",
+   "\"Tomorrow's…\"",
+   "\"Free…\"",
+   "\"Join…\"",
+   "\"…\"",
+   "\"…\"",
+   "\"See…\"",
+   "\"Latest\"",
+   "\"…\"",
+   "\"…\"",
+   "\"…\""
+  ],
+  [
+   "\"hello...\"",
+   "\"hello\"",
+   "\"he...\"",
+   "\"one...\"",
+   "\"He...\"",
+   "\"Good morning\"",
+   "\"12345...\"",
+   "\"Open...\"",
+   "\"C...\"",
+   "\"Welcome!\"",
+   "\"Tha...\"",
+   "\"Error: file...\"",
+   "\"Your...\"",
+   "\"Passw...\"",
+   "\"Read...\"",
+   "\"Update...\"",
+   "\"Contac...\"",
+   "\"New...\"",
+   "\"Sale ends...\"",
+   "\"Tomorrow'...\"",
+   "\"Free...\"",
+   "\"Jo...\"",
+   "\"Sub...\"",
+   "\"D...\"",
+   "\"See...\"",
+   "\"Lat...\"",
+   "\"P...\"",
+   "\"Se...\"",
+   "\"...\""
+  ],
+  [
+   "\"hello...\"",
+   "\"hello\"",
+   "\"he...\"",
+   "\"one...\"",
+   "\"He...\"",
+   "\"Good morning\"",
+   "\"12345...\"",
+   "\"Open...\"",
+   "\"C...\"",
+   "\"Welcome!\"",
+   "\"Tha...\"",
+   "\"Error: file...\"",
+   "\"Your...\"",
+   "\"Passw...\"",
+   "\"Read...\"",
+   "\"Update...\"",
+   "\"Contac...\"",
+   "\"New...\"",
+   "\"Sale ends...\"",
+   "\"Tomorrow'...\"",
+   "\"Free...\"",
+   "\"Jo...\"",
+   "\"Sub...\"",
+   "\"D...\"",
+   "\"See...\"",
+   "\"Lat...\"",
+   "\"P...\"",
+   "\"Se...\"",
+   "\"...\""
+  ]
+ ]
+}
