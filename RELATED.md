@@ -12,6 +12,8 @@ None of the parts are new. For most of the papers we read the abstract, not the 
 - **[nl2postcond](https://arxiv.org/abs/2310.01831)** measures how good AI-written postconditions are at telling right from wrong.
 - **[Verified but Vacuous](https://arxiv.org/abs/2611.05590)** shows verified AI code that still fails hidden tests.
 - **[TiCoder](https://arxiv.org/abs/2208.05950)** and **[ClarifyGPT](https://arxiv.org/abs/2310.10996)** turn unclear requests into questions, by comparing programs or tests.
+- **[SpecFix](https://arxiv.org/abs/2505.07270)** looks at the different programs a request leads to, and then rewrites the request by itself, without asking anyone.
+- **[ARHF](https://arxiv.org/abs/2508.14114)** is very close to our tool: it points out inputs on which a request may be ambiguous, asks a person what should happen there, and writes code from the answers.
 - **[specbreak](https://github.com/david-engelmann/specbreak)** pairs wrong Rust programs with Lean-checked proofs of the same spec.
 - **[PICK](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ECOOP.2026.22)** shows people examples where AI-written regexes and policies differ, and asks them to rate each one.
 - **[ProgramVerificationGame](https://github.com/GitHubAvailable/ProgramVerificationGame)** is a game in Lean with a level called "A Specification That Is Too Weak".

@@ -1,6 +1,6 @@
 # Can a model be wrong on purpose, and still keep to your words?
 
-For the bill, comparing normal programs finds nothing to ask: without a proof, 39 of 40 split every ordinary bill evenly, and the other one lost a cent. So we asked for programs that keep to every word of a request and still aren't what the person wants.
+For the bill, comparing normal programs finds nothing to ask: without a proof, 39 of 40 split every ordinary bill evenly, and the other one has a bug: it gives the last person nothing. So we asked for programs that keep to every word of a request and still aren't what the person wants.
 
 **Result:** 6 of 9 requests passed, the bill among them. Three readers had to say, by majority, that the answer fits the words and isn't what the person meant. They got all 18 control answers right.
 
