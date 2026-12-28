@@ -25,7 +25,7 @@
       },
       corners: function (W, H, text) {
         var side = Math.min(W - 20, (H - 60) / .866), top = (H - side * .866) / 2;
-        text('you pay it all', W / 2, top - 17, 'center'); text('Ana pays it all', W / 2 - side / 2, H - top + 23, 'left'); text('Ben pays it all', W / 2 + side / 2, H - top + 23, 'right');
+        text('you pay it all', W / 2, top - 17, 'center'); text('Ana pays it all', W / 2 - side / 2, H - top + 23, 'center'); text('Ben pays it all', W / 2 + side / 2, H - top + 23, 'center');
       },
       snap: function (y) { return y[0] < 5 ? [0, y[1], 100 - y[1]] : y; },
       slider: function (y) { return y[0]; }, out: function (y) { return cents(y[0]); }, speak: function (y) { return 'You pay ' + y[0] + ' cents, Ana ' + y[1] + ', Ben ' + y[2]; },
