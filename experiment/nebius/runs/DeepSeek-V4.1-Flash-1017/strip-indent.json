@@ -1,0 +1,135 @@
+{
+ "slug": "strip-indent",
+ "title": "strip-indent: remove the shared left margin from a block of text",
+ "what": "It shifts a block of text to the left. It finds the smallest indent, skipping lines with no non-blank character right after their leading spaces and tabs, and removes that much from every line that has it.",
+ "repo": "sindresorhus/strip-indent",
+ "commit": "a554228432c72f531fc93041d711399001ffffa9",
+ "path": "index.js",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:40:37",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := String\nabbrev Out := String\ndef valid (_x : In) : Bool := true\n",
+ "done": false,
+ "label": "not finished",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "5d4e05f3aa401541fa0ba1f991a36bc5ae216f0ced2eaa9f2f68a89bc225c00c",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "0f7675aec834",
+   "finish": "stop",
+   "in_tokens": 1189,
+   "out_tokens": 30438,
+   "reasoning_tokens": 28750,
+   "seconds": 227.79,
+   "cost": 0.03669414
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "0f7675aec834",
+   "fixes": [],
+   "lean": "def isLineTerminator (c : Char) : Bool :=\n  c.toNat == 10 || c.toNat == 13 || c.toNat == 8232 || c.toNat == 8233\n\ndef isWhitespace (c : Char) : Bool :=\n  let n := c.toNat\n  n == 9 || n == 10 || n == 11 || n == 12 || n == 13 || n == 32 ||\n  n == 160 || n == 5760 ||\n  (decide (8192 ≤ n) && decide (n ≤ 8202)) ||\n  n == 8232 || n == 8233 || n == 8239 || n == 8287 || n == 12288 || n == 65279\n\ndef leadingIndent : List Char → Nat\n  | [] => 0\n  | c :: cs => if c == ' ' || c == '\\t' then leadingIndent cs + 1 else 0\n\ndef hasIndent : Nat → List Char → Bool\n  | 0, _ => true\n  | Nat.succ n, [] => false\n  | Nat.succ n, c :: cs => (c == ' ' || c == '\\t') && hasIndent n cs\n\ndef updateMin (best : Option Nat) (k : Nat) : Option Nat :=\n  match best with\n  | none => some k\n  | some m => some (if m ≤ k then m else k)\n\ndef minIndentScan (best : Option Nat) (atStart : Bool) (indent : Nat) (l : List Char) : Option Nat :=\n  match l with\n  | [] => best\n  | c :: cs =>\n      if atStart then\n        if c == ' ' || c == '\\t' then\n          minIndentScan best true (indent + 1) cs\n        else\n          let best' := if isWhitespace c then best else updateMin best indent\n          minIndentScan best' (isLineTerminator c) 0 cs\n      else\n        if isLineTerminator c then\n          minIndentScan best true 0 cs\n        else\n          minIndentScan best false indent cs\n\ndef minIndent (l : List Char) : Option Nat :=\n  minIndentScan none true 0 l\n\ndef stripScan (n : Nat) : Bool → Nat → List Char → List Char\n  | atStart, skip, [] => []\n  | atStart, skip, c :: cs =>\n      if skip > 0 then\n        stripScan n false (skip - 1) cs\n      else if atStart then\n        if n = 0 then\n          c :: stripScan n (isLineTerminator c) 0 cs\n        else if hasIndent n (c :: cs) then\n          stripScan n false (n - 1) cs\n        else\n          c :: stripScan n (isLineTerminator c) 0 cs\n      else\n        c :: stripScan n (isLineTerminator c) 0 cs\n\ndef impl (x : In) : Out :=\n  let chars := x.toList\n  match minIndent chars with\n  | none => x\n  | some n => if n = 0 then x else String.ofList (stripScan n true 0 chars)\n\ndef specIsLineTerminator (c : Char) : Bool :=\n  c.toNat == 10 || c.toNat == 13 || c.toNat == 8232 || c.toNat == 8233\n\ndef specIsWhitespace (c : Char) : Bool :=\n  let n := c.toNat\n  n == 9 || n == 10 || n == 11 || n == 12 || n == 13 || n == 32 ||\n  n == 160 || n == 5760 ||\n  (decide (8192 ≤ n) && decide (n ≤ 8202)) ||\n  n == 8232 || n == 8233 || n == 8239 || n == 8287 || n == 12288 || n == 65279\n\ndef specHasIndent : Nat → List Char → Bool\n  | 0, _ => true\n  | Nat.succ n, [] => false\n  | Nat.succ n, c :: cs => (c == ' ' || c == '\\t') && specHasIndent n cs\n\ndef specUpdateMin (best : Option Nat) (k : Nat) : Option Nat :=\n  match best with\n  | none => some k\n  | some m => some (if m ≤ k then m else k)\n\ndef specMinIndentScan (best : Option Nat) (atStart : Bool) (indent : Nat) (l : List Char) : Option Nat :=\n  match l with\n  | [] => best\n  | c :: cs =>\n      if atStart then\n        if c == ' ' || c == '\\t' then\n          specMinIndentScan best true (indent + 1) cs\n        else\n          let best' := if specIsWhitespace c then best else specUpdateMin best indent\n          specMinIndentScan best' (specIsLineTerminator c) 0 cs\n      else\n        if specIsLineTerminator c then\n          specMinIndentScan best true 0 cs\n        else\n          specMinIndentScan best false indent cs\n\ndef specMinIndent (l : List Char) : Option Nat :=\n  specMinIndentScan none true 0 l\n\ndef specStripScan (n : Nat) : Bool → Nat → List Char → List Char\n  | atStart, skip, [] => []\n  | atStart, skip, c :: cs =>\n      if skip > 0 then\n        specStripScan n false (skip - 1) cs\n      else if atStart then\n        if n = 0 then\n          c :: specStripScan n (specIsLineTerminator c) 0 cs\n        else if specHasIndent n (c :: cs) then\n          specStripScan n false (n - 1) cs\n        else\n          c :: specStripScan n (specIsLineTerminator c) 0 cs\n      else\n        c :: specStripScan n (specIsLineTerminator c) 0 cs\n\ndef specNoIndent (x : In) : Bool :=\n  match specMinIndent x.toList with\n  | none => true\n  | some m => m == 0\n\ndef specMinIndentIs (x : In) (m : Nat) : Bool :=\n  match specMinIndent x.toList with\n  | none => false\n  | some k => k == m\n\ndef specStripIs (x : In) (y : Out) (m : Nat) : Bool :=\n  y.toList == specStripScan m true 0 x.toList\n\n/-- If the input has no positive minimum indent, the output is the input unchanged. -/\ndef Spec.unchanged (x : In) (y : Out) : Prop :=\n  specNoIndent x = true → y = x\n\n/-- If the input has a positive minimum indent, the output is the input with that indent removed from every line that has it. -/\ndef Spec.changed (x : In) (y : Out) : Prop :=\n  specNoIndent x = false →\n    ∃ m, 0 < m ∧ m < x.toList.length + 1 ∧\n      specMinIndentIs x m = true ∧ specStripIs x y m = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.unchanged x y ∧ Spec.changed x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.unchanged x y) := by\n  unfold Spec.unchanged; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.unchanged\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.changed x y) := by\n  unfold Spec.changed; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.changed\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {
+    "unchanged": "If the input has no positive minimum indent, the output is the input unchanged.",
+    "changed": "If the input has a positive minimum indent, the output is the input with that indent removed from every line that has it."
+   },
+   "error": "Lean can't run `Spec.changed` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it return `Bool`), a quantifier without a bound of the form `i < n` or `a ∈ l`, or a `match`."
+  }
+ ],
+ "cost_usd": 0.036694,
+ "stage_usd": {
+  "spec": 0.036694
+ },
+ "log": [
+  [
+   246.1,
+   "write 1 1 no: Lean can't run `Spec.changed` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it return `Bool`), "
+  ],
+  [
+   1447.7,
+   "NOT FINISHED: everything: $0.6836 is reserved by calls in flight; the stop is $18.40"
+  ]
+ ],
+ "seconds": 1447.7,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 0.5
+  }
+ ],
+ "original": {
+  "examples": 21,
+  "generated": 1096,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    "",
+    ""
+   ],
+   [
+    "\n",
+    "\n"
+   ],
+   [
+    "  a",
+    "a"
+   ],
+   [
+    "  \fa",
+    "  \fa"
+   ],
+   [
+    " a\r \n",
+    "a\r\n"
+   ],
+   [
+    "  a\n    b",
+    "a\n  b"
+   ],
+   [
+    "  a\n  b\n",
+    "a\nb\n"
+   ],
+   [
+    "    a\n  b",
+    "a\n  b"
+   ]
+  ]
+ },
+ "rounds": [],
+ "not_finished": "spec",
+ "why": "everything: $0.6836 is reserved by calls in flight; the stop is $18.40"
+}

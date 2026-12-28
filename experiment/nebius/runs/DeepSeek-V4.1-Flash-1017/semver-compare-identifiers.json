@@ -1,0 +1,52 @@
+{
+ "slug": "semver-compare-identifiers",
+ "title": "semver compareIdentifiers: which pre-release is newer?",
+ "what": "It compares two pieces of a version label, such as the 9 and 10 in beta.9 and beta.10, and says which one comes first.",
+ "repo": "npm/node-semver",
+ "commit": "10745038c12c6f98e0079b3f28365f28bf74f8e2",
+ "path": "internal/identifiers.js",
+ "license": "ISC",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T05:04:45",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := String × String\nabbrev Out := Int\ndef valid (x : In) : Bool := [x.1, x.2].all (fun s => !s.toList.isEmpty && s.toList.all (fun c => c.isAlphanum || c == '-') && (!s.toList.all Char.isDigit || s.toList.foldl (fun n c => 10 * n + (c.toNat - 48)) 0 <= 9007199254740991))\n",
+ "done": false,
+ "label": "not reached",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "b55e568bb7250ae59d93e5672caad8301c653995c642f6d8206e155c326804f3",
+ "calls": [],
+ "specs": [],
+ "cost_usd": 0.0,
+ "stage_usd": {},
+ "log": [],
+ "not_reached": {
+  "step": "spec",
+  "why": "money"
+ }
+}

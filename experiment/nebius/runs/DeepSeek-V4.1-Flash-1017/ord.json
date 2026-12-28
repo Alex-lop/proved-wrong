@@ -1,0 +1,512 @@
+{
+ "slug": "ord",
+ "title": "First character to number",
+ "what": "Returns the Unicode number of the first character of the string (0 to 127 for plain ASCII).",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/ord.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T03:27:08",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char\nabbrev Out := Nat\ndef valid (x : In) : Bool := !x.isEmpty\n",
+ "done": true,
+ "label": "airtight",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "77295bc05ab69c9af8c6fc7c2bada072db1d654b5b4d579150e22142b987e9bb",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "ad7ac9495cf2",
+   "finish": "stop",
+   "in_tokens": 1515,
+   "out_tokens": 5976,
+   "reasoning_tokens": 5862,
+   "seconds": 38.37,
+   "cost": 0.007399907999999999
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "2a72e32a7e39",
+   "finish": "stop",
+   "in_tokens": 588,
+   "out_tokens": 382,
+   "reasoning_tokens": 378,
+   "seconds": 3.31,
+   "cost": 0.0006347999999999999
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "ad7ac9495cf2",
+   "fixes": [],
+   "lean": "def impl (x : In) : Out :=\n  match x with\n  | [] => 0\n  | c :: _ => Char.toNat c\n\n/-- The answer is the Unicode code point number of the first character. -/\ndef Spec.first_character_code (x : In) (y : Out) : Prop :=\n  y = Char.toNat (x[0]!)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.first_character_code x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.first_character_code x y) := by\n  unfold Spec.first_character_code; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.first_character_code\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "first_character_code": "The answer is the Unicode code point number of the first character."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.008035,
+ "stage_usd": {
+  "spec": 0.008035
+ },
+ "log": [
+  [
+   61.7,
+   "write 1 1 ok"
+  ],
+  [
+   69.4,
+   "round 0: impl differs on 0 of 1109; attacks {\"small change\":{\"pairs\":132,\"judged\":132,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":42,\"judged\":42,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   77.5,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 174 pairs judged)"
+  ],
+  [
+   77.6,
+   "FINISHED: first Spec only  $0.0080"
+  ],
+  [
+   87.2,
+   "prove 1 no model yet: proved 1 of 1"
+  ],
+  [
+   88.6,
+   "one answer 0 no model yet: proved 1 of 1"
+  ],
+  [
+   140.5,
+   "round 0: airtight "
+  ],
+  [
+   140.6,
+   "FINISHED: airtight  $0.0080"
+  ]
+ ],
+ "seconds": 140.6,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 9.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 10.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 5.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.9
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 8.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 0.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 0.5
+  },
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 0.9
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 47.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.2
+  }
+ ],
+ "original": {
+  "examples": 24,
+  "generated": 1085,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [
+     "a"
+    ],
+    97
+   ],
+   [
+    [
+     " "
+    ],
+    32
+   ],
+   [
+    [
+     "é"
+    ],
+    233
+   ],
+   [
+    [
+     "퟿"
+    ],
+    55295
+   ],
+   [
+    [
+     ""
+    ],
+    57344
+   ],
+   [
+    [
+     "a",
+     "b"
+    ],
+    97
+   ],
+   [
+    [
+     "\u0000"
+    ],
+    0
+   ],
+   [
+    [
+     "A",
+     "\u0000"
+    ],
+    65
+   ]
+  ]
+ },
+ "rounds": [
+  {
+   "lean": "import Task\ndef impl (x : In) : Out :=\n  match x with\n  | [] => 0\n  | c :: _ => Char.toNat c\n\n/-- The answer is the Unicode code point number of the first character. -/\ndef Spec.first_character_code (x : In) (y : Out) : Prop :=\n  y = Char.toNat (x[0]!)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.first_character_code x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.first_character_code x y) := by\n  unfold Spec.first_character_code; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.first_character_code\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n\ntheorem auto_Spec_first_character_code : ∀ x : In, valid x = true → Spec.first_character_code x (impl x) := by\n  intro x hv; all_goals (first | (simp_all [impl, Spec.first_character_code, Spec, valid]; done) | (simp_all [impl, Spec.first_character_code, Spec, valid] <;> omega) | (simp_all [impl, Spec.first_character_code, Spec, valid] <;> grind [impl]) | grind [impl] | grind | omega | (simp_all [impl, Spec.first_character_code, Spec, valid, List.perm_iff_count]; done) | (simp_all [impl, Spec.first_character_code, Spec, valid, List.perm_iff_count] <;> grind [impl]))\ntheorem meets_first_character_code : ∀ x : In, valid x = true → Spec.first_character_code x (impl x) := auto_Spec_first_character_code\ntheorem meets : ∀ x : In, valid x = true → Spec x (impl x) := by\n  intro x hx\n  unfold Spec\n  exact meets_first_character_code x hx\n",
+   "plain": {
+    "first_character_code": "The answer is the Unicode code point number of the first character."
+   },
+   "status": "airtight",
+   "airtight": {
+    "proved": true,
+    "axioms": [
+     "Quot.sound",
+     "Classical.choice",
+     "propext"
+    ],
+    "kit": [],
+    "statement": "∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x"
+   },
+   "tested": {
+    "asked": 1109,
+    "inputs": 1109,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 132,
+     "judged": 132,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 42,
+     "judged": 42,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 174,
+   "airtight_proof": {
+    "proved_by": {
+     "airtight": "tactics"
+    },
+    "rounds": [],
+    "kit_lemmas_used": []
+   },
+   "check": {
+    "ok": true,
+    "judge": "lake comparator, Lean 4.36.0",
+    "kernels": 1,
+    "meets": {
+     "proved": true,
+     "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+     ],
+     "kit": [],
+     "statement": "∀ x : In, valid x = true → Spec x (impl x)"
+    },
+    "airtight": {
+     "proved": true,
+     "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+     ],
+     "kit": [],
+     "statement": "∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x"
+    },
+    "facts": {
+     "clauses": [
+      "Spec.first_character_code"
+     ],
+     "equation_clauses": [
+      "Eq.{1} Out #0 (Char.toNat (GetElem?.getElem!.{0, 0, 0} In Nat Char (fun (as : List.{0} Char) (i : Nat) => LT.lt.{0} Nat instLTNat i (List.length.{0} Char as)) (List.instGetElem?NatLtLength.{0} Char) Char.instInhabited #1 (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))))"
+     ],
+     "opaque_in_impl": [],
+     "opaque_in_spec": [],
+     "shared_with_impl": [],
+     "spec_computes_with": [],
+     "spec_uses_impl": false
+    },
+    "pairs": [
+     {
+      "x": [
+       "a"
+      ],
+      "y": 97,
+      "original": 97,
+      "valid": true,
+      "accepts": true,
+      "clauses": {
+       "Spec.first_character_code": true
+      },
+      "wrong": null,
+      "impl_is_original": true,
+      "loophole": false,
+      "axioms": [
+       "propext"
+      ]
+     },
+     {
+      "x": [
+       "K"
+      ],
+      "y": 75,
+      "original": 75,
+      "valid": true,
+      "accepts": true,
+      "clauses": {
+       "Spec.first_character_code": true
+      },
+      "wrong": null,
+      "impl_is_original": true,
+      "loophole": false,
+      "axioms": [
+       "propext"
+      ]
+     },
+     {
+      "x": [
+       "\u0000"
+      ],
+      "y": 0,
+      "original": 0,
+      "valid": true,
+      "accepts": true,
+      "clauses": {
+       "Spec.first_character_code": true
+      },
+      "wrong": null,
+      "impl_is_original": true,
+      "loophole": false,
+      "axioms": [
+       "propext"
+      ]
+     }
+    ],
+    "seconds": 51.9
+   },
+   "meets": {
+    "proved": true,
+    "axioms": [
+     "Quot.sound",
+     "Classical.choice",
+     "propext"
+    ],
+    "kit": [],
+    "statement": "∀ x : In, valid x = true → Spec x (impl x)"
+   },
+   "facts": {
+    "clauses": [
+     "Spec.first_character_code"
+    ],
+    "equation_clauses": [
+     "Eq.{1} Out #0 (Char.toNat (GetElem?.getElem!.{0, 0, 0} In Nat Char (fun (as : List.{0} Char) (i : Nat) => LT.lt.{0} Nat instLTNat i (List.length.{0} Char as)) (List.instGetElem?NatLtLength.{0} Char) Char.instInhabited #1 (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))))"
+    ],
+    "opaque_in_impl": [],
+    "opaque_in_spec": [],
+    "shared_with_impl": [],
+    "spec_computes_with": [],
+    "spec_uses_impl": false
+   },
+   "loopholes": [],
+   "unsettled": 0,
+   "settles_its_own_answers": [
+    true,
+    true,
+    true
+   ],
+   "spec_repeats_the_program": false
+  }
+ ],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef impl (x : In) : Out :=\n  match x with\n  | [] => 0\n  | c :: _ => Char.toNat c\n\n/-- The answer is the Unicode code point number of the first character. -/\ndef Spec.first_character_code (x : In) (y : Out) : Prop :=\n  y = Char.toNat (x[0]!)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.first_character_code x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.first_character_code x y) := by\n  unfold Spec.first_character_code; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.first_character_code\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "first_character_code": "The answer is the Unicode code point number of the first character."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1109,
+   "inputs": 1109,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 132,
+    "judged": 132,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 42,
+    "judged": 42,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 174,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.first_character_code"
+   ],
+   "equation_clauses": [
+    "Eq.{1} Out #0 (Char.toNat (GetElem?.getElem!.{0, 0, 0} In Nat Char (fun (as : List.{0} Char) (i : Nat) => LT.lt.{0} Nat instLTNat i (List.length.{0} Char as)) (List.instGetElem?NatLtLength.{0} Char) Char.instInhabited #1 (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))))"
+   ],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": true
+ },
+ "proofs": [
+  {
+   "proved_by": {
+    "meets_first_character_code": "automation"
+   },
+   "rounds": [],
+   "automation": {
+    "defs_errors": null,
+    "lemma_search": [
+     "round 0: 3 guesses, 0.2s",
+     "round 1: 3 guesses, 0.4s"
+    ],
+    "seconds": 2.0,
+    "clauses": [
+     {
+      "name": "Spec.first_character_code",
+      "closed": true,
+      "tactic": "intro x hv; all_goals (first | (simp_all [impl, Spec.first_character_code, Spec, valid]; done) | (simp_all [impl, Spec.first_character_code, Spec, valid] <;> omega) | (simp_all [impl, Spec.first_character_code, Spec, valid] <;> grind [impl]) | grind [impl] | grind | omega | (simp_all [impl, Spec.first_character_code, Spec, valid, List.perm_iff_count]; done) | (simp_all [impl, Spec.first_character_code, Spec, valid, List.perm_iff_count] <;> grind [impl]))",
+      "false_on": null,
+      "remaining": null
+     }
+    ]
+   }
+  }
+ ]
+}

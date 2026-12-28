@@ -1,0 +1,425 @@
+{
+ "slug": "bin2hex",
+ "title": "Text to hexadecimal",
+ "what": "Returns the UTF-8 bytes of the string written as lowercase hexadecimal, two digits per byte, high half first.",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/bin2hex.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+ "effort": null,
+ "started": "2026-12-28T04:27:16",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.2,
+   "prove": 0.2,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char\nabbrev Out := List Char\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "3eb5cfff0dd457adad7cbe24040ee6d3988f0007c9c28762dc4a3b0319a4a281",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "48e34e3897cb",
+   "finish": "stop",
+   "in_tokens": 1380,
+   "out_tokens": 11386,
+   "reasoning_tokens": 10322,
+   "seconds": 109.92,
+   "cost": 0.04527176
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "42c9ed7b8e50",
+   "finish": "stop",
+   "in_tokens": 2506,
+   "out_tokens": 5285,
+   "reasoning_tokens": 4185,
+   "seconds": 54.24,
+   "cost": 0.022598120000000003
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "615ac1ed63e2",
+   "finish": "stop",
+   "in_tokens": 1845,
+   "out_tokens": 4514,
+   "reasoning_tokens": 4511,
+   "seconds": 54.35,
+   "cost": 0.020310840000000004
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "48e34e3897cb",
+   "fixes": [],
+   "lean": "def hexChar (n : Nat) : Char :=\n  if n < 10 then Char.ofNat (48 + n) else Char.ofNat (87 + n)\n\ndef hexByte (n : Nat) : List Char :=\n  [hexChar (n / 16), hexChar (n % 16)]\n\ndef utf8Bytes (c : Char) : List Nat :=\n  let n := c.toNat\n  if n < 0x80 then [n]\n  else if n < 0x800 then [0xC0 + n / 64, 0x80 + n % 64]\n  else if n < 0x10000 then [0xE0 + n / 4096, 0x80 + (n / 64) % 64, 0x80 + n % 64]\n  else [0xF0 + n / 262144, 0x80 + (n / 4096) % 64, 0x80 + (n / 64) % 64, 0x80 + n % 64]\n\ndef impl (x : In) : Out :=\n  List.join (List.map hexByte (List.join (List.map utf8Bytes x)))\n\n-- Spec helpers\ndef isHexDigit (c : Char) : Bool :=\n  ('0' ≤ c && c ≤ '9') || ('a' ≤ c && c ≤ 'f')\n\ndef hexDigitVal (c : Char) : Nat :=\n  if '0' ≤ c && c ≤ '9' then c.toNat - 48 else c.toNat - 87\n\ndef isHexBytePair (a b : Char) (byte : Nat) : Bool :=\n  isHexDigit a && isHexDigit b && hexDigitVal a * 16 + hexDigitVal b == byte\n\ndef utf8ByteLen (c : Char) : Nat :=\n  let n := c.toNat\n  if n < 0x80 then 1\n  else if n < 0x800 then 2\n  else if n < 0x10000 then 3\n  else 4\n\ndef utf8ByteLenList (x : In) : Nat :=\n  match x with\n  | [] => 0\n  | c :: cs => utf8ByteLen c + utf8ByteLenList cs\n\ndef byteOfChar (c : Char) (i : Nat) : Nat :=\n  let n := c.toNat\n  if n < 0x80 then n\n  else if n < 0x800 then\n    if i = 0 then 0xC0 + n / 64 else 0x80 + n % 64\n  else if n < 0x10000 then\n    if i = 0 then 0xE0 + n / 4096\n    else if i = 1 then 0x80 + (n / 64) % 64\n    else 0x80 + n % 64\n  else\n    if i = 0 then 0xF0 + n / 262144\n    else if i = 1 then 0x80 + (n / 4096) % 64\n    else if i = 2 then 0x80 + (n / 64) % 64\n    else 0x80 + n % 64\n\ndef utf8ByteAt (x : In) (i : Nat) : Nat :=\n  match x with\n  | [] => 0\n  | c :: cs =>\n    let len := utf8ByteLen c\n    if i < len then byteOfChar c i else utf8ByteAt cs (i - len)\n\ndef pairMatchesAt (x : In) (y : Out) (i : Nat) : Bool :=\n  match y[2*i]?, y[2*i+1]? with\n  | some a, some b => isHexBytePair a b (utf8ByteAt x i)\n  | _, _ => false\n\n/-- The output contains only lowercase hexadecimal digits. -/\ndef Spec.onlyHex (x : In) (y : Out) : Prop :=\n  ∀ c ∈ y, isHexDigit c = true\n\n/-- The output has exactly two characters for each UTF-8 byte of the input. -/\ndef Spec.lengthMatches (x : In) (y : Out) : Prop :=\n  y.length = 2 * utf8ByteLenList x\n\n/-- Each pair of output characters is the lowercase hexadecimal representation of the corresponding UTF-8 byte. -/\ndef Spec.pairsMatch (x : In) (y : Out) : Prop :=\n  ∀ i, i < utf8ByteLenList x → pairMatchesAt x y i = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.onlyHex x y ∧ Spec.lengthMatches x y ∧ Spec.pairsMatch x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.onlyHex x y) := by\n  unfold Spec.onlyHex; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.onlyHex\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.lengthMatches x y) := by\n  unfold Spec.lengthMatches; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.lengthMatches\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.pairsMatch x y) := by\n  unfold Spec.pairsMatch; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.pairsMatch\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {
+    "onlyHex": "The output contains only lowercase hexadecimal digits.",
+    "lengthMatches": "The output has exactly two characters for each UTF-8 byte of the input.",
+    "pairsMatch": "Each pair of output characters is the lowercase hexadecimal representation of the corresponding UTF-8 byte."
+   },
+   "error": "Model.lean line 16: `List.join (List.map hexByte (List.join (List.map utf8Bytes x)))`\nUnknown constant `List.join`"
+  },
+  {
+   "stage": "write 1",
+   "round": 2,
+   "call": "42c9ed7b8e50",
+   "fixes": [],
+   "lean": "def flatten {α : Type} : List (List α) → List α\n| [] => []\n| (l :: rest) => l ++ flatten rest\n\ndef hexChar (n : Nat) : Char :=\n  if n < 10 then Char.ofNat (48 + n) else Char.ofNat (87 + n)\n\ndef hexByte (n : Nat) : List Char :=\n  [hexChar (n / 16), hexChar (n % 16)]\n\ndef utf8Bytes (c : Char) : List Nat :=\n  let n := c.toNat\n  if n < 0x80 then [n]\n  else if n < 0x800 then [0xC0 + n / 64, 0x80 + n % 64]\n  else if n < 0x10000 then [0xE0 + n / 4096, 0x80 + (n / 64) % 64, 0x80 + n % 64]\n  else [0xF0 + n / 262144, 0x80 + (n / 4096) % 64, 0x80 + (n / 64) % 64, 0x80 + n % 64]\n\ndef impl (x : In) : Out :=\n  let bytes := flatten (List.map utf8Bytes x)\n  flatten (List.map hexByte bytes)\n\n-- Spec helpers\ndef isHexDigit (c : Char) : Bool :=\n  ('0' ≤ c && c ≤ '9') || ('a' ≤ c && c ≤ 'f')\n\ndef hexDigitVal (c : Char) : Nat :=\n  if '0' ≤ c && c ≤ '9' then c.toNat - 48 else c.toNat - 87\n\ndef isHexBytePair (a b : Char) (byte : Nat) : Bool :=\n  isHexDigit a && isHexDigit b && hexDigitVal a * 16 + hexDigitVal b == byte\n\ndef utf8ByteLen (c : Char) : Nat :=\n  let n := c.toNat\n  if n < 0x80 then 1\n  else if n < 0x800 then 2\n  else if n < 0x10000 then 3\n  else 4\n\ndef utf8ByteLenList (x : In) : Nat :=\n  match x with\n  | [] => 0\n  | c :: cs => utf8ByteLen c + utf8ByteLenList cs\n\ndef byteOfChar (c : Char) (i : Nat) : Nat :=\n  let n := c.toNat\n  if n < 0x80 then n\n  else if n < 0x800 then\n    if i = 0 then 0xC0 + n / 64 else 0x80 + n % 64\n  else if n < 0x10000 then\n    if i = 0 then 0xE0 + n / 4096\n    else if i = 1 then 0x80 + (n / 64) % 64\n    else 0x80 + n % 64\n  else\n    if i = 0 then 0xF0 + n / 262144\n    else if i = 1 then 0x80 + (n / 4096) % 64\n    else if i = 2 then 0x80 + (n / 64) % 64\n    else 0x80 + n % 64\n\ndef utf8ByteAt (x : In) (i : Nat) : Nat :=\n  match x with\n  | [] => 0\n  | c :: cs =>\n    let len := utf8ByteLen c\n    if i < len then byteOfChar c i else utf8ByteAt cs (i - len)\n\ndef pairMatchesAt (x : In) (y : Out) (i : Nat) : Bool :=\n  match y[2*i]?, y[2*i+1]? with\n  | some a, some b => isHexBytePair a b (utf8ByteAt x i)\n  | _, _ => false\n\n/-- The output contains only lowercase hexadecimal digits. -/\ndef Spec.onlyHex (x : In) (y : Out) : Prop :=\n  ∀ c ∈ y, isHexDigit c = true\n\n/-- The output has exactly two characters for each UTF-8 byte of the input. -/\ndef Spec.lengthMatches (x : In) (y : Out) : Prop :=\n  y.length = 2 * utf8ByteLenList x\n\n/-- Each pair of output characters is the lowercase hexadecimal representation of the corresponding UTF-8 byte. -/\ndef Spec.pairsMatch (x : In) (y : Out) : Prop :=\n  ∀ i, i < utf8ByteLenList x → pairMatchesAt x y i = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.onlyHex x y ∧ Spec.lengthMatches x y ∧ Spec.pairsMatch x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.onlyHex x y) := by\n  unfold Spec.onlyHex; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.onlyHex\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.lengthMatches x y) := by\n  unfold Spec.lengthMatches; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.lengthMatches\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.pairsMatch x y) := by\n  unfold Spec.pairsMatch; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.pairsMatch\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "onlyHex": "The output contains only lowercase hexadecimal digits.",
+    "lengthMatches": "The output has exactly two characters for each UTF-8 byte of the input.",
+    "pairsMatch": "Each pair of output characters is the lowercase hexadecimal representation of the corresponding UTF-8 byte."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.088181,
+ "stage_usd": {
+  "spec": 0.088181
+ },
+ "log": [
+  [
+   110.9,
+   "write 1 1 no: Model.lean line 16: `List.join (List.map hexByte (List.join (List.map utf8Bytes x)))` Unknown constant `List.join`"
+  ],
+  [
+   172.7,
+   "write 1 2 ok"
+  ],
+  [
+   231.7,
+   "round 0: impl differs on 0 of 1110; attacks {\"small change\":{\"pairs\":2236,\"judged\":2236,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":960,\"judged\":960,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   236.6,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 3196 pairs judged)"
+  ],
+  [
+   236.7,
+   "FINISHED: first Spec only  $0.0882"
+  ]
+ ],
+ "restarts": [
+  {
+   "error": "NebiusError: deepseek-ai/DeepSeek-V4-Pro-0813: TimeoutError: The read operation timed out",
+   "cost_usd": 0.0,
+   "had_first_spec": false
+  }
+ ],
+ "seconds": 236.7,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 0.9
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.2
+  }
+ ],
+ "original": {
+  "examples": 22,
+  "generated": 1088,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [],
+    []
+   ],
+   [
+    [
+     ""
+    ],
+    [
+     "7",
+     "f"
+    ]
+   ],
+   [
+    [
+     "€"
+    ],
+    [
+     "e",
+     "2",
+     "8",
+     "2",
+     "a",
+     "c"
+    ]
+   ],
+   [
+    [
+     "􏿿"
+    ],
+    [
+     "f",
+     "4",
+     "8",
+     "f",
+     "b",
+     "f",
+     "b",
+     "f"
+    ]
+   ],
+   [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "3",
+     "0",
+     "3",
+     "0"
+    ]
+   ],
+   [
+    [
+     "߿",
+     "ࠀ"
+    ],
+    [
+     "d",
+     "f",
+     "b",
+     "f",
+     "e",
+     "0",
+     "a",
+     "0",
+     "8",
+     "0"
+    ]
+   ],
+   [
+    [
+     "\u0000"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   [
+    [
+     "\u0010"
+    ],
+    [
+     "1",
+     "0"
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef flatten {α : Type} : List (List α) → List α\n| [] => []\n| (l :: rest) => l ++ flatten rest\n\ndef hexChar (n : Nat) : Char :=\n  if n < 10 then Char.ofNat (48 + n) else Char.ofNat (87 + n)\n\ndef hexByte (n : Nat) : List Char :=\n  [hexChar (n / 16), hexChar (n % 16)]\n\ndef utf8Bytes (c : Char) : List Nat :=\n  let n := c.toNat\n  if n < 0x80 then [n]\n  else if n < 0x800 then [0xC0 + n / 64, 0x80 + n % 64]\n  else if n < 0x10000 then [0xE0 + n / 4096, 0x80 + (n / 64) % 64, 0x80 + n % 64]\n  else [0xF0 + n / 262144, 0x80 + (n / 4096) % 64, 0x80 + (n / 64) % 64, 0x80 + n % 64]\n\ndef impl (x : In) : Out :=\n  let bytes := flatten (List.map utf8Bytes x)\n  flatten (List.map hexByte bytes)\n\n-- Spec helpers\ndef isHexDigit (c : Char) : Bool :=\n  ('0' ≤ c && c ≤ '9') || ('a' ≤ c && c ≤ 'f')\n\ndef hexDigitVal (c : Char) : Nat :=\n  if '0' ≤ c && c ≤ '9' then c.toNat - 48 else c.toNat - 87\n\ndef isHexBytePair (a b : Char) (byte : Nat) : Bool :=\n  isHexDigit a && isHexDigit b && hexDigitVal a * 16 + hexDigitVal b == byte\n\ndef utf8ByteLen (c : Char) : Nat :=\n  let n := c.toNat\n  if n < 0x80 then 1\n  else if n < 0x800 then 2\n  else if n < 0x10000 then 3\n  else 4\n\ndef utf8ByteLenList (x : In) : Nat :=\n  match x with\n  | [] => 0\n  | c :: cs => utf8ByteLen c + utf8ByteLenList cs\n\ndef byteOfChar (c : Char) (i : Nat) : Nat :=\n  let n := c.toNat\n  if n < 0x80 then n\n  else if n < 0x800 then\n    if i = 0 then 0xC0 + n / 64 else 0x80 + n % 64\n  else if n < 0x10000 then\n    if i = 0 then 0xE0 + n / 4096\n    else if i = 1 then 0x80 + (n / 64) % 64\n    else 0x80 + n % 64\n  else\n    if i = 0 then 0xF0 + n / 262144\n    else if i = 1 then 0x80 + (n / 4096) % 64\n    else if i = 2 then 0x80 + (n / 64) % 64\n    else 0x80 + n % 64\n\ndef utf8ByteAt (x : In) (i : Nat) : Nat :=\n  match x with\n  | [] => 0\n  | c :: cs =>\n    let len := utf8ByteLen c\n    if i < len then byteOfChar c i else utf8ByteAt cs (i - len)\n\ndef pairMatchesAt (x : In) (y : Out) (i : Nat) : Bool :=\n  match y[2*i]?, y[2*i+1]? with\n  | some a, some b => isHexBytePair a b (utf8ByteAt x i)\n  | _, _ => false\n\n/-- The output contains only lowercase hexadecimal digits. -/\ndef Spec.onlyHex (x : In) (y : Out) : Prop :=\n  ∀ c ∈ y, isHexDigit c = true\n\n/-- The output has exactly two characters for each UTF-8 byte of the input. -/\ndef Spec.lengthMatches (x : In) (y : Out) : Prop :=\n  y.length = 2 * utf8ByteLenList x\n\n/-- Each pair of output characters is the lowercase hexadecimal representation of the corresponding UTF-8 byte. -/\ndef Spec.pairsMatch (x : In) (y : Out) : Prop :=\n  ∀ i, i < utf8ByteLenList x → pairMatchesAt x y i = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.onlyHex x y ∧ Spec.lengthMatches x y ∧ Spec.pairsMatch x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.onlyHex x y) := by\n  unfold Spec.onlyHex; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.onlyHex\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.lengthMatches x y) := by\n  unfold Spec.lengthMatches; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.lengthMatches\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.pairsMatch x y) := by\n  unfold Spec.pairsMatch; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.pairsMatch\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "onlyHex": "The output contains only lowercase hexadecimal digits.",
+   "lengthMatches": "The output has exactly two characters for each UTF-8 byte of the input.",
+   "pairsMatch": "Each pair of output characters is the lowercase hexadecimal representation of the corresponding UTF-8 byte."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1110,
+   "inputs": 1110,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 2236,
+    "judged": 2236,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 960,
+    "judged": 960,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 3196,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.onlyHex",
+    "Spec.lengthMatches",
+    "Spec.pairsMatch"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def flatten {α : Type} : List (List α) → List α\n| [] => []\n| (l :: rest) => l ++ flatten rest\n\ndef hexChar (n : Nat) : Char :=\n  if n < 10 then Char.ofNat (48 + n) else Char.ofNat (87 + n)\n\ndef hexByte (n : Nat) : List Char :=\n  [hexChar (n / 16), hexChar (n % 16)]\n\ndef utf8Bytes (c : Char) : List Nat :=\n  let n := c.toNat\n  if n < 0x80 then [n]\n  else if n < 0x800 then [0xC0 + n / 64, 0x80 + n % 64]\n  else if n < 0x10000 then [0xE0 + n / 4096, 0x80 + (n / 64) % 64, 0x80 + n % 64]\n  else [0xF0 + n / 262144, 0x80 + (n / 4096) % 64, 0x80 + (n / 64) % 64, 0x80 + n % 64]\n\ndef impl (x : In) : Out :=\n  let bytes := flatten (List.map utf8Bytes x)\n  flatten (List.map hexByte bytes)\n\n-- Spec helpers\ndef isHexDigit (c : Char) : Bool :=\n  ('0' ≤ c && c ≤ '9') || ('a' ≤ c && c ≤ 'f')\n\ndef hexDigitVal (c : Char) : Nat :=\n  if '0' ≤ c && c ≤ '9' then c.toNat - 48 else c.toNat - 87\n\ndef isHexBytePair (a b : Char) (byte : Nat) : Bool :=\n  isHexDigit a && isHexDigit b && hexDigitVal a * 16 + hexDigitVal b == byte\n\ndef utf8ByteLen (c : Char) : Nat :=\n  let n := c.toNat\n  if n < 0x80 then 1\n  else if n < 0x800 then 2\n  else if n < 0x10000 then 3\n  else 4\n\ndef utf8ByteLenList (x : In) : Nat :=\n  match x with\n  | [] => 0\n  | c :: cs => utf8ByteLen c + utf8ByteLenList cs\n\ndef byteOfChar (c : Char) (i : Nat) : Nat :=\n  let n := c.toNat\n  if n < 0x80 then n\n  else if n < 0x800 then\n    if i = 0 then 0xC0 + n / 64 else 0x80 + n % 64\n  else if n < 0x10000 then\n    if i = 0 then 0xE0 + n / 4096\n    else if i = 1 then 0x80 + (n / 64) % 64\n    else 0x80 + n % 64\n  else\n    if i = 0 then 0xF0 + n / 262144\n    else if i = 1 then 0x80 + (n / 4096) % 64\n    else if i = 2 then 0x80 + (n / 64) % 64\n    else 0x80 + n % 64\n\ndef utf8ByteAt (x : In) (i : Nat) : Nat :=\n  match x with\n  | [] => 0\n  | c :: cs =>\n    let len := utf8ByteLen c\n    if i < len then byteOfChar c i else utf8ByteAt cs (i - len)\n\ndef pairMatchesAt (x : In) (y : Out) (i : Nat) : Bool :=\n  match y[2*i]?, y[2*i+1]? with\n  | some a, some b => isHexBytePair a b (utf8ByteAt x i)\n  | _, _ => false\n\n/-- The output contains only lowercase hexadecimal digits. -/\ndef Spec.onlyHex (x : In) (y : Out) : Prop :=\n  ∀ c ∈ y, isHexDigit c = true\n\n/-- The output has exactly two characters for each UTF-8 byte of the input. -/\ndef Spec.lengthMatches (x : In) (y : Out) : Prop :=\n  y.length = 2 * utf8ByteLenList x\n\n/-- Each pair of output characters is the lowercase hexadecimal representation of the corresponding UTF-8 byte. -/\ndef Spec.pairsMatch (x : In) (y : Out) : Prop :=\n  ∀ i, i < utf8ByteLenList x → pairMatchesAt x y i = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.onlyHex x y ∧ Spec.lengthMatches x y ∧ Spec.pairsMatch x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.onlyHex x y) := by\n  unfold Spec.onlyHex; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.onlyHex\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.lengthMatches x y) := by\n  unfold Spec.lengthMatches; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.lengthMatches\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.pairsMatch x y) := by\n  unfold Spec.pairsMatch; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.pairsMatch\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1110,
+    "inputs": 1110,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 2236,
+     "judged": 2236,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 960,
+     "judged": 960,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 3196,
+   "picked": [],
+   "own": [
+    {
+     "x": [],
+     "y": [],
+     "original": []
+    },
+    {
+     "x": [
+      "a"
+     ],
+     "y": [
+      "6",
+      "1"
+     ],
+     "original": [
+      "6",
+      "1"
+     ]
+    },
+    {
+     "x": [
+      "K",
+      "e",
+      "v"
+     ],
+     "y": [
+      "4",
+      "b",
+      "6",
+      "5",
+      "7",
+      "6"
+     ],
+     "original": [
+      "4",
+      "b",
+      "6",
+      "5",
+      "7",
+      "6"
+     ]
+    }
+   ]
+  },
+  "attempt": 1
+ }
+}

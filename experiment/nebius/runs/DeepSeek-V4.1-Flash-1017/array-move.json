@@ -1,0 +1,486 @@
+{
+ "slug": "array-move",
+ "title": "Move one item to a new place (array-move)",
+ "what": "It moves one item of a list to a new position and shifts the others to make room, like dragging a song in a playlist. Negative positions count from the end, and if there is no item at the starting position, nothing changes.",
+ "repo": "sindresorhus/array-move",
+ "commit": "eb93aa311a97bb9b40e96440e05c9121021c9130",
+ "path": "index.js",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:31:13",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List String × Int × Int\nabbrev Out := List String\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "9f7cdd63119981e4cc5c9d56ee402073b17dade1c1d2af085a49632302feeba9",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": true,
+   "id": "c5633c1c2fef",
+   "finish": "stop",
+   "in_tokens": 1334,
+   "out_tokens": 18909,
+   "reasoning_tokens": 17884,
+   "seconds": 193.82,
+   "cost": 0.02290284
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "7720d68eb547",
+   "finish": "stop",
+   "in_tokens": 1965,
+   "out_tokens": 13034,
+   "reasoning_tokens": 13030,
+   "seconds": 161.29,
+   "cost": 0.0162303
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "c5633c1c2fef",
+   "fixes": [],
+   "lean": "def listRemoveAt : List String → Nat → List String\n  | [], _ => []\n  | _ :: xs, 0 => xs\n  | a :: xs, n + 1 => a :: listRemoveAt xs n\n\ndef listInsertAt : List String → Nat → String → List String\n  | [], _, item => [item]\n  | a :: as, 0, item => item :: a :: as\n  | a :: as, n + 1, item => a :: listInsertAt as n item\n\ndef impl (x : In) : Out :=\n  let n : Int := (x.1.length : Int)\n  let fidx : Int := x.2.1\n  let tidx : Int := x.2.2\n  let startIdx : Int := if fidx < 0 then n + fidx else fidx\n  if 0 ≤ startIdx ∧ startIdx < n then\n    let item : String := x.1[startIdx.toNat]!\n    let rest : List String := listRemoveAt x.1 startIdx.toNat\n    let m : Int := n - 1\n    let rawEnd : Int := if tidx < 0 then n + tidx else tidx\n    let endIdx : Int :=\n      if rawEnd < 0 then\n        if m + rawEnd < 0 then 0 else m + rawEnd\n      else\n        if rawEnd > m then m else rawEnd\n    listInsertAt rest endIdx.toNat item\n  else\n    x.1\n\n/-- The output has the same number of items as the input. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = x.1.length\n\n/-- If the starting position does not identify an item, the output is the input unchanged. -/\ndef Spec.invalid_unchanged (x : In) (y : Out) : Prop :=\n  let n : Int := (x.1.length : Int)\n  let fidx : Int := x.2.1\n  let startIdx : Int := if fidx < 0 then n + fidx else fidx\n  (¬ (0 ≤ startIdx ∧ startIdx < n)) → y = x.1\n\n/-- When a move happens, the chosen item appears at the insertion position. -/\ndef Spec.moved_item (x : In) (y : Out) : Prop :=\n  let n : Int := (x.1.length : Int)\n  let fidx : Int := x.2.1\n  let tidx : Int := x.2.2\n  let startIdx : Int := if fidx < 0 then n + fidx else fidx\n  let m : Int := n - 1\n  let rawEnd : Int := if tidx < 0 then n + tidx else tidx\n  let endIdx : Int :=\n    if rawEnd < 0 then\n      if m + rawEnd < 0 then 0 else m + rawEnd\n    else\n      if rawEnd > m then m else rawEnd\n  (0 ≤ startIdx ∧ startIdx < n) →\n    y[endIdx.toNat]? = x.1[startIdx.toNat]?\n\n/-- When a move happens, every other item keeps its original relative order around the inserted item. -/\ndef Spec.other_order (x : In) (y : Out) : Prop :=\n  let n : Int := (x.1.length : Int)\n  let fidx : Int := x.2.1\n  let tidx : Int := x.2.2\n  let startIdx : Int := if fidx < 0 then n + fidx else fidx\n  let m : Int := n - 1\n  let rawEnd : Int := if tidx < 0 then n + tidx else tidx\n  let endIdx : Int :=\n    if rawEnd < 0 then\n      if m + rawEnd < 0 then 0 else m + rawEnd\n    else\n      if rawEnd > m then m else rawEnd\n  (0 ≤ startIdx ∧ startIdx < n) →\n    ∀ t, t < x.1.length - 1 →\n      let j : Nat := if t < endIdx.toNat then t else t + 1\n      let r : Nat := if t < startIdx.toNat then t else t + 1\n      y[j]? = x.1[r]?\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧\n  Spec.invalid_unchanged x y ∧\n  Spec.moved_item x y ∧\n  Spec.other_order x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.invalid_unchanged x y) := by\n  unfold Spec.invalid_unchanged; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.invalid_unchanged\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.moved_item x y) := by\n  unfold Spec.moved_item; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.moved_item\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.other_order x y) := by\n  unfold Spec.other_order; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.other_order\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "length": "The output has the same number of items as the input.",
+    "invalid_unchanged": "If the starting position does not identify an item, the output is the input unchanged.",
+    "moved_item": "When a move happens, the chosen item appears at the insertion position.",
+    "other_order": "When a move happens, every other item keeps its original relative order around the inserted item."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.039133,
+ "stage_usd": {
+  "spec": 0.039133
+ },
+ "log": [
+  [
+   6.4,
+   "write 1 1 ok"
+  ],
+  [
+   195.3,
+   "round 0: impl differs on 0 of 1114; attacks {\"small change\":{\"pairs\":970,\"judged\":970,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":546,\"judged\":546,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   215.7,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 1516 pairs judged)"
+  ],
+  [
+   216.4,
+   "FINISHED: first Spec only  $0.0391"
+  ]
+ ],
+ "restarts": [
+  {
+   "error": "killed",
+   "cost_usd": 0.022903,
+   "had_first_spec": false
+  }
+ ],
+ "seconds": 216.4,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 20.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 5.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 6.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 14.1
+  }
+ ],
+ "original": {
+  "examples": 16,
+  "generated": 1098,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [
+     [],
+     [
+      0,
+      0
+     ]
+    ],
+    []
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     "a",
+     "b",
+     "c"
+    ]
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    [
+     "b",
+     "c",
+     "a"
+    ]
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      0,
+      -4
+     ]
+    ],
+    [
+     "b",
+     "a",
+     "c"
+    ]
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      -4,
+      0
+     ]
+    ],
+    [
+     "a",
+     "b",
+     "c"
+    ]
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      0,
+      -1000000
+     ]
+    ],
+    [
+     "a",
+     "b",
+     "c"
+    ]
+   ],
+   [
+    [
+     [
+      "Ann",
+      "Bob",
+      "Cy",
+      "Dee"
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    [
+     "Bob",
+     "Cy",
+     "Dee",
+     "Ann"
+    ]
+   ],
+   [
+    [
+     [
+      "Ann",
+      "Bob",
+      "Cy",
+      "Dee"
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     "Ann",
+     "Bob",
+     "Cy",
+     "Dee"
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef listRemoveAt : List String → Nat → List String\n  | [], _ => []\n  | _ :: xs, 0 => xs\n  | a :: xs, n + 1 => a :: listRemoveAt xs n\n\ndef listInsertAt : List String → Nat → String → List String\n  | [], _, item => [item]\n  | a :: as, 0, item => item :: a :: as\n  | a :: as, n + 1, item => a :: listInsertAt as n item\n\ndef impl (x : In) : Out :=\n  let n : Int := (x.1.length : Int)\n  let fidx : Int := x.2.1\n  let tidx : Int := x.2.2\n  let startIdx : Int := if fidx < 0 then n + fidx else fidx\n  if 0 ≤ startIdx ∧ startIdx < n then\n    let item : String := x.1[startIdx.toNat]!\n    let rest : List String := listRemoveAt x.1 startIdx.toNat\n    let m : Int := n - 1\n    let rawEnd : Int := if tidx < 0 then n + tidx else tidx\n    let endIdx : Int :=\n      if rawEnd < 0 then\n        if m + rawEnd < 0 then 0 else m + rawEnd\n      else\n        if rawEnd > m then m else rawEnd\n    listInsertAt rest endIdx.toNat item\n  else\n    x.1\n\n/-- The output has the same number of items as the input. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = x.1.length\n\n/-- If the starting position does not identify an item, the output is the input unchanged. -/\ndef Spec.invalid_unchanged (x : In) (y : Out) : Prop :=\n  let n : Int := (x.1.length : Int)\n  let fidx : Int := x.2.1\n  let startIdx : Int := if fidx < 0 then n + fidx else fidx\n  (¬ (0 ≤ startIdx ∧ startIdx < n)) → y = x.1\n\n/-- When a move happens, the chosen item appears at the insertion position. -/\ndef Spec.moved_item (x : In) (y : Out) : Prop :=\n  let n : Int := (x.1.length : Int)\n  let fidx : Int := x.2.1\n  let tidx : Int := x.2.2\n  let startIdx : Int := if fidx < 0 then n + fidx else fidx\n  let m : Int := n - 1\n  let rawEnd : Int := if tidx < 0 then n + tidx else tidx\n  let endIdx : Int :=\n    if rawEnd < 0 then\n      if m + rawEnd < 0 then 0 else m + rawEnd\n    else\n      if rawEnd > m then m else rawEnd\n  (0 ≤ startIdx ∧ startIdx < n) →\n    y[endIdx.toNat]? = x.1[startIdx.toNat]?\n\n/-- When a move happens, every other item keeps its original relative order around the inserted item. -/\ndef Spec.other_order (x : In) (y : Out) : Prop :=\n  let n : Int := (x.1.length : Int)\n  let fidx : Int := x.2.1\n  let tidx : Int := x.2.2\n  let startIdx : Int := if fidx < 0 then n + fidx else fidx\n  let m : Int := n - 1\n  let rawEnd : Int := if tidx < 0 then n + tidx else tidx\n  let endIdx : Int :=\n    if rawEnd < 0 then\n      if m + rawEnd < 0 then 0 else m + rawEnd\n    else\n      if rawEnd > m then m else rawEnd\n  (0 ≤ startIdx ∧ startIdx < n) →\n    ∀ t, t < x.1.length - 1 →\n      let j : Nat := if t < endIdx.toNat then t else t + 1\n      let r : Nat := if t < startIdx.toNat then t else t + 1\n      y[j]? = x.1[r]?\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧\n  Spec.invalid_unchanged x y ∧\n  Spec.moved_item x y ∧\n  Spec.other_order x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.invalid_unchanged x y) := by\n  unfold Spec.invalid_unchanged; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.invalid_unchanged\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.moved_item x y) := by\n  unfold Spec.moved_item; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.moved_item\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.other_order x y) := by\n  unfold Spec.other_order; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.other_order\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "length": "The output has the same number of items as the input.",
+   "invalid_unchanged": "If the starting position does not identify an item, the output is the input unchanged.",
+   "moved_item": "When a move happens, the chosen item appears at the insertion position.",
+   "other_order": "When a move happens, every other item keeps its original relative order around the inserted item."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1114,
+   "inputs": 1114,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 970,
+    "judged": 970,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 546,
+    "judged": 546,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 1516,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.length",
+    "Spec.invalid_unchanged",
+    "Spec.moved_item",
+    "Spec.other_order"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def listRemoveAt : List String → Nat → List String\n  | [], _ => []\n  | _ :: xs, 0 => xs\n  | a :: xs, n + 1 => a :: listRemoveAt xs n\n\ndef listInsertAt : List String → Nat → String → List String\n  | [], _, item => [item]\n  | a :: as, 0, item => item :: a :: as\n  | a :: as, n + 1, item => a :: listInsertAt as n item\n\ndef impl (x : In) : Out :=\n  let n : Int := (x.1.length : Int)\n  let fidx : Int := x.2.1\n  let tidx : Int := x.2.2\n  let startIdx : Int := if fidx < 0 then n + fidx else fidx\n  if 0 ≤ startIdx ∧ startIdx < n then\n    let item : String := x.1[startIdx.toNat]!\n    let rest : List String := listRemoveAt x.1 startIdx.toNat\n    let m : Int := n - 1\n    let rawEnd : Int := if tidx < 0 then n + tidx else tidx\n    let endIdx : Int :=\n      if rawEnd < 0 then\n        if m + rawEnd < 0 then 0 else m + rawEnd\n      else\n        if rawEnd > m then m else rawEnd\n    listInsertAt rest endIdx.toNat item\n  else\n    x.1\n\n/-- The output has the same number of items as the input. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = x.1.length\n\n/-- If the starting position does not identify an item, the output is the input unchanged. -/\ndef Spec.invalid_unchanged (x : In) (y : Out) : Prop :=\n  let n : Int := (x.1.length : Int)\n  let fidx : Int := x.2.1\n  let startIdx : Int := if fidx < 0 then n + fidx else fidx\n  (¬ (0 ≤ startIdx ∧ startIdx < n)) → y = x.1\n\n/-- When a move happens, the chosen item appears at the insertion position. -/\ndef Spec.moved_item (x : In) (y : Out) : Prop :=\n  let n : Int := (x.1.length : Int)\n  let fidx : Int := x.2.1\n  let tidx : Int := x.2.2\n  let startIdx : Int := if fidx < 0 then n + fidx else fidx\n  let m : Int := n - 1\n  let rawEnd : Int := if tidx < 0 then n + tidx else tidx\n  let endIdx : Int :=\n    if rawEnd < 0 then\n      if m + rawEnd < 0 then 0 else m + rawEnd\n    else\n      if rawEnd > m then m else rawEnd\n  (0 ≤ startIdx ∧ startIdx < n) →\n    y[endIdx.toNat]? = x.1[startIdx.toNat]?\n\n/-- When a move happens, every other item keeps its original relative order around the inserted item. -/\ndef Spec.other_order (x : In) (y : Out) : Prop :=\n  let n : Int := (x.1.length : Int)\n  let fidx : Int := x.2.1\n  let tidx : Int := x.2.2\n  let startIdx : Int := if fidx < 0 then n + fidx else fidx\n  let m : Int := n - 1\n  let rawEnd : Int := if tidx < 0 then n + tidx else tidx\n  let endIdx : Int :=\n    if rawEnd < 0 then\n      if m + rawEnd < 0 then 0 else m + rawEnd\n    else\n      if rawEnd > m then m else rawEnd\n  (0 ≤ startIdx ∧ startIdx < n) →\n    ∀ t, t < x.1.length - 1 →\n      let j : Nat := if t < endIdx.toNat then t else t + 1\n      let r : Nat := if t < startIdx.toNat then t else t + 1\n      y[j]? = x.1[r]?\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧\n  Spec.invalid_unchanged x y ∧\n  Spec.moved_item x y ∧\n  Spec.other_order x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.invalid_unchanged x y) := by\n  unfold Spec.invalid_unchanged; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.invalid_unchanged\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.moved_item x y) := by\n  unfold Spec.moved_item; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.moved_item\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.other_order x y) := by\n  unfold Spec.other_order; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.other_order\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1114,
+    "inputs": 1114,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 970,
+     "judged": 970,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 546,
+     "judged": 546,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 1516,
+   "picked": [],
+   "own": [
+    {
+     "x": [
+      [
+       "Ann",
+       "Bob",
+       "Cy",
+       "Dee"
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "y": [
+      "Dee",
+      "Ann",
+      "Bob",
+      "Cy"
+     ],
+     "original": [
+      "Dee",
+      "Ann",
+      "Bob",
+      "Cy"
+     ]
+    },
+    {
+     "x": [
+      [
+       "Ann",
+       "Bob",
+       "Cy",
+       "Dee"
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "y": [
+      "Bob",
+      "Cy",
+      "Dee",
+      "Ann"
+     ],
+     "original": [
+      "Bob",
+      "Cy",
+      "Dee",
+      "Ann"
+     ]
+    },
+    {
+     "x": [
+      [
+       "Ann",
+       "Bob",
+       "Cy",
+       "Dee"
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "y": [
+      "Ann",
+      "Cy",
+      "Bob",
+      "Dee"
+     ],
+     "original": [
+      "Ann",
+      "Cy",
+      "Bob",
+      "Dee"
+     ]
+    }
+   ]
+  },
+  "attempt": 1
+ },
+ "not_reached": {
+  "step": "prove",
+  "why": "money"
+ }
+}

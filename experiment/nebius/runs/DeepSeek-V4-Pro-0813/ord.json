@@ -1,0 +1,325 @@
+{
+ "slug": "ord",
+ "title": "First character to number",
+ "what": "Returns the Unicode number of the first character of the string (0 to 127 for plain ASCII).",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/ord.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+ "effort": null,
+ "started": "2026-12-28T04:02:52",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.2,
+   "prove": 0.2,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char\nabbrev Out := Nat\ndef valid (x : In) : Bool := !x.isEmpty\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "77295bc05ab69c9af8c6fc7c2bada072db1d654b5b4d579150e22142b987e9bb",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "d0c400b4b949",
+   "finish": "stop",
+   "in_tokens": 1489,
+   "out_tokens": 15384,
+   "reasoning_tokens": 14910,
+   "seconds": 149.51,
+   "cost": 0.06223076000000001
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "3a9b7a7c29c6",
+   "finish": "stop",
+   "in_tokens": 1265,
+   "out_tokens": 2470,
+   "reasoning_tokens": 2467,
+   "seconds": 24.45,
+   "cost": 0.011451
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "d0c400b4b949",
+   "fixes": [],
+   "lean": "def isHighSurrogateCode (n : Nat) : Bool :=\n  0xD800 ≤ n ∧ n ≤ 0xDBFF\n\ndef impl (x : In) : Out :=\n  let n := x[0]!.toNat\n  if 0xD800 ≤ n ∧ n ≤ 0xDBFF then\n    match x[1]? with\n    | some second => (n - 0xD800) * 0x400 + (0x10000 + second.toNat - 0xDC00)\n    | none => n\n  else n\n\n/-- If the first character is not a high surrogate, the answer is its code point. -/\ndef Spec.answer_for_non_high_surrogate (x : In) (y : Out) : Prop :=\n  ¬ isHighSurrogateCode (x[0]!.toNat) → y = x[0]!.toNat\n\n/-- If the first character is a high surrogate and there is only one character, the answer is the high surrogate's code point. -/\ndef Spec.answer_for_high_surrogate_single (x : In) (y : Out) : Prop :=\n  isHighSurrogateCode (x[0]!.toNat) → x.length = 1 → y = x[0]!.toNat\n\n/-- If the first character is a high surrogate and there is another character, the answer is the combined code point made from the first two code points. -/\ndef Spec.answer_for_high_surrogate_pair (x : In) (y : Out) : Prop :=\n  isHighSurrogateCode (x[0]!.toNat) → x.length > 1 →\n  y = (x[0]!.toNat - 0xD800) * 0x400 + (0x10000 + x[1]!.toNat - 0xDC00)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.answer_for_non_high_surrogate x y ∧\n  Spec.answer_for_high_surrogate_single x y ∧\n  Spec.answer_for_high_surrogate_pair x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.answer_for_non_high_surrogate x y) := by\n  unfold Spec.answer_for_non_high_surrogate; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.answer_for_non_high_surrogate\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.answer_for_high_surrogate_single x y) := by\n  unfold Spec.answer_for_high_surrogate_single; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.answer_for_high_surrogate_single\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.answer_for_high_surrogate_pair x y) := by\n  unfold Spec.answer_for_high_surrogate_pair; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.answer_for_high_surrogate_pair\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "answer_for_non_high_surrogate": "If the first character is not a high surrogate, the answer is its code point.",
+    "answer_for_high_surrogate_single": "If the first character is a high surrogate and there is only one character, the answer is the high surrogate's code point.",
+    "answer_for_high_surrogate_pair": "If the first character is a high surrogate and there is another character, the answer is the combined code point made from the first two code points."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.073682,
+ "stage_usd": {
+  "spec": 0.073682
+ },
+ "log": [
+  [
+   159.3,
+   "write 1 1 ok"
+  ],
+  [
+   188.5,
+   "round 0: impl differs on 0 of 1109; attacks {\"small change\":{\"pairs\":132,\"judged\":132,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":42,\"judged\":42,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   252.4,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 174 pairs judged)"
+  ],
+  [
+   252.5,
+   "FINISHED: first Spec only  $0.0737"
+  ]
+ ],
+ "seconds": 252.5,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 50.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 13.7
+  }
+ ],
+ "original": {
+  "examples": 24,
+  "generated": 1085,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [
+     "a"
+    ],
+    97
+   ],
+   [
+    [
+     " "
+    ],
+    32
+   ],
+   [
+    [
+     "é"
+    ],
+    233
+   ],
+   [
+    [
+     "퟿"
+    ],
+    55295
+   ],
+   [
+    [
+     ""
+    ],
+    57344
+   ],
+   [
+    [
+     "a",
+     "b"
+    ],
+    97
+   ],
+   [
+    [
+     "\u0000"
+    ],
+    0
+   ],
+   [
+    [
+     "A",
+     "\u0000"
+    ],
+    65
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef isHighSurrogateCode (n : Nat) : Bool :=\n  0xD800 ≤ n ∧ n ≤ 0xDBFF\n\ndef impl (x : In) : Out :=\n  let n := x[0]!.toNat\n  if 0xD800 ≤ n ∧ n ≤ 0xDBFF then\n    match x[1]? with\n    | some second => (n - 0xD800) * 0x400 + (0x10000 + second.toNat - 0xDC00)\n    | none => n\n  else n\n\n/-- If the first character is not a high surrogate, the answer is its code point. -/\ndef Spec.answer_for_non_high_surrogate (x : In) (y : Out) : Prop :=\n  ¬ isHighSurrogateCode (x[0]!.toNat) → y = x[0]!.toNat\n\n/-- If the first character is a high surrogate and there is only one character, the answer is the high surrogate's code point. -/\ndef Spec.answer_for_high_surrogate_single (x : In) (y : Out) : Prop :=\n  isHighSurrogateCode (x[0]!.toNat) → x.length = 1 → y = x[0]!.toNat\n\n/-- If the first character is a high surrogate and there is another character, the answer is the combined code point made from the first two code points. -/\ndef Spec.answer_for_high_surrogate_pair (x : In) (y : Out) : Prop :=\n  isHighSurrogateCode (x[0]!.toNat) → x.length > 1 →\n  y = (x[0]!.toNat - 0xD800) * 0x400 + (0x10000 + x[1]!.toNat - 0xDC00)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.answer_for_non_high_surrogate x y ∧\n  Spec.answer_for_high_surrogate_single x y ∧\n  Spec.answer_for_high_surrogate_pair x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.answer_for_non_high_surrogate x y) := by\n  unfold Spec.answer_for_non_high_surrogate; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.answer_for_non_high_surrogate\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.answer_for_high_surrogate_single x y) := by\n  unfold Spec.answer_for_high_surrogate_single; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.answer_for_high_surrogate_single\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.answer_for_high_surrogate_pair x y) := by\n  unfold Spec.answer_for_high_surrogate_pair; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.answer_for_high_surrogate_pair\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "answer_for_non_high_surrogate": "If the first character is not a high surrogate, the answer is its code point.",
+   "answer_for_high_surrogate_single": "If the first character is a high surrogate and there is only one character, the answer is the high surrogate's code point.",
+   "answer_for_high_surrogate_pair": "If the first character is a high surrogate and there is another character, the answer is the combined code point made from the first two code points."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1109,
+   "inputs": 1109,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 132,
+    "judged": 132,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 42,
+    "judged": 42,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 174,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.answer_for_non_high_surrogate",
+    "Spec.answer_for_high_surrogate_single",
+    "Spec.answer_for_high_surrogate_pair"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def isHighSurrogateCode (n : Nat) : Bool :=\n  0xD800 ≤ n ∧ n ≤ 0xDBFF\n\ndef impl (x : In) : Out :=\n  let n := x[0]!.toNat\n  if 0xD800 ≤ n ∧ n ≤ 0xDBFF then\n    match x[1]? with\n    | some second => (n - 0xD800) * 0x400 + (0x10000 + second.toNat - 0xDC00)\n    | none => n\n  else n\n\n/-- If the first character is not a high surrogate, the answer is its code point. -/\ndef Spec.answer_for_non_high_surrogate (x : In) (y : Out) : Prop :=\n  ¬ isHighSurrogateCode (x[0]!.toNat) → y = x[0]!.toNat\n\n/-- If the first character is a high surrogate and there is only one character, the answer is the high surrogate's code point. -/\ndef Spec.answer_for_high_surrogate_single (x : In) (y : Out) : Prop :=\n  isHighSurrogateCode (x[0]!.toNat) → x.length = 1 → y = x[0]!.toNat\n\n/-- If the first character is a high surrogate and there is another character, the answer is the combined code point made from the first two code points. -/\ndef Spec.answer_for_high_surrogate_pair (x : In) (y : Out) : Prop :=\n  isHighSurrogateCode (x[0]!.toNat) → x.length > 1 →\n  y = (x[0]!.toNat - 0xD800) * 0x400 + (0x10000 + x[1]!.toNat - 0xDC00)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.answer_for_non_high_surrogate x y ∧\n  Spec.answer_for_high_surrogate_single x y ∧\n  Spec.answer_for_high_surrogate_pair x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.answer_for_non_high_surrogate x y) := by\n  unfold Spec.answer_for_non_high_surrogate; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.answer_for_non_high_surrogate\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.answer_for_high_surrogate_single x y) := by\n  unfold Spec.answer_for_high_surrogate_single; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.answer_for_high_surrogate_single\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.answer_for_high_surrogate_pair x y) := by\n  unfold Spec.answer_for_high_surrogate_pair; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.answer_for_high_surrogate_pair\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1109,
+    "inputs": 1109,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 132,
+     "judged": 132,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 42,
+     "judged": 42,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 174,
+   "picked": [],
+   "own": [
+    {
+     "x": [
+      "a"
+     ],
+     "y": 97,
+     "original": 97
+    },
+    {
+     "x": [
+      "K"
+     ],
+     "y": 75,
+     "original": 75
+    },
+    {
+     "x": [
+      "\u0000"
+     ],
+     "y": 0,
+     "original": 0
+    }
+   ]
+  },
+  "attempt": 1
+ }
+}

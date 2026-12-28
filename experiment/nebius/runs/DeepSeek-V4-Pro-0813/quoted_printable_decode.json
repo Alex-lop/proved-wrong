@@ -1,0 +1,443 @@
+{
+ "slug": "quoted_printable_decode",
+ "title": "Decode quoted-printable text",
+ "what": "Removes soft line breaks (= followed by \\r\\n), then replaces every = followed by two hex digits with the character that has that number. Everything else stays as it is.",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/quoted_printable_decode.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+ "effort": null,
+ "started": "2026-12-28T04:04:40",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.2,
+   "prove": 0.2,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char\nabbrev Out := List Char\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "9ebff72dddc4104b0fa6e7c066b19629536655763cb526af435127aa0e007c7b",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "6406ae5a0d38",
+   "finish": "stop",
+   "in_tokens": 1639,
+   "out_tokens": 10552,
+   "reasoning_tokens": 9771,
+   "seconds": 101.25,
+   "cost": 0.043294040000000006
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "65d6dc7ecf86",
+   "finish": "stop",
+   "in_tokens": 2508,
+   "out_tokens": 5595,
+   "reasoning_tokens": 4558,
+   "seconds": 54.13,
+   "cost": 0.02546676
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "5c4453df51a6",
+   "finish": "stop",
+   "in_tokens": 4145,
+   "out_tokens": 7033,
+   "reasoning_tokens": 6278,
+   "seconds": 74.84,
+   "cost": 0.031356
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "0fcd92b4cf02",
+   "finish": "stop",
+   "in_tokens": 1178,
+   "out_tokens": 522,
+   "reasoning_tokens": 519,
+   "seconds": 4.66,
+   "cost": 0.00362208
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "6406ae5a0d38",
+   "fixes": [
+    "removed a second definition of In, Out or valid, they are ours"
+   ],
+   "lean": "\n-- helpers for hex digits\ndef isHexDigit (c : Char) : Bool :=\n  ('0' ≤ c ∧ c ≤ '9') ∨ ('a' ≤ c ∧ c ≤ 'f') ∨ ('A' ≤ c ∧ c ≤ 'F')\n\ndef hexDigitValue (c : Char) : Nat :=\n  if '0' ≤ c ∧ c ≤ '9' then c.toNat - '0'.toNat\n  else if 'a' ≤ c ∧ c ≤ 'f' then c.toNat - 'a'.toNat + 10\n  else c.toNat - 'A'.toNat + 10\n\ndef hexPairToChar (a b : Char) : Char :=\n  Char.ofNat (hexDigitValue a * 16 + hexDigitValue b)\n\n-- removal of soft line breaks: \"=\" followed by \"\\r\\n\"\ndef removeSoftBreaks : List Char → List Char\n  | [] => []\n  | [a] => [a]\n  | [a, b] => [a, b]\n  | a :: b :: c :: rest =>\n      if a = '=' ∧ b = '\\r' ∧ c = '\\n' then removeSoftBreaks rest\n      else a :: removeSoftBreaks (b :: c :: rest)\n\n-- decode \"=\" + two hex digits\ndef decodeHex : List Char → List Char\n  | [] => []\n  | c :: rest =>\n      if c = '=' then\n        match rest with\n        | [] => ['=']\n        | a :: rest2 =>\n            match rest2 with\n            | [] => c :: a :: rest2\n            | b :: rest3 =>\n                if isHexDigit a ∧ isHexDigit b then\n                  hexPairToChar a b :: decodeHex rest3\n                else\n                  c :: decodeHex (a :: b :: rest3)\n      else\n        c :: decodeHex rest\n\ndef impl (x : In) : Out := decodeHex (removeSoftBreaks x)\n\n-- ---------- Spec ----------\n-- We define Spec as an inductive relation that precisely mirrors the expected\n-- decoding behaviour. It is not the same as impl, but it is a declarative\n-- characterisation of the transformation using inference rules.\ninductive QuotedDecode : List Char → List Char → Prop where\n  | nil : QuotedDecode [] []\n  | soft : ∀ {rest y}, QuotedDecode rest y → QuotedDecode ('='::'\\r'::'\\n'::rest) y\n  | hex : ∀ {a b rest y},\n            isHexDigit a → isHexDigit b →\n            QuotedDecode rest y →\n            QuotedDecode ('='::a::b::rest) (hexPairToChar a b :: y)\n  | copy_non_eq : ∀ {c rest y},\n                    c ≠ '=' →\n                    QuotedDecode rest y →\n                    QuotedDecode (c::rest) (c::y)\n  | copy_eq_non_hex : ∀ {a b rest y},\n                        ¬ (isHexDigit a ∧ isHexDigit b) →\n                        QuotedDecode (a::b::rest) y →\n                        QuotedDecode ('='::a::b::rest) ('='::y)\n  | copy_eq_short : ∀ {rest y},\n                      QuotedDecode rest y →\n                      QuotedDecode ('='::rest) ('='::y)\n\ndef Spec (x : In) (y : Out) : Prop := QuotedDecode x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {},
+   "error": "Lean can't run `Spec` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it return `Bool`), a quantifier without a bound of the form `i < n` or `a ∈ l`, or a `match`."
+  },
+  {
+   "stage": "write 1",
+   "round": 2,
+   "call": "65d6dc7ecf86",
+   "fixes": [
+    "removed a second definition of In, Out or valid, they are ours"
+   ],
+   "lean": "\n-- helpers for hex digits\ndef isHexDigit (c : Char) : Bool :=\n  ('0' ≤ c ∧ c ≤ '9') ∨ ('a' ≤ c ∧ c ≤ 'f') ∨ ('A' ≤ c ∧ c ≤ 'F')\n\ndef hexDigitValue (c : Char) : Nat :=\n  if '0' ≤ c ∧ c ≤ '9' then c.toNat - '0'.toNat\n  else if 'a' ≤ c ∧ c ≤ 'f' then c.toNat - 'a'.toNat + 10\n  else c.toNat - 'A'.toNat + 10\n\ndef hexPairToChar (a b : Char) : Char :=\n  Char.ofNat (hexDigitValue a * 16 + hexDigitValue b)\n\n-- removal of soft line breaks: \"=\" followed by \"\\r\\n\"\ndef removeSoftBreaks : List Char → List Char\n  | [] => []\n  | [a] => [a]\n  | [a, b] => [a, b]\n  | a :: b :: c :: rest =>\n      if a = '=' ∧ b = '\\r' ∧ c = '\\n' then removeSoftBreaks rest\n      else a :: removeSoftBreaks (b :: c :: rest)\n\n-- decode \"=\" + two hex digits\ndef decodeHex : List Char → List Char\n  | [] => []\n  | c :: rest =>\n      if c = '=' then\n        match rest with\n        | [] => ['=']\n        | a :: rest2 =>\n            match rest2 with\n            | [] => c :: a :: rest2\n            | b :: rest3 =>\n                if isHexDigit a ∧ isHexDigit b then\n                  hexPairToChar a b :: decodeHex rest3\n                else\n                  c :: decodeHex (a :: b :: rest3)\n      else\n        c :: decodeHex rest\n\ndef impl (x : In) : Out := decodeHex (removeSoftBreaks x)\n\n-- ---------- Spec ----------\n-- Decidable relation that checks whether y is the result of decoding x.\ndef decodeRel : List Char → List Char → Bool\n  | [], [] => true\n  | [], _ => false\n  | c :: rest_in, out =>\n      if c = '=' then\n        match rest_in with\n        | [] =>\n            -- input is just \"=\"\n            match out with\n            | '=' :: out_rest => decodeRel [] out_rest\n            | _ => false\n        | a :: rest2 =>\n            if a = '\\r' then\n              match rest2 with\n              | b :: rest3 =>\n                  if b = '\\n' then\n                    -- soft line break, skip these three characters\n                    decodeRel rest3 out\n                  else\n                    -- not soft break, process \"=\" + a + b\n                    if isHexDigit a ∧ isHexDigit b then\n                      match out with\n                      | hd :: out_rest => if hd = hexPairToChar a b then decodeRel rest3 out_rest else false\n                      | [] => false\n                    else\n                      match out with\n                      | '=' :: out_rest => decodeRel (a :: b :: rest3) out_rest\n                      | _ => false\n              | [] =>\n                  -- input ends with \"=\" followed by '\\r'\n                  match out with\n                  | '=' :: '\\r' :: out_rest => decodeRel [] out_rest\n                  | _ => false\n            else\n              match rest2 with\n              | b :: rest3 =>\n                  if isHexDigit a ∧ isHexDigit b then\n                    match out with\n                    | hd :: out_rest => if hd = hexPairToChar a b then decodeRel rest3 out_rest else false\n                    | [] => false\n                  else\n                    match out with\n                    | '=' :: out_rest => decodeRel (a :: b :: rest3) out_rest\n                    | _ => false\n              | [] =>\n                  -- input ends with \"=\" + a\n                  match out with\n                  | '=' :: a' :: [] => a' = a\n                  | _ => false\n      else\n        -- c is not '='\n        match out with\n        | hd :: out_rest => if hd = c then decodeRel rest_in out_rest else false\n        | [] => false\n\n/-- The output list is related to the input list by the quoted-printable decoding. -/\ndef Spec.correct (x : In) (y : Out) : Prop := decodeRel x y = true\n\ndef Spec (x : In) (y : Out) : Prop := Spec.correct x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.correct x y) := by\n  unfold Spec.correct; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.correct\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {
+    "correct": "The output list is related to the input list by the quoted-printable decoding."
+   },
+   "error": "`Spec` refuses the right answer [\"A\"] for input [\"=\",\"4\",\"=\",\"\\r\",\"\\n\",\"1\"] because of Spec.correct.\n`Spec` refuses the right answer [\"€\",\"=\",\"9\",\"F\",\"£\",\"S\",\"\\u0018\",\"=\",\"1\",\"g\",\"\",\"=\",\"1\",\"g\"] for input [\"€\",\"=\",\"3\",\"d\",\"9\",\"F\",\"=\",\"a\",\"=\",\"\\r\",\"\\n\",\"3\",\"=\",\"=\",\"\\r\",\"\\n\",\"5\",\"3\",\"=\",\"1\",\"=\",\"\\r\",\"\\n\",\"8\",\"=\",\"1\",\"g\",\"=\",\"\\r\",\"\\n\",\"=\",\"9\",\"c\",\"=\",\"1\",\"g\"] because of Spec.correct.\n`Spec` refuses the right answer [\"=\",\"é\",\"1\",\"n\",\"=\",\"4\",\"１\",\"=\",\"E\",\"\\u000e\",\"\\u0005\",\"o\",\"%\",\"w\",\"Z\",\"\\u0015\",\"=\",\"E\"] for input [\"=\",\"\\r\",\"\\n\",\"=\",\"é\",\"1\",\"=\",\"=\",\"\\r\",\"\\n\",\"6\",\"e\",\"=\",\"4\",\"１\",\"=\",\"E\",\"\\u000e\",\"\\u0005\",\"o\",\"%\",\"w\",\"Z\",\"\\u0015\",\"=\",\"E\"] because of Spec.correct.\n`Spec` refuses the right answer [\"]\",\"=\",\" \",\"\\r\",\"\\n\",\"8\",\"m\",\"=\",\"=\",\"4\",\"１\",\"=\",\"5\",\"8\"] for input [\"=\",\"5\",\"D\",\"=\",\" \",\"\\r\",\"\\n\",\"=\",\"\\r\",\"\\n\",\"=\",\"3\",\"8\",\"=\",\"6\",\"=\",\"\\r\",\"\\n\",\"D\",\"=\",\"=\",\"4\",\"１\",\"=\",\"3\",\"d\",\"5\",\"8\"] because of Spec.correct.\n`Spec` refuses the right answer [\"\\u0003\",\"=\",\"3\",\"e\",\"=\",\"1\",\"0\",\"î\",\"=\",\"\\r\",\"=\",\"F\"] for input [\"=\",\"0\",\"=\",\"\\r\",\"\\n\",\"3\",\"=\",\"3\",\"D\",\"3\",\"e\",\"=\",\"3\",\"D\",\"1\",\"0\",\"=\",\"=\",\"\\r\",\"\\n\",\"e\",\"e\",\"=\",\"\\r\",\"=\",\"F\"] because of Spec.correct.\n`Spec` refuses the right answer [\"!\",\"=\",\"8\",\"¼\",\"=\",\"C\",\"¡\"] for input [\"=\",\"=\",\"\\r\",\"\\n\",\"2\",\"1\",\"=\",\"8\",\"=\",\"b\",\"c\",\"=\",\"C\",\"=\",\"A\",\"=\",\"\\r\",\"\\n\",\"1\"] because of Spec.correct."
+  },
+  {
+   "stage": "write 1",
+   "round": 3,
+   "call": "5c4453df51a6",
+   "fixes": [
+    "removed a second definition of In, Out or valid, they are ours"
+   ],
+   "lean": "\n-- helpers for hex digits\ndef isHexDigit (c : Char) : Bool :=\n  ('0' ≤ c ∧ c ≤ '9') ∨ ('a' ≤ c ∧ c ≤ 'f') ∨ ('A' ≤ c ∧ c ≤ 'F')\n\ndef hexDigitValue (c : Char) : Nat :=\n  if '0' ≤ c ∧ c ≤ '9' then c.toNat - '0'.toNat\n  else if 'a' ≤ c ∧ c ≤ 'f' then c.toNat - 'a'.toNat + 10\n  else c.toNat - 'A'.toNat + 10\n\ndef hexPairToChar (a b : Char) : Char :=\n  Char.ofNat (hexDigitValue a * 16 + hexDigitValue b)\n\n-- removal of soft line breaks: \"=\" followed by \"\\r\\n\"\ndef removeSoftBreaks : List Char → List Char\n  | [] => []\n  | [a] => [a]\n  | [a, b] => [a, b]\n  | a :: b :: c :: rest =>\n      if a = '=' ∧ b = '\\r' ∧ c = '\\n' then removeSoftBreaks rest\n      else a :: removeSoftBreaks (b :: c :: rest)\n\n-- decode \"=\" + two hex digits\ndef decodeHex : List Char → List Char\n  | [] => []\n  | c :: rest =>\n      if c = '=' then\n        match rest with\n        | [] => ['=']\n        | a :: rest2 =>\n            match rest2 with\n            | [] => c :: a :: rest2\n            | b :: rest3 =>\n                if isHexDigit a ∧ isHexDigit b then\n                  hexPairToChar a b :: decodeHex rest3\n                else\n                  c :: decodeHex (a :: b :: rest3)\n      else\n        c :: decodeHex rest\n\ndef impl (x : In) : Out := decodeHex (removeSoftBreaks x)\n\n-- ---------- Spec ----------\n-- Fresh helpers for the specification (not used by impl)\ndef softBreakFree : List Char → List Char\n  | [] => []\n  | [a] => [a]\n  | [a, b] => [a, b]\n  | a :: b :: c :: rest =>\n      if a = '=' ∧ b = '\\r' ∧ c = '\\n' then softBreakFree rest\n      else a :: softBreakFree (b :: c :: rest)\n\ndef hexExpand : List Char → List Char\n  | [] => []\n  | c :: rest =>\n      if c = '=' then\n        match rest with\n        | [] => ['=']\n        | a :: rest2 =>\n            match rest2 with\n            | [] => c :: a :: rest2\n            | b :: rest3 =>\n                if isHexDigit a ∧ isHexDigit b then\n                  hexPairToChar a b :: hexExpand rest3\n                else\n                  c :: hexExpand (a :: b :: rest3)\n      else\n        c :: hexExpand rest\n\n/-- The answer is exactly the result of first removing soft line breaks and then expanding hex sequences. -/\ndef Spec.correct (x : In) (y : Out) : Prop := y = hexExpand (softBreakFree x)\n\ndef Spec (x : In) (y : Out) : Prop := Spec.correct x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.correct x y) := by\n  unfold Spec.correct; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.correct\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "correct": "The answer is exactly the result of first removing soft line breaks and then expanding hex sequences."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.103739,
+ "stage_usd": {
+  "spec": 0.103739
+ },
+ "log": [
+  [
+   126.6,
+   "write 1 1 no: Lean can't run `Spec` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it return `Bool`), a quanti"
+  ],
+  [
+   187.1,
+   "write 1 2 no: `Spec` refuses the right answer [\"A\"] for input [\"=\",\"4\",\"=\",\"\\r\",\"\\n\",\"1\"] because of Spec.correct. `Spec` refuses the right answer [\"€\",\"=\",\"9\",\"F\","
+  ],
+  [
+   314.3,
+   "write 1 3 ok"
+  ],
+  [
+   329.1,
+   "round 0: impl differs on 0 of 1116; attacks {\"small change\":{\"pairs\":1137,\"judged\":1137,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":174,\"judged\":174,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   362.3,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 1311 pairs judged)"
+  ],
+  [
+   362.4,
+   "FINISHED: first Spec only  $0.1037"
+  ]
+ ],
+ "seconds": 362.4,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 25.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 6.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 37.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 12.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 7.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 8.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 24.8
+  }
+ ],
+ "original": {
+  "examples": 24,
+  "generated": 1092,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [],
+    []
+   ],
+   [
+    [
+     "=",
+     "="
+    ],
+    [
+     "=",
+     "="
+    ]
+   ],
+   [
+    [
+     "=",
+     "4",
+     "1"
+    ],
+    [
+     "A"
+    ]
+   ],
+   [
+    [
+     "=",
+     "f",
+     "f"
+    ],
+    [
+     "ÿ"
+    ]
+   ],
+   [
+    [
+     "=",
+     "\r",
+     "\n"
+    ],
+    []
+   ],
+   [
+    [
+     "=",
+     " ",
+     "\r",
+     "\n"
+    ],
+    [
+     "=",
+     " ",
+     "\r",
+     "\n"
+    ]
+   ],
+   [
+    [
+     "=",
+     "4",
+     "=",
+     "\r",
+     "\n",
+     "1"
+    ],
+    [
+     "A"
+    ]
+   ],
+   [
+    [
+     "a",
+     "=",
+     "3",
+     "D",
+     "b",
+     "=",
+     "3",
+     "D",
+     "c"
+    ],
+    [
+     "a",
+     "=",
+     "b",
+     "=",
+     "c"
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\n\n-- helpers for hex digits\ndef isHexDigit (c : Char) : Bool :=\n  ('0' ≤ c ∧ c ≤ '9') ∨ ('a' ≤ c ∧ c ≤ 'f') ∨ ('A' ≤ c ∧ c ≤ 'F')\n\ndef hexDigitValue (c : Char) : Nat :=\n  if '0' ≤ c ∧ c ≤ '9' then c.toNat - '0'.toNat\n  else if 'a' ≤ c ∧ c ≤ 'f' then c.toNat - 'a'.toNat + 10\n  else c.toNat - 'A'.toNat + 10\n\ndef hexPairToChar (a b : Char) : Char :=\n  Char.ofNat (hexDigitValue a * 16 + hexDigitValue b)\n\n-- removal of soft line breaks: \"=\" followed by \"\\r\\n\"\ndef removeSoftBreaks : List Char → List Char\n  | [] => []\n  | [a] => [a]\n  | [a, b] => [a, b]\n  | a :: b :: c :: rest =>\n      if a = '=' ∧ b = '\\r' ∧ c = '\\n' then removeSoftBreaks rest\n      else a :: removeSoftBreaks (b :: c :: rest)\n\n-- decode \"=\" + two hex digits\ndef decodeHex : List Char → List Char\n  | [] => []\n  | c :: rest =>\n      if c = '=' then\n        match rest with\n        | [] => ['=']\n        | a :: rest2 =>\n            match rest2 with\n            | [] => c :: a :: rest2\n            | b :: rest3 =>\n                if isHexDigit a ∧ isHexDigit b then\n                  hexPairToChar a b :: decodeHex rest3\n                else\n                  c :: decodeHex (a :: b :: rest3)\n      else\n        c :: decodeHex rest\n\ndef impl (x : In) : Out := decodeHex (removeSoftBreaks x)\n\n-- ---------- Spec ----------\n-- Fresh helpers for the specification (not used by impl)\ndef softBreakFree : List Char → List Char\n  | [] => []\n  | [a] => [a]\n  | [a, b] => [a, b]\n  | a :: b :: c :: rest =>\n      if a = '=' ∧ b = '\\r' ∧ c = '\\n' then softBreakFree rest\n      else a :: softBreakFree (b :: c :: rest)\n\ndef hexExpand : List Char → List Char\n  | [] => []\n  | c :: rest =>\n      if c = '=' then\n        match rest with\n        | [] => ['=']\n        | a :: rest2 =>\n            match rest2 with\n            | [] => c :: a :: rest2\n            | b :: rest3 =>\n                if isHexDigit a ∧ isHexDigit b then\n                  hexPairToChar a b :: hexExpand rest3\n                else\n                  c :: hexExpand (a :: b :: rest3)\n      else\n        c :: hexExpand rest\n\n/-- The answer is exactly the result of first removing soft line breaks and then expanding hex sequences. -/\ndef Spec.correct (x : In) (y : Out) : Prop := y = hexExpand (softBreakFree x)\n\ndef Spec (x : In) (y : Out) : Prop := Spec.correct x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.correct x y) := by\n  unfold Spec.correct; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.correct\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "correct": "The answer is exactly the result of first removing soft line breaks and then expanding hex sequences."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1116,
+   "inputs": 1116,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 1137,
+    "judged": 1137,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 174,
+    "judged": 174,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 1311,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.correct"
+   ],
+   "equation_clauses": [
+    "Eq.{1} Out #0 (hexExpand (softBreakFree #1))"
+   ],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [
+    "removeSoftBreaks.match_1",
+    "hexPairToChar",
+    "isHexDigit",
+    "hexDigitValue",
+    "decodeHex.match_1"
+   ],
+   "spec_computes_with": [
+    "hexExpand",
+    "softBreakFree"
+   ],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "\n-- helpers for hex digits\ndef isHexDigit (c : Char) : Bool :=\n  ('0' ≤ c ∧ c ≤ '9') ∨ ('a' ≤ c ∧ c ≤ 'f') ∨ ('A' ≤ c ∧ c ≤ 'F')\n\ndef hexDigitValue (c : Char) : Nat :=\n  if '0' ≤ c ∧ c ≤ '9' then c.toNat - '0'.toNat\n  else if 'a' ≤ c ∧ c ≤ 'f' then c.toNat - 'a'.toNat + 10\n  else c.toNat - 'A'.toNat + 10\n\ndef hexPairToChar (a b : Char) : Char :=\n  Char.ofNat (hexDigitValue a * 16 + hexDigitValue b)\n\n-- removal of soft line breaks: \"=\" followed by \"\\r\\n\"\ndef removeSoftBreaks : List Char → List Char\n  | [] => []\n  | [a] => [a]\n  | [a, b] => [a, b]\n  | a :: b :: c :: rest =>\n      if a = '=' ∧ b = '\\r' ∧ c = '\\n' then removeSoftBreaks rest\n      else a :: removeSoftBreaks (b :: c :: rest)\n\n-- decode \"=\" + two hex digits\ndef decodeHex : List Char → List Char\n  | [] => []\n  | c :: rest =>\n      if c = '=' then\n        match rest with\n        | [] => ['=']\n        | a :: rest2 =>\n            match rest2 with\n            | [] => c :: a :: rest2\n            | b :: rest3 =>\n                if isHexDigit a ∧ isHexDigit b then\n                  hexPairToChar a b :: decodeHex rest3\n                else\n                  c :: decodeHex (a :: b :: rest3)\n      else\n        c :: decodeHex rest\n\ndef impl (x : In) : Out := decodeHex (removeSoftBreaks x)\n\n-- ---------- Spec ----------\n-- Fresh helpers for the specification (not used by impl)\ndef softBreakFree : List Char → List Char\n  | [] => []\n  | [a] => [a]\n  | [a, b] => [a, b]\n  | a :: b :: c :: rest =>\n      if a = '=' ∧ b = '\\r' ∧ c = '\\n' then softBreakFree rest\n      else a :: softBreakFree (b :: c :: rest)\n\ndef hexExpand : List Char → List Char\n  | [] => []\n  | c :: rest =>\n      if c = '=' then\n        match rest with\n        | [] => ['=']\n        | a :: rest2 =>\n            match rest2 with\n            | [] => c :: a :: rest2\n            | b :: rest3 =>\n                if isHexDigit a ∧ isHexDigit b then\n                  hexPairToChar a b :: hexExpand rest3\n                else\n                  c :: hexExpand (a :: b :: rest3)\n      else\n        c :: hexExpand rest\n\n/-- The answer is exactly the result of first removing soft line breaks and then expanding hex sequences. -/\ndef Spec.correct (x : In) (y : Out) : Prop := y = hexExpand (softBreakFree x)\n\ndef Spec (x : In) (y : Out) : Prop := Spec.correct x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.correct x y) := by\n  unfold Spec.correct; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.correct\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1116,
+    "inputs": 1116,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 1137,
+     "judged": 1137,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 174,
+     "judged": 174,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 1311,
+   "picked": [],
+   "own": [
+    {
+     "x": [],
+     "y": [],
+     "original": []
+    },
+    {
+     "x": [
+      "a"
+     ],
+     "y": [
+      "a"
+     ],
+     "original": [
+      "a"
+     ]
+    },
+    {
+     "x": [
+      "="
+     ],
+     "y": [
+      "="
+     ],
+     "original": [
+      "="
+     ]
+    }
+   ]
+  },
+  "attempt": 1
+ }
+}

@@ -1,0 +1,672 @@
+{
+ "slug": "implode",
+ "title": "Join a list of strings",
+ "what": "Joins the strings of a list in order, with the separator string between each pair.",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/implode.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T03:25:22",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char × List (List Char)\nabbrev Out := List Char\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "uses the rewrite",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "9b919b78f5735f8b46bc9ce5aeddddb26ea1906a193284a94f271c9880e6095a",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "2d02952d1381",
+   "finish": "stop",
+   "in_tokens": 1555,
+   "out_tokens": 16430,
+   "reasoning_tokens": 16039,
+   "seconds": 107.44,
+   "cost": 0.01999434
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "d98adf96e2ed",
+   "finish": "stop",
+   "in_tokens": 1021,
+   "out_tokens": 7080,
+   "reasoning_tokens": 7076,
+   "seconds": 47.76,
+   "cost": 0.008802299999999999
+  },
+  {
+   "stage": "one answer 0",
+   "replayed": false,
+   "id": "7d22a2608a49",
+   "finish": "stop",
+   "in_tokens": 4302,
+   "out_tokens": 3022,
+   "reasoning_tokens": 2754,
+   "seconds": 27.14,
+   "cost": 0.004917
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "2d02952d1381",
+   "fixes": [],
+   "lean": "def joinWith (sep : List Char) : List (List Char) -> List Char\n  | [] => []\n  | p :: rest =>\n      p ++ (match rest with\n            | [] => []\n            | _ => sep ++ joinWith sep rest)\n\ndef impl (x : In) : Out := joinWith x.1 x.2\n\ndef separatedLength (sep : List Char) : List (List Char) -> Nat\n  | [] => 0\n  | p :: rest =>\n      p.length +\n        (match rest with\n         | [] => 0\n         | _ => sep.length + separatedLength sep rest)\n\ndef charAtSeparated (sep : List Char) : List (List Char) -> Nat -> Option Char\n  | [], _ => none\n  | p :: rest, i =>\n      if i < p.length then p[i]?\n      else\n        match rest with\n        | [] => none\n        | _ =>\n            let j := i - p.length\n            if j < sep.length then sep[j]?\n            else charAtSeparated sep rest (j - sep.length)\n\n/-- The answer has the length obtained from the pieces and separators. -/\ndef Spec.length_ok (x : In) (y : Out) : Prop :=\n  y.length = separatedLength x.1 x.2\n\n/-- Every character of the answer agrees with the character at the same position in the pieces joined by the separator. -/\ndef Spec.chars_ok (x : In) (y : Out) : Prop :=\n  ∀ i, i < y.length → charAtSeparated x.1 x.2 i = y[i]?\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length_ok x y ∧ Spec.chars_ok x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length_ok x y) := by\n  unfold Spec.length_ok; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length_ok\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.chars_ok x y) := by\n  unfold Spec.chars_ok; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.chars_ok\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "length_ok": "The answer has the length obtained from the pieces and separators.",
+    "chars_ok": "Every character of the answer agrees with the character at the same position in the pieces joined by the separator."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.033713,
+ "stage_usd": {
+  "spec": 0.028796,
+  "prove": 0.004917
+ },
+ "log": [
+  [
+   117.2,
+   "write 1 1 ok"
+  ],
+  [
+   171.2,
+   "round 0: impl differs on 0 of 1111; attacks {\"small change\":{\"pairs\":956,\"judged\":956,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":163,\"judged\":163,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   177.4,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 1119 pairs judged)"
+  ],
+  [
+   177.5,
+   "FINISHED: first Spec only  $0.0288"
+  ],
+  [
+   371.0,
+   "prove 1 no model yet: proved 2 of 2"
+  ],
+  [
+   373.0,
+   "one answer 0 no model yet: proved 0 of 1"
+  ],
+  [
+   401.2,
+   "one answer 0 1 kept 2, open: nothing "
+  ],
+  [
+   410.4,
+   "round 0: uses the rewrite "
+  ],
+  [
+   410.5,
+   "FINISHED: uses the rewrite  $0.0337"
+  ]
+ ],
+ "seconds": 410.5,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 70.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 123.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 0.8
+  },
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 1.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 5.0
+  }
+ ],
+ "original": {
+  "examples": 17,
+  "generated": 1094,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [
+     [],
+     []
+    ],
+    []
+   ],
+   [
+    [
+     [
+      ","
+     ],
+     [
+      []
+     ]
+    ],
+    []
+   ],
+   [
+    [
+     [
+      ","
+     ],
+     [
+      [],
+      []
+     ]
+    ],
+    [
+     ","
+    ]
+   ],
+   [
+    [
+     [
+      ","
+     ],
+     [
+      [],
+      [
+       "a"
+      ],
+      []
+     ]
+    ],
+    [
+     ",",
+     "a",
+     ","
+    ]
+   ],
+   [
+    [
+     [
+      "😀"
+     ],
+     [
+      [
+       "a"
+      ],
+      [
+       "b"
+      ]
+     ]
+    ],
+    [
+     "a",
+     "😀",
+     "b"
+    ]
+   ],
+   [
+    [
+     [],
+     [
+      [
+       "a"
+      ],
+      [
+       "b"
+      ],
+      [
+       "c"
+      ]
+     ]
+    ],
+    [
+     "a",
+     "b",
+     "c"
+    ]
+   ],
+   [
+    [
+     [
+      "-",
+      "-"
+     ],
+     [
+      [
+       "a"
+      ],
+      [
+       "b"
+      ]
+     ]
+    ],
+    [
+     "a",
+     "-",
+     "-",
+     "b"
+    ]
+   ],
+   [
+    [
+     [
+      ","
+     ],
+     [
+      [
+       "a",
+       ",",
+       "b"
+      ],
+      [
+       "c"
+      ]
+     ]
+    ],
+    [
+     "a",
+     ",",
+     "b",
+     ",",
+     "c"
+    ]
+   ]
+  ]
+ },
+ "rounds": [
+  {
+   "lean": "import Task\ndef joinWith (sep : List Char) : List (List Char) -> List Char\n  | [] => []\n  | p :: rest =>\n      p ++ (match rest with\n            | [] => []\n            | _ => sep ++ joinWith sep rest)\n\ndef impl (x : In) : Out := joinWith x.1 x.2\n\ndef separatedLength (sep : List Char) : List (List Char) -> Nat\n  | [] => 0\n  | p :: rest =>\n      p.length +\n        (match rest with\n         | [] => 0\n         | _ => sep.length + separatedLength sep rest)\n\ndef charAtSeparated (sep : List Char) : List (List Char) -> Nat -> Option Char\n  | [], _ => none\n  | p :: rest, i =>\n      if i < p.length then p[i]?\n      else\n        match rest with\n        | [] => none\n        | _ =>\n            let j := i - p.length\n            if j < sep.length then sep[j]?\n            else charAtSeparated sep rest (j - sep.length)\n\n/-- The answer has the length obtained from the pieces and separators. -/\ndef Spec.length_ok (x : In) (y : Out) : Prop :=\n  y.length = separatedLength x.1 x.2\n\n/-- Every character of the answer agrees with the character at the same position in the pieces joined by the separator. -/\ndef Spec.chars_ok (x : In) (y : Out) : Prop :=\n  ∀ i, i < y.length → charAtSeparated x.1 x.2 i = y[i]?\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length_ok x y ∧ Spec.chars_ok x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length_ok x y) := by\n  unfold Spec.length_ok; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length_ok\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.chars_ok x y) := by\n  unfold Spec.chars_ok; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.chars_ok\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n\ntheorem auto_Spec_length_ok : ∀ x : In, valid x = true → Spec.length_ok x (impl x) := by\n  intro x hv; rcases x with ⟨x1, x2⟩; induction x2 generalizing x1 <;> all_goals (first | (simp_all [impl, Spec.length_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated]; done) | (simp_all [impl, Spec.length_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated] <;> omega) | (simp_all [impl, Spec.length_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated] <;> grind [impl, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated]) | grind [impl, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated] | grind | omega | (simp_all [impl, Spec.length_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated, List.perm_iff_count]; done) | (simp_all [impl, Spec.length_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated, List.perm_iff_count] <;> grind [impl, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated]))\ntheorem meets_length_ok : ∀ x : In, Spec.length_ok x (impl x) := fun x => auto_Spec_length_ok x rfl\ntheorem auto_Spec_chars_ok : ∀ x : In, valid x = true → Spec.chars_ok x (impl x) := by\n  intro x hv; rcases x with ⟨x1, x2⟩; induction x2 generalizing x1 <;> all_goals (first | (simp_all [impl, Spec.chars_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated]; done) | (simp_all [impl, Spec.chars_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated] <;> omega) | (simp_all [impl, Spec.chars_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated] <;> grind [impl, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated]) | grind [impl, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated] | grind | omega | (simp_all [impl, Spec.chars_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated, List.perm_iff_count]; done) | (simp_all [impl, Spec.chars_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated, List.perm_iff_count] <;> grind [impl, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated]))\ntheorem meets_chars_ok : ∀ x : In, Spec.chars_ok x (impl x) := fun x => auto_Spec_chars_ok x rfl\ntheorem meets : ∀ x : In, valid x = true → Spec x (impl x) := by\n  intro x hx\n  unfold Spec\n  exact ⟨meets_length_ok x, meets_chars_ok x⟩\n",
+   "plain": {
+    "length_ok": "The answer has the length obtained from the pieces and separators.",
+    "chars_ok": "Every character of the answer agrees with the character at the same position in the pieces joined by the separator."
+   },
+   "status": "uses the rewrite",
+   "airtight": {
+    "proved": true,
+    "axioms": [
+     "Quot.sound",
+     "Classical.choice",
+     "propext"
+    ],
+    "kit": [],
+    "statement": "∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x"
+   },
+   "tested": {
+    "asked": 1111,
+    "inputs": 1111,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 956,
+     "judged": 956,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 163,
+     "judged": 163,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 1119,
+   "airtight_proof": {
+    "proved_by": {
+     "airtight_always": "model"
+    },
+    "rounds": [
+     {
+      "round": 1,
+      "call": "7d22a2608a49",
+      "fixes": [],
+      "lean": "theorem Spec_unique : ∀ (x : In) (y z : Out), Spec x y → Spec x z → y = z := by\n  intro x y z hy hz\n  unfold Spec at hy hz\n  rcases hy with ⟨hylen, hychars⟩\n  rcases hz with ⟨hzlen, hzchars⟩\n  dsimp [Spec.length_ok] at hylen hzlen\n  dsimp [Spec.chars_ok] at hychars hzchars\n  have hlen : y.length = z.length := hylen.trans hzlen.symm\n  apply Kit.ext_get? hlen\n  intro i hi\n  have hiz : i < z.length := by\n    rw [← hlen]\n    exact hi\n  have hyi := hychars i hi\n  have hzi := hzchars i hiz\n  exact hyi.symm.trans hzi\n\ntheorem airtight_always : ∀ (x : In) (y : Out), Spec x y → y = impl x := by\n  intro x y hy\n  exact Kit.by_meets (meets x rfl) hy (Spec_unique x)\n",
+      "kept": [
+       "Spec_unique",
+       "airtight_always"
+      ],
+      "proved": [
+       "airtight_always"
+      ],
+      "error": "",
+      "used": true
+     }
+    ],
+    "kit_lemmas_used": [
+     "by_meets",
+     "ext_get?"
+    ]
+   },
+   "check": {
+    "ok": true,
+    "judge": "lake comparator, Lean 4.36.0",
+    "kernels": 1,
+    "meets": {
+     "proved": true,
+     "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+     ],
+     "kit": [],
+     "statement": "∀ x : In, valid x = true → Spec x (impl x)"
+    },
+    "airtight": {
+     "proved": true,
+     "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+     ],
+     "kit": [],
+     "statement": "∀ (x : In) (y : Out), valid x = true → Spec x y → y = impl x"
+    },
+    "facts": {
+     "clauses": [
+      "Spec.length_ok",
+      "Spec.chars_ok"
+     ],
+     "equation_clauses": [],
+     "opaque_in_impl": [],
+     "opaque_in_spec": [],
+     "shared_with_impl": [
+      "joinWith.match_1",
+      "joinWith.match_4",
+      "joinWith._sparseCasesOn_1"
+     ],
+     "spec_computes_with": [],
+     "spec_uses_impl": false
+    },
+    "pairs": [
+     {
+      "x": [
+       [],
+       []
+      ],
+      "y": [],
+      "original": [],
+      "valid": true,
+      "accepts": true,
+      "clauses": {
+       "Spec.length_ok": true,
+       "Spec.chars_ok": true
+      },
+      "wrong": null,
+      "impl_is_original": true,
+      "loophole": false,
+      "axioms": [
+       "propext"
+      ]
+     },
+     {
+      "x": [
+       [
+        ","
+       ],
+       []
+      ],
+      "y": [],
+      "original": [],
+      "valid": true,
+      "accepts": true,
+      "clauses": {
+       "Spec.length_ok": true,
+       "Spec.chars_ok": true
+      },
+      "wrong": null,
+      "impl_is_original": true,
+      "loophole": false,
+      "axioms": [
+       "propext"
+      ]
+     },
+     {
+      "x": [
+       [
+        ","
+       ],
+       [
+        []
+       ]
+      ],
+      "y": [],
+      "original": [],
+      "valid": true,
+      "accepts": true,
+      "clauses": {
+       "Spec.length_ok": true,
+       "Spec.chars_ok": true
+      },
+      "wrong": null,
+      "impl_is_original": true,
+      "loophole": false,
+      "axioms": [
+       "propext"
+      ]
+     }
+    ],
+    "seconds": 9.2
+   },
+   "meets": {
+    "proved": true,
+    "axioms": [
+     "Quot.sound",
+     "Classical.choice",
+     "propext"
+    ],
+    "kit": [],
+    "statement": "∀ x : In, valid x = true → Spec x (impl x)"
+   },
+   "facts": {
+    "clauses": [
+     "Spec.length_ok",
+     "Spec.chars_ok"
+    ],
+    "equation_clauses": [],
+    "opaque_in_impl": [],
+    "opaque_in_spec": [],
+    "shared_with_impl": [
+     "joinWith.match_1",
+     "joinWith.match_4",
+     "joinWith._sparseCasesOn_1"
+    ],
+    "spec_computes_with": [],
+    "spec_uses_impl": false
+   },
+   "loopholes": [],
+   "unsettled": 0,
+   "settles_its_own_answers": [
+    true,
+    true,
+    true
+   ],
+   "spec_repeats_the_program": true
+  }
+ ],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef joinWith (sep : List Char) : List (List Char) -> List Char\n  | [] => []\n  | p :: rest =>\n      p ++ (match rest with\n            | [] => []\n            | _ => sep ++ joinWith sep rest)\n\ndef impl (x : In) : Out := joinWith x.1 x.2\n\ndef separatedLength (sep : List Char) : List (List Char) -> Nat\n  | [] => 0\n  | p :: rest =>\n      p.length +\n        (match rest with\n         | [] => 0\n         | _ => sep.length + separatedLength sep rest)\n\ndef charAtSeparated (sep : List Char) : List (List Char) -> Nat -> Option Char\n  | [], _ => none\n  | p :: rest, i =>\n      if i < p.length then p[i]?\n      else\n        match rest with\n        | [] => none\n        | _ =>\n            let j := i - p.length\n            if j < sep.length then sep[j]?\n            else charAtSeparated sep rest (j - sep.length)\n\n/-- The answer has the length obtained from the pieces and separators. -/\ndef Spec.length_ok (x : In) (y : Out) : Prop :=\n  y.length = separatedLength x.1 x.2\n\n/-- Every character of the answer agrees with the character at the same position in the pieces joined by the separator. -/\ndef Spec.chars_ok (x : In) (y : Out) : Prop :=\n  ∀ i, i < y.length → charAtSeparated x.1 x.2 i = y[i]?\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length_ok x y ∧ Spec.chars_ok x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length_ok x y) := by\n  unfold Spec.length_ok; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length_ok\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.chars_ok x y) := by\n  unfold Spec.chars_ok; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.chars_ok\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "length_ok": "The answer has the length obtained from the pieces and separators.",
+   "chars_ok": "Every character of the answer agrees with the character at the same position in the pieces joined by the separator."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1111,
+   "inputs": 1111,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 956,
+    "judged": 956,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 163,
+    "judged": 163,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 1119,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.length_ok",
+    "Spec.chars_ok"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [
+    "joinWith.match_1",
+    "joinWith.match_4",
+    "joinWith._sparseCasesOn_1"
+   ],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": true
+ },
+ "proofs": [
+  {
+   "proved_by": {
+    "meets_length_ok": "automation",
+    "meets_chars_ok": "automation"
+   },
+   "rounds": [],
+   "automation": {
+    "defs_errors": null,
+    "lemma_search": [
+     "round 0: 57 guesses, 2.1s",
+     "round 1: 57 guesses, 8.6s"
+    ],
+    "seconds": 15.0,
+    "clauses": [
+     {
+      "name": "Spec.length_ok",
+      "closed": true,
+      "tactic": "intro x hv; rcases x with ⟨x1, x2⟩; induction x2 generalizing x1 <;> all_goals (first | (simp_all [impl, Spec.length_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated]; done) | (simp_all [impl, Spec.length_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated] <;> omega) | (simp_all [impl, Spec.length_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated] <;> grind [impl, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated]) | grind [impl, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated] | grind | omega | (simp_all [impl, Spec.length_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated, List.perm_iff_count]; done) | (simp_all [impl, Spec.length_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated, List.perm_iff_count] <;> grind [impl, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated]))",
+      "false_on": null,
+      "remaining": null
+     },
+     {
+      "name": "Spec.chars_ok",
+      "closed": true,
+      "tactic": "intro x hv; rcases x with ⟨x1, x2⟩; induction x2 generalizing x1 <;> all_goals (first | (simp_all [impl, Spec.chars_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated]; done) | (simp_all [impl, Spec.chars_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated] <;> omega) | (simp_all [impl, Spec.chars_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated] <;> grind [impl, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated]) | grind [impl, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated] | grind | omega | (simp_all [impl, Spec.chars_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated, List.perm_iff_count]; done) | (simp_all [impl, Spec.chars_ok, Spec, valid, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated, List.perm_iff_count] <;> grind [impl, _root_.joinWith, _root_.separatedLength, _root_.charAtSeparated]))",
+      "false_on": null,
+      "remaining": null
+     }
+    ]
+   }
+  }
+ ]
+}

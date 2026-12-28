@@ -1,0 +1,354 @@
+{
+ "slug": "hex2bin",
+ "title": "Hexadecimal to text",
+ "what": "Decodes a string of hexadecimal digits, two per byte, and returns the bytes as a string, or false on failure.",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/hex2bin.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T03:25:22",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char\nabbrev Out := Option (List Char)\ndef valid (x : In) : Bool := decide (x.length ≤ 131072)\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "0f7ab75f98409d859d3e634df7790c05b3410dd334bee5edf00fc2061f1f8c6a",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "cfdbfb21d3ce",
+   "finish": "stop",
+   "in_tokens": 1367,
+   "out_tokens": 11382,
+   "reasoning_tokens": 10216,
+   "seconds": 78.11,
+   "cost": 0.01388034
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "f56c8ff600f1",
+   "finish": "stop",
+   "in_tokens": 1802,
+   "out_tokens": 3871,
+   "reasoning_tokens": 3867,
+   "seconds": 36.55,
+   "cost": 0.0051858
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "cfdbfb21d3ce",
+   "fixes": [],
+   "lean": "def hexVal (c : Char) : Option Nat :=\n  if c = '0' then some 0\n  else if c = '1' then some 1\n  else if c = '2' then some 2\n  else if c = '3' then some 3\n  else if c = '4' then some 4\n  else if c = '5' then some 5\n  else if c = '6' then some 6\n  else if c = '7' then some 7\n  else if c = '8' then some 8\n  else if c = '9' then some 9\n  else if c = 'a' then some 10\n  else if c = 'b' then some 11\n  else if c = 'c' then some 12\n  else if c = 'd' then some 13\n  else if c = 'e' then some 14\n  else if c = 'f' then some 15\n  else if c = 'A' then some 10\n  else if c = 'B' then some 11\n  else if c = 'C' then some 12\n  else if c = 'D' then some 13\n  else if c = 'E' then some 14\n  else if c = 'F' then some 15\n  else none\n\ndef impl : In → Out\n  | [] => some []\n  | _ :: [] => none\n  | c1 :: c2 :: rest =>\n      match hexVal c1, hexVal c2 with\n      | some a, some b =>\n          match impl rest with\n          | some tail => some (Char.ofNat (a * 16 + b) :: tail)\n          | none => none\n      | _, _ => none\n\ndef specHexVal (c : Char) : Option Nat :=\n  if c = '0' then some 0\n  else if c = '1' then some 1\n  else if c = '2' then some 2\n  else if c = '3' then some 3\n  else if c = '4' then some 4\n  else if c = '5' then some 5\n  else if c = '6' then some 6\n  else if c = '7' then some 7\n  else if c = '8' then some 8\n  else if c = '9' then some 9\n  else if c = 'a' then some 10\n  else if c = 'b' then some 11\n  else if c = 'c' then some 12\n  else if c = 'd' then some 13\n  else if c = 'e' then some 14\n  else if c = 'f' then some 15\n  else if c = 'A' then some 10\n  else if c = 'B' then some 11\n  else if c = 'C' then some 12\n  else if c = 'D' then some 13\n  else if c = 'E' then some 14\n  else if c = 'F' then some 15\n  else none\n\ndef specIsHexChar (c : Char) : Bool :=\n  match specHexVal c with\n  | some _ => true\n  | none => false\n\ndef specAllHex : List Char → Bool\n  | [] => true\n  | c :: cs => specIsHexChar c && specAllHex cs\n\ndef specIsHexInput (x : In) : Bool :=\n  decide (x.length % 2 = 0) && specAllHex x\n\ndef outLengthIs (y : Out) (n : Nat) : Bool :=\n  match y with\n  | none => false\n  | some l => decide (l.length = n)\n\ndef specByteMatches (x : In) (y : Out) (i : Nat) : Bool :=\n  match x[2 * i]?, x[2 * i + 1]? with\n  | some c1, some c2 =>\n      match specHexVal c1, specHexVal c2 with\n      | some a, some b =>\n          match y with\n          | some l => decide (l[i]? = some (Char.ofNat (a * 16 + b)))\n          | none => false\n      | _, _ => false\n  | _, _ => false\n\n/-- If the input is not an even-length string of hexadecimal digits, the answer is none. -/\ndef Spec.invalid_returns_none (x : In) (y : Out) : Prop :=\n  specIsHexInput x = false → y = none\n\n/-- If the input is an even-length string of hexadecimal digits, the answer is a byte string of length half the input where each byte is formed from the corresponding pair of digits. -/\ndef Spec.valid_bytes (x : In) (y : Out) : Prop :=\n  specIsHexInput x = true →\n    outLengthIs y (x.length / 2) = true ∧\n    ∀ i, i < x.length / 2 → specByteMatches x y i = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.invalid_returns_none x y ∧ Spec.valid_bytes x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.invalid_returns_none x y) := by\n  unfold Spec.invalid_returns_none; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.invalid_returns_none\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.valid_bytes x y) := by\n  unfold Spec.valid_bytes; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.valid_bytes\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "invalid_returns_none": "If the input is not an even-length string of hexadecimal digits, the answer is none.",
+    "valid_bytes": "If the input is an even-length string of hexadecimal digits, the answer is a byte string of length half the input where each byte is formed from the corresponding pair of digits."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.019066,
+ "stage_usd": {
+  "spec": 0.019066
+ },
+ "log": [
+  [
+   90.1,
+   "write 1 1 ok"
+  ],
+  [
+   134.3,
+   "round 0: impl differs on 0 of 1121; attacks {\"small change\":{\"pairs\":358,\"judged\":358,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":199,\"judged\":199,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   151.3,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 557 pairs judged)"
+  ],
+  [
+   151.6,
+   "FINISHED: first Spec only  $0.0191"
+  ]
+ ],
+ "seconds": 151.6,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 11.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 5.8
+  }
+ ],
+ "original": {
+  "examples": 27,
+  "generated": 1094,
+  "answers_none": 457,
+  "shown_to_model": [
+   [
+    [],
+    {
+     "some": []
+    }
+   ],
+   [
+    [
+     "😀"
+    ],
+    null
+   ],
+   [
+    [
+     "q",
+     "1"
+    ],
+    null
+   ],
+   [
+    [
+     "F",
+     "F"
+    ],
+    {
+     "some": [
+      "ÿ"
+     ]
+    }
+   ],
+   [
+    [
+     " ",
+     " "
+    ],
+    null
+   ],
+   [
+    [
+     "１",
+     "１"
+    ],
+    null
+   ],
+   [
+    [
+     "0",
+     "G"
+    ],
+    null
+   ],
+   [
+    [
+     "2",
+     "f",
+     "1",
+     "q"
+    ],
+    null
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef hexVal (c : Char) : Option Nat :=\n  if c = '0' then some 0\n  else if c = '1' then some 1\n  else if c = '2' then some 2\n  else if c = '3' then some 3\n  else if c = '4' then some 4\n  else if c = '5' then some 5\n  else if c = '6' then some 6\n  else if c = '7' then some 7\n  else if c = '8' then some 8\n  else if c = '9' then some 9\n  else if c = 'a' then some 10\n  else if c = 'b' then some 11\n  else if c = 'c' then some 12\n  else if c = 'd' then some 13\n  else if c = 'e' then some 14\n  else if c = 'f' then some 15\n  else if c = 'A' then some 10\n  else if c = 'B' then some 11\n  else if c = 'C' then some 12\n  else if c = 'D' then some 13\n  else if c = 'E' then some 14\n  else if c = 'F' then some 15\n  else none\n\ndef impl : In → Out\n  | [] => some []\n  | _ :: [] => none\n  | c1 :: c2 :: rest =>\n      match hexVal c1, hexVal c2 with\n      | some a, some b =>\n          match impl rest with\n          | some tail => some (Char.ofNat (a * 16 + b) :: tail)\n          | none => none\n      | _, _ => none\n\ndef specHexVal (c : Char) : Option Nat :=\n  if c = '0' then some 0\n  else if c = '1' then some 1\n  else if c = '2' then some 2\n  else if c = '3' then some 3\n  else if c = '4' then some 4\n  else if c = '5' then some 5\n  else if c = '6' then some 6\n  else if c = '7' then some 7\n  else if c = '8' then some 8\n  else if c = '9' then some 9\n  else if c = 'a' then some 10\n  else if c = 'b' then some 11\n  else if c = 'c' then some 12\n  else if c = 'd' then some 13\n  else if c = 'e' then some 14\n  else if c = 'f' then some 15\n  else if c = 'A' then some 10\n  else if c = 'B' then some 11\n  else if c = 'C' then some 12\n  else if c = 'D' then some 13\n  else if c = 'E' then some 14\n  else if c = 'F' then some 15\n  else none\n\ndef specIsHexChar (c : Char) : Bool :=\n  match specHexVal c with\n  | some _ => true\n  | none => false\n\ndef specAllHex : List Char → Bool\n  | [] => true\n  | c :: cs => specIsHexChar c && specAllHex cs\n\ndef specIsHexInput (x : In) : Bool :=\n  decide (x.length % 2 = 0) && specAllHex x\n\ndef outLengthIs (y : Out) (n : Nat) : Bool :=\n  match y with\n  | none => false\n  | some l => decide (l.length = n)\n\ndef specByteMatches (x : In) (y : Out) (i : Nat) : Bool :=\n  match x[2 * i]?, x[2 * i + 1]? with\n  | some c1, some c2 =>\n      match specHexVal c1, specHexVal c2 with\n      | some a, some b =>\n          match y with\n          | some l => decide (l[i]? = some (Char.ofNat (a * 16 + b)))\n          | none => false\n      | _, _ => false\n  | _, _ => false\n\n/-- If the input is not an even-length string of hexadecimal digits, the answer is none. -/\ndef Spec.invalid_returns_none (x : In) (y : Out) : Prop :=\n  specIsHexInput x = false → y = none\n\n/-- If the input is an even-length string of hexadecimal digits, the answer is a byte string of length half the input where each byte is formed from the corresponding pair of digits. -/\ndef Spec.valid_bytes (x : In) (y : Out) : Prop :=\n  specIsHexInput x = true →\n    outLengthIs y (x.length / 2) = true ∧\n    ∀ i, i < x.length / 2 → specByteMatches x y i = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.invalid_returns_none x y ∧ Spec.valid_bytes x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.invalid_returns_none x y) := by\n  unfold Spec.invalid_returns_none; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.invalid_returns_none\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.valid_bytes x y) := by\n  unfold Spec.valid_bytes; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.valid_bytes\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "invalid_returns_none": "If the input is not an even-length string of hexadecimal digits, the answer is none.",
+   "valid_bytes": "If the input is an even-length string of hexadecimal digits, the answer is a byte string of length half the input where each byte is formed from the corresponding pair of digits."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1121,
+   "inputs": 1121,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 358,
+    "judged": 358,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 199,
+    "judged": 199,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 557,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.invalid_returns_none",
+    "Spec.valid_bytes"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [
+    "impl.match_3",
+    "impl._sparseCasesOn_3",
+    "impl.match_1"
+   ],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def hexVal (c : Char) : Option Nat :=\n  if c = '0' then some 0\n  else if c = '1' then some 1\n  else if c = '2' then some 2\n  else if c = '3' then some 3\n  else if c = '4' then some 4\n  else if c = '5' then some 5\n  else if c = '6' then some 6\n  else if c = '7' then some 7\n  else if c = '8' then some 8\n  else if c = '9' then some 9\n  else if c = 'a' then some 10\n  else if c = 'b' then some 11\n  else if c = 'c' then some 12\n  else if c = 'd' then some 13\n  else if c = 'e' then some 14\n  else if c = 'f' then some 15\n  else if c = 'A' then some 10\n  else if c = 'B' then some 11\n  else if c = 'C' then some 12\n  else if c = 'D' then some 13\n  else if c = 'E' then some 14\n  else if c = 'F' then some 15\n  else none\n\ndef impl : In → Out\n  | [] => some []\n  | _ :: [] => none\n  | c1 :: c2 :: rest =>\n      match hexVal c1, hexVal c2 with\n      | some a, some b =>\n          match impl rest with\n          | some tail => some (Char.ofNat (a * 16 + b) :: tail)\n          | none => none\n      | _, _ => none\n\ndef specHexVal (c : Char) : Option Nat :=\n  if c = '0' then some 0\n  else if c = '1' then some 1\n  else if c = '2' then some 2\n  else if c = '3' then some 3\n  else if c = '4' then some 4\n  else if c = '5' then some 5\n  else if c = '6' then some 6\n  else if c = '7' then some 7\n  else if c = '8' then some 8\n  else if c = '9' then some 9\n  else if c = 'a' then some 10\n  else if c = 'b' then some 11\n  else if c = 'c' then some 12\n  else if c = 'd' then some 13\n  else if c = 'e' then some 14\n  else if c = 'f' then some 15\n  else if c = 'A' then some 10\n  else if c = 'B' then some 11\n  else if c = 'C' then some 12\n  else if c = 'D' then some 13\n  else if c = 'E' then some 14\n  else if c = 'F' then some 15\n  else none\n\ndef specIsHexChar (c : Char) : Bool :=\n  match specHexVal c with\n  | some _ => true\n  | none => false\n\ndef specAllHex : List Char → Bool\n  | [] => true\n  | c :: cs => specIsHexChar c && specAllHex cs\n\ndef specIsHexInput (x : In) : Bool :=\n  decide (x.length % 2 = 0) && specAllHex x\n\ndef outLengthIs (y : Out) (n : Nat) : Bool :=\n  match y with\n  | none => false\n  | some l => decide (l.length = n)\n\ndef specByteMatches (x : In) (y : Out) (i : Nat) : Bool :=\n  match x[2 * i]?, x[2 * i + 1]? with\n  | some c1, some c2 =>\n      match specHexVal c1, specHexVal c2 with\n      | some a, some b =>\n          match y with\n          | some l => decide (l[i]? = some (Char.ofNat (a * 16 + b)))\n          | none => false\n      | _, _ => false\n  | _, _ => false\n\n/-- If the input is not an even-length string of hexadecimal digits, the answer is none. -/\ndef Spec.invalid_returns_none (x : In) (y : Out) : Prop :=\n  specIsHexInput x = false → y = none\n\n/-- If the input is an even-length string of hexadecimal digits, the answer is a byte string of length half the input where each byte is formed from the corresponding pair of digits. -/\ndef Spec.valid_bytes (x : In) (y : Out) : Prop :=\n  specIsHexInput x = true →\n    outLengthIs y (x.length / 2) = true ∧\n    ∀ i, i < x.length / 2 → specByteMatches x y i = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.invalid_returns_none x y ∧ Spec.valid_bytes x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.invalid_returns_none x y) := by\n  unfold Spec.invalid_returns_none; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.invalid_returns_none\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.valid_bytes x y) := by\n  unfold Spec.valid_bytes; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.valid_bytes\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1121,
+    "inputs": 1121,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 358,
+     "judged": 358,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 199,
+     "judged": 199,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 557,
+   "picked": [],
+   "own": [
+    {
+     "x": [],
+     "y": {
+      "some": []
+     },
+     "original": {
+      "some": []
+     }
+    },
+    {
+     "x": [
+      "0"
+     ],
+     "y": null,
+     "original": null
+    },
+    {
+     "x": [
+      "0",
+      "0"
+     ],
+     "y": {
+      "some": [
+       "\u0000"
+      ]
+     },
+     "original": {
+      "some": [
+       "\u0000"
+      ]
+     }
+    }
+   ]
+  },
+  "attempt": 1
+ },
+ "restarts": [
+  {
+   "error": "NebiusError: deepseek-ai/DeepSeek-V4.1-Flash-1017: ConnectionResetError: [Errno 54] Connection reset by peer",
+   "cost_usd": 0.097315,
+   "had_first_spec": true
+  }
+ ]
+}

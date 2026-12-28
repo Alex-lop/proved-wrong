@@ -1,0 +1,351 @@
+{
+ "slug": "lcfirst",
+ "title": "Lowercase the first character",
+ "what": "Returns the string with its first character lowercased if that character is an ASCII letter from A to Z.",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/lcfirst.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T03:25:22",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char\nabbrev Out := List Char\ndef valid (x : In) : Bool := (x.take 1).all (fun c => decide (c.toNat < 128))\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "29ac06a0cd2cee831fa68b604d0f3408d23d2b8a1cb3b80a429748b6f9a526a6",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "822c1ba2eaa1",
+   "finish": "stop",
+   "in_tokens": 1236,
+   "out_tokens": 10672,
+   "reasoning_tokens": 10380,
+   "seconds": 71.08,
+   "cost": 0.012989039999999999
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "88e7197bcc01",
+   "finish": "stop",
+   "in_tokens": 1054,
+   "out_tokens": 1946,
+   "reasoning_tokens": 1942,
+   "seconds": 14.71,
+   "cost": 0.0026513999999999995
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "822c1ba2eaa1",
+   "fixes": [],
+   "lean": "def impl (x : In) : Out :=\n  match x with\n  | [] => []\n  | c :: cs =>\n      if 65 ≤ c.toNat ∧ c.toNat ≤ 90 then\n        Char.ofNat (c.toNat + 32) :: cs\n      else\n        c :: cs\n\n/-- The answer has the same length as the input. -/\ndef Spec.length (x : In) (y : Out) : Prop := y.length = x.length\n\n/-- The answer keeps every character after the first the same. -/\ndef Spec.tail (x : In) (y : Out) : Prop := y.drop 1 = x.drop 1\n\n/-- The first character is lowercased exactly when it is an ASCII capital letter. -/\ndef Spec.first (x : In) (y : Out) : Prop :=\n  ∀ c ∈ x.take 1,\n    ((65 ≤ c.toNat ∧ c.toNat ≤ 90 ∧ y[0]? = some (Char.ofNat (c.toNat + 32))) ∨\n     (¬ (65 ≤ c.toNat ∧ c.toNat ≤ 90) ∧ y[0]? = some c))\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.tail x y ∧ Spec.first x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.tail x y) := by\n  unfold Spec.tail; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.tail\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.first x y) := by\n  unfold Spec.first; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.first\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "length": "The answer has the same length as the input.",
+    "tail": "The answer keeps every character after the first the same.",
+    "first": "The first character is lowercased exactly when it is an ASCII capital letter."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.01564,
+ "stage_usd": {
+  "spec": 0.01564
+ },
+ "log": [
+  [
+   80.7,
+   "write 1 1 ok"
+  ],
+  [
+   102.2,
+   "round 0: impl differs on 0 of 1109; attacks {\"small change\":{\"pairs\":1366,\"judged\":1366,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":235,\"judged\":235,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   109.5,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 1601 pairs judged)"
+  ],
+  [
+   109.5,
+   "FINISHED: first Spec only  $0.0156"
+  ]
+ ],
+ "seconds": 109.5,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.0
+  }
+ ],
+ "original": {
+  "examples": 18,
+  "generated": 1091,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [],
+    []
+   ],
+   [
+    [
+     "a"
+    ],
+    [
+     "a"
+    ]
+   ],
+   [
+    [
+     "z"
+    ],
+    [
+     "z"
+    ]
+   ],
+   [
+    [
+     "["
+    ],
+    [
+     "["
+    ]
+   ],
+   [
+    [
+     " ",
+     "A"
+    ],
+    [
+     " ",
+     "A"
+    ]
+   ],
+   [
+    [
+     "`",
+     "A"
+    ],
+    [
+     "`",
+     "A"
+    ]
+   ],
+   [
+    [
+     "\n",
+     "A"
+    ],
+    [
+     "\n",
+     "A"
+    ]
+   ],
+   [
+    [
+     "a",
+     "B",
+     "C"
+    ],
+    [
+     "a",
+     "B",
+     "C"
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef impl (x : In) : Out :=\n  match x with\n  | [] => []\n  | c :: cs =>\n      if 65 ≤ c.toNat ∧ c.toNat ≤ 90 then\n        Char.ofNat (c.toNat + 32) :: cs\n      else\n        c :: cs\n\n/-- The answer has the same length as the input. -/\ndef Spec.length (x : In) (y : Out) : Prop := y.length = x.length\n\n/-- The answer keeps every character after the first the same. -/\ndef Spec.tail (x : In) (y : Out) : Prop := y.drop 1 = x.drop 1\n\n/-- The first character is lowercased exactly when it is an ASCII capital letter. -/\ndef Spec.first (x : In) (y : Out) : Prop :=\n  ∀ c ∈ x.take 1,\n    ((65 ≤ c.toNat ∧ c.toNat ≤ 90 ∧ y[0]? = some (Char.ofNat (c.toNat + 32))) ∨\n     (¬ (65 ≤ c.toNat ∧ c.toNat ≤ 90) ∧ y[0]? = some c))\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.tail x y ∧ Spec.first x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.tail x y) := by\n  unfold Spec.tail; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.tail\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.first x y) := by\n  unfold Spec.first; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.first\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "length": "The answer has the same length as the input.",
+   "tail": "The answer keeps every character after the first the same.",
+   "first": "The first character is lowercased exactly when it is an ASCII capital letter."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1109,
+   "inputs": 1109,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 1366,
+    "judged": 1366,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 235,
+    "judged": 235,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 1601,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.length",
+    "Spec.tail",
+    "Spec.first"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def impl (x : In) : Out :=\n  match x with\n  | [] => []\n  | c :: cs =>\n      if 65 ≤ c.toNat ∧ c.toNat ≤ 90 then\n        Char.ofNat (c.toNat + 32) :: cs\n      else\n        c :: cs\n\n/-- The answer has the same length as the input. -/\ndef Spec.length (x : In) (y : Out) : Prop := y.length = x.length\n\n/-- The answer keeps every character after the first the same. -/\ndef Spec.tail (x : In) (y : Out) : Prop := y.drop 1 = x.drop 1\n\n/-- The first character is lowercased exactly when it is an ASCII capital letter. -/\ndef Spec.first (x : In) (y : Out) : Prop :=\n  ∀ c ∈ x.take 1,\n    ((65 ≤ c.toNat ∧ c.toNat ≤ 90 ∧ y[0]? = some (Char.ofNat (c.toNat + 32))) ∨\n     (¬ (65 ≤ c.toNat ∧ c.toNat ≤ 90) ∧ y[0]? = some c))\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.tail x y ∧ Spec.first x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.tail x y) := by\n  unfold Spec.tail; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.tail\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.first x y) := by\n  unfold Spec.first; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.first\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1109,
+    "inputs": 1109,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 1366,
+     "judged": 1366,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 235,
+     "judged": 235,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 1601,
+   "picked": [],
+   "own": [
+    {
+     "x": [],
+     "y": [],
+     "original": []
+    },
+    {
+     "x": [
+      "A"
+     ],
+     "y": [
+      "a"
+     ],
+     "original": [
+      "a"
+     ]
+    },
+    {
+     "x": [
+      "a"
+     ],
+     "y": [
+      "a"
+     ],
+     "original": [
+      "a"
+     ]
+    }
+   ]
+  },
+  "attempt": 1
+ }
+}

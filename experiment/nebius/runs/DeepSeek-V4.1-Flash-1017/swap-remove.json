@@ -1,0 +1,492 @@
+{
+ "slug": "swap-remove",
+ "title": "Fast remove by swapping in the last item (unordered-array-remove)",
+ "what": "It takes one item out of a list quickly by dropping the last item into the hole, and hands you the removed item. If there is no item at that index, it removes nothing and returns nothing.",
+ "repo": "mafintosh/unordered-array-remove",
+ "commit": "042b0d664b0b1a73c41e084998caad0df29d25a1",
+ "path": "index.js",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:31:13",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List String × Nat\nabbrev Out := Option String × List String\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "46926fdf28594a8c0f7ff04fad0d45c23c2965a52e5e002a2681c67415155cb2",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": true,
+   "id": "938c86070eac",
+   "finish": "stop",
+   "in_tokens": 1223,
+   "out_tokens": 23811,
+   "reasoning_tokens": 23373,
+   "seconds": 223.87,
+   "cost": 0.028940100000000003
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "6dcf232064d6",
+   "finish": "stop",
+   "in_tokens": 1207,
+   "out_tokens": 4301,
+   "reasoning_tokens": 4297,
+   "seconds": 77.8,
+   "cost": 0.0055233
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "938c86070eac",
+   "fixes": [],
+   "lean": "def impl (x : In) : Out :=\n  let arr := x.1\n  let i := x.2\n  match arr[i]? with\n  | none => (none, arr)\n  | some removed =>\n      if i + 1 < arr.length then\n        (some removed, (arr.set i (arr[arr.length - 1]!)).dropLast)\n      else\n        (some removed, arr.dropLast)\n\ndef outAtMatches (arr : List String) (i j : Nat) (vOpt : Option String) : Bool :=\n  let expected :=\n    if i < arr.length then\n      if i + 1 < arr.length then\n        if j = i then arr[arr.length - 1]? else arr[j]?\n      else\n        arr[j]?\n    else\n      arr[j]?\n  vOpt == expected\n\n/-- The removed item is the element at the given index, or none when the index is out of bounds. -/\ndef Spec.removed (x : In) (y : Out) : Prop :=\n  y.1 = x.1[x.2]?\n\n/-- The resulting list is one item shorter exactly when the index is in bounds. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.2.length = if x.2 < x.1.length then x.1.length - 1 else x.1.length\n\n/-- Every position in the resulting list equals what the removal operation should place there. -/\ndef Spec.elements (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.2.length → outAtMatches x.1 x.2 j y.2[j]? = true\n\n/-- The answer contains the removed item and the list with that item removed as described. -/\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.removed x y ∧ Spec.length x y ∧ Spec.elements x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.removed x y) := by\n  unfold Spec.removed; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.removed\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.elements x y) := by\n  unfold Spec.elements; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.elements\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "removed": "The removed item is the element at the given index, or none when the index is out of bounds.",
+    "length": "The resulting list is one item shorter exactly when the index is in bounds.",
+    "elements": "Every position in the resulting list equals what the removal operation should place there."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.034463,
+ "stage_usd": {
+  "spec": 0.034463
+ },
+ "log": [
+  [
+   12.2,
+   "write 1 1 ok"
+  ],
+  [
+   108.3,
+   "round 0: impl differs on 0 of 1109; attacks {\"small change\":{\"pairs\":1310,\"judged\":1310,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":7488,\"judged\":7488,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   115.8,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 8798 pairs judged)"
+  ],
+  [
+   115.9,
+   "FINISHED: first Spec only  $0.0345"
+  ]
+ ],
+ "restarts": [
+  {
+   "error": "killed",
+   "cost_usd": 0.02894,
+   "had_first_spec": false
+  }
+ ],
+ "seconds": 115.9,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 8.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 12.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.9
+  }
+ ],
+ "original": {
+  "examples": 13,
+  "generated": 1096,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [
+     [],
+     0
+    ],
+    [
+     null,
+     []
+    ]
+   ],
+   [
+    [
+     [
+      "Ann"
+     ],
+     0
+    ],
+    [
+     {
+      "some": "Ann"
+     },
+     []
+    ]
+   ],
+   [
+    [
+     [
+      "Ann"
+     ],
+     1
+    ],
+    [
+     null,
+     [
+      "Ann"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "",
+      "x"
+     ],
+     0
+    ],
+    [
+     {
+      "some": ""
+     },
+     [
+      "x"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "a",
+      "a"
+     ],
+     0
+    ],
+    [
+     {
+      "some": "a"
+     },
+     [
+      "a"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "a",
+      "b"
+     ],
+     0
+    ],
+    [
+     {
+      "some": "a"
+     },
+     [
+      "b"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1
+    ],
+    [
+     {
+      "some": "b"
+     },
+     [
+      "a"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     1000000
+    ],
+    [
+     null,
+     [
+      "a",
+      "b",
+      "c"
+     ]
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef impl (x : In) : Out :=\n  let arr := x.1\n  let i := x.2\n  match arr[i]? with\n  | none => (none, arr)\n  | some removed =>\n      if i + 1 < arr.length then\n        (some removed, (arr.set i (arr[arr.length - 1]!)).dropLast)\n      else\n        (some removed, arr.dropLast)\n\ndef outAtMatches (arr : List String) (i j : Nat) (vOpt : Option String) : Bool :=\n  let expected :=\n    if i < arr.length then\n      if i + 1 < arr.length then\n        if j = i then arr[arr.length - 1]? else arr[j]?\n      else\n        arr[j]?\n    else\n      arr[j]?\n  vOpt == expected\n\n/-- The removed item is the element at the given index, or none when the index is out of bounds. -/\ndef Spec.removed (x : In) (y : Out) : Prop :=\n  y.1 = x.1[x.2]?\n\n/-- The resulting list is one item shorter exactly when the index is in bounds. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.2.length = if x.2 < x.1.length then x.1.length - 1 else x.1.length\n\n/-- Every position in the resulting list equals what the removal operation should place there. -/\ndef Spec.elements (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.2.length → outAtMatches x.1 x.2 j y.2[j]? = true\n\n/-- The answer contains the removed item and the list with that item removed as described. -/\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.removed x y ∧ Spec.length x y ∧ Spec.elements x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.removed x y) := by\n  unfold Spec.removed; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.removed\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.elements x y) := by\n  unfold Spec.elements; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.elements\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "removed": "The removed item is the element at the given index, or none when the index is out of bounds.",
+   "length": "The resulting list is one item shorter exactly when the index is in bounds.",
+   "elements": "Every position in the resulting list equals what the removal operation should place there."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1109,
+   "inputs": 1109,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 1310,
+    "judged": 1310,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 7488,
+    "judged": 7488,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 8798,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.removed",
+    "Spec.length",
+    "Spec.elements"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def impl (x : In) : Out :=\n  let arr := x.1\n  let i := x.2\n  match arr[i]? with\n  | none => (none, arr)\n  | some removed =>\n      if i + 1 < arr.length then\n        (some removed, (arr.set i (arr[arr.length - 1]!)).dropLast)\n      else\n        (some removed, arr.dropLast)\n\ndef outAtMatches (arr : List String) (i j : Nat) (vOpt : Option String) : Bool :=\n  let expected :=\n    if i < arr.length then\n      if i + 1 < arr.length then\n        if j = i then arr[arr.length - 1]? else arr[j]?\n      else\n        arr[j]?\n    else\n      arr[j]?\n  vOpt == expected\n\n/-- The removed item is the element at the given index, or none when the index is out of bounds. -/\ndef Spec.removed (x : In) (y : Out) : Prop :=\n  y.1 = x.1[x.2]?\n\n/-- The resulting list is one item shorter exactly when the index is in bounds. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.2.length = if x.2 < x.1.length then x.1.length - 1 else x.1.length\n\n/-- Every position in the resulting list equals what the removal operation should place there. -/\ndef Spec.elements (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.2.length → outAtMatches x.1 x.2 j y.2[j]? = true\n\n/-- The answer contains the removed item and the list with that item removed as described. -/\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.removed x y ∧ Spec.length x y ∧ Spec.elements x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.removed x y) := by\n  unfold Spec.removed; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.removed\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.elements x y) := by\n  unfold Spec.elements; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.elements\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1109,
+    "inputs": 1109,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 1310,
+     "judged": 1310,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 7488,
+     "judged": 7488,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 8798,
+   "picked": [],
+   "own": [
+    {
+     "x": [
+      [
+       "Ann",
+       "Bob",
+       "Cy",
+       "Dee"
+      ],
+      1
+     ],
+     "y": [
+      {
+       "some": "Bob"
+      },
+      [
+       "Ann",
+       "Dee",
+       "Cy"
+      ]
+     ],
+     "original": [
+      {
+       "some": "Bob"
+      },
+      [
+       "Ann",
+       "Dee",
+       "Cy"
+      ]
+     ]
+    },
+    {
+     "x": [
+      [
+       "Ann",
+       "Bob",
+       "Cy",
+       "Dee"
+      ],
+      0
+     ],
+     "y": [
+      {
+       "some": "Ann"
+      },
+      [
+       "Dee",
+       "Bob",
+       "Cy"
+      ]
+     ],
+     "original": [
+      {
+       "some": "Ann"
+      },
+      [
+       "Dee",
+       "Bob",
+       "Cy"
+      ]
+     ]
+    },
+    {
+     "x": [
+      [
+       "Ann",
+       "Bob",
+       "Cy",
+       "Dee"
+      ],
+      3
+     ],
+     "y": [
+      {
+       "some": "Dee"
+      },
+      [
+       "Ann",
+       "Bob",
+       "Cy"
+      ]
+     ],
+     "original": [
+      {
+       "some": "Dee"
+      },
+      [
+       "Ann",
+       "Bob",
+       "Cy"
+      ]
+     ]
+    }
+   ]
+  },
+  "attempt": 1
+ },
+ "not_reached": {
+  "step": "prove",
+  "why": "money"
+ }
+}

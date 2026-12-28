@@ -1,0 +1,130 @@
+{
+ "slug": "cookie-default-path",
+ "title": "tough-cookie defaultPath: which pages get your cookie?",
+ "what": "When a site sets a cookie without saying where it belongs, work out which folder of the site it should be sent to.",
+ "repo": "salesforce/tough-cookie",
+ "commit": "cacbc37936bd4824693d885e1e65dca626ed3c8c",
+ "path": "lib/cookie.js",
+ "license": "BSD-3-Clause",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:37:53",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := String\nabbrev Out := String\ndef valid (_x : In) : Bool := true\n",
+ "done": false,
+ "label": "not finished",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "fad266e12b12e9f660ecd6f431ba9abece0850051b81cd806e4dd318c8962e83",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "9197bf3dbd44",
+   "finish": "stop",
+   "in_tokens": 1294,
+   "out_tokens": 21016,
+   "reasoning_tokens": 20529,
+   "seconds": 238.36,
+   "cost": 0.025419240000000003
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "9197bf3dbd44",
+   "fixes": [],
+   "lean": "def implAux (cs : List Char) (prefix : List Char) (cand : Option (List Char)) : Out :=\n  match cs with\n  | [] =>\n      match cand with\n      | none => \"/\"\n      | some p => String.ofList p\n  | c :: rest =>\n      if c = '/' then\n        implAux rest (prefix ++ [c]) (some prefix)\n      else\n        implAux rest (prefix ++ [c]) cand\n\ndef impl (x : In) : Out :=\n  match x.toList with\n  | [] => \"/\"\n  | c :: rest =>\n      if c = '/' then\n        implAux rest [c] none\n      else\n        \"/\"\n\n/-- If the input does not begin with a slash, the answer is the root path \"/\". -/\ndef Spec.no_leading_slash (x : In) (y : Out) : Prop :=\n  x.toList.head? ≠ some '/' → y = \"/\"\n\n/-- If the input begins with a slash but has no later slash, the answer is the root path \"/\". -/\ndef Spec.no_other_slash (x : In) (y : Out) : Prop :=\n  x.toList.head? = some '/' →\n    (∀ i, i < (x.toList).length → 0 < i → (x.toList)[i]! ≠ '/') →\n      y = \"/\"\n\n/-- If the input begins with a slash and has a later last slash, the answer is the prefix before that last slash. -/\ndef Spec.last_slash_prefix (x : In) (y : Out) : Prop :=\n  x.toList.head? = some '/' →\n    ∀ i, i < (x.toList).length → 0 < i → (x.toList)[i]! = '/' →\n      (∀ j, j < (x.toList).length → i < j → (x.toList)[j]! ≠ '/') →\n        y = String.ofList (List.take i (x.toList))\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.no_leading_slash x y ∧ Spec.no_other_slash x y ∧ Spec.last_slash_prefix x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.no_leading_slash x y) := by\n  unfold Spec.no_leading_slash; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.no_leading_slash\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.no_other_slash x y) := by\n  unfold Spec.no_other_slash; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.no_other_slash\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.last_slash_prefix x y) := by\n  unfold Spec.last_slash_prefix; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.last_slash_prefix\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {
+    "no_leading_slash": "If the input does not begin with a slash, the answer is the root path \"/\".",
+    "no_other_slash": "If the input begins with a slash but has no later slash, the answer is the root path \"/\".",
+    "last_slash_prefix": "If the input begins with a slash and has a later last slash, the answer is the prefix before that last slash."
+   },
+   "error": "Model.lean line 2: `def implAux (cs : List Char) (prefix : List Char) (cand : Option (List Char)) : Out :=`\n`prefix` is not allowed, not even in a comment\n\nModel.lean line 10: `implAux rest (prefix ++ [c]) (some prefix)`\n`prefix` is not allowed, not even in a comment\n\nModel.lean line 10: `implAux rest (prefix ++ [c]) (some prefix)`\n`prefix` is not allowed, not even in a comment\n\nModel.lean line 12: `implAux rest (prefix ++ [c]) cand`\n`prefix` is not allowed, not even in a comment\n\nModel.lean line 33: `/-- If the input begins with a slash and has a later last slash, the answer is the prefix before that last slash. -/`\n`prefix` is not allowed, not even in a comment"
+  }
+ ],
+ "cost_usd": 0.025419,
+ "stage_usd": {
+  "spec": 0.025419
+ },
+ "log": [
+  [
+   272.6,
+   "write 1 1 no: Model.lean line 2: `def implAux (cs : List Char) (prefix : List Char) (cand : Option (List Char)) : Out :=` `prefix` is not allowed, not even in a com"
+  ],
+  [
+   1473.0,
+   "NOT FINISHED: everything: $0.6667 is reserved by calls in flight; the stop is $18.40"
+  ]
+ ],
+ "seconds": 1473.0,
+ "boxes": [],
+ "original": {
+  "examples": 18,
+  "generated": 1090,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    "",
+    "/"
+   ],
+   [
+    "//",
+    "/"
+   ],
+   [
+    "///",
+    "//"
+   ],
+   [
+    "/é/😀",
+    "/é"
+   ],
+   [
+    "/a/b/",
+    "/a/b"
+   ],
+   [
+    "\\a/b",
+    "/"
+   ],
+   [
+    "/a b/c",
+    "/a b"
+   ],
+   [
+    "/a?next=/b/c",
+    "/a?next=/b"
+   ]
+  ]
+ },
+ "rounds": [],
+ "not_finished": "spec",
+ "why": "everything: $0.6667 is reserved by calls in flight; the stop is $18.40"
+}

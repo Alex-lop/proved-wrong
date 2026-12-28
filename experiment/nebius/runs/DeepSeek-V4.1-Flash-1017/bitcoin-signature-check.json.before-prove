@@ -1,0 +1,385 @@
+{
+ "slug": "bitcoin-signature-check",
+ "title": "Bitcoin signature check: same signature, second spelling",
+ "what": "It checks that the bytes of a Bitcoin signature are laid out in the one strictly allowed way.",
+ "repo": "bitcoinjs/bip66",
+ "commit": "08169640fc2d9a5f4007f7a4493a2f4627c07cfc",
+ "path": "src/cjs/index.cjs",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:33:09",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List UInt8\nabbrev Out := Bool\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "03c1813f9e9c812a3c400521604ca1fbaa4860e67d22e1a4687c2fbf0329777e",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "66d42a5a88a7",
+   "finish": "stop",
+   "in_tokens": 2310,
+   "out_tokens": 27255,
+   "reasoning_tokens": 26511,
+   "seconds": 199.11,
+   "cost": 0.03321084
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "7ba54b0d3a62",
+   "finish": "stop",
+   "in_tokens": 1391,
+   "out_tokens": 1171,
+   "reasoning_tokens": 1167,
+   "seconds": 8.27,
+   "cost": 0.0018225
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "66d42a5a88a7",
+   "fixes": [],
+   "lean": "def impl (x : In) : Out :=\n  let lenR := (x[3]!).toNat;\n  let lenS := (x[5 + lenR]!).toNat;\n  decide (8 ≤ x.length) &&\n  decide (x.length ≤ 72) &&\n  (x[0]! == (48 : UInt8)) &&\n  ((x[1]!).toNat == x.length - 2) &&\n  (x[2]! == (2 : UInt8)) &&\n  (lenR != 0) &&\n  decide (5 + lenR < x.length) &&\n  (x[4 + lenR]! == (2 : UInt8)) &&\n  (lenS != 0) &&\n  (6 + lenR + lenS == x.length) &&\n  decide ((x[4]!).toNat < 128) &&\n  ((decide (1 < lenR) && (x[4]! == (0 : UInt8)) && decide ((x[5]!).toNat < 128)) == false) &&\n  decide ((x[lenR + 6]!).toNat < 128) &&\n  ((decide (1 < lenS) && (x[lenR + 6]! == (0 : UInt8)) && decide ((x[lenR + 7]!).toNat < 128)) == false)\n\ndef bip66Layout (x : In) : Bool :=\n  let lenR := (x[3]!).toNat;\n  let lenS := (x[5 + lenR]!).toNat;\n  decide (8 ≤ x.length) &&\n  decide (x.length ≤ 72) &&\n  (x[0]! == (48 : UInt8)) &&\n  ((x[1]!).toNat == x.length - 2) &&\n  (x[2]! == (2 : UInt8)) &&\n  (lenR != 0) &&\n  decide (5 + lenR < x.length) &&\n  (x[4 + lenR]! == (2 : UInt8)) &&\n  (lenS != 0) &&\n  (6 + lenR + lenS == x.length) &&\n  decide ((x[4]!).toNat < 128) &&\n  ((decide (1 < lenR) && (x[4]! == (0 : UInt8)) && decide ((x[5]!).toNat < 128)) == false) &&\n  decide ((x[lenR + 6]!).toNat < 128) &&\n  ((decide (1 < lenS) && (x[lenR + 6]! == (0 : UInt8)) && decide ((x[lenR + 7]!).toNat < 128)) == false)\n\n/-- The answer is true only if the bytes have the strict BIP66 signature layout. -/\ndef Spec.true_only_if_layout (x : In) (y : Out) : Prop :=\n  y = true → bip66Layout x = true\n\n/-- If the bytes have the strict BIP66 signature layout, then the answer is true. -/\ndef Spec.layout_implies_true (x : In) (y : Out) : Prop :=\n  bip66Layout x = true → y = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.true_only_if_layout x y ∧ Spec.layout_implies_true x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.true_only_if_layout x y) := by\n  unfold Spec.true_only_if_layout; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.true_only_if_layout\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.layout_implies_true x y) := by\n  unfold Spec.layout_implies_true; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.layout_implies_true\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "true_only_if_layout": "The answer is true only if the bytes have the strict BIP66 signature layout.",
+    "layout_implies_true": "If the bytes have the strict BIP66 signature layout, then the answer is true."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.035033,
+ "stage_usd": {
+  "spec": 0.035033
+ },
+ "log": [
+  [
+   324.8,
+   "write 1 1 ok"
+  ],
+  [
+   339.1,
+   "round 0: impl differs on 0 of 1113; attacks {\"small change\":{\"pairs\":45,\"judged\":45,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":14,\"judged\":14,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   357.0,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 59 pairs judged)"
+  ],
+  [
+   357.1,
+   "FINISHED: first Spec only  $0.0350"
+  ]
+ ],
+ "seconds": 357.1,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 58.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 38.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 28.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.9
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 14.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.8
+  }
+ ],
+ "original": {
+  "examples": 18,
+  "generated": 1095,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [],
+    false
+   ],
+   [
+    [
+     48,
+     6,
+     2,
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    true
+   ],
+   [
+    [
+     49,
+     6,
+     2,
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    false
+   ],
+   [
+    [
+     48,
+     6,
+     2,
+     0,
+     2,
+     2,
+     1,
+     1
+    ],
+    false
+   ],
+   [
+    [
+     48,
+     7,
+     2,
+     2,
+     0,
+     1,
+     2,
+     1,
+     1
+    ],
+    false
+   ],
+   [
+    [
+     48,
+     7,
+     2,
+     1,
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    false
+   ],
+   [
+    [
+     48,
+     6,
+     2,
+     255,
+     1,
+     2,
+     1,
+     1
+    ],
+    false
+   ],
+   [
+    [
+     48,
+     7,
+     2,
+     2,
+     0,
+     128,
+     2,
+     1,
+     1
+    ],
+    true
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef impl (x : In) : Out :=\n  let lenR := (x[3]!).toNat;\n  let lenS := (x[5 + lenR]!).toNat;\n  decide (8 ≤ x.length) &&\n  decide (x.length ≤ 72) &&\n  (x[0]! == (48 : UInt8)) &&\n  ((x[1]!).toNat == x.length - 2) &&\n  (x[2]! == (2 : UInt8)) &&\n  (lenR != 0) &&\n  decide (5 + lenR < x.length) &&\n  (x[4 + lenR]! == (2 : UInt8)) &&\n  (lenS != 0) &&\n  (6 + lenR + lenS == x.length) &&\n  decide ((x[4]!).toNat < 128) &&\n  ((decide (1 < lenR) && (x[4]! == (0 : UInt8)) && decide ((x[5]!).toNat < 128)) == false) &&\n  decide ((x[lenR + 6]!).toNat < 128) &&\n  ((decide (1 < lenS) && (x[lenR + 6]! == (0 : UInt8)) && decide ((x[lenR + 7]!).toNat < 128)) == false)\n\ndef bip66Layout (x : In) : Bool :=\n  let lenR := (x[3]!).toNat;\n  let lenS := (x[5 + lenR]!).toNat;\n  decide (8 ≤ x.length) &&\n  decide (x.length ≤ 72) &&\n  (x[0]! == (48 : UInt8)) &&\n  ((x[1]!).toNat == x.length - 2) &&\n  (x[2]! == (2 : UInt8)) &&\n  (lenR != 0) &&\n  decide (5 + lenR < x.length) &&\n  (x[4 + lenR]! == (2 : UInt8)) &&\n  (lenS != 0) &&\n  (6 + lenR + lenS == x.length) &&\n  decide ((x[4]!).toNat < 128) &&\n  ((decide (1 < lenR) && (x[4]! == (0 : UInt8)) && decide ((x[5]!).toNat < 128)) == false) &&\n  decide ((x[lenR + 6]!).toNat < 128) &&\n  ((decide (1 < lenS) && (x[lenR + 6]! == (0 : UInt8)) && decide ((x[lenR + 7]!).toNat < 128)) == false)\n\n/-- The answer is true only if the bytes have the strict BIP66 signature layout. -/\ndef Spec.true_only_if_layout (x : In) (y : Out) : Prop :=\n  y = true → bip66Layout x = true\n\n/-- If the bytes have the strict BIP66 signature layout, then the answer is true. -/\ndef Spec.layout_implies_true (x : In) (y : Out) : Prop :=\n  bip66Layout x = true → y = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.true_only_if_layout x y ∧ Spec.layout_implies_true x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.true_only_if_layout x y) := by\n  unfold Spec.true_only_if_layout; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.true_only_if_layout\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.layout_implies_true x y) := by\n  unfold Spec.layout_implies_true; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.layout_implies_true\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "true_only_if_layout": "The answer is true only if the bytes have the strict BIP66 signature layout.",
+   "layout_implies_true": "If the bytes have the strict BIP66 signature layout, then the answer is true."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1113,
+   "inputs": 1113,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 45,
+    "judged": 45,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 14,
+    "judged": 14,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 59,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.true_only_if_layout",
+    "Spec.layout_implies_true"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [
+    "bip66Layout"
+   ],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def impl (x : In) : Out :=\n  let lenR := (x[3]!).toNat;\n  let lenS := (x[5 + lenR]!).toNat;\n  decide (8 ≤ x.length) &&\n  decide (x.length ≤ 72) &&\n  (x[0]! == (48 : UInt8)) &&\n  ((x[1]!).toNat == x.length - 2) &&\n  (x[2]! == (2 : UInt8)) &&\n  (lenR != 0) &&\n  decide (5 + lenR < x.length) &&\n  (x[4 + lenR]! == (2 : UInt8)) &&\n  (lenS != 0) &&\n  (6 + lenR + lenS == x.length) &&\n  decide ((x[4]!).toNat < 128) &&\n  ((decide (1 < lenR) && (x[4]! == (0 : UInt8)) && decide ((x[5]!).toNat < 128)) == false) &&\n  decide ((x[lenR + 6]!).toNat < 128) &&\n  ((decide (1 < lenS) && (x[lenR + 6]! == (0 : UInt8)) && decide ((x[lenR + 7]!).toNat < 128)) == false)\n\ndef bip66Layout (x : In) : Bool :=\n  let lenR := (x[3]!).toNat;\n  let lenS := (x[5 + lenR]!).toNat;\n  decide (8 ≤ x.length) &&\n  decide (x.length ≤ 72) &&\n  (x[0]! == (48 : UInt8)) &&\n  ((x[1]!).toNat == x.length - 2) &&\n  (x[2]! == (2 : UInt8)) &&\n  (lenR != 0) &&\n  decide (5 + lenR < x.length) &&\n  (x[4 + lenR]! == (2 : UInt8)) &&\n  (lenS != 0) &&\n  (6 + lenR + lenS == x.length) &&\n  decide ((x[4]!).toNat < 128) &&\n  ((decide (1 < lenR) && (x[4]! == (0 : UInt8)) && decide ((x[5]!).toNat < 128)) == false) &&\n  decide ((x[lenR + 6]!).toNat < 128) &&\n  ((decide (1 < lenS) && (x[lenR + 6]! == (0 : UInt8)) && decide ((x[lenR + 7]!).toNat < 128)) == false)\n\n/-- The answer is true only if the bytes have the strict BIP66 signature layout. -/\ndef Spec.true_only_if_layout (x : In) (y : Out) : Prop :=\n  y = true → bip66Layout x = true\n\n/-- If the bytes have the strict BIP66 signature layout, then the answer is true. -/\ndef Spec.layout_implies_true (x : In) (y : Out) : Prop :=\n  bip66Layout x = true → y = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.true_only_if_layout x y ∧ Spec.layout_implies_true x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.true_only_if_layout x y) := by\n  unfold Spec.true_only_if_layout; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.true_only_if_layout\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.layout_implies_true x y) := by\n  unfold Spec.layout_implies_true; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.layout_implies_true\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1113,
+    "inputs": 1113,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 45,
+     "judged": 45,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 14,
+     "judged": 14,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 59,
+   "picked": [],
+   "own": [
+    {
+     "x": [
+      48,
+      7,
+      2,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1
+     ],
+     "y": false,
+     "original": false
+    },
+    {
+     "x": [],
+     "y": false,
+     "original": false
+    },
+    {
+     "x": [
+      48,
+      6,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1
+     ],
+     "y": true,
+     "original": true
+    }
+   ]
+  },
+  "attempt": 1
+ }
+}

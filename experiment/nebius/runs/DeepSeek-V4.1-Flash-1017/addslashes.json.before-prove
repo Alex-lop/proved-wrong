@@ -1,0 +1,364 @@
+{
+ "slug": "addslashes",
+ "title": "Escape quotes, backslashes and NUL",
+ "what": "Returns the string with a backslash added before each single quote, double quote and backslash, and with each NUL character written as backslash zero.",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/addslashes.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T03:25:22",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char\nabbrev Out := List Char\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "de8ccc17b5d52d87b30f9d716f1ae34af0c7e06a826eb460fd42990dabfe2a84",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "8bd1422dfd01",
+   "finish": "stop",
+   "in_tokens": 1392,
+   "out_tokens": 20588,
+   "reasoning_tokens": 19995,
+   "seconds": 134.28,
+   "cost": 0.024897408
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "6765f344326f",
+   "finish": "stop",
+   "in_tokens": 1206,
+   "out_tokens": 3503,
+   "reasoning_tokens": 3499,
+   "seconds": 25.18,
+   "cost": 0.0045654
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "8bd1422dfd01",
+   "fixes": [],
+   "lean": "def impl (x : In) : Out :=\n  match x with\n  | [] => []\n  | c :: cs =>\n      let rest := impl cs\n      if c = '\\\\' then\n        '\\\\' :: '\\\\' :: rest\n      else if c = '\"' then\n        '\\\\' :: '\"' :: rest\n      else if c = '\\'' then\n        '\\\\' :: '\\'' :: rest\n      else if c.toNat = 0 then\n        '\\\\' :: '0' :: rest\n      else\n        c :: rest\n\ndef escapedCharLength (c : Char) : Nat :=\n  if c = '\\\\' then 2\n  else if c = '\"' then 2\n  else if c = '\\'' then 2\n  else if c.toNat = 0 then 2\n  else 1\n\ndef escapedPrefix : In → Nat → Nat\n  | [], _ => 0\n  | _ :: _, 0 => 0\n  | c :: cs, Nat.succ n => escapedCharLength c + escapedPrefix cs n\n\n/-- The output has the length obtained by escaping every character. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = escapedPrefix x x.length\n\n/-- Each input character is represented at the corresponding output position by its escaped form. -/\ndef Spec.chars (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length →\n    let c := x[i]!\n    let p := escapedPrefix x i\n    (c = '\\\\' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\\\\') ∧\n    (c = '\"' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\"') ∧\n    (c = '\\'' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\\'') ∧\n    (c.toNat = 0 → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '0') ∧\n    ((¬ (c = '\\\\') ∧ ¬ (c = '\"') ∧ ¬ (c = '\\'') ∧ ¬ (c.toNat = 0)) →\n      p < y.length ∧ y[p]! = c)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.chars x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.chars x y) := by\n  unfold Spec.chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "length": "The output has the length obtained by escaping every character.",
+    "chars": "Each input character is represented at the corresponding output position by its escaped form."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.029462,
+ "stage_usd": {
+  "spec": 0.029462
+ },
+ "log": [
+  [
+   157.8,
+   "write 1 1 ok"
+  ],
+  [
+   187.8,
+   "round 0: impl differs on 0 of 1109; attacks {\"small change\":{\"pairs\":1357,\"judged\":1357,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":199,\"judged\":199,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   193.1,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 1556 pairs judged)"
+  ],
+  [
+   193.2,
+   "FINISHED: first Spec only  $0.0295"
+  ]
+ ],
+ "seconds": 193.2,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 7.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.9
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.9
+  }
+ ],
+ "original": {
+  "examples": 20,
+  "generated": 1089,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [],
+    []
+   ],
+   [
+    [
+     "'"
+    ],
+    [
+     "\\",
+     "'"
+    ]
+   ],
+   [
+    [
+     "\""
+    ],
+    [
+     "\\",
+     "\""
+    ]
+   ],
+   [
+    [
+     "",
+     "~"
+    ],
+    [
+     "",
+     "~"
+    ]
+   ],
+   [
+    [
+     "\\",
+     "0"
+    ],
+    [
+     "\\",
+     "\\",
+     "0"
+    ]
+   ],
+   [
+    [
+     "􏿿",
+     "\\"
+    ],
+    [
+     "􏿿",
+     "\\",
+     "\\"
+    ]
+   ],
+   [
+    [
+     "\n",
+     "\t"
+    ],
+    [
+     "\n",
+     "\t"
+    ]
+   ],
+   [
+    [
+     " ",
+     "\"",
+     "￿"
+    ],
+    [
+     " ",
+     "\\",
+     "\"",
+     "￿"
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef impl (x : In) : Out :=\n  match x with\n  | [] => []\n  | c :: cs =>\n      let rest := impl cs\n      if c = '\\\\' then\n        '\\\\' :: '\\\\' :: rest\n      else if c = '\"' then\n        '\\\\' :: '\"' :: rest\n      else if c = '\\'' then\n        '\\\\' :: '\\'' :: rest\n      else if c.toNat = 0 then\n        '\\\\' :: '0' :: rest\n      else\n        c :: rest\n\ndef escapedCharLength (c : Char) : Nat :=\n  if c = '\\\\' then 2\n  else if c = '\"' then 2\n  else if c = '\\'' then 2\n  else if c.toNat = 0 then 2\n  else 1\n\ndef escapedPrefix : In → Nat → Nat\n  | [], _ => 0\n  | _ :: _, 0 => 0\n  | c :: cs, Nat.succ n => escapedCharLength c + escapedPrefix cs n\n\n/-- The output has the length obtained by escaping every character. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = escapedPrefix x x.length\n\n/-- Each input character is represented at the corresponding output position by its escaped form. -/\ndef Spec.chars (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length →\n    let c := x[i]!\n    let p := escapedPrefix x i\n    (c = '\\\\' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\\\\') ∧\n    (c = '\"' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\"') ∧\n    (c = '\\'' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\\'') ∧\n    (c.toNat = 0 → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '0') ∧\n    ((¬ (c = '\\\\') ∧ ¬ (c = '\"') ∧ ¬ (c = '\\'') ∧ ¬ (c.toNat = 0)) →\n      p < y.length ∧ y[p]! = c)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.chars x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.chars x y) := by\n  unfold Spec.chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "length": "The output has the length obtained by escaping every character.",
+   "chars": "Each input character is represented at the corresponding output position by its escaped form."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1109,
+   "inputs": 1109,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 1357,
+    "judged": 1357,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 199,
+    "judged": 199,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 1556,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.length",
+    "Spec.chars"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def impl (x : In) : Out :=\n  match x with\n  | [] => []\n  | c :: cs =>\n      let rest := impl cs\n      if c = '\\\\' then\n        '\\\\' :: '\\\\' :: rest\n      else if c = '\"' then\n        '\\\\' :: '\"' :: rest\n      else if c = '\\'' then\n        '\\\\' :: '\\'' :: rest\n      else if c.toNat = 0 then\n        '\\\\' :: '0' :: rest\n      else\n        c :: rest\n\ndef escapedCharLength (c : Char) : Nat :=\n  if c = '\\\\' then 2\n  else if c = '\"' then 2\n  else if c = '\\'' then 2\n  else if c.toNat = 0 then 2\n  else 1\n\ndef escapedPrefix : In → Nat → Nat\n  | [], _ => 0\n  | _ :: _, 0 => 0\n  | c :: cs, Nat.succ n => escapedCharLength c + escapedPrefix cs n\n\n/-- The output has the length obtained by escaping every character. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = escapedPrefix x x.length\n\n/-- Each input character is represented at the corresponding output position by its escaped form. -/\ndef Spec.chars (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length →\n    let c := x[i]!\n    let p := escapedPrefix x i\n    (c = '\\\\' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\\\\') ∧\n    (c = '\"' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\"') ∧\n    (c = '\\'' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\\'') ∧\n    (c.toNat = 0 → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '0') ∧\n    ((¬ (c = '\\\\') ∧ ¬ (c = '\"') ∧ ¬ (c = '\\'') ∧ ¬ (c.toNat = 0)) →\n      p < y.length ∧ y[p]! = c)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.chars x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.chars x y) := by\n  unfold Spec.chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1109,
+    "inputs": 1109,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 1357,
+     "judged": 1357,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 199,
+     "judged": 199,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 1556,
+   "picked": [],
+   "own": [
+    {
+     "x": [],
+     "y": [],
+     "original": []
+    },
+    {
+     "x": [
+      "a"
+     ],
+     "y": [
+      "a"
+     ],
+     "original": [
+      "a"
+     ]
+    },
+    {
+     "x": [
+      "'"
+     ],
+     "y": [
+      "\\",
+      "'"
+     ],
+     "original": [
+      "\\",
+      "'"
+     ]
+    }
+   ]
+  },
+  "attempt": 1
+ },
+ "restarts": [
+  {
+   "error": "RuntimeError: joining the clauses failed: [(-64, 'Unknown identifier `getElem!_append_escapeChar`'), (-62, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-54, 'Unknown identifier `getElem!_append_escapeChar`'), (-52, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-44, 'Unknown identifier `getElem!_append_escapeChar`'), (-42, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-34, 'Unknown identifier `getElem!_append_escapeChar`'), (-32, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-26, 'Unknown ",
+   "cost_usd": 0.119192,
+   "had_first_spec": true
+  }
+ ]
+}

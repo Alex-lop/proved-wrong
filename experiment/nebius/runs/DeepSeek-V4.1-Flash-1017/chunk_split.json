@@ -1,0 +1,449 @@
+{
+ "slug": "chunk_split",
+ "title": "Split text into chunks with a separator",
+ "what": "Splits each line of the text into chunks of the given number of characters (the last chunk of a line may be shorter), adds the separator after every chunk, and also puts the separator in place of every line break character (line feed, carriage return, U+2028, U+2029). A length of 0 means 76, an empty separator means a carriage return and line feed, and a negative length gives no answer.",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/chunk_split.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T03:25:22",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char × Int × List Char\nabbrev Out := Option (List Char)\ndef valid (x : In) : Bool := x.1.all (fun c => decide (c.toNat < 65536)) && decide (-9007199254740992 < x.2.1) && decide (x.2.1 < 9007199254740992)\n",
+ "done": true,
+ "label": "reached our limit",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "1ea95e24da1dfec400580c854d6f23a92aa238e1bdcfcd0be09d27d3433092b9",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "85537e5ea1a2",
+   "finish": "stop",
+   "in_tokens": 1643,
+   "out_tokens": 30574,
+   "reasoning_tokens": 29281,
+   "seconds": 195.82,
+   "cost": 0.03699353999999999
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "ee38e3d8767e",
+   "finish": "stop",
+   "in_tokens": 2282,
+   "out_tokens": 23528,
+   "reasoning_tokens": 23524,
+   "seconds": 149.04,
+   "cost": 0.028918199999999998
+  },
+  {
+   "stage": "prove 1",
+   "replayed": false,
+   "id": "67be2cb41a2f",
+   "finish": "length",
+   "in_tokens": 3530,
+   "out_tokens": 32000,
+   "reasoning_tokens": 32000,
+   "seconds": 302.9,
+   "cost": 0.039459
+  },
+  {
+   "stage": "prove 1",
+   "replayed": false,
+   "id": "bfad3961365c",
+   "finish": "length",
+   "in_tokens": 3066,
+   "out_tokens": 32000,
+   "reasoning_tokens": 32000,
+   "seconds": 363.57,
+   "cost": 0.03856716
+  },
+  {
+   "stage": "prove 1",
+   "replayed": false,
+   "id": "02e82ce9a77d",
+   "finish": "length",
+   "in_tokens": 3066,
+   "out_tokens": 32000,
+   "reasoning_tokens": 32000,
+   "seconds": 345.54,
+   "cost": 0.0393198
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "85537e5ea1a2",
+   "fixes": [],
+   "lean": "def implIsLineBreak (c : Char) : Bool :=\n  c == '\\n' || c == '\\r' || c.toNat == 8232 || c.toNat == 8233\n\ndef implEffectiveSep (e : List Char) : List Char :=\n  if e = [] then ['\\r', '\\n'] else e\n\ndef chunkSplitAux (n : Nat) (sep : List Char) : List Char → List Char → Nat → List Char\n  | [], buf, _ => if buf.isEmpty then [] else buf.reverse ++ sep\n  | c :: cs, buf, k =>\n      if implIsLineBreak c then\n        ((if buf.isEmpty then [] else buf.reverse ++ sep) ++ sep) ++\n          chunkSplitAux n sep cs [] 0\n      else\n        let buf' := c :: buf\n        let k' := k + 1\n        if k' = n then\n          buf'.reverse ++ sep ++ chunkSplitAux n sep cs [] 0\n        else\n          chunkSplitAux n sep cs buf' k'\n\ndef impl (x : In) : Out :=\n  if x.2.1 < 0 then\n    none\n  else\n    let n : Nat := if x.2.1 = 0 then 76 else Int.toNat x.2.1\n    let sep : List Char := implEffectiveSep x.2.2\n    some (chunkSplitAux n sep x.1 [] 0)\n\ndef specIsBreak (c : Char) : Bool :=\n  c == '\\n' || c == '\\r' || c.toNat == 8232 || c.toNat == 8233\n\ndef specChunkLen (c : Int) : Nat :=\n  if c = 0 then 76 else Int.toNat c\n\ndef specSep (e : List Char) : List Char :=\n  if e = [] then ['\\r', '\\n'] else e\n\ndef specLengthScan (n : Nat) (m : Nat) : List Char → Nat → Nat\n  | [], count => if count = 0 then 0 else m\n  | c :: cs, count =>\n      if specIsBreak c then\n        (if count = 0 then 0 else m) + m + specLengthScan n m cs 0\n      else\n        let count' := count + 1\n        if count' = n then\n          1 + m + specLengthScan n m cs 0\n        else\n          1 + specLengthScan n m cs count'\n\ndef specOutputLength (x : In) : Nat :=\n  let n := specChunkLen x.2.1\n  let s := specSep x.2.2\n  specLengthScan n s.length x.1 0\n\ndef specSkipSep (s : List Char) (i : Nat) : Sum Char Nat :=\n  if i < s.length then Sum.inl (s[i]!) else Sum.inr (i - s.length)\n\ndef specCharScan (n : Nat) (s : List Char) : List Char → Nat → Nat → Option Char\n  | [], count, i =>\n      if count = 0 then none\n      else\n        match specSkipSep s i with\n        | Sum.inl c => some c\n        | Sum.inr _ => none\n  | c :: cs, count, i =>\n      if specIsBreak c then\n        if count = 0 then\n          match specSkipSep s i with\n          | Sum.inl ch => some ch\n          | Sum.inr i' => specCharScan n s cs 0 i'\n        else\n          match specSkipSep s i with\n          | Sum.inl ch => some ch\n          | Sum.inr i' =>\n              match specSkipSep s i' with\n              | Sum.inl ch => some ch\n              | Sum.inr i'' => specCharScan n s cs 0 i''\n      else\n        if i = 0 then\n          some c\n        else\n          let i' := i - 1\n          if count + 1 = n then\n            match specSkipSep s i' with\n            | Sum.inl ch => some ch\n            | Sum.inr i'' => specCharScan n s cs 0 i''\n          else\n            specCharScan n s cs (count + 1) i'\n\ndef specOutputChar? (x : In) (i : Nat) : Option Char :=\n  let n := specChunkLen x.2.1\n  let s := specSep x.2.2\n  specCharScan n s x.1 0 i\n\n/-- Negative chunk lengths produce no answer. -/\ndef Spec.negative_none (x : In) (y : Out) : Prop :=\n  x.2.1 < 0 → y = none\n\n/-- Nonnegative chunk lengths have some answer. -/\ndef Spec.nonnegative_some (x : In) (y : Out) : Prop :=\n  ¬ x.2.1 < 0 → y ≠ none\n\n/-- For nonnegative chunk lengths the answer has the expected length. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  ¬ x.2.1 < 0 → (y.getD []).length = specOutputLength x\n\n/-- For every position in the answer the character is the expected one. -/\ndef Spec.chars (x : In) (y : Out) : Prop :=\n  ¬ x.2.1 < 0 →\n    ∀ i, i < (y.getD []).length → (y.getD [])[i]? = specOutputChar? x i\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.negative_none x y ∧\n  Spec.nonnegative_some x y ∧\n  Spec.length x y ∧\n  Spec.chars x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.negative_none x y) := by\n  unfold Spec.negative_none; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.negative_none\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.nonnegative_some x y) := by\n  unfold Spec.nonnegative_some; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.nonnegative_some\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.chars x y) := by\n  unfold Spec.chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "negative_none": "Negative chunk lengths produce no answer.",
+    "nonnegative_some": "Nonnegative chunk lengths have some answer.",
+    "length": "For nonnegative chunk lengths the answer has the expected length.",
+    "chars": "For every position in the answer the character is the expected one."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.183258,
+ "stage_usd": {
+  "spec": 0.065912,
+  "prove": 0.117346
+ },
+ "log": [
+  [
+   211.1,
+   "write 1 1 ok"
+  ],
+  [
+   365.2,
+   "round 0: impl differs on 0 of 1123; attacks {\"small change\":{\"pairs\":1081,\"judged\":1081,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":479,\"judged\":479,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   370.3,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 1560 pairs judged)"
+  ],
+  [
+   370.4,
+   "FINISHED: first Spec only  $0.0659"
+  ],
+  [
+   579.1,
+   "prove 1 no model yet: proved 2 of 4"
+  ],
+  [
+   882.0,
+   "prove 1 1 kept 0, open: meets_length, meets_chars There was no ```lean block in your last reply. It was cut off, so think less and answer sooner."
+  ],
+  [
+   1245.6,
+   "prove 1 2 kept 0, open: meets_length, meets_chars There was no ```lean block in your last reply. It was cut off, so think less and answer sooner."
+  ],
+  [
+   1591.2,
+   "prove 1 3 kept 0, open: meets_length, meets_chars There was no ```lean block in your last reply. It was cut off, so think less and answer sooner."
+  ],
+  [
+   1591.2,
+   "FINISHED: reached our limit the $0.10 for one function in the prove stage is used up $0.1833"
+  ]
+ ],
+ "seconds": 1591.2,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 206.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 0.6
+  },
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 1.1
+  }
+ ],
+ "original": {
+  "examples": 30,
+  "generated": 1093,
+  "answers_none": 141,
+  "shown_to_model": [
+   [
+    [
+     [],
+     [
+      0,
+      []
+     ]
+    ],
+    {
+     "some": []
+    }
+   ],
+   [
+    [
+     [],
+     [
+      -1,
+      [
+       "*"
+      ]
+     ]
+    ],
+    null
+   ],
+   [
+    [
+     [
+      "a",
+      "b"
+     ],
+     [
+      1,
+      [
+       "*"
+      ]
+     ]
+    ],
+    {
+     "some": [
+      "a",
+      "*",
+      "b",
+      "*"
+     ]
+    }
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      0,
+      [
+       "*"
+      ]
+     ]
+    ],
+    {
+     "some": [
+      "a",
+      "b",
+      "c",
+      "*"
+     ]
+    }
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      -1,
+      [
+       "*"
+      ]
+     ]
+    ],
+    null
+   ],
+   [
+    [
+     [
+      "a",
+      " ",
+      "b",
+      " ",
+      "c"
+     ],
+     [
+      5,
+      [
+       "|"
+      ]
+     ]
+    ],
+    {
+     "some": [
+      "a",
+      "|",
+      "|",
+      "b",
+      "|",
+      "|",
+      "c",
+      "|"
+     ]
+    }
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      4294967297,
+      [
+       "*"
+      ]
+     ]
+    ],
+    {
+     "some": [
+      "a",
+      "b",
+      "c",
+      "*"
+     ]
+    }
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      9007199254740991,
+      [
+       "*"
+      ]
+     ]
+    ],
+    {
+     "some": [
+      "a",
+      "b",
+      "c",
+      "*"
+     ]
+    }
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef implIsLineBreak (c : Char) : Bool :=\n  c == '\\n' || c == '\\r' || c.toNat == 8232 || c.toNat == 8233\n\ndef implEffectiveSep (e : List Char) : List Char :=\n  if e = [] then ['\\r', '\\n'] else e\n\ndef chunkSplitAux (n : Nat) (sep : List Char) : List Char → List Char → Nat → List Char\n  | [], buf, _ => if buf.isEmpty then [] else buf.reverse ++ sep\n  | c :: cs, buf, k =>\n      if implIsLineBreak c then\n        ((if buf.isEmpty then [] else buf.reverse ++ sep) ++ sep) ++\n          chunkSplitAux n sep cs [] 0\n      else\n        let buf' := c :: buf\n        let k' := k + 1\n        if k' = n then\n          buf'.reverse ++ sep ++ chunkSplitAux n sep cs [] 0\n        else\n          chunkSplitAux n sep cs buf' k'\n\ndef impl (x : In) : Out :=\n  if x.2.1 < 0 then\n    none\n  else\n    let n : Nat := if x.2.1 = 0 then 76 else Int.toNat x.2.1\n    let sep : List Char := implEffectiveSep x.2.2\n    some (chunkSplitAux n sep x.1 [] 0)\n\ndef specIsBreak (c : Char) : Bool :=\n  c == '\\n' || c == '\\r' || c.toNat == 8232 || c.toNat == 8233\n\ndef specChunkLen (c : Int) : Nat :=\n  if c = 0 then 76 else Int.toNat c\n\ndef specSep (e : List Char) : List Char :=\n  if e = [] then ['\\r', '\\n'] else e\n\ndef specLengthScan (n : Nat) (m : Nat) : List Char → Nat → Nat\n  | [], count => if count = 0 then 0 else m\n  | c :: cs, count =>\n      if specIsBreak c then\n        (if count = 0 then 0 else m) + m + specLengthScan n m cs 0\n      else\n        let count' := count + 1\n        if count' = n then\n          1 + m + specLengthScan n m cs 0\n        else\n          1 + specLengthScan n m cs count'\n\ndef specOutputLength (x : In) : Nat :=\n  let n := specChunkLen x.2.1\n  let s := specSep x.2.2\n  specLengthScan n s.length x.1 0\n\ndef specSkipSep (s : List Char) (i : Nat) : Sum Char Nat :=\n  if i < s.length then Sum.inl (s[i]!) else Sum.inr (i - s.length)\n\ndef specCharScan (n : Nat) (s : List Char) : List Char → Nat → Nat → Option Char\n  | [], count, i =>\n      if count = 0 then none\n      else\n        match specSkipSep s i with\n        | Sum.inl c => some c\n        | Sum.inr _ => none\n  | c :: cs, count, i =>\n      if specIsBreak c then\n        if count = 0 then\n          match specSkipSep s i with\n          | Sum.inl ch => some ch\n          | Sum.inr i' => specCharScan n s cs 0 i'\n        else\n          match specSkipSep s i with\n          | Sum.inl ch => some ch\n          | Sum.inr i' =>\n              match specSkipSep s i' with\n              | Sum.inl ch => some ch\n              | Sum.inr i'' => specCharScan n s cs 0 i''\n      else\n        if i = 0 then\n          some c\n        else\n          let i' := i - 1\n          if count + 1 = n then\n            match specSkipSep s i' with\n            | Sum.inl ch => some ch\n            | Sum.inr i'' => specCharScan n s cs 0 i''\n          else\n            specCharScan n s cs (count + 1) i'\n\ndef specOutputChar? (x : In) (i : Nat) : Option Char :=\n  let n := specChunkLen x.2.1\n  let s := specSep x.2.2\n  specCharScan n s x.1 0 i\n\n/-- Negative chunk lengths produce no answer. -/\ndef Spec.negative_none (x : In) (y : Out) : Prop :=\n  x.2.1 < 0 → y = none\n\n/-- Nonnegative chunk lengths have some answer. -/\ndef Spec.nonnegative_some (x : In) (y : Out) : Prop :=\n  ¬ x.2.1 < 0 → y ≠ none\n\n/-- For nonnegative chunk lengths the answer has the expected length. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  ¬ x.2.1 < 0 → (y.getD []).length = specOutputLength x\n\n/-- For every position in the answer the character is the expected one. -/\ndef Spec.chars (x : In) (y : Out) : Prop :=\n  ¬ x.2.1 < 0 →\n    ∀ i, i < (y.getD []).length → (y.getD [])[i]? = specOutputChar? x i\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.negative_none x y ∧\n  Spec.nonnegative_some x y ∧\n  Spec.length x y ∧\n  Spec.chars x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.negative_none x y) := by\n  unfold Spec.negative_none; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.negative_none\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.nonnegative_some x y) := by\n  unfold Spec.nonnegative_some; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.nonnegative_some\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.chars x y) := by\n  unfold Spec.chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "negative_none": "Negative chunk lengths produce no answer.",
+   "nonnegative_some": "Nonnegative chunk lengths have some answer.",
+   "length": "For nonnegative chunk lengths the answer has the expected length.",
+   "chars": "For every position in the answer the character is the expected one."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1123,
+   "inputs": 1123,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 1081,
+    "judged": 1081,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 479,
+    "judged": 479,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 1560,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.negative_none",
+    "Spec.nonnegative_some",
+    "Spec.length",
+    "Spec.chars"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": false
+ },
+ "why": "the $0.10 for one function in the prove stage is used up"
+}

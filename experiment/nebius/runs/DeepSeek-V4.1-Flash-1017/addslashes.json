@@ -1,0 +1,477 @@
+{
+ "slug": "addslashes",
+ "title": "Escape quotes, backslashes and NUL",
+ "what": "Returns the string with a backslash added before each single quote, double quote and backslash, and with each NUL character written as backslash zero.",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/addslashes.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T03:25:22",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char\nabbrev Out := List Char\ndef valid (_x : In) : Bool := true\n",
+ "done": false,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "de8ccc17b5d52d87b30f9d716f1ae34af0c7e06a826eb460fd42990dabfe2a84",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "8bd1422dfd01",
+   "finish": "stop",
+   "in_tokens": 1392,
+   "out_tokens": 20588,
+   "reasoning_tokens": 19995,
+   "seconds": 134.28,
+   "cost": 0.024897408
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "6765f344326f",
+   "finish": "stop",
+   "in_tokens": 1206,
+   "out_tokens": 3503,
+   "reasoning_tokens": 3499,
+   "seconds": 25.18,
+   "cost": 0.0045654
+  },
+  {
+   "stage": "prove 1",
+   "replayed": true,
+   "id": "c3258962bbdd",
+   "finish": "length",
+   "in_tokens": 2389,
+   "out_tokens": 32000,
+   "reasoning_tokens": 32000,
+   "seconds": 286.44,
+   "cost": 0.0391167
+  },
+  {
+   "stage": "prove 1",
+   "replayed": true,
+   "id": "490a45304498",
+   "finish": "stop",
+   "in_tokens": 1919,
+   "out_tokens": 24066,
+   "reasoning_tokens": 22201,
+   "seconds": 239.58,
+   "cost": 0.029040948
+  },
+  {
+   "stage": "prove 1",
+   "replayed": true,
+   "id": "dd66265cc798",
+   "finish": "stop",
+   "in_tokens": 3946,
+   "out_tokens": 16990,
+   "reasoning_tokens": 15799,
+   "seconds": 202.09,
+   "cost": 0.0215718
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "8bd1422dfd01",
+   "fixes": [],
+   "lean": "def impl (x : In) : Out :=\n  match x with\n  | [] => []\n  | c :: cs =>\n      let rest := impl cs\n      if c = '\\\\' then\n        '\\\\' :: '\\\\' :: rest\n      else if c = '\"' then\n        '\\\\' :: '\"' :: rest\n      else if c = '\\'' then\n        '\\\\' :: '\\'' :: rest\n      else if c.toNat = 0 then\n        '\\\\' :: '0' :: rest\n      else\n        c :: rest\n\ndef escapedCharLength (c : Char) : Nat :=\n  if c = '\\\\' then 2\n  else if c = '\"' then 2\n  else if c = '\\'' then 2\n  else if c.toNat = 0 then 2\n  else 1\n\ndef escapedPrefix : In → Nat → Nat\n  | [], _ => 0\n  | _ :: _, 0 => 0\n  | c :: cs, Nat.succ n => escapedCharLength c + escapedPrefix cs n\n\n/-- The output has the length obtained by escaping every character. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = escapedPrefix x x.length\n\n/-- Each input character is represented at the corresponding output position by its escaped form. -/\ndef Spec.chars (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length →\n    let c := x[i]!\n    let p := escapedPrefix x i\n    (c = '\\\\' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\\\\') ∧\n    (c = '\"' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\"') ∧\n    (c = '\\'' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\\'') ∧\n    (c.toNat = 0 → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '0') ∧\n    ((¬ (c = '\\\\') ∧ ¬ (c = '\"') ∧ ¬ (c = '\\'') ∧ ¬ (c.toNat = 0)) →\n      p < y.length ∧ y[p]! = c)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.chars x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.chars x y) := by\n  unfold Spec.chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "length": "The output has the length obtained by escaping every character.",
+    "chars": "Each input character is represented at the corresponding output position by its escaped form."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.119192,
+ "stage_usd": {
+  "spec": 0.029462,
+  "prove": 0.08973
+ },
+ "log": [
+  [
+   157.8,
+   "write 1 1 ok"
+  ],
+  [
+   187.8,
+   "round 0: impl differs on 0 of 1109; attacks {\"small change\":{\"pairs\":1357,\"judged\":1357,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":199,\"judged\":199,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   193.1,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 1556 pairs judged)"
+  ],
+  [
+   193.2,
+   "FINISHED: first Spec only  $0.0295"
+  ],
+  [
+   302.3,
+   "prove 1 no model yet: proved 1 of 2"
+  ],
+  [
+   302.3,
+   "prove 1 1 kept 0, open: meets_chars There was no ```lean block in your last reply. It was cut off, so think less and answer sooner."
+  ],
+  [
+   368.6,
+   "prove 1 2 kept 6, open: meets_chars at `| cons a as ih =>` unsolved goals case cons ys : Out q : Nat a : Char as : List Char ih : (as ++ ys)[as.length + q]! = ys[q]! "
+  ],
+  [
+   369.4,
+   "prove 1 3 kept 3, open: nothing "
+  ],
+  [
+   370.1,
+   "STOPPED: RuntimeError: joining the clauses failed: [(-64, 'Unknown identifier `getElem!_append_escapeChar`'), (-62, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-54, 'Unknown identifier `getElem!_append_escapeChar`'), (-52, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-44, 'Unknown identifier `getElem!_append_escapeChar`'), (-42, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-34, 'Unknown identifier `getElem!_append_escapeChar`'), (-32, 'Unknown identifier `getElem!_"
+  ]
+ ],
+ "seconds": 370.1,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 7.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.9
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.9
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 68.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 26.3
+  },
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 14.2
+  },
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 1.0
+  },
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 65.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 0.8
+  },
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 0.7
+  }
+ ],
+ "original": {
+  "examples": 20,
+  "generated": 1089,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [],
+    []
+   ],
+   [
+    [
+     "'"
+    ],
+    [
+     "\\",
+     "'"
+    ]
+   ],
+   [
+    [
+     "\""
+    ],
+    [
+     "\\",
+     "\""
+    ]
+   ],
+   [
+    [
+     "",
+     "~"
+    ],
+    [
+     "",
+     "~"
+    ]
+   ],
+   [
+    [
+     "\\",
+     "0"
+    ],
+    [
+     "\\",
+     "\\",
+     "0"
+    ]
+   ],
+   [
+    [
+     "􏿿",
+     "\\"
+    ],
+    [
+     "􏿿",
+     "\\",
+     "\\"
+    ]
+   ],
+   [
+    [
+     "\n",
+     "\t"
+    ],
+    [
+     "\n",
+     "\t"
+    ]
+   ],
+   [
+    [
+     " ",
+     "\"",
+     "￿"
+    ],
+    [
+     " ",
+     "\\",
+     "\"",
+     "￿"
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef impl (x : In) : Out :=\n  match x with\n  | [] => []\n  | c :: cs =>\n      let rest := impl cs\n      if c = '\\\\' then\n        '\\\\' :: '\\\\' :: rest\n      else if c = '\"' then\n        '\\\\' :: '\"' :: rest\n      else if c = '\\'' then\n        '\\\\' :: '\\'' :: rest\n      else if c.toNat = 0 then\n        '\\\\' :: '0' :: rest\n      else\n        c :: rest\n\ndef escapedCharLength (c : Char) : Nat :=\n  if c = '\\\\' then 2\n  else if c = '\"' then 2\n  else if c = '\\'' then 2\n  else if c.toNat = 0 then 2\n  else 1\n\ndef escapedPrefix : In → Nat → Nat\n  | [], _ => 0\n  | _ :: _, 0 => 0\n  | c :: cs, Nat.succ n => escapedCharLength c + escapedPrefix cs n\n\n/-- The output has the length obtained by escaping every character. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = escapedPrefix x x.length\n\n/-- Each input character is represented at the corresponding output position by its escaped form. -/\ndef Spec.chars (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length →\n    let c := x[i]!\n    let p := escapedPrefix x i\n    (c = '\\\\' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\\\\') ∧\n    (c = '\"' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\"') ∧\n    (c = '\\'' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\\'') ∧\n    (c.toNat = 0 → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '0') ∧\n    ((¬ (c = '\\\\') ∧ ¬ (c = '\"') ∧ ¬ (c = '\\'') ∧ ¬ (c.toNat = 0)) →\n      p < y.length ∧ y[p]! = c)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.chars x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.chars x y) := by\n  unfold Spec.chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "length": "The output has the length obtained by escaping every character.",
+   "chars": "Each input character is represented at the corresponding output position by its escaped form."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1109,
+   "inputs": 1109,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 1357,
+    "judged": 1357,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 199,
+    "judged": 199,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 1556,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.length",
+    "Spec.chars"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": false
+ },
+ "restarts": [
+  {
+   "error": "RuntimeError: joining the clauses failed: [(-64, 'Unknown identifier `getElem!_append_escapeChar`'), (-62, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-54, 'Unknown identifier `getElem!_append_escapeChar`'), (-52, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-44, 'Unknown identifier `getElem!_append_escapeChar`'), (-42, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-34, 'Unknown identifier `getElem!_append_escapeChar`'), (-32, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-26, 'Unknown ",
+   "cost_usd": 0.119192,
+   "had_first_spec": true
+  }
+ ],
+ "proofs": [
+  {
+   "proved_by": {
+    "meets_length": "automation",
+    "meets_chars": "model"
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "call": "c3258962bbdd",
+     "fixes": [],
+     "lean": null,
+     "kept": [],
+     "proved": [],
+     "error": "There was no ```lean block in your last reply. It was cut off, so think less and answer sooner.",
+     "used": true
+    },
+    {
+     "round": 2,
+     "call": "490a45304498",
+     "fixes": [],
+     "lean": "def escapeChar (c : Char) : Out :=\n  if c = '\\\\' then ['\\\\', '\\\\']\n  else if c = '\"' then ['\\\\', '\"']\n  else if c = '\\'' then ['\\\\', '\\'']\n  else if c.toNat = 0 then ['\\\\', '0']\n  else [c]\n\ntheorem impl_cons (c : Char) (cs : In) :\n    impl (c :: cs) = escapeChar c ++ impl cs := by\n  by_cases h1 : c = '\\\\'\n  · simp [impl, escapeChar, h1]\n  · by_cases h2 : c = '\"'\n    · simp [impl, escapeChar, h1, h2]\n    · by_cases h3 : c = '\\''\n      · simp [impl, escapeChar, h1, h2, h3]\n      · by_cases h4 : c.toNat = 0\n        · simp [impl, escapeChar, h1, h2, h3, h4]\n        · simp [impl, escapeChar, h1, h2, h3, h4]\n\ntheorem escapedCharLength_eq_length_escapeChar (c : Char) :\n    escapedCharLength c = (escapeChar c).length := by\n  by_cases h1 : c = '\\\\'\n  · simp [escapedCharLength, escapeChar, h1]\n  · by_cases h2 : c = '\"'\n    · simp [escapedCharLength, escapeChar, h1, h2]\n    · by_cases h3 : c = '\\''\n      · simp [escapedCharLength, escapeChar, h1, h2, h3]\n      · by_cases h4 : c.toNat = 0\n        · simp [escapedCharLength, escapeChar, h1, h2, h3, h4]\n        · simp [escapedCharLength, escapeChar, h1, h2, h3, h4]\n\ntheorem getElem!_append_length (xs ys : Out) (q : Nat) :\n    (xs ++ ys)[xs.length + q]! = ys[q]! := by\n  induction xs with\n  | nil => simp\n  | cons a as ih =>\n      simp [List.cons_append, Nat.succ_add, ih]\n\ntheorem getElem!_append_escapeChar (c : Char) (ys : Out) (q : Nat) :\n    (escapeChar c ++ ys)[escapedCharLength c + q]! = ys[q]! := by\n  rw [escapedCharLength_eq_length_escapeChar]\n  exact getElem!_append_length (escapeChar c) ys q\n\ntheorem getElem!_append_escapeChar_succ (c : Char) (ys : Out) (p : Nat) :\n    (escapeChar c ++ ys)[escapedCharLength c + p + 1]! = ys[p + 1]! := by\n  rw [show escapedCharLength c + p + 1 = escapedCharLength c + (p + 1) by omega]\n  exact getElem!_append_escapeChar c ys (p + 1)\n\ndef CharOK (c : Char) (y : Out) (p : Nat) : Prop :=\n  (c = '\\\\' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\\\\') ∧\n  (c = '\"' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\"') ∧\n  (c = '\\'' → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '\\'') ∧\n  (c.toNat = 0 → p < y.length ∧ p + 1 < y.length ∧ y[p]! = '\\\\' ∧ y[p + 1]! = '0') ∧\n  ((¬ (c = '\\\\') ∧ ¬ (c = '\"') ∧ ¬ (c = '\\'') ∧ ¬ (c.toNat = 0)) →\n    p < y.length ∧ y[p]! = c)\n\ntheorem CharOK_escape_zero (c : Char) (ys : Out) :\n    CharOK c (escapeChar c ++ ys) 0 := by\n  unfold CharOK escapeChar\n  split\n  · simp_all <;> omega\n  · split\n    · simp_all <;> omega\n    · split\n      · simp_all <;> omega\n      · split\n        · simp_all <;> omega\n        · simp_all <;> omega\n\ntheorem CharOK_append (c c2 : Char) (ys : Out) (p : Nat)\n    (h : CharOK c2 ys p) :\n    CharOK c2 (escapeChar c ++ ys) (escapedCharLength c + p) := by\n  unfold CharOK at h ⊢\n  rcases h with ⟨h1, h2, h3, h4, h5⟩\n  have hlen : (escapeChar c ++ ys).length = escapedCharLength c + ys.length := by\n    simp [List.length_append, escapedCharLength_eq_length_escapeChar]\n  constructor\n  · intro hc\n    rcases h1 hc with ⟨b0, b1, e0, e1⟩\n    refine ⟨?_, ?_, ?_, ?_⟩\n    · omega\n    · omega\n    · rw [getElem!_append_escapeChar]\n      exact e0\n    · rw [getElem!_append_escapeChar_succ]\n      exact e1\n  constructor\n  · intro hc\n    rcases h2 hc with ⟨b0, b1, e0, e1⟩\n    refine ⟨?_, ?_, ?_, ?_⟩\n    · omega\n    · omega\n    · rw [getElem!_append_escapeChar]\n      exact e0\n    · rw [getElem!_append_escapeChar_succ]\n      exact e1\n  constructor\n  · intro hc\n    rcases h3 hc with ⟨b0, b1, e0, e1⟩\n    refine ⟨?_, ?_, ?_, ?_⟩\n    · omega\n    · omega\n    · rw [getElem!_append_escapeChar]\n      exact e0\n    · rw [getElem!_append_escapeChar_succ]\n      exact e1\n  constructor\n  · intro hc\n    rcases h4 hc with ⟨b0, b1, e0, e1⟩\n    refine ⟨?_, ?_, ?_, ?_⟩\n    · omega\n    · omega\n    · rw [getElem!_append_escapeChar]\n      exact e0\n    · rw [getElem!_append_escapeChar_succ]\n      exact e1\n  · intro hc\n    rcases h5 hc with ⟨b0, e0⟩\n    refine ⟨?_, ?_⟩\n    · omega\n    · rw [getElem!_append_escapeChar]\n      exact e0\n\ntheorem Spec_chars_iff_CharOK (x : In) (y : Out) :\n    Spec.chars x y ↔ ∀ i, i < x.length → CharOK x[i]! y (escapedPrefix x i) := by\n  unfold Spec.chars CharOK\n  rfl\n\ntheorem chars_impl_CharOK (x : In) :\n    ∀ i, i < x.length → CharOK x[i]! (impl x) (escapedPrefix x i) := by\n  induction x with\n  | nil =>\n      intro i hi\n      simp at hi\n  | cons c cs ih =>\n      intro i hi\n      rw [impl_cons]\n      cases i with\n      | zero =>\n          simpa using CharOK_escape_zero c (impl cs)\n      | succ n =>\n          have hn : n < cs.length := by simpa using hi\n          have hih := ih n hn\n          have hgoal := CharOK_append c cs[n]! (impl cs) (escapedPrefix cs n) hih\n          simpa [escapedPrefix] using hgoal\n\ntheorem meets_chars : ∀ x : In, Spec.chars x (impl x) := by\n  intro x\n  rw [Spec_chars_iff_CharOK]\n  exact chars_impl_CharOK x\n",
+     "kept": [
+      "escapeChar",
+      "impl_cons",
+      "escapedCharLength_eq_length_escapeChar",
+      "CharOK",
+      "CharOK_escape_zero",
+      "Spec_chars_iff_CharOK"
+     ],
+     "proved": [],
+     "error": "at `| cons a as ih =>`\nunsolved goals\ncase cons\nys : Out\nq : Nat\na : Char\nas : List Char\nih : (as ++ ys)[as.length + q]! = ys[q]!\n⊢ (as ++ ys)[as.length + q]?.getD 'A' = ys[q]?.getD 'A'\n\nat `simpa using CharOK_escape_zero c (impl cs)`\nType mismatch: After simplification, term\n  CharOK_escape_zero c (impl cs)\n has type\n  CharOK c (escapeChar c ++ impl cs) 0\nbut is expected to have type\n  CharOK c (escapeChar c ++ impl cs) (escapedPrefix (c :: cs) 0)",
+     "used": true
+    },
+    {
+     "round": 3,
+     "call": "dd66265cc798",
+     "fixes": [],
+     "lean": "theorem getElem!_cons_succ_char (a : Char) (as : Out) (n : Nat) :\n    (a :: as)[Nat.succ n]! = as[n]! := by\n  simp\n\ntheorem getElem!_cons_zero_char (a : Char) (as : Out) :\n    (a :: as)[0]! = a := by\n  simp\n\ntheorem getElem!_append_length (xs ys : Out) (q : Nat) :\n    (xs ++ ys)[xs.length + q]! = ys[q]! := by\n  induction xs with\n  | nil => simp\n  | cons a as ih =>\n      rw [List.cons_append]\n      have hindex : (a :: as).length + q = Nat.succ (as.length + q) := by\n        rw [List.length_cons]\n        omega\n      rw [hindex, getElem!_cons_succ_char]\n      exact ih\n\ntheorem getElem!_append_escapeChar (c : Char) (ys : Out) (q : Nat) :\n    (escapeChar c ++ ys)[escapedCharLength c + q]! = ys[q]! := by\n  rw [escapedCharLength_eq_length_escapeChar]\n  exact getElem!_append_length (escapeChar c) ys q\n\ntheorem getElem!_append_escapeChar_succ (c : Char) (ys : Out) (p : Nat) :\n    (escapeChar c ++ ys)[escapedCharLength c + p + 1]! = ys[p + 1]! := by\n  rw [show escapedCharLength c + p + 1 = escapedCharLength c + (p + 1) by omega]\n  exact getElem!_append_escapeChar c ys (p + 1)\n\ntheorem CharOK_append (c c2 : Char) (ys : Out) (p : Nat)\n    (h : CharOK c2 ys p) :\n    CharOK c2 (escapeChar c ++ ys) (escapedCharLength c + p) := by\n  unfold CharOK at h ⊢\n  rcases h with ⟨h1, h2, h3, h4, h5⟩\n  have hlen : (escapeChar c ++ ys).length = escapedCharLength c + ys.length := by\n    simp [List.length_append, escapedCharLength_eq_length_escapeChar]\n  constructor\n  · intro hc\n    rcases h1 hc with ⟨b0, b1, e0, e1⟩\n    refine ⟨?_, ?_, ?_, ?_⟩\n    · omega\n    · omega\n    · rw [getElem!_append_escapeChar]\n      exact e0\n    · rw [getElem!_append_escapeChar_succ]\n      exact e1\n  constructor\n  · intro hc\n    rcases h2 hc with ⟨b0, b1, e0, e1⟩\n    refine ⟨?_, ?_, ?_, ?_⟩\n    · omega\n    · omega\n    · rw [getElem!_append_escapeChar]\n      exact e0\n    · rw [getElem!_append_escapeChar_succ]\n      exact e1\n  constructor\n  · intro hc\n    rcases h3 hc with ⟨b0, b1, e0, e1⟩\n    refine ⟨?_, ?_, ?_, ?_⟩\n    · omega\n    · omega\n    · rw [getElem!_append_escapeChar]\n      exact e0\n    · rw [getElem!_append_escapeChar_succ]\n      exact e1\n  constructor\n  · intro hc\n    rcases h4 hc with ⟨b0, b1, e0, e1⟩\n    refine ⟨?_, ?_, ?_, ?_⟩\n    · omega\n    · omega\n    · rw [getElem!_append_escapeChar]\n      exact e0\n    · rw [getElem!_append_escapeChar_succ]\n      exact e1\n  · intro hc\n    rcases h5 hc with ⟨b0, e0⟩\n    refine ⟨?_, ?_⟩\n    · omega\n    · rw [getElem!_append_escapeChar]\n      exact e0\n\ntheorem chars_impl_CharOK (x : In) :\n    ∀ i, i < x.length → CharOK x[i]! (impl x) (escapedPrefix x i) := by\n  induction x with\n  | nil =>\n      intro i hi\n      simp at hi\n  | cons c cs ih =>\n      intro i hi\n      rw [impl_cons]\n      cases i with\n      | zero =>\n          rw [getElem!_cons_zero_char]\n          simpa [escapedPrefix] using CharOK_escape_zero c (impl cs)\n      | succ n =>\n          have hn : n < cs.length := by simpa using hi\n          have hih := ih n hn\n          have hgoal := CharOK_append c cs[n]! (impl cs) (escapedPrefix cs n) hih\n          rw [getElem!_cons_succ_char]\n          simpa [escapedPrefix] using hgoal\n\ntheorem meets_chars : ∀ x : In, Spec.chars x (impl x) := by\n  intro x\n  rw [Spec_chars_iff_CharOK]\n  exact chars_impl_CharOK x\n",
+     "kept": [
+      "CharOK_append",
+      "chars_impl_CharOK",
+      "meets_chars"
+     ],
+     "proved": [
+      "meets_chars"
+     ],
+     "error": "",
+     "used": true
+    }
+   ],
+   "automation": {
+    "defs_errors": null,
+    "lemma_search": [
+     "round 0: 24 guesses, 1.2s",
+     "round 1: 24 guesses, 2.9s"
+    ],
+    "seconds": 42.7,
+    "clauses": [
+     {
+      "name": "Spec.length",
+      "closed": true,
+      "tactic": "intro x hv; induction x <;> all_goals (first | (simp_all [impl, Spec.length, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix]; done) | (simp_all [impl, Spec.length, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix] <;> omega) | (simp_all [impl, Spec.length, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix] <;> grind [impl, _root_.escapedCharLength, _root_.escapedPrefix]) | grind [impl, _root_.escapedCharLength, _root_.escapedPrefix] | grind | omega | (simp_all [impl, Spec.length, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix, List.perm_iff_count]; done) | (simp_all [impl, Spec.length, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix, List.perm_iff_count] <;> grind [impl, _root_.escapedCharLength, _root_.escapedPrefix]))",
+      "false_on": null,
+      "remaining": null
+     },
+     {
+      "name": "Spec.chars",
+      "closed": false,
+      "tactic": null,
+      "false_on": null,
+      "remaining": [
+       {
+        "after": "intro x hv; simp only [Spec.chars, impl]; and_intros <;> (try (all_goals (first | (simp_all [impl, Spec.chars, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix]; done) | (simp_all [impl, Spec.chars, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix] <;> omega) | (simp_all [impl, Spec.chars, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix] <;> grind [impl, _root_.escapedCharLength, _root_.escapedPrefix]) | grind [impl, _root_.escapedCharLength, _root_.escapedPrefix] | grind | omega | (simp_all [impl, Spec.chars, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix, List.perm_iff_count]; done) | (simp_all [impl, Spec.chars, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix, List.perm_iff_count] <;> grind [impl, _root_.escapedCharLength, _root_.escapedPrefix]))))",
+        "goals": "unsolved goals\nx : In\nhv : valid x = true\n⊢ ∀ (i : Nat),\n    i < List.length x →\n      (x[i]! = '\\\\' →\n          escapedPrefix x i < List.length (impl x) ∧\n            escapedPrefix x i + 1 < List.length (impl x) ∧\n              (impl x)[escapedPrefix x i]! = '\\\\' ∧ (impl x)[escapedPrefix x i + 1]! = '\\\\') ∧\n        (x[i]! = '\\\"' →\n            escapedPrefix x i < List.length (impl x) ∧\n              escapedPrefix x i + 1 < List.length (impl x) ∧\n                (impl x)[escapedPrefix x i]! = '\\\\' ∧ (impl x)[escapedPrefix x i + 1]! = '\\\"') ∧\n          (x[i]! = '\\'' →\n              escapedPrefix x i < List.length (impl x) ∧\n                escapedPrefix x i + 1 < List.length (impl x) ∧\n                  (impl x)[escapedPrefix x i]! = '\\\\' ∧ (impl x)[escapedPrefix x i + 1]! = '\\'') ∧\n            (x[i]!.toNat = 0 →\n                escapedPrefix x i < List.length (impl x) ∧\n                  escapedPrefix x i + 1 < List.length (impl x) ∧\n                    (impl x)[escapedPrefix x i]! = '\\\\' ∧ (impl x)[escapedPrefix x i + 1]! = '0') ∧\n              (¬x[i]! = '\\\\' ∧ ¬x[i]! = '\\\"' ∧ ¬x[i]! = '\\'' ∧ ¬x[i]!.toNat = 0 →\n                escapedPrefix x i < List.length (impl x) ∧ (impl x)[escapedPrefix x i]! = x[i]!)"
+       },
+       {
+        "after": "intro x hv; simp_all [impl, Spec.chars, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix]",
+        "goals": "unsolved goals\nx : In\n⊢ ∀ (i : Nat) (a : i < List.length x),\n    (x[i] = '\\\\' →\n        escapedPrefix x i < List.length (impl x) ∧\n          escapedPrefix x i + 1 < List.length (impl x) ∧\n            (impl x)[escapedPrefix x i]?.getD 'A' = '\\\\' ∧ (impl x)[escapedPrefix x i + 1]?.getD 'A' = '\\\\') ∧\n      (x[i] = '\\\"' →\n          escapedPrefix x i < List.length (impl x) ∧\n            escapedPrefix x i + 1 < List.length (impl x) ∧\n              (impl x)[escapedPrefix x i]?.getD 'A' = '\\\\' ∧ (impl x)[escapedPrefix x i + 1]?.getD 'A' = '\\\"') ∧\n        (x[i] = '\\'' →\n            escapedPrefix x i < List.length (impl x) ∧\n              escapedPrefix x i + 1 < List.length (impl x) ∧\n                (impl x)[escapedPrefix x i]?.getD 'A' = '\\\\' ∧ (impl x)[escapedPrefix x i + 1]?.getD 'A' = '\\'') ∧\n          (x[i].toNat = 0 →\n              escapedPrefix x i < List.length (impl x) ∧\n                escapedPrefix x i + 1 < List.length (impl x) ∧\n                  (impl x)[escapedPrefix x i]?.getD 'A' = '\\\\' ∧ (impl x)[escapedPrefix x i + 1]?.getD 'A' = '0') ∧\n            (¬x[i] = '\\\\' →\n              ¬x[i] = '\\\"' →\n                ¬x[i] = '\\'' →\n                  ¬x[i].toNat = 0 →\n                    escapedPrefix x i < List.length (impl x) ∧ (impl x)[escapedPrefix x i]?.getD 'A' = x[i])"
+       },
+       {
+        "after": "intro x hv; induction x <;> (try (all_goals (first | (simp_all [impl, Spec.chars, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix]; done) | (simp_all [impl, Spec.chars, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix] <;> omega) | (simp_all [impl, Spec.chars, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix] <;> grind [impl, _root_.escapedCharLength, _root_.escapedPrefix]) | grind [impl, _root_.escapedCharLength, _root_.escapedPrefix] | grind | omega | (simp_all [impl, Spec.chars, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix, List.perm_iff_count]; done) | (simp_all [impl, Spec.chars, Spec, valid, _root_.escapedCharLength, _root_.escapedPrefix, List.perm_iff_count] <;> grind [impl, _root_.escapedCharLength, _root_.escapedPrefix]))))",
+        "goals": "unsolved goals\ncase cons\nhead✝ : Char\ntail✝ : List Char\ntail_ih✝ : valid tail✝ = true → Spec.chars tail✝ (impl tail✝)\nhv : valid (head✝ :: tail✝) = true\n⊢ Spec.chars (head✝ :: tail✝) (impl (head✝ :: tail✝))"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "error": "RuntimeError: joining the clauses failed: [(-64, 'Unknown identifier `getElem!_append_escapeChar`'), (-62, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-54, 'Unknown identifier `getElem!_append_escapeChar`'), (-52, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-44, 'Unknown identifier `getElem!_append_escapeChar`'), (-42, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-34, 'Unknown identifier `getElem!_append_escapeChar`'), (-32, 'Unknown identifier `getElem!_append_escapeChar_succ`'), (-26, 'Unknown "
+}

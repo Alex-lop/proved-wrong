@@ -1,0 +1,482 @@
+{
+ "slug": "cron-range-expand",
+ "title": "Cron hour range (node-cron)",
+ "what": "Turns a schedule range such as 9-17, written as two whole numbers, into the full list 9,10,11,...,17. A backwards range is swapped first: 22-6 gives the same list as 6-22.",
+ "repo": "node-cron/node-cron",
+ "commit": "e65a2d0dca1590f7a4af4ab9d6ec81b5cc4728d6",
+ "path": "src/convert-expression/range-conversion.js",
+ "license": "ISC",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:35:16",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := Nat × Nat\nabbrev Out := List Nat\ndef valid (x : In) : Bool := Nat.ble x.1 59 && Nat.ble x.2 59\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "ca52dbfb3100db633b4a3501f7824145474b98b52da4ec715c2f08c873505899",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "9d22faa53edd",
+   "finish": "stop",
+   "in_tokens": 1451,
+   "out_tokens": 8200,
+   "reasoning_tokens": 7858,
+   "seconds": 50.16,
+   "cost": 0.0102753
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "13f731106e9c",
+   "finish": "stop",
+   "in_tokens": 1883,
+   "out_tokens": 3538,
+   "reasoning_tokens": 3168,
+   "seconds": 20.11,
+   "cost": 0.004396548
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "eb0c45ed4180",
+   "finish": "stop",
+   "in_tokens": 1155,
+   "out_tokens": 3659,
+   "reasoning_tokens": 3655,
+   "seconds": 155.05,
+   "cost": 0.0047373
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "9d22faa53edd",
+   "fixes": [],
+   "lean": "def impl (x : In) : Out :=\n  let lo := if x.1 ≤ x.2 then x.1 else x.2\n  let hi := if x.1 ≤ x.2 then x.2 else x.1\n  (List.range (hi - lo + 1)).map (fun k => lo + k)\n\n/-- The list begins at the smaller endpoint. -/\ndef Spec.starts_at_min (x : In) (y : Out) : Prop :=\n  (y[0]? = some x.1 ∧ x.1 ≤ x.2) ∨\n  (y[0]? = some x.2 ∧ x.2 ≤ x.1)\n\n/-- The list ends at the larger endpoint. -/\ndef Spec.ends_at_max (x : In) (y : Out) : Prop :=\n  (y[y.length - 1]? = some x.1 ∧ x.2 ≤ x.1) ∨\n  (y[y.length - 1]? = some x.2 ∧ x.1 ≤ x.2)\n\n/-- Each later element is exactly one more than the preceding element. -/\ndef Spec.consecutive (x : In) (y : Out) : Prop :=\n  ∀ i, i + 1 < y.length → y[i + 1]! = y[i]! + 1\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.starts_at_min x y ∧ Spec.ends_at_max x y ∧ Spec.consecutive x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.starts_at_min x y) := by\n  unfold Spec.starts_at_min; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.starts_at_min\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.ends_at_max x y) := by\n  unfold Spec.ends_at_max; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.ends_at_max\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.consecutive x y) := by\n  unfold Spec.consecutive; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.consecutive\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {
+    "starts_at_min": "The list begins at the smaller endpoint.",
+    "ends_at_max": "The list ends at the larger endpoint.",
+    "consecutive": "Each later element is exactly one more than the preceding element."
+   },
+   "error": "Lean can't run `Spec.consecutive` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it return `Bool`), a quantifier without a bound of the form `i < n` or `a ∈ l`, or a `match`."
+  },
+  {
+   "stage": "write 1",
+   "round": 2,
+   "call": "13f731106e9c",
+   "fixes": [],
+   "lean": "def impl (x : In) : Out :=\n  let lo := if x.1 ≤ x.2 then x.1 else x.2\n  let hi := if x.1 ≤ x.2 then x.2 else x.1\n  (List.range (hi - lo + 1)).map (fun k => lo + k)\n\n/-- The list begins at the smaller endpoint. -/\ndef Spec.starts_at_min (x : In) (y : Out) : Prop :=\n  (y[0]? = some x.1 ∧ x.1 ≤ x.2) ∨\n  (y[0]? = some x.2 ∧ x.2 ≤ x.1)\n\n/-- The list ends at the larger endpoint. -/\ndef Spec.ends_at_max (x : In) (y : Out) : Prop :=\n  (y[(y.length - 1)]? = some x.1 ∧ x.2 ≤ x.1) ∨\n  (y[(y.length - 1)]? = some x.2 ∧ x.1 ≤ x.2)\n\ndef consecutiveList : List Nat → Bool\n  | [] => true\n  | a :: [] => true\n  | a :: b :: rest => (b = a + 1) && consecutiveList (b :: rest)\n\n/-- Each later element is exactly one more than the preceding element. -/\ndef Spec.consecutive (x : In) (y : Out) : Prop :=\n  consecutiveList y = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.starts_at_min x y ∧ Spec.ends_at_max x y ∧ Spec.consecutive x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.starts_at_min x y) := by\n  unfold Spec.starts_at_min; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.starts_at_min\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.ends_at_max x y) := by\n  unfold Spec.ends_at_max; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.ends_at_max\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.consecutive x y) := by\n  unfold Spec.consecutive; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.consecutive\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "starts_at_min": "The list begins at the smaller endpoint.",
+    "ends_at_max": "The list ends at the larger endpoint.",
+    "consecutive": "Each later element is exactly one more than the preceding element."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.019409,
+ "stage_usd": {
+  "spec": 0.019409
+ },
+ "log": [
+  [
+   58.6,
+   "write 1 1 no: Lean can't run `Spec.consecutive` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it return `Bool"
+  ],
+  [
+   137.6,
+   "write 1 2 ok"
+  ],
+  [
+   373.1,
+   "round 0: impl differs on 0 of 1100; attacks {\"small change\":{\"pairs\":2854,\"judged\":2854,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":1957,\"judged\":1957,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   380.9,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 4811 pairs judged)"
+  ],
+  [
+   381.0,
+   "FINISHED: first Spec only  $0.0194"
+  ]
+ ],
+ "seconds": 381.0,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 3.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 32.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 17.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 9.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 72.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.1
+  }
+ ],
+ "original": {
+  "examples": 14,
+  "generated": 1086,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    [
+     5,
+     5
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     9,
+     17
+    ],
+    [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   ],
+   [
+    [
+     22,
+     6
+    ],
+    [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ]
+   ],
+   [
+    [
+     6,
+     22
+    ],
+    [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ]
+   ],
+   [
+    [
+     0,
+     23
+    ],
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef impl (x : In) : Out :=\n  let lo := if x.1 ≤ x.2 then x.1 else x.2\n  let hi := if x.1 ≤ x.2 then x.2 else x.1\n  (List.range (hi - lo + 1)).map (fun k => lo + k)\n\n/-- The list begins at the smaller endpoint. -/\ndef Spec.starts_at_min (x : In) (y : Out) : Prop :=\n  (y[0]? = some x.1 ∧ x.1 ≤ x.2) ∨\n  (y[0]? = some x.2 ∧ x.2 ≤ x.1)\n\n/-- The list ends at the larger endpoint. -/\ndef Spec.ends_at_max (x : In) (y : Out) : Prop :=\n  (y[(y.length - 1)]? = some x.1 ∧ x.2 ≤ x.1) ∨\n  (y[(y.length - 1)]? = some x.2 ∧ x.1 ≤ x.2)\n\ndef consecutiveList : List Nat → Bool\n  | [] => true\n  | a :: [] => true\n  | a :: b :: rest => (b = a + 1) && consecutiveList (b :: rest)\n\n/-- Each later element is exactly one more than the preceding element. -/\ndef Spec.consecutive (x : In) (y : Out) : Prop :=\n  consecutiveList y = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.starts_at_min x y ∧ Spec.ends_at_max x y ∧ Spec.consecutive x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.starts_at_min x y) := by\n  unfold Spec.starts_at_min; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.starts_at_min\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.ends_at_max x y) := by\n  unfold Spec.ends_at_max; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.ends_at_max\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.consecutive x y) := by\n  unfold Spec.consecutive; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.consecutive\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "starts_at_min": "The list begins at the smaller endpoint.",
+   "ends_at_max": "The list ends at the larger endpoint.",
+   "consecutive": "Each later element is exactly one more than the preceding element."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1100,
+   "inputs": 1100,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 2854,
+    "judged": 2854,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 1957,
+    "judged": 1957,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 4811,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.starts_at_min",
+    "Spec.ends_at_max",
+    "Spec.consecutive"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def impl (x : In) : Out :=\n  let lo := if x.1 ≤ x.2 then x.1 else x.2\n  let hi := if x.1 ≤ x.2 then x.2 else x.1\n  (List.range (hi - lo + 1)).map (fun k => lo + k)\n\n/-- The list begins at the smaller endpoint. -/\ndef Spec.starts_at_min (x : In) (y : Out) : Prop :=\n  (y[0]? = some x.1 ∧ x.1 ≤ x.2) ∨\n  (y[0]? = some x.2 ∧ x.2 ≤ x.1)\n\n/-- The list ends at the larger endpoint. -/\ndef Spec.ends_at_max (x : In) (y : Out) : Prop :=\n  (y[(y.length - 1)]? = some x.1 ∧ x.2 ≤ x.1) ∨\n  (y[(y.length - 1)]? = some x.2 ∧ x.1 ≤ x.2)\n\ndef consecutiveList : List Nat → Bool\n  | [] => true\n  | a :: [] => true\n  | a :: b :: rest => (b = a + 1) && consecutiveList (b :: rest)\n\n/-- Each later element is exactly one more than the preceding element. -/\ndef Spec.consecutive (x : In) (y : Out) : Prop :=\n  consecutiveList y = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.starts_at_min x y ∧ Spec.ends_at_max x y ∧ Spec.consecutive x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.starts_at_min x y) := by\n  unfold Spec.starts_at_min; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.starts_at_min\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.ends_at_max x y) := by\n  unfold Spec.ends_at_max; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.ends_at_max\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.consecutive x y) := by\n  unfold Spec.consecutive; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.consecutive\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1100,
+    "inputs": 1100,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 2854,
+     "judged": 2854,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 1957,
+     "judged": 1957,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 4811,
+   "picked": [],
+   "own": [
+    {
+     "x": [
+      9,
+      17
+     ],
+     "y": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "original": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ]
+    },
+    {
+     "x": [
+      0,
+      0
+     ],
+     "y": [
+      0
+     ],
+     "original": [
+      0
+     ]
+    },
+    {
+     "x": [
+      5,
+      5
+     ],
+     "y": [
+      5
+     ],
+     "original": [
+      5
+     ]
+    }
+   ]
+  },
+  "attempt": 1
+ }
+}

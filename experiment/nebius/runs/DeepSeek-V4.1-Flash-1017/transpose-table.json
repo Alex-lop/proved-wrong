@@ -1,0 +1,421 @@
+{
+ "slug": "transpose-table",
+ "title": "Transpose: turn rows into columns (Ramda)",
+ "what": "It flips a table so that its rows become columns. If a row is too short to have a value for some column, that value is skipped and leaves no gap.",
+ "repo": "ramda/ramda",
+ "commit": "18b27a4e1a1fb22b1c243d73797e8e2cf5a7ddfa",
+ "path": "source/transpose.js",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:31:13",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List (List String)\nabbrev Out := List (List String)\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "9debd7fe626f7aa408d1b52339170e5af50a6fc0c9e7153e5dceabb30c7e196d",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": true,
+   "id": "272fa4f90421",
+   "finish": "stop",
+   "in_tokens": 1631,
+   "out_tokens": 14224,
+   "reasoning_tokens": 13937,
+   "seconds": 161.48,
+   "cost": 0.0175581
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "e2a169041628",
+   "finish": "stop",
+   "in_tokens": 1058,
+   "out_tokens": 1131,
+   "reasoning_tokens": 1127,
+   "seconds": 22.7,
+   "cost": 0.0016745999999999998
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "272fa4f90421",
+   "fixes": [],
+   "lean": "def impl (x : In) : Out :=\n  List.map (fun j => List.filterMap (fun row => row[j]?) x)\n    (List.range (List.foldl (fun n row => Nat.max n row.length) 0 x))\n\n/-- Every output column index occurs in at least one input row. -/\ndef Spec.no_extra_columns (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length → ∃ row ∈ x, j < row.length\n\n/-- Every index that occurs in some input row is an output column index. -/\ndef Spec.all_columns_present (x : In) (y : Out) : Prop :=\n  ∀ row ∈ x, ∀ j, j < row.length → j < y.length\n\n/-- Each output column lists the corresponding input entries in row order, skipping rows that are too short. -/\ndef Spec.column_values (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length → y[j]! = List.filterMap (fun row => row[j]?) x\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.no_extra_columns x y ∧ Spec.all_columns_present x y ∧ Spec.column_values x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.no_extra_columns x y) := by\n  unfold Spec.no_extra_columns; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.no_extra_columns\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.all_columns_present x y) := by\n  unfold Spec.all_columns_present; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.all_columns_present\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.column_values x y) := by\n  unfold Spec.column_values; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.column_values\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "no_extra_columns": "Every output column index occurs in at least one input row.",
+    "all_columns_present": "Every index that occurs in some input row is an output column index.",
+    "column_values": "Each output column lists the corresponding input entries in row order, skipping rows that are too short."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.019233,
+ "stage_usd": {
+  "spec": 0.019233
+ },
+ "log": [
+  [
+   18.4,
+   "write 1 1 ok"
+  ],
+  [
+   52.9,
+   "round 0: impl differs on 0 of 1107; attacks {\"small change\":{\"pairs\":1474,\"judged\":1474,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":7492,\"judged\":7492,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   60.6,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 8966 pairs judged)"
+  ],
+  [
+   60.7,
+   "FINISHED: first Spec only  $0.0192"
+  ]
+ ],
+ "restarts": [
+  {
+   "error": "killed",
+   "cost_usd": 0.017558,
+   "had_first_spec": false
+  }
+ ],
+ "seconds": 60.7,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 13.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.6
+  }
+ ],
+ "original": {
+  "examples": 13,
+  "generated": 1094,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [],
+    []
+   ],
+   [
+    [
+     []
+    ],
+    []
+   ],
+   [
+    [
+     [],
+     []
+    ],
+    []
+   ],
+   [
+    [
+     [
+      "a"
+     ]
+    ],
+    [
+     [
+      "a"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "",
+      ""
+     ]
+    ],
+    [
+     [
+      ""
+     ],
+     [
+      ""
+     ]
+    ]
+   ],
+   [
+    [
+     [],
+     [
+      "a",
+      "b"
+     ]
+    ],
+    [
+     [
+      "a"
+     ],
+     [
+      "b"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ]
+    ],
+    [
+     [
+      "a"
+     ],
+     [
+      "b"
+     ],
+     [
+      "c"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "a"
+     ],
+     [
+      "b"
+     ],
+     [
+      "c"
+     ]
+    ],
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ]
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef impl (x : In) : Out :=\n  List.map (fun j => List.filterMap (fun row => row[j]?) x)\n    (List.range (List.foldl (fun n row => Nat.max n row.length) 0 x))\n\n/-- Every output column index occurs in at least one input row. -/\ndef Spec.no_extra_columns (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length → ∃ row ∈ x, j < row.length\n\n/-- Every index that occurs in some input row is an output column index. -/\ndef Spec.all_columns_present (x : In) (y : Out) : Prop :=\n  ∀ row ∈ x, ∀ j, j < row.length → j < y.length\n\n/-- Each output column lists the corresponding input entries in row order, skipping rows that are too short. -/\ndef Spec.column_values (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length → y[j]! = List.filterMap (fun row => row[j]?) x\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.no_extra_columns x y ∧ Spec.all_columns_present x y ∧ Spec.column_values x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.no_extra_columns x y) := by\n  unfold Spec.no_extra_columns; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.no_extra_columns\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.all_columns_present x y) := by\n  unfold Spec.all_columns_present; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.all_columns_present\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.column_values x y) := by\n  unfold Spec.column_values; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.column_values\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "no_extra_columns": "Every output column index occurs in at least one input row.",
+   "all_columns_present": "Every index that occurs in some input row is an output column index.",
+   "column_values": "Each output column lists the corresponding input entries in row order, skipping rows that are too short."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1107,
+   "inputs": 1107,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 1474,
+    "judged": 1474,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 7492,
+    "judged": 7492,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 8966,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.no_extra_columns",
+    "Spec.all_columns_present",
+    "Spec.column_values"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def impl (x : In) : Out :=\n  List.map (fun j => List.filterMap (fun row => row[j]?) x)\n    (List.range (List.foldl (fun n row => Nat.max n row.length) 0 x))\n\n/-- Every output column index occurs in at least one input row. -/\ndef Spec.no_extra_columns (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length → ∃ row ∈ x, j < row.length\n\n/-- Every index that occurs in some input row is an output column index. -/\ndef Spec.all_columns_present (x : In) (y : Out) : Prop :=\n  ∀ row ∈ x, ∀ j, j < row.length → j < y.length\n\n/-- Each output column lists the corresponding input entries in row order, skipping rows that are too short. -/\ndef Spec.column_values (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length → y[j]! = List.filterMap (fun row => row[j]?) x\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.no_extra_columns x y ∧ Spec.all_columns_present x y ∧ Spec.column_values x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.no_extra_columns x y) := by\n  unfold Spec.no_extra_columns; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.no_extra_columns\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.all_columns_present x y) := by\n  unfold Spec.all_columns_present; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.all_columns_present\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.column_values x y) := by\n  unfold Spec.column_values; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.column_values\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1107,
+    "inputs": 1107,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 1474,
+     "judged": 1474,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 7492,
+     "judged": 7492,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 8966,
+   "picked": [],
+   "own": [
+    {
+     "x": [
+      [
+       "Ann",
+       "$90"
+      ],
+      [
+       "Bob",
+       "$50"
+      ]
+     ],
+     "y": [
+      [
+       "Ann",
+       "Bob"
+      ],
+      [
+       "$90",
+       "$50"
+      ]
+     ],
+     "original": [
+      [
+       "Ann",
+       "Bob"
+      ],
+      [
+       "$90",
+       "$50"
+      ]
+     ]
+    },
+    {
+     "x": [],
+     "y": [],
+     "original": []
+    },
+    {
+     "x": [
+      []
+     ],
+     "y": [],
+     "original": []
+    }
+   ]
+  },
+  "attempt": 1
+ },
+ "not_reached": {
+  "step": "prove",
+  "why": "money"
+ }
+}

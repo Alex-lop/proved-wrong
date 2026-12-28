@@ -1,0 +1,352 @@
+{
+ "slug": "der-strip-zeros",
+ "title": "Signature numbers: the zero that keeps a number positive",
+ "what": "It removes unneeded zero bytes from the front of a big number before the number goes into a digital signature.",
+ "repo": "indutny/elliptic",
+ "commit": "9b77436a59cc35eccf4ffb848259c8762a492ee7",
+ "path": "lib/elliptic/ec/signature.js",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:32:14",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List UInt8\nabbrev Out := List UInt8\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "418f658089885401a0837b369660722577abc4e4b0fb185de32ae6b62a6bacaa",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "aff85b4c9bcf",
+   "finish": "stop",
+   "in_tokens": 1111,
+   "out_tokens": 16524,
+   "reasoning_tokens": 16147,
+   "seconds": 182.56,
+   "cost": 0.0201621
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "55ba43ae1702",
+   "finish": "stop",
+   "in_tokens": 982,
+   "out_tokens": 7626,
+   "reasoning_tokens": 7622,
+   "seconds": 47.26,
+   "cost": 0.009445799999999999
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "aff85b4c9bcf",
+   "fixes": [],
+   "lean": "def impl : In → Out\n  | [] => []\n  | a :: [] => a :: []\n  | a :: b :: rest =>\n      if (a == (0 : UInt8)) && (decide (b < (128 : UInt8))) then\n        impl (b :: rest)\n      else\n        a :: b :: rest\n\ndef specHighBitClear (b : UInt8) : Bool :=\n  decide (b < (128 : UInt8))\n\ndef specNextHighClear (x : In) (i : Nat) : Bool :=\n  match x[(i + 1)]? with\n  | some b => specHighBitClear b\n  | none => false\n\ndef specRemovableAt (x : In) (i : Nat) : Bool :=\n  match x[i]? with\n  | some b => (b == (0 : UInt8)) && specNextHighClear x i\n  | none => false\n\n/-- The empty input is left empty. -/\ndef Spec.empty (x : In) (y : Out) : Prop :=\n  x = [] → y = []\n\n/-- The output is the maximal suffix obtained by deleting an initial run of removable zero bytes. -/\ndef Spec.trimmed (x : In) (y : Out) : Prop :=\n  x ≠ [] →\n  ∃ k, k < x.length ∧\n    y = x.drop k ∧\n    (∀ j, j < k → specRemovableAt x j = true) ∧\n    (k + 1 < x.length → specRemovableAt x k = false)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.empty x y ∧ Spec.trimmed x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.empty x y) := by\n  unfold Spec.empty; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.empty\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.trimmed x y) := by\n  unfold Spec.trimmed; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.trimmed\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "empty": "The empty input is left empty.",
+    "trimmed": "The output is the maximal suffix obtained by deleting an initial run of removable zero bytes."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.029608,
+ "stage_usd": {
+  "spec": 0.029608
+ },
+ "log": [
+  [
+   198.9,
+   "write 1 1 ok"
+  ],
+  [
+   253.4,
+   "round 0: impl differs on 0 of 1105; attacks {\"small change\":{\"pairs\":910,\"judged\":910,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":726,\"judged\":726,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   299.4,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 1636 pairs judged)"
+  ],
+  [
+   300.2,
+   "FINISHED: first Spec only  $0.0296"
+  ]
+ ],
+ "seconds": 300.2,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 6.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.9
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.9
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 36.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 9.7
+  }
+ ],
+ "original": {
+  "examples": 15,
+  "generated": 1090,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [],
+    []
+   ],
+   [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    [
+     200
+    ],
+    [
+     200
+    ]
+   ],
+   [
+    [
+     0,
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     127
+    ],
+    [
+     127
+    ]
+   ],
+   [
+    [
+     0,
+     128
+    ],
+    [
+     0,
+     128
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef impl : In → Out\n  | [] => []\n  | a :: [] => a :: []\n  | a :: b :: rest =>\n      if (a == (0 : UInt8)) && (decide (b < (128 : UInt8))) then\n        impl (b :: rest)\n      else\n        a :: b :: rest\n\ndef specHighBitClear (b : UInt8) : Bool :=\n  decide (b < (128 : UInt8))\n\ndef specNextHighClear (x : In) (i : Nat) : Bool :=\n  match x[(i + 1)]? with\n  | some b => specHighBitClear b\n  | none => false\n\ndef specRemovableAt (x : In) (i : Nat) : Bool :=\n  match x[i]? with\n  | some b => (b == (0 : UInt8)) && specNextHighClear x i\n  | none => false\n\n/-- The empty input is left empty. -/\ndef Spec.empty (x : In) (y : Out) : Prop :=\n  x = [] → y = []\n\n/-- The output is the maximal suffix obtained by deleting an initial run of removable zero bytes. -/\ndef Spec.trimmed (x : In) (y : Out) : Prop :=\n  x ≠ [] →\n  ∃ k, k < x.length ∧\n    y = x.drop k ∧\n    (∀ j, j < k → specRemovableAt x j = true) ∧\n    (k + 1 < x.length → specRemovableAt x k = false)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.empty x y ∧ Spec.trimmed x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.empty x y) := by\n  unfold Spec.empty; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.empty\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.trimmed x y) := by\n  unfold Spec.trimmed; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.trimmed\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "empty": "The empty input is left empty.",
+   "trimmed": "The output is the maximal suffix obtained by deleting an initial run of removable zero bytes."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1105,
+   "inputs": 1105,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 910,
+    "judged": 910,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 726,
+    "judged": 726,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 1636,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.empty",
+    "Spec.trimmed"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def impl : In → Out\n  | [] => []\n  | a :: [] => a :: []\n  | a :: b :: rest =>\n      if (a == (0 : UInt8)) && (decide (b < (128 : UInt8))) then\n        impl (b :: rest)\n      else\n        a :: b :: rest\n\ndef specHighBitClear (b : UInt8) : Bool :=\n  decide (b < (128 : UInt8))\n\ndef specNextHighClear (x : In) (i : Nat) : Bool :=\n  match x[(i + 1)]? with\n  | some b => specHighBitClear b\n  | none => false\n\ndef specRemovableAt (x : In) (i : Nat) : Bool :=\n  match x[i]? with\n  | some b => (b == (0 : UInt8)) && specNextHighClear x i\n  | none => false\n\n/-- The empty input is left empty. -/\ndef Spec.empty (x : In) (y : Out) : Prop :=\n  x = [] → y = []\n\n/-- The output is the maximal suffix obtained by deleting an initial run of removable zero bytes. -/\ndef Spec.trimmed (x : In) (y : Out) : Prop :=\n  x ≠ [] →\n  ∃ k, k < x.length ∧\n    y = x.drop k ∧\n    (∀ j, j < k → specRemovableAt x j = true) ∧\n    (k + 1 < x.length → specRemovableAt x k = false)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.empty x y ∧ Spec.trimmed x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.empty x y) := by\n  unfold Spec.empty; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.empty\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.trimmed x y) := by\n  unfold Spec.trimmed; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.trimmed\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1105,
+    "inputs": 1105,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 910,
+     "judged": 910,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 726,
+     "judged": 726,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 1636,
+   "picked": [],
+   "own": [
+    {
+     "x": [
+      0,
+      0,
+      200
+     ],
+     "y": [
+      0,
+      200
+     ],
+     "original": [
+      0,
+      200
+     ]
+    },
+    {
+     "x": [],
+     "y": [],
+     "original": []
+    },
+    {
+     "x": [
+      0
+     ],
+     "y": [
+      0
+     ],
+     "original": [
+      0
+     ]
+    }
+   ]
+  },
+  "attempt": 1
+ },
+ "not_reached": {
+  "step": "prove",
+  "why": "money"
+ }
+}

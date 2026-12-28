@@ -1,0 +1,384 @@
+{
+ "slug": "quotemeta",
+ "title": "Escape meta characters",
+ "what": "Returns the string with a backslash added before each of the characters . \\ + * ? [ ^ ] ( $ ).",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/quotemeta.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+ "effort": null,
+ "started": "2026-12-28T04:07:00",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.2,
+   "prove": 0.2,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char\nabbrev Out := List Char\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "d173b63726e0341e0d7922d4ba6c28a744736e0f9072c78d02ead67c57c95d82",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "e0a64296d53b",
+   "finish": "stop",
+   "in_tokens": 1258,
+   "out_tokens": 10408,
+   "reasoning_tokens": 9890,
+   "seconds": 94.93,
+   "cost": 0.04287624
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "15e56c371003",
+   "finish": "stop",
+   "in_tokens": 1415,
+   "out_tokens": 4042,
+   "reasoning_tokens": 4039,
+   "seconds": 44.84,
+   "cost": 0.017874120000000004
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "e0a64296d53b",
+   "fixes": [],
+   "lean": "def isMeta (c : Char) : Bool :=\n  c ∈ ['.', '\\\\', '+', '*', '?', '[', '^', ']', '$', '(', ')']\n\ndef countMeta : List Char → Nat\n  | [] => 0\n  | c :: cs => (if isMeta c then 1 else 0) + countMeta cs\n\ndef offset (x : In) (i : Nat) : Nat :=\n  i + countMeta (List.take i x)\n\ndef impl (x : In) : Out :=\n  match x with\n  | [] => []\n  | c :: cs => if isMeta c then '\\\\' :: c :: impl cs else c :: impl cs\n\n/-- The output has exactly the original characters plus one backslash for each special character. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = x.length + countMeta x\n\n/-- Each special character in the input is preceded by a backslash at the expected output position. -/\ndef Spec.special_escaped (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length → isMeta (x[i]!) = true →\n    y[offset x i]! = '\\\\' ∧ y[offset x i + 1]! = x[i]!\n\n/-- Each ordinary character in the input appears unchanged at the expected output position. -/\ndef Spec.ordinary_preserved (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length → isMeta (x[i]!) = false →\n    y[offset x i]! = x[i]!\n\n/-- Every output position is either an original character or the backslash inserted before a special character. -/\ndef Spec.positions_covered (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length →\n    (∃ i, i < x.length ∧ j = offset x i) ∨\n    (∃ i, i < x.length ∧ isMeta (x[i]!) = true ∧ j = offset x i + 1)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.special_escaped x y ∧ Spec.ordinary_preserved x y ∧ Spec.positions_covered x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.special_escaped x y) := by\n  unfold Spec.special_escaped; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.special_escaped\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.ordinary_preserved x y) := by\n  unfold Spec.ordinary_preserved; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.ordinary_preserved\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.positions_covered x y) := by\n  unfold Spec.positions_covered; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.positions_covered\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "length": "The output has exactly the original characters plus one backslash for each special character.",
+    "special_escaped": "Each special character in the input is preceded by a backslash at the expected output position.",
+    "ordinary_preserved": "Each ordinary character in the input appears unchanged at the expected output position.",
+    "positions_covered": "Every output position is either an original character or the backslash inserted before a special character."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.06075,
+ "stage_usd": {
+  "spec": 0.06075
+ },
+ "log": [
+  [
+   135.8,
+   "write 1 1 ok"
+  ],
+  [
+   215.5,
+   "round 0: impl differs on 0 of 1109; attacks {\"small change\":{\"pairs\":1477,\"judged\":1477,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":360,\"judged\":360,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   230.3,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 1837 pairs judged)"
+  ],
+  [
+   230.5,
+   "FINISHED: first Spec only  $0.0607"
+  ]
+ ],
+ "seconds": 230.5,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 32.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.9
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 5.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 27.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 10.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.3
+  }
+ ],
+ "original": {
+  "examples": 16,
+  "generated": 1093,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [],
+    []
+   ],
+   [
+    [
+     "."
+    ],
+    [
+     "\\",
+     "."
+    ]
+   ],
+   [
+    [
+     "^",
+     "$"
+    ],
+    [
+     "\\",
+     "^",
+     "\\",
+     "$"
+    ]
+   ],
+   [
+    [
+     "[",
+     "a",
+     "]"
+    ],
+    [
+     "\\",
+     "[",
+     "a",
+     "\\",
+     "]"
+    ]
+   ],
+   [
+    [
+     "{",
+     "c",
+     "}"
+    ],
+    [
+     "{",
+     "c",
+     "}"
+    ]
+   ],
+   [
+    [
+     ".",
+     ".",
+     "."
+    ],
+    [
+     "\\",
+     ".",
+     "\\",
+     ".",
+     "\\",
+     "."
+    ]
+   ],
+   [
+    [
+     "é",
+     ".",
+     "😀"
+    ],
+    [
+     "é",
+     "\\",
+     ".",
+     "😀"
+    ]
+   ],
+   [
+    [
+     "1",
+     "+",
+     "1",
+     "=",
+     "2"
+    ],
+    [
+     "1",
+     "\\",
+     "+",
+     "1",
+     "=",
+     "2"
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef isMeta (c : Char) : Bool :=\n  c ∈ ['.', '\\\\', '+', '*', '?', '[', '^', ']', '$', '(', ')']\n\ndef countMeta : List Char → Nat\n  | [] => 0\n  | c :: cs => (if isMeta c then 1 else 0) + countMeta cs\n\ndef offset (x : In) (i : Nat) : Nat :=\n  i + countMeta (List.take i x)\n\ndef impl (x : In) : Out :=\n  match x with\n  | [] => []\n  | c :: cs => if isMeta c then '\\\\' :: c :: impl cs else c :: impl cs\n\n/-- The output has exactly the original characters plus one backslash for each special character. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = x.length + countMeta x\n\n/-- Each special character in the input is preceded by a backslash at the expected output position. -/\ndef Spec.special_escaped (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length → isMeta (x[i]!) = true →\n    y[offset x i]! = '\\\\' ∧ y[offset x i + 1]! = x[i]!\n\n/-- Each ordinary character in the input appears unchanged at the expected output position. -/\ndef Spec.ordinary_preserved (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length → isMeta (x[i]!) = false →\n    y[offset x i]! = x[i]!\n\n/-- Every output position is either an original character or the backslash inserted before a special character. -/\ndef Spec.positions_covered (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length →\n    (∃ i, i < x.length ∧ j = offset x i) ∨\n    (∃ i, i < x.length ∧ isMeta (x[i]!) = true ∧ j = offset x i + 1)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.special_escaped x y ∧ Spec.ordinary_preserved x y ∧ Spec.positions_covered x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.special_escaped x y) := by\n  unfold Spec.special_escaped; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.special_escaped\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.ordinary_preserved x y) := by\n  unfold Spec.ordinary_preserved; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.ordinary_preserved\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.positions_covered x y) := by\n  unfold Spec.positions_covered; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.positions_covered\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "length": "The output has exactly the original characters plus one backslash for each special character.",
+   "special_escaped": "Each special character in the input is preceded by a backslash at the expected output position.",
+   "ordinary_preserved": "Each ordinary character in the input appears unchanged at the expected output position.",
+   "positions_covered": "Every output position is either an original character or the backslash inserted before a special character."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1109,
+   "inputs": 1109,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 1477,
+    "judged": 1477,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 360,
+    "judged": 360,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 1837,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.length",
+    "Spec.special_escaped",
+    "Spec.ordinary_preserved",
+    "Spec.positions_covered"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [
+    "isMeta"
+   ],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def isMeta (c : Char) : Bool :=\n  c ∈ ['.', '\\\\', '+', '*', '?', '[', '^', ']', '$', '(', ')']\n\ndef countMeta : List Char → Nat\n  | [] => 0\n  | c :: cs => (if isMeta c then 1 else 0) + countMeta cs\n\ndef offset (x : In) (i : Nat) : Nat :=\n  i + countMeta (List.take i x)\n\ndef impl (x : In) : Out :=\n  match x with\n  | [] => []\n  | c :: cs => if isMeta c then '\\\\' :: c :: impl cs else c :: impl cs\n\n/-- The output has exactly the original characters plus one backslash for each special character. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = x.length + countMeta x\n\n/-- Each special character in the input is preceded by a backslash at the expected output position. -/\ndef Spec.special_escaped (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length → isMeta (x[i]!) = true →\n    y[offset x i]! = '\\\\' ∧ y[offset x i + 1]! = x[i]!\n\n/-- Each ordinary character in the input appears unchanged at the expected output position. -/\ndef Spec.ordinary_preserved (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length → isMeta (x[i]!) = false →\n    y[offset x i]! = x[i]!\n\n/-- Every output position is either an original character or the backslash inserted before a special character. -/\ndef Spec.positions_covered (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length →\n    (∃ i, i < x.length ∧ j = offset x i) ∨\n    (∃ i, i < x.length ∧ isMeta (x[i]!) = true ∧ j = offset x i + 1)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.special_escaped x y ∧ Spec.ordinary_preserved x y ∧ Spec.positions_covered x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.special_escaped x y) := by\n  unfold Spec.special_escaped; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.special_escaped\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.ordinary_preserved x y) := by\n  unfold Spec.ordinary_preserved; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.ordinary_preserved\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.positions_covered x y) := by\n  unfold Spec.positions_covered; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.positions_covered\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1109,
+    "inputs": 1109,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 1477,
+     "judged": 1477,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 360,
+     "judged": 360,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 1837,
+   "picked": [],
+   "own": [
+    {
+     "x": [],
+     "y": [],
+     "original": []
+    },
+    {
+     "x": [
+      "a"
+     ],
+     "y": [
+      "a"
+     ],
+     "original": [
+      "a"
+     ]
+    },
+    {
+     "x": [
+      "."
+     ],
+     "y": [
+      "\\",
+      "."
+     ],
+     "original": [
+      "\\",
+      "."
+     ]
+    }
+   ]
+  },
+  "attempt": 1
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "slug": "cookie-path-match",
+ "title": "tough-cookie: which pages may see this cookie?",
+ "what": "Decides whether a cookie set for one folder of a website should be sent to a given page.",
+ "repo": "salesforce/tough-cookie",
+ "commit": "cacbc37936bd4824693d885e1e65dca626ed3c8c",
+ "path": "lib/pathMatch.js",
+ "license": "BSD-3-Clause",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T05:04:45",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := String × String\nabbrev Out := Bool\ndef valid (_x : In) : Bool := true\n",
+ "done": false,
+ "label": "not reached",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "a8d69fbafb064c2df535a2dfa9afe54add9f4f2d57c609e6dcd9abf036bc6914",
+ "calls": [],
+ "specs": [],
+ "cost_usd": 0.0,
+ "stage_usd": {},
+ "log": [],
+ "not_reached": {
+  "step": "spec",
+  "why": "money"
+ }
+}

@@ -1,0 +1,238 @@
+{
+ "slug": "common-folder",
+ "title": "Find the folder that paths share (common-path-prefix)",
+ "what": "Given two or more file paths, it finds the leading pieces (the text between slashes) that all of them share, and returns them ending with a slash. If they share none, if there are fewer than two paths, or if the first path is empty, the answer is empty.",
+ "repo": "novemberborn/common-path-prefix",
+ "commit": "ff573979a038f0946ce27498fd1e570489b8f27d",
+ "path": "index.js",
+ "license": "ISC",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:31:13",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List String\nabbrev Out := String\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "reached our limit",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "6019d8148ed4452c1ae9e801684147e4e1c360a929e71104f68ab70e1c4085ee",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": true,
+   "id": "1e9ce8677a15",
+   "finish": "length",
+   "in_tokens": 1350,
+   "out_tokens": 32000,
+   "reasoning_tokens": 32000,
+   "seconds": 289.8,
+   "cost": 0.03861684
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "1321cc1ae3d3",
+   "finish": "stop",
+   "in_tokens": 1406,
+   "out_tokens": 24971,
+   "reasoning_tokens": 23384,
+   "seconds": 267.53,
+   "cost": 0.030010679999999998
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "e22d28f64aca",
+   "finish": "stop",
+   "in_tokens": 3147,
+   "out_tokens": 15278,
+   "reasoning_tokens": 13582,
+   "seconds": 69.8,
+   "cost": 0.0192777
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "11e05caaf29d",
+   "finish": "length",
+   "in_tokens": 4994,
+   "out_tokens": 32000,
+   "reasoning_tokens": 32000,
+   "seconds": 114.99,
+   "cost": 0.038995032
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "1e9ce8677a15",
+   "fixes": [],
+   "lean": null,
+   "ok": false,
+   "error": "There was no ```lean block in the reply. It was cut off, so think less and answer sooner."
+  },
+  {
+   "stage": "write 1",
+   "round": 2,
+   "call": "1321cc1ae3d3",
+   "fixes": [],
+   "lean": "def findSepChar : List Char -> Option Char\n  | [] => none\n  | c :: cs =>\n      if c = '/' then some '/'\n      else if c = '\\\\' then some '\\\\'\n      else findSepChar cs\n\ndef firstSepInString (s : String) : Option Char :=\n  findSepChar s.toList\n\ndef determineSeparator : List String -> Char\n  | [] => '/'\n  | p :: ps =>\n      match firstSepInString p with\n      | some c => c\n      | none => determineSeparator ps\n\ndef splitOnGo (sep : Char) : List Char -> List Char -> List String -> List String\n  | [], cur, acc =>\n      List.reverse (String.ofList (List.reverse cur) :: acc)\n  | c :: rest, cur, acc =>\n      if c = sep then\n        splitOnGo sep rest [] (String.ofList (List.reverse cur) :: acc)\n      else\n        splitOnGo sep rest (c :: cur) acc\n\ndef splitOn (sep : Char) (s : String) : List String :=\n  splitOnGo sep s.toList [] []\n\ndef takeFirst {α : Type} : Nat -> List α -> List α\n  | 0, _ => []\n  | _, [] => []\n  | n + 1, x :: xs => x :: takeFirst n xs\n\ndef commonPrefixLen : List String -> List String -> Nat\n  | [], _ => 0\n  | _, [] => 0\n  | x :: xs, y :: ys =>\n      if x = y then 1 + commonPrefixLen xs ys else 0\n\ndef reducePrefixLen (parts : List String) (sep : Char) : List String -> Nat -> Nat\n  | [], e => e\n  | p :: ps, e =>\n      let c := splitOn sep p\n      let newE := commonPrefixLen (takeFirst e parts) (takeFirst e c)\n      if newE = 0 then 0 else reducePrefixLen parts sep ps newE\n\ndef joinWithSep (sep : Char) : List String -> String\n  | [] => \"\"\n  | s :: rest =>\n      match rest with\n      | [] => s\n      | _ => s ++ String.ofList [sep] ++ joinWithSep sep rest\n\ndef endsWithChar (s : String) (c : Char) : Bool :=\n  match s.toList.reverse with\n  | [] => false\n  | d :: _ => d = c\n\ndef impl (x : In) : Out :=\n  match x with\n  | [] => \"\"\n  | first :: rest =>\n      if first = \"\" then \"\"\n      else if rest.length = 0 then \"\"\n      else\n        let sep := determineSeparator (first :: rest)\n        let parts := splitOn sep first\n        let e := reducePrefixLen parts sep rest parts.length\n        if e = 0 then \"\"\n        else\n          let prefix := joinWithSep sep (takeFirst e parts)\n          if endsWithChar prefix sep then prefix\n          else prefix ++ String.ofList [sep]\n\ndef specFindSepChar : List Char -> Option Char\n  | [] => none\n  | c :: cs =>\n      if c = '/' then some '/'\n      else if c = '\\\\' then some '\\\\'\n      else specFindSepChar cs\n\ndef specFirstSepInString (s : String) : Option Char :=\n  specFindSepChar s.toList\n\ndef specSelectedSeparatorGo (c : Char) : List String -> Bool\n  | [] => c = '/'\n  | p :: ps =>\n      match specFirstSepInString p with\n      | some d => c = d\n      | none => specSelectedSeparatorGo c ps\n\ndef specSelectedSeparator (x : In) (c : Char) : Bool :=\n  specSelectedSeparatorGo c x\n\ndef specComponentAtGo (sep : Char) : List Char -> List Char -> Nat -> Option String\n  | [], cur, k =>\n      if k = 0 then some (String.ofList (List.reverse cur)) else none\n  | c :: rest, cur, k =>\n      if c = sep then\n        if k = 0 then some (String.ofList (List.reverse cur))\n        else specComponentAtGo sep rest [] (k - 1)\n      else\n        specComponentAtGo sep rest (c :: cur) k\n\ndef specComponentAt (sep : Char) (s : String) (i : Nat) : Option String :=\n  specComponentAtGo sep s.toList [] i\n\ndef specEndsWithChar (s : String) (c : Char) : Bool :=\n  match s.toList.reverse with\n  | [] => false\n  | d :: _ => d = c\n\ndef specEnsureTrailingSep (sep : Char) (s : String) : String :=\n  if specEndsWithChar s sep then s else s ++ String.ofList [sep]\n\ndef specJoinPrefix (sep : Char) (s : String) : Nat -> String\n  | 0 => \"\"\n  | n + 1 =>\n      let prev := specJoinPrefix sep s n\n      match specComponentAt sep s n with\n      | none => prev\n      | some part =>\n          if n = 0 then part\n          else prev ++ String.ofList [sep] ++ part\n\ndef specFirst (x : In) : String :=\n  match x with\n  | [] => \"\"\n  | p :: _ => p\n\ndef specRest (x : In) : List String :=\n  match x with\n  | [] => []\n  | _ :: ps => ps\n\n/-- If the answer is empty exactly when the input is invalid or has no shared first piece. -/\ndef Spec.empty_cases (x : In) (y : Out) : Prop :=\n  (y = \"\") ↔\n    (specFirst x = \"\" ∨ specRest x = [] ∨\n      ∃ c : Char,\n        specSelectedSeparator x c = true ∧\n        ∃ p, p ∈ specRest x ∧\n          specComponentAt c p 0 ≠ specComponentAt c (specFirst x) 0)\n\n/-- If the answer is nonempty, it is the maximal shared leading pieces joined with the selected separator and ending in that separator. -/\ndef Spec.nonempty_cases (x : In) (y : Out) : Prop :=\n  y ≠ \"\" →\n    ∃ c : Char, ∃ n : Nat,\n      specSelectedSeparator x c = true ∧\n      n > 0 ∧\n      specComponentAt c (specFirst x) (n - 1) ≠ (none : Option String) ∧\n      y = specEnsureTrailingSep c (specJoinPrefix c (specFirst x) n) ∧\n      (∀ p, p ∈ specRest x → ∀ i, i < n →\n        specComponentAt c p i = specComponentAt c (specFirst x) i) ∧\n      (specComponentAt c (specFirst x) n = (none : Option String) ∨\n        ∃ p, p ∈ specRest x ∧\n          specComponentAt c p n ≠ specComponentAt c (specFirst x) n)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.empty_cases x y ∧ Spec.nonempty_cases x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.empty_cases x y) := by\n  unfold Spec.empty_cases; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.empty_cases\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.nonempty_cases x y) := by\n  unfold Spec.nonempty_cases; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.nonempty_cases\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {
+    "empty_cases": "If the answer is empty exactly when the input is invalid or has no shared first piece.",
+    "nonempty_cases": "If the answer is nonempty, it is the maximal shared leading pieces joined with the selected separator and ending in that separator."
+   },
+   "error": "Model.lean line 73: `let prefix := joinWithSep sep (takeFirst e parts)`\n`prefix` is not allowed, not even in a comment\n\nModel.lean line 74: `if endsWithChar prefix sep then prefix`\n`prefix` is not allowed, not even in a comment\n\nModel.lean line 74: `if endsWithChar prefix sep then prefix`\n`prefix` is not allowed, not even in a comment\n\nModel.lean line 75: `else prefix ++ String.ofList [sep]`\n`prefix` is not allowed, not even in a comment"
+  },
+  {
+   "stage": "write 1",
+   "round": 3,
+   "call": "e22d28f64aca",
+   "fixes": [],
+   "lean": "def findSepChar : List Char -> Option Char\n  | [] => none\n  | c :: cs =>\n      if c = '/' then some '/'\n      else if c = '\\\\' then some '\\\\'\n      else findSepChar cs\n\ndef firstSepInString (s : String) : Option Char :=\n  findSepChar s.toList\n\ndef determineSeparator : List String -> Char\n  | [] => '/'\n  | p :: ps =>\n      match firstSepInString p with\n      | some c => c\n      | none => determineSeparator ps\n\ndef splitOnGo (sep : Char) : List Char -> List Char -> List String -> List String\n  | [], cur, acc =>\n      List.reverse (String.ofList (List.reverse cur) :: acc)\n  | c :: rest, cur, acc =>\n      if c = sep then\n        splitOnGo sep rest [] (String.ofList (List.reverse cur) :: acc)\n      else\n        splitOnGo sep rest (c :: cur) acc\n\ndef splitOn (sep : Char) (s : String) : List String :=\n  splitOnGo sep s.toList [] []\n\ndef takeFirst {α : Type} : Nat -> List α -> List α\n  | 0, _ => []\n  | Nat.succ _, [] => []\n  | Nat.succ n, x :: xs => x :: takeFirst n xs\n\ndef commonPrefixLen : List String -> List String -> Nat\n  | [], _ => 0\n  | _, [] => 0\n  | x :: xs, y :: ys =>\n      if x = y then 1 + commonPrefixLen xs ys else 0\n\ndef reducePrefixLen (parts : List String) (sep : Char) : List String -> Nat -> Nat\n  | [], e => e\n  | p :: ps, e =>\n      let c := splitOn sep p\n      let newE := commonPrefixLen (takeFirst e parts) (takeFirst e c)\n      if newE = 0 then 0 else reducePrefixLen parts sep ps newE\n\ndef joinWithSep (sep : Char) : List String -> String\n  | [] => \"\"\n  | s :: rest =>\n      match rest with\n      | [] => s\n      | _ => s ++ String.ofList [sep] ++ joinWithSep sep rest\n\ndef endsWithChar (s : String) (c : Char) : Bool :=\n  match s.toList.reverse with\n  | [] => false\n  | d :: _ => d = c\n\ndef impl (x : In) : Out :=\n  match x with\n  | [] => \"\"\n  | first :: rest =>\n      if first = \"\" then \"\"\n      else if rest.length = 0 then \"\"\n      else\n        let sep := determineSeparator (first :: rest)\n        let parts := splitOn sep first\n        let e := reducePrefixLen parts sep rest parts.length\n        if e = 0 then \"\"\n        else\n          let pref := joinWithSep sep (takeFirst e parts)\n          if endsWithChar pref sep then pref\n          else pref ++ String.ofList [sep]\n\ndef specFindSepChar : List Char -> Option Char\n  | [] => none\n  | c :: cs =>\n      if c = '/' then some '/'\n      else if c = '\\\\' then some '\\\\'\n      else specFindSepChar cs\n\ndef specFirstSepInString (s : String) : Option Char :=\n  specFindSepChar s.toList\n\ndef specDetermineSeparator : In -> Char\n  | [] => '/'\n  | p :: ps =>\n      match specFirstSepInString p with\n      | some c => c\n      | none => specDetermineSeparator ps\n\ndef specComponentAtGo (sep : Char) : List Char -> List Char -> Nat -> Option String\n  | [], cur, k =>\n      if k = 0 then some (String.ofList (List.reverse cur)) else none\n  | c :: rest, cur, k =>\n      if c = sep then\n        if k = 0 then some (String.ofList (List.reverse cur))\n        else specComponentAtGo sep rest [] (k - 1)\n      else\n        specComponentAtGo sep rest (c :: cur) k\n\ndef specComponentAt (sep : Char) (s : String) (i : Nat) : Option String :=\n  specComponentAtGo sep s.toList [] i\n\ndef specEndsWithChar (s : String) (c : Char) : Bool :=\n  match s.toList.reverse with\n  | [] => false\n  | d :: _ => d = c\n\ndef specEnsureTrailingSep (sep : Char) (s : String) : String :=\n  if specEndsWithChar s sep then s else s ++ String.ofList [sep]\n\ndef specJoinComps (sep : Char) (s : String) : Nat -> String\n  | 0 => \"\"\n  | Nat.succ n =>\n      let prev := specJoinComps sep s n\n      match specComponentAt sep s n with\n      | none => prev\n      | some part =>\n          if n = 0 then part\n          else prev ++ String.ofList [sep] ++ part\n\ndef specFirst (x : In) : String :=\n  match x with\n  | [] => \"\"\n  | p :: _ => p\n\ndef specRest (x : In) : List String :=\n  match x with\n  | [] => []\n  | _ :: ps => ps\n\ndef specNoSharedFirstGo (c : Char) (first : String) : List String -> Bool\n  | [] => false\n  | p :: ps =>\n      if specComponentAt c p 0 = specComponentAt c first 0 then\n        specNoSharedFirstGo c first ps\n      else true\n\ndef specNoSharedFirst (x : In) : Bool :=\n  specNoSharedFirstGo (specDetermineSeparator x) (specFirst x) (specRest x)\n\n/-- The answer is empty exactly when the input is invalid or has no shared first piece. -/\ndef Spec.empty_cases (x : In) (y : Out) : Prop :=\n  ((y = \"\") → (specFirst x = \"\" ∨ specRest x = [] ∨ specNoSharedFirst x = true)) ∧\n  ((specFirst x = \"\" ∨ specRest x = [] ∨ specNoSharedFirst x = true) → (y = \"\"))\n\n/-- If the answer is nonempty, it is the maximal shared leading pieces joined with the selected separator and ending in that separator. -/\ndef Spec.nonempty_cases (x : In) (y : Out) : Prop :=\n  (¬ (y = \"\")) →\n    ∃ n : Nat,\n      n < (specFirst x).toList.length + 2 ∧\n      0 < n ∧\n      ¬ (specComponentAt (specDetermineSeparator x) (specFirst x) (n - 1) = (none : Option String)) ∧\n      y = specEnsureTrailingSep (specDetermineSeparator x) (specJoinComps (specDetermineSeparator x) (specFirst x) n) ∧\n      (∀ p, p ∈ specRest x → ∀ i, i < n →\n        specComponentAt (specDetermineSeparator x) p i = specComponentAt (specDetermineSeparator x) (specFirst x) i) ∧\n      (specComponentAt (specDetermineSeparator x) (specFirst x) n = (none : Option String) ∨\n        ∃ p, p ∈ specRest x ∧\n          ¬ (specComponentAt (specDetermineSeparator x) p n = specComponentAt (specDetermineSeparator x) (specFirst x) n))\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.empty_cases x y ∧ Spec.nonempty_cases x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.empty_cases x y) := by\n  unfold Spec.empty_cases; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.empty_cases\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.nonempty_cases x y) := by\n  unfold Spec.nonempty_cases; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.nonempty_cases\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {
+    "empty_cases": "The answer is empty exactly when the input is invalid or has no shared first piece.",
+    "nonempty_cases": "If the answer is nonempty, it is the maximal shared leading pieces joined with the selected separator and ending in that separator."
+   },
+   "error": "`Spec` refuses the right answer \"a\\\\b/\" for input [\"a\\\\b/a/ab/a\",\"a\\\\b/a/ab/a\",\"a\\\\b/a/ab/a/b/\",\"a\\\\b/./ab/a\",\"a\\\\b/a/ab/a/😀/\\n\"] because of Spec.nonempty_cases.\n`Spec` refuses the right answer \"a\\\\b/a\\\\b/\" for input [\"a\\\\b/a\\\\b/anna\",\"a\\\\b/a\\\\b/anna\",\"a\\\\b/a\\\\b\"] because of Spec.nonempty_cases."
+  },
+  {
+   "stage": "write 1",
+   "round": 4,
+   "call": "11e05caaf29d",
+   "fixes": [],
+   "lean": null,
+   "ok": false,
+   "error": "There was no ```lean block in the reply. It was cut off, so think less and answer sooner."
+  }
+ ],
+ "cost_usd": 0.126901,
+ "stage_usd": {
+  "spec": 0.126901
+ },
+ "log": [
+  [
+   0.2,
+   "write 1 1 no: There was no ```lean block in the reply. It was cut off, so think less and answer sooner."
+  ],
+  [
+   267.8,
+   "write 1 2 no: Model.lean line 73: `let prefix := joinWithSep sep (takeFirst e parts)` `prefix` is not allowed, not even in a comment  Model.lean line 74: `if endsWi"
+  ],
+  [
+   441.9,
+   "write 1 3 no: `Spec` refuses the right answer \"a\\\\b/\" for input [\"a\\\\b/a/ab/a\",\"a\\\\b/a/ab/a\",\"a\\\\b/a/ab/a/b/\",\"a\\\\b/./ab/a\",\"a\\\\b/a/ab/a/😀/\\n\"] because of Spec.none"
+  ],
+  [
+   556.9,
+   "write 1 4 no: There was no ```lean block in the reply. It was cut off, so think less and answer sooner."
+  ],
+  [
+   557.4,
+   "FINISHED: reached our limit the $0.10 for one function in the spec stage is used up $0.1269"
+  ]
+ ],
+ "restarts": [
+  {
+   "error": "killed",
+   "cost_usd": 0.038617,
+   "had_first_spec": false
+  }
+ ],
+ "seconds": 557.4,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 104.2
+  }
+ ],
+ "original": {
+  "examples": 17,
+  "generated": 1095,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [],
+    ""
+   ],
+   [
+    [
+     "",
+     "/a"
+    ],
+    ""
+   ],
+   [
+    [
+     "/",
+     "/"
+    ],
+    "/"
+   ],
+   [
+    [
+     "/a",
+     "/b"
+    ],
+    "/"
+   ],
+   [
+    [
+     "a/b",
+     "c/d"
+    ],
+    ""
+   ],
+   [
+    [
+     "/a/b",
+     "/a/b"
+    ],
+    "/a/b/"
+   ],
+   [
+    [
+     "/é/😀/a",
+     "/é/😀/b"
+    ],
+    "/é/😀/"
+   ],
+   [
+    [
+     "/home/ann",
+     "/home/anna"
+    ],
+    "/home/"
+   ]
+  ]
+ },
+ "rounds": [],
+ "why": "the $0.10 for one function in the spec stage is used up"
+}

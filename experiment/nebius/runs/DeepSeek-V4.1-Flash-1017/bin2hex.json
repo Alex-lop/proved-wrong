@@ -1,0 +1,367 @@
+{
+ "slug": "bin2hex",
+ "title": "Text to hexadecimal",
+ "what": "Returns the UTF-8 bytes of the string written as lowercase hexadecimal, two digits per byte, high half first.",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/bin2hex.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T03:25:22",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char\nabbrev Out := List Char\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "reached our limit",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "3eb5cfff0dd457adad7cbe24040ee6d3988f0007c9c28762dc4a3b0319a4a281",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "05bbc3d98fc8",
+   "finish": "stop",
+   "in_tokens": 1406,
+   "out_tokens": 18605,
+   "reasoning_tokens": 17260,
+   "seconds": 119.24,
+   "cost": 0.02255964
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "1c00a4eb361a",
+   "finish": "stop",
+   "in_tokens": 1989,
+   "out_tokens": 20324,
+   "reasoning_tokens": 20320,
+   "seconds": 104.15,
+   "cost": 0.0249855
+  },
+  {
+   "stage": "prove 1",
+   "replayed": false,
+   "id": "3d7daf90a74e",
+   "finish": "length",
+   "in_tokens": 2634,
+   "out_tokens": 32000,
+   "reasoning_tokens": 32000,
+   "seconds": 242.16,
+   "cost": 0.039190199999999994
+  },
+  {
+   "stage": "prove 1",
+   "replayed": false,
+   "id": "669bce1070a1",
+   "finish": "length",
+   "in_tokens": 2421,
+   "out_tokens": 32000,
+   "reasoning_tokens": 32000,
+   "seconds": 252.16,
+   "cost": 0.03856182
+  },
+  {
+   "stage": "prove 1",
+   "replayed": false,
+   "id": "fadd01936c74",
+   "finish": "length",
+   "in_tokens": 2421,
+   "out_tokens": 32000,
+   "reasoning_tokens": 32000,
+   "seconds": 360.17,
+   "cost": 0.0391263
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "05bbc3d98fc8",
+   "fixes": [],
+   "lean": "def hexDigit (n : Nat) : Char :=\n  if n < 10 then Char.ofNat (48 + n) else Char.ofNat (87 + n)\n\ndef utf8Bytes (c : Char) : List Nat :=\n  let n := c.toNat\n  if n ≤ 127 then\n    [n]\n  else if n ≤ 2047 then\n    [192 + n / 64, 128 + n % 64]\n  else if n ≤ 65535 then\n    [224 + n / 4096, 128 + (n / 64) % 64, 128 + n % 64]\n  else\n    [240 + n / 262144, 128 + (n / 4096) % 64, 128 + (n / 64) % 64, 128 + n % 64]\n\ndef bytesToHex : List Nat -> List Char\n  | [] => []\n  | b :: bs => hexDigit (b / 16) :: hexDigit (b % 16) :: bytesToHex bs\n\ndef impl : In -> Out\n  | [] => []\n  | c :: cs => bytesToHex (utf8Bytes c) ++ impl cs\n\ndef hexVal (c : Char) : Option Nat :=\n  let n := c.toNat\n  if 48 ≤ n ∧ n ≤ 57 then\n    some (n - 48)\n  else if 97 ≤ n ∧ n ≤ 102 then\n    some (n - 87)\n  else\n    none\n\ndef parseByte : List Char -> Option (Nat × List Char)\n  | a :: b :: rest =>\n      match hexVal a, hexVal b with\n      | some ha, some hb => some (ha * 16 + hb, rest)\n      | _, _ => none\n  | _ => none\n\ndef isValidCodePoint (n : Nat) : Bool :=\n  if n ≤ 1114111 ∧ ¬(55296 ≤ n ∧ n ≤ 57343) then true else false\n\ndef decodeUtf8CharHex (y : Out) : Option (Char × Out) :=\n  match parseByte y with\n  | none => none\n  | some (b1, rest1) =>\n      if b1 ≤ 127 then\n        some (Char.ofNat b1, rest1)\n      else if 194 ≤ b1 ∧ b1 ≤ 223 then\n        match parseByte rest1 with\n        | none => none\n        | some (b2, rest2) =>\n            if 128 ≤ b2 ∧ b2 ≤ 191 then\n              let n := (b1 - 192) * 64 + (b2 - 128)\n              if isValidCodePoint n = true then\n                some (Char.ofNat n, rest2)\n              else\n                none\n            else\n              none\n      else if 224 ≤ b1 ∧ b1 ≤ 239 then\n        match parseByte rest1 with\n        | none => none\n        | some (b2, rest2) =>\n            match parseByte rest2 with\n            | none => none\n            | some (b3, rest3) =>\n                if 128 ≤ b2 ∧ b2 ≤ 191 ∧ 128 ≤ b3 ∧ b3 ≤ 191 then\n                  let n := (b1 - 224) * 4096 + (b2 - 128) * 64 + (b3 - 128)\n                  if 2048 ≤ n then\n                    if isValidCodePoint n = true then\n                      some (Char.ofNat n, rest3)\n                    else\n                      none\n                  else\n                    none\n                else\n                  none\n      else if 240 ≤ b1 ∧ b1 ≤ 244 then\n        match parseByte rest1 with\n        | none => none\n        | some (b2, rest2) =>\n            match parseByte rest2 with\n            | none => none\n            | some (b3, rest3) =>\n                match parseByte rest3 with\n                | none => none\n                | some (b4, rest4) =>\n                    if 128 ≤ b2 ∧ b2 ≤ 191 ∧ 128 ≤ b3 ∧ b3 ≤ 191 ∧ 128 ≤ b4 ∧ b4 ≤ 191 then\n                      let n := (b1 - 240) * 262144 + (b2 - 128) * 4096 + (b3 - 128) * 64 + (b4 - 128)\n                      if 65536 ≤ n then\n                        if isValidCodePoint n = true then\n                          some (Char.ofNat n, rest4)\n                        else\n                          none\n                      else\n                        none\n                    else\n                      none\n      else\n        none\n\ndef decodeUtf8HexTo : In -> Out -> Bool\n  | [], y =>\n      match y with\n      | [] => true\n      | _ => false\n  | c :: cs, y =>\n      match decodeUtf8CharHex y with\n      | none => false\n      | some (d, rest) =>\n          if c = d then decodeUtf8HexTo cs rest else false\n\ndef isLowerHexChar (c : Char) : Bool :=\n  let n := c.toNat\n  if 48 ≤ n ∧ n ≤ 57 then true\n  else if 97 ≤ n ∧ n ≤ 102 then true\n  else false\n\ndef isLowerHexList : Out -> Bool\n  | [] => true\n  | c :: cs => isLowerHexChar c && isLowerHexList cs\n\n/-- Every character of the answer is a lowercase hexadecimal digit. -/\ndef Spec.lowercase_hex (x : In) (y : Out) : Prop :=\n  isLowerHexList y = true\n\n/-- The lowercase hexadecimal digit pairs of the answer are exactly the standard UTF-8 encoding of the characters in the input. -/\ndef Spec.utf8_hex_of_input (x : In) (y : Out) : Prop :=\n  decodeUtf8HexTo x y = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.lowercase_hex x y ∧ Spec.utf8_hex_of_input x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.lowercase_hex x y) := by\n  unfold Spec.lowercase_hex; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.lowercase_hex\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.utf8_hex_of_input x y) := by\n  unfold Spec.utf8_hex_of_input; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.utf8_hex_of_input\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "lowercase_hex": "Every character of the answer is a lowercase hexadecimal digit.",
+    "utf8_hex_of_input": "The lowercase hexadecimal digit pairs of the answer are exactly the standard UTF-8 encoding of the characters in the input."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.164424,
+ "stage_usd": {
+  "spec": 0.047546,
+  "prove": 0.116878
+ },
+ "log": [
+  [
+   136.2,
+   "write 1 1 ok"
+  ],
+  [
+   248.7,
+   "round 0: impl differs on 0 of 1110; attacks {\"small change\":{\"pairs\":2236,\"judged\":2236,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":960,\"judged\":960,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   255.9,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 3196 pairs judged)"
+  ],
+  [
+   256.0,
+   "FINISHED: first Spec only  $0.0475"
+  ],
+  [
+   307.4,
+   "prove 1 no model yet: proved 0 of 2"
+  ],
+  [
+   549.6,
+   "prove 1 1 kept 0, open: meets_lowercase_hex, meets_utf8_hex_of_input There was no ```lean block in your last reply. It was cut off, so think less and answer sooner."
+  ],
+  [
+   801.8,
+   "prove 1 2 kept 0, open: meets_lowercase_hex, meets_utf8_hex_of_input There was no ```lean block in your last reply. It was cut off, so think less and answer sooner."
+  ],
+  [
+   1162.0,
+   "prove 1 3 kept 0, open: meets_lowercase_hex, meets_utf8_hex_of_input There was no ```lean block in your last reply. It was cut off, so think less and answer sooner."
+  ],
+  [
+   1162.1,
+   "FINISHED: reached our limit the $0.10 for one function in the prove stage is used up $0.1644"
+  ]
+ ],
+ "seconds": 1162.1,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 5.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 47.2
+  },
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 4.0
+  }
+ ],
+ "original": {
+  "examples": 22,
+  "generated": 1088,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [],
+    []
+   ],
+   [
+    [
+     ""
+    ],
+    [
+     "7",
+     "f"
+    ]
+   ],
+   [
+    [
+     "€"
+    ],
+    [
+     "e",
+     "2",
+     "8",
+     "2",
+     "a",
+     "c"
+    ]
+   ],
+   [
+    [
+     "􏿿"
+    ],
+    [
+     "f",
+     "4",
+     "8",
+     "f",
+     "b",
+     "f",
+     "b",
+     "f"
+    ]
+   ],
+   [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "3",
+     "0",
+     "3",
+     "0"
+    ]
+   ],
+   [
+    [
+     "߿",
+     "ࠀ"
+    ],
+    [
+     "d",
+     "f",
+     "b",
+     "f",
+     "e",
+     "0",
+     "a",
+     "0",
+     "8",
+     "0"
+    ]
+   ],
+   [
+    [
+     "\u0000"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   [
+    [
+     "\u0010"
+    ],
+    [
+     "1",
+     "0"
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef hexDigit (n : Nat) : Char :=\n  if n < 10 then Char.ofNat (48 + n) else Char.ofNat (87 + n)\n\ndef utf8Bytes (c : Char) : List Nat :=\n  let n := c.toNat\n  if n ≤ 127 then\n    [n]\n  else if n ≤ 2047 then\n    [192 + n / 64, 128 + n % 64]\n  else if n ≤ 65535 then\n    [224 + n / 4096, 128 + (n / 64) % 64, 128 + n % 64]\n  else\n    [240 + n / 262144, 128 + (n / 4096) % 64, 128 + (n / 64) % 64, 128 + n % 64]\n\ndef bytesToHex : List Nat -> List Char\n  | [] => []\n  | b :: bs => hexDigit (b / 16) :: hexDigit (b % 16) :: bytesToHex bs\n\ndef impl : In -> Out\n  | [] => []\n  | c :: cs => bytesToHex (utf8Bytes c) ++ impl cs\n\ndef hexVal (c : Char) : Option Nat :=\n  let n := c.toNat\n  if 48 ≤ n ∧ n ≤ 57 then\n    some (n - 48)\n  else if 97 ≤ n ∧ n ≤ 102 then\n    some (n - 87)\n  else\n    none\n\ndef parseByte : List Char -> Option (Nat × List Char)\n  | a :: b :: rest =>\n      match hexVal a, hexVal b with\n      | some ha, some hb => some (ha * 16 + hb, rest)\n      | _, _ => none\n  | _ => none\n\ndef isValidCodePoint (n : Nat) : Bool :=\n  if n ≤ 1114111 ∧ ¬(55296 ≤ n ∧ n ≤ 57343) then true else false\n\ndef decodeUtf8CharHex (y : Out) : Option (Char × Out) :=\n  match parseByte y with\n  | none => none\n  | some (b1, rest1) =>\n      if b1 ≤ 127 then\n        some (Char.ofNat b1, rest1)\n      else if 194 ≤ b1 ∧ b1 ≤ 223 then\n        match parseByte rest1 with\n        | none => none\n        | some (b2, rest2) =>\n            if 128 ≤ b2 ∧ b2 ≤ 191 then\n              let n := (b1 - 192) * 64 + (b2 - 128)\n              if isValidCodePoint n = true then\n                some (Char.ofNat n, rest2)\n              else\n                none\n            else\n              none\n      else if 224 ≤ b1 ∧ b1 ≤ 239 then\n        match parseByte rest1 with\n        | none => none\n        | some (b2, rest2) =>\n            match parseByte rest2 with\n            | none => none\n            | some (b3, rest3) =>\n                if 128 ≤ b2 ∧ b2 ≤ 191 ∧ 128 ≤ b3 ∧ b3 ≤ 191 then\n                  let n := (b1 - 224) * 4096 + (b2 - 128) * 64 + (b3 - 128)\n                  if 2048 ≤ n then\n                    if isValidCodePoint n = true then\n                      some (Char.ofNat n, rest3)\n                    else\n                      none\n                  else\n                    none\n                else\n                  none\n      else if 240 ≤ b1 ∧ b1 ≤ 244 then\n        match parseByte rest1 with\n        | none => none\n        | some (b2, rest2) =>\n            match parseByte rest2 with\n            | none => none\n            | some (b3, rest3) =>\n                match parseByte rest3 with\n                | none => none\n                | some (b4, rest4) =>\n                    if 128 ≤ b2 ∧ b2 ≤ 191 ∧ 128 ≤ b3 ∧ b3 ≤ 191 ∧ 128 ≤ b4 ∧ b4 ≤ 191 then\n                      let n := (b1 - 240) * 262144 + (b2 - 128) * 4096 + (b3 - 128) * 64 + (b4 - 128)\n                      if 65536 ≤ n then\n                        if isValidCodePoint n = true then\n                          some (Char.ofNat n, rest4)\n                        else\n                          none\n                      else\n                        none\n                    else\n                      none\n      else\n        none\n\ndef decodeUtf8HexTo : In -> Out -> Bool\n  | [], y =>\n      match y with\n      | [] => true\n      | _ => false\n  | c :: cs, y =>\n      match decodeUtf8CharHex y with\n      | none => false\n      | some (d, rest) =>\n          if c = d then decodeUtf8HexTo cs rest else false\n\ndef isLowerHexChar (c : Char) : Bool :=\n  let n := c.toNat\n  if 48 ≤ n ∧ n ≤ 57 then true\n  else if 97 ≤ n ∧ n ≤ 102 then true\n  else false\n\ndef isLowerHexList : Out -> Bool\n  | [] => true\n  | c :: cs => isLowerHexChar c && isLowerHexList cs\n\n/-- Every character of the answer is a lowercase hexadecimal digit. -/\ndef Spec.lowercase_hex (x : In) (y : Out) : Prop :=\n  isLowerHexList y = true\n\n/-- The lowercase hexadecimal digit pairs of the answer are exactly the standard UTF-8 encoding of the characters in the input. -/\ndef Spec.utf8_hex_of_input (x : In) (y : Out) : Prop :=\n  decodeUtf8HexTo x y = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.lowercase_hex x y ∧ Spec.utf8_hex_of_input x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.lowercase_hex x y) := by\n  unfold Spec.lowercase_hex; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.lowercase_hex\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.utf8_hex_of_input x y) := by\n  unfold Spec.utf8_hex_of_input; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.utf8_hex_of_input\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "lowercase_hex": "Every character of the answer is a lowercase hexadecimal digit.",
+   "utf8_hex_of_input": "The lowercase hexadecimal digit pairs of the answer are exactly the standard UTF-8 encoding of the characters in the input."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1110,
+   "inputs": 1110,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 2236,
+    "judged": 2236,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 960,
+    "judged": 960,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 3196,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.lowercase_hex",
+    "Spec.utf8_hex_of_input"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": false
+ },
+ "why": "the $0.10 for one function in the prove stage is used up"
+}

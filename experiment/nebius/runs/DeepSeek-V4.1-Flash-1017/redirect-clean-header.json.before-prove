@@ -1,0 +1,543 @@
+{
+ "slug": "redirect-clean-header",
+ "title": "superagent cleanHeader: drop secrets when a redirect leaves the site",
+ "what": "When a web request gets redirected, remove the headers that only fitted the old request: content type, content length, transfer encoding and host. If it goes to a different site, remove the login token and cookies too. Only header names in lower case are recognised.",
+ "repo": "forwardemail/superagent",
+ "commit": "d26bf6ae1a181a00dc71b756d03e8120b92207c4",
+ "path": "src/utils.js",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:35:56",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List (String × String) × Bool\nabbrev Out := List (String × String)\ndef valid (x : In) : Bool := x.1.all (fun p => match p.1.toList with | [] => true | '0' :: _ :: _ => true | cs => cs.any (fun c => !c.isDigit)) && decide (x.1.map (fun p => p.1)).Nodup\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "9f73624befe37b6433415383eaaa2d5b2928f438e63a5f18c8f46900f7999a17",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "07160f807185",
+   "finish": "stop",
+   "in_tokens": 1413,
+   "out_tokens": 20189,
+   "reasoning_tokens": 19562,
+   "seconds": 126.93,
+   "cost": 0.0246507
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "dce9e2d3cb77",
+   "finish": "stop",
+   "in_tokens": 1496,
+   "out_tokens": 6735,
+   "reasoning_tokens": 6731,
+   "seconds": 178.39,
+   "cost": 0.0085308
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "07160f807185",
+   "fixes": [],
+   "lean": "def keepHeader (changesOrigin : Bool) (h : String) : Bool :=\n  if h == \"content-type\" then false\n  else if h == \"content-length\" then false\n  else if h == \"transfer-encoding\" then false\n  else if h == \"host\" then false\n  else if changesOrigin then\n    if h == \"authorization\" then false\n    else if h == \"cookie\" then false\n    else true\n  else true\n\ndef impl (x : In) : Out :=\n  List.filter (fun p => keepHeader x.2 p.1) x.1\n\ndef pairEq (p q : String × String) : Bool :=\n  p.1 == q.1 && p.2 == q.2\n\ndef subseqFuel : Nat → List (String × String) → List (String × String) → Bool\n  | 0, ys, _ => ys.length == 0\n  | n + 1, [], _ => true\n  | n + 1, _ :: _, [] => false\n  | n + 1, a :: as, b :: bs =>\n      (pairEq a b && subseqFuel n as bs) || subseqFuel n (a :: as) bs\n\ndef isDropped (changesOrigin : Bool) (h : String) : Bool :=\n  if h == \"content-type\" then true\n  else if h == \"content-length\" then true\n  else if h == \"transfer-encoding\" then true\n  else if h == \"host\" then true\n  else if changesOrigin then\n    if h == \"authorization\" then true\n    else if h == \"cookie\" then true\n    else false\n  else false\n\n/-- Every retained header has a name that is not removed for this redirect. -/\ndef Spec.no_forbidden (x : In) (y : Out) : Prop :=\n  ∀ i, i < y.length → isDropped x.2 ((y[i]!).1) = false\n\n/-- Every original header that is not removed still appears in the answer. -/\ndef Spec.keeps_all_allowed (x : In) (y : Out) : Prop :=\n  ∀ j, j < (x.1).length → isDropped x.2 (((x.1)[j]!).1) = false →\n    ∃ i, i < y.length ∧ y[i]! = (x.1)[j]!\n\n/-- The answer is a subsequence of the original headers. -/\ndef Spec.is_subsequence (x : In) (y : Out) : Prop :=\n  subseqFuel x.1.length y x.1 = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.no_forbidden x y ∧ Spec.keeps_all_allowed x y ∧ Spec.is_subsequence x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.no_forbidden x y) := by\n  unfold Spec.no_forbidden; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.no_forbidden\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.keeps_all_allowed x y) := by\n  unfold Spec.keeps_all_allowed; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.keeps_all_allowed\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.is_subsequence x y) := by\n  unfold Spec.is_subsequence; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.is_subsequence\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "no_forbidden": "Every retained header has a name that is not removed for this redirect.",
+    "keeps_all_allowed": "Every original header that is not removed still appears in the answer.",
+    "is_subsequence": "The answer is a subsequence of the original headers."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.033182,
+ "stage_usd": {
+  "spec": 0.033182
+ },
+ "log": [
+  [
+   176.9,
+   "write 1 1 ok"
+  ],
+  [
+   371.9,
+   "round 0: impl differs on 0 of 1114; attacks {\"small change\":{\"pairs\":1957,\"judged\":1957,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":7492,\"judged\":7492,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   393.5,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 9449 pairs judged)"
+  ],
+  [
+   393.7,
+   "FINISHED: first Spec only  $0.0332"
+  ]
+ ],
+ "seconds": 393.7,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 8.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 9.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 31.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 8.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 6.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 15.6
+  }
+ ],
+ "original": {
+  "examples": 16,
+  "generated": 1098,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [
+     [],
+     true
+    ],
+    []
+   ],
+   [
+    [
+     [
+      [
+       "accept",
+       ""
+      ]
+     ],
+     true
+    ],
+    [
+     [
+      "accept",
+      ""
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      [
+       "x-api-key",
+       "k123"
+      ],
+      [
+       "cookie",
+       "a=1"
+      ]
+     ],
+     true
+    ],
+    [
+     [
+      "x-api-key",
+      "k123"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      [
+       "__proto__",
+       "x"
+      ],
+      [
+       "b",
+       "é"
+      ],
+      [
+       "host",
+       "h"
+      ]
+     ],
+     false
+    ],
+    [
+     [
+      "__proto__",
+      "x"
+     ],
+     [
+      "b",
+      "é"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      [
+       "set-cookie",
+       "a=1"
+      ],
+      [
+       "cookies",
+       "b=2"
+      ],
+      [
+       "content-type-x",
+       "q"
+      ]
+     ],
+     true
+    ],
+    [
+     [
+      "set-cookie",
+      "a=1"
+     ],
+     [
+      "cookies",
+      "b=2"
+     ],
+     [
+      "content-type-x",
+      "q"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      [
+       "authorization",
+       "Bearer hunter2"
+      ],
+      [
+       "accept",
+       "*/*"
+      ],
+      [
+       "user-agent",
+       "curl"
+      ]
+     ],
+     true
+    ],
+    [
+     [
+      "accept",
+      "*/*"
+     ],
+     [
+      "user-agent",
+      "curl"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      [
+       "cookie",
+       "session=alice"
+      ],
+      [
+       "host",
+       "mybank.example"
+      ],
+      [
+       "accept-language",
+       "en"
+      ]
+     ],
+     true
+    ],
+    [
+     [
+      "accept-language",
+      "en"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      [
+       "content-type",
+       "text/plain"
+      ],
+      [
+       "content-length",
+       "12"
+      ],
+      [
+       "transfer-encoding",
+       "chunked"
+      ],
+      [
+       "host",
+       "a.example"
+      ]
+     ],
+     false
+    ],
+    []
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef keepHeader (changesOrigin : Bool) (h : String) : Bool :=\n  if h == \"content-type\" then false\n  else if h == \"content-length\" then false\n  else if h == \"transfer-encoding\" then false\n  else if h == \"host\" then false\n  else if changesOrigin then\n    if h == \"authorization\" then false\n    else if h == \"cookie\" then false\n    else true\n  else true\n\ndef impl (x : In) : Out :=\n  List.filter (fun p => keepHeader x.2 p.1) x.1\n\ndef pairEq (p q : String × String) : Bool :=\n  p.1 == q.1 && p.2 == q.2\n\ndef subseqFuel : Nat → List (String × String) → List (String × String) → Bool\n  | 0, ys, _ => ys.length == 0\n  | n + 1, [], _ => true\n  | n + 1, _ :: _, [] => false\n  | n + 1, a :: as, b :: bs =>\n      (pairEq a b && subseqFuel n as bs) || subseqFuel n (a :: as) bs\n\ndef isDropped (changesOrigin : Bool) (h : String) : Bool :=\n  if h == \"content-type\" then true\n  else if h == \"content-length\" then true\n  else if h == \"transfer-encoding\" then true\n  else if h == \"host\" then true\n  else if changesOrigin then\n    if h == \"authorization\" then true\n    else if h == \"cookie\" then true\n    else false\n  else false\n\n/-- Every retained header has a name that is not removed for this redirect. -/\ndef Spec.no_forbidden (x : In) (y : Out) : Prop :=\n  ∀ i, i < y.length → isDropped x.2 ((y[i]!).1) = false\n\n/-- Every original header that is not removed still appears in the answer. -/\ndef Spec.keeps_all_allowed (x : In) (y : Out) : Prop :=\n  ∀ j, j < (x.1).length → isDropped x.2 (((x.1)[j]!).1) = false →\n    ∃ i, i < y.length ∧ y[i]! = (x.1)[j]!\n\n/-- The answer is a subsequence of the original headers. -/\ndef Spec.is_subsequence (x : In) (y : Out) : Prop :=\n  subseqFuel x.1.length y x.1 = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.no_forbidden x y ∧ Spec.keeps_all_allowed x y ∧ Spec.is_subsequence x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.no_forbidden x y) := by\n  unfold Spec.no_forbidden; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.no_forbidden\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.keeps_all_allowed x y) := by\n  unfold Spec.keeps_all_allowed; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.keeps_all_allowed\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.is_subsequence x y) := by\n  unfold Spec.is_subsequence; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.is_subsequence\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "no_forbidden": "Every retained header has a name that is not removed for this redirect.",
+   "keeps_all_allowed": "Every original header that is not removed still appears in the answer.",
+   "is_subsequence": "The answer is a subsequence of the original headers."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1114,
+   "inputs": 1114,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 1957,
+    "judged": 1957,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 7492,
+    "judged": 7492,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 9449,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.no_forbidden",
+    "Spec.keeps_all_allowed",
+    "Spec.is_subsequence"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def keepHeader (changesOrigin : Bool) (h : String) : Bool :=\n  if h == \"content-type\" then false\n  else if h == \"content-length\" then false\n  else if h == \"transfer-encoding\" then false\n  else if h == \"host\" then false\n  else if changesOrigin then\n    if h == \"authorization\" then false\n    else if h == \"cookie\" then false\n    else true\n  else true\n\ndef impl (x : In) : Out :=\n  List.filter (fun p => keepHeader x.2 p.1) x.1\n\ndef pairEq (p q : String × String) : Bool :=\n  p.1 == q.1 && p.2 == q.2\n\ndef subseqFuel : Nat → List (String × String) → List (String × String) → Bool\n  | 0, ys, _ => ys.length == 0\n  | n + 1, [], _ => true\n  | n + 1, _ :: _, [] => false\n  | n + 1, a :: as, b :: bs =>\n      (pairEq a b && subseqFuel n as bs) || subseqFuel n (a :: as) bs\n\ndef isDropped (changesOrigin : Bool) (h : String) : Bool :=\n  if h == \"content-type\" then true\n  else if h == \"content-length\" then true\n  else if h == \"transfer-encoding\" then true\n  else if h == \"host\" then true\n  else if changesOrigin then\n    if h == \"authorization\" then true\n    else if h == \"cookie\" then true\n    else false\n  else false\n\n/-- Every retained header has a name that is not removed for this redirect. -/\ndef Spec.no_forbidden (x : In) (y : Out) : Prop :=\n  ∀ i, i < y.length → isDropped x.2 ((y[i]!).1) = false\n\n/-- Every original header that is not removed still appears in the answer. -/\ndef Spec.keeps_all_allowed (x : In) (y : Out) : Prop :=\n  ∀ j, j < (x.1).length → isDropped x.2 (((x.1)[j]!).1) = false →\n    ∃ i, i < y.length ∧ y[i]! = (x.1)[j]!\n\n/-- The answer is a subsequence of the original headers. -/\ndef Spec.is_subsequence (x : In) (y : Out) : Prop :=\n  subseqFuel x.1.length y x.1 = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.no_forbidden x y ∧ Spec.keeps_all_allowed x y ∧ Spec.is_subsequence x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.no_forbidden x y) := by\n  unfold Spec.no_forbidden; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.no_forbidden\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.keeps_all_allowed x y) := by\n  unfold Spec.keeps_all_allowed; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.keeps_all_allowed\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.is_subsequence x y) := by\n  unfold Spec.is_subsequence; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.is_subsequence\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1114,
+    "inputs": 1114,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 1957,
+     "judged": 1957,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 7492,
+     "judged": 7492,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 9449,
+   "picked": [],
+   "own": [
+    {
+     "x": [
+      [
+       [
+        "authorization",
+        "Bearer hunter2"
+       ],
+       [
+        "accept",
+        "*/*"
+       ],
+       [
+        "user-agent",
+        "curl"
+       ]
+      ],
+      true
+     ],
+     "y": [
+      [
+       "accept",
+       "*/*"
+      ],
+      [
+       "user-agent",
+       "curl"
+      ]
+     ],
+     "original": [
+      [
+       "accept",
+       "*/*"
+      ],
+      [
+       "user-agent",
+       "curl"
+      ]
+     ]
+    },
+    {
+     "x": [
+      [
+       [
+        "authorization",
+        "Bearer hunter2"
+       ],
+       [
+        "accept",
+        "*/*"
+       ],
+       [
+        "user-agent",
+        "curl"
+       ]
+      ],
+      false
+     ],
+     "y": [
+      [
+       "authorization",
+       "Bearer hunter2"
+      ],
+      [
+       "accept",
+       "*/*"
+      ],
+      [
+       "user-agent",
+       "curl"
+      ]
+     ],
+     "original": [
+      [
+       "authorization",
+       "Bearer hunter2"
+      ],
+      [
+       "accept",
+       "*/*"
+      ],
+      [
+       "user-agent",
+       "curl"
+      ]
+     ]
+    },
+    {
+     "x": [
+      [],
+      true
+     ],
+     "y": [],
+     "original": []
+    }
+   ]
+  },
+  "attempt": 1
+ }
+}

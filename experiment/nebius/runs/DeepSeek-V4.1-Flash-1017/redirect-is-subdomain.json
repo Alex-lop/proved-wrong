@@ -1,0 +1,159 @@
+{
+ "slug": "redirect-is-subdomain",
+ "title": "follow-redirects isSubdomain: may this site see your login?",
+ "what": "Decide whether one web host is a subdomain of another, that is, exactly the same text with something and a dot in front, so that login headers may follow a redirect there.",
+ "repo": "follow-redirects/follow-redirects",
+ "commit": "0130c9ab9296132408319cf53b5e6bd47c055510",
+ "path": "index.js",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:37:14",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := String × String\nabbrev Out := Bool\ndef valid (_x : In) : Bool := true\n",
+ "done": false,
+ "label": "not finished",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "bbc80f68b594435b3f9fb798adeac321ad1bd244175e74813590d7b173e44604",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "ce241e950bc7",
+   "finish": "stop",
+   "in_tokens": 1231,
+   "out_tokens": 11175,
+   "reasoning_tokens": 10809,
+   "seconds": 64.4,
+   "cost": 0.01359114
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "ce241e950bc7",
+   "fixes": [],
+   "lean": "def impl (x : In) : Out :=\n  let s := x.1.toList\n  let d := x.2.toList\n  let n := s.length\n  let m := d.length\n  if n > m + 1 then\n    (s[n - m - 1]? == some '.') && (s.drop (n - m) == d)\n  else\n    false\n\n/-- If the answer is true, then the first string has a positive dot position after which the remainder is exactly the second string. -/\ndef Spec.true_requires_separator (x : In) (y : Out) : Prop :=\n  y = true →\n    ∃ i, 0 < i ∧ i < (x.1.toList).length ∧\n      (x.1.toList)[i]? = some '.' ∧\n      (x.1.toList).drop (i + 1) = x.2.toList\n\n/-- If the first string has a positive dot position after which the remainder is exactly the second string, then the answer is true. -/\ndef Spec.separator_requires_true (x : In) (y : Out) : Prop :=\n  (∃ i, 0 < i ∧ i < (x.1.toList).length ∧\n      (x.1.toList)[i]? = some '.' ∧\n      (x.1.toList).drop (i + 1) = x.2.toList) →\n    y = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.true_requires_separator x y ∧ Spec.separator_requires_true x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.true_requires_separator x y) := by\n  unfold Spec.true_requires_separator; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.true_requires_separator\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.separator_requires_true x y) := by\n  unfold Spec.separator_requires_true; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.separator_requires_true\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {
+    "true_requires_separator": "If the answer is true, then the first string has a positive dot position after which the remainder is exactly the second string.",
+    "separator_requires_true": "If the first string has a positive dot position after which the remainder is exactly the second string, then the answer is true."
+   },
+   "error": "Lean can't run `Spec.true_requires_separator` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it return `Bool`), a quantifier without a bound of the form `i < n` or `a ∈ l`, or a `match`.\n\nLean can't run `Spec.separator_requires_true` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it return `Bool`), a quantifier without a bound of the form `i < n` or `a ∈ l`, or a `match`."
+  }
+ ],
+ "cost_usd": 0.013591,
+ "stage_usd": {
+  "spec": 0.013591
+ },
+ "log": [
+  [
+   118.3,
+   "write 1 1 no: Lean can't run `Spec.true_requires_separator` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it "
+  ],
+  [
+   1318.6,
+   "NOT FINISHED: everything: $0.6897 is reserved by calls in flight; the stop is $18.40"
+  ]
+ ],
+ "seconds": 1318.6,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 0.7
+  }
+ ],
+ "original": {
+  "examples": 20,
+  "generated": 1094,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [
+     "",
+     ""
+    ],
+    false
+   ],
+   [
+    [
+     "",
+     "a"
+    ],
+    false
+   ],
+   [
+    [
+     "ab",
+     ""
+    ],
+    false
+   ],
+   [
+    [
+     "..com",
+     "com"
+    ],
+    true
+   ],
+   [
+    [
+     "wwwé.com",
+     "é.com"
+    ],
+    false
+   ],
+   [
+    [
+     "😀.site.com",
+     "site.com"
+    ],
+    true
+   ],
+   [
+    [
+     "a.b.site.com",
+     "site.com"
+    ],
+    true
+   ],
+   [
+    [
+     "x.site.com:8080",
+     "site.com"
+    ],
+    false
+   ]
+  ]
+ },
+ "rounds": [],
+ "not_finished": "spec",
+ "why": "everything: $0.6897 is reserved by calls in flight; the stop is $18.40"
+}

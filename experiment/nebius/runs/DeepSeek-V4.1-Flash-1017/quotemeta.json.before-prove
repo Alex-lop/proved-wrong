@@ -1,0 +1,379 @@
+{
+ "slug": "quotemeta",
+ "title": "Escape meta characters",
+ "what": "Returns the string with a backslash added before each of the characters . \\ + * ? [ ^ ] ( $ ).",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/quotemeta.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T03:28:19",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char\nabbrev Out := List Char\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "d173b63726e0341e0d7922d4ba6c28a744736e0f9072c78d02ead67c57c95d82",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "af4bcccbbeed",
+   "finish": "stop",
+   "in_tokens": 1284,
+   "out_tokens": 15645,
+   "reasoning_tokens": 15117,
+   "seconds": 72.95,
+   "cost": 0.018933408
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "a653519390e3",
+   "finish": "stop",
+   "in_tokens": 1288,
+   "out_tokens": 6888,
+   "reasoning_tokens": 6884,
+   "seconds": 43.84,
+   "cost": 0.008652
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "af4bcccbbeed",
+   "fixes": [],
+   "lean": "def isQuotable (c : Char) : Bool :=\n  decide (c = '.' ∨ c = '\\\\' ∨ c = '+' ∨ c = '*' ∨ c = '?' ∨\n    c = '[' ∨ c = '^' ∨ c = ']' ∨ c = '(' ∨ c = '$' ∨ c = ')')\n\ndef impl : In → Out\n  | [] => []\n  | c :: cs =>\n      (if isQuotable c then ['\\\\', c] else [c]) ++ impl cs\n\ndef specQuotable (c : Char) : Bool :=\n  decide (c = '.' ∨ c = '\\\\' ∨ c = '+' ∨ c = '*' ∨ c = '?' ∨\n    c = '[' ∨ c = '^' ∨ c = ']' ∨ c = '(' ∨ c = '$' ∨ c = ')')\n\ndef countQuotablePrefix : In → Nat → Nat\n  | [], _ => 0\n  | _ :: _, 0 => 0\n  | c :: cs, n + 1 =>\n      (if specQuotable c then 1 else 0) + countQuotablePrefix cs n\n\n/-- The output length is the input length plus the number of characters that need quoting. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = x.length + countQuotablePrefix x x.length\n\n/-- Every character that needs quoting appears in the output after an added backslash. -/\ndef Spec.meta (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length →\n    specQuotable (x[i]!) = true →\n      y[(i + countQuotablePrefix x i)]? = some '\\\\' ∧\n      y[(i + countQuotablePrefix x i + 1)]? = some (x[i]!)\n\n/-- Every character that does not need quoting appears unchanged in the output. -/\ndef Spec.nonmeta (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length →\n    specQuotable (x[i]!) = false →\n      y[(i + countQuotablePrefix x i)]? = some (x[i]!)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.meta x y ∧ Spec.nonmeta x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.meta x y) := by\n  unfold Spec.meta; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.meta\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.nonmeta x y) := by\n  unfold Spec.nonmeta; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.nonmeta\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "length": "The output length is the input length plus the number of characters that need quoting.",
+    "meta": "Every character that needs quoting appears in the output after an added backslash.",
+    "nonmeta": "Every character that does not need quoting appears unchanged in the output."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.027585,
+ "stage_usd": {
+  "spec": 0.027585
+ },
+ "log": [
+  [
+   83.9,
+   "write 1 1 ok"
+  ],
+  [
+   134.6,
+   "round 0: impl differs on 0 of 1109; attacks {\"small change\":{\"pairs\":1477,\"judged\":1477,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":360,\"judged\":360,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   141.2,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 1837 pairs judged)"
+  ],
+  [
+   141.3,
+   "FINISHED: first Spec only  $0.0276"
+  ]
+ ],
+ "seconds": 141.3,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.1
+  }
+ ],
+ "original": {
+  "examples": 16,
+  "generated": 1093,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [],
+    []
+   ],
+   [
+    [
+     "."
+    ],
+    [
+     "\\",
+     "."
+    ]
+   ],
+   [
+    [
+     "^",
+     "$"
+    ],
+    [
+     "\\",
+     "^",
+     "\\",
+     "$"
+    ]
+   ],
+   [
+    [
+     "[",
+     "a",
+     "]"
+    ],
+    [
+     "\\",
+     "[",
+     "a",
+     "\\",
+     "]"
+    ]
+   ],
+   [
+    [
+     "{",
+     "c",
+     "}"
+    ],
+    [
+     "{",
+     "c",
+     "}"
+    ]
+   ],
+   [
+    [
+     ".",
+     ".",
+     "."
+    ],
+    [
+     "\\",
+     ".",
+     "\\",
+     ".",
+     "\\",
+     "."
+    ]
+   ],
+   [
+    [
+     "é",
+     ".",
+     "😀"
+    ],
+    [
+     "é",
+     "\\",
+     ".",
+     "😀"
+    ]
+   ],
+   [
+    [
+     "1",
+     "+",
+     "1",
+     "=",
+     "2"
+    ],
+    [
+     "1",
+     "\\",
+     "+",
+     "1",
+     "=",
+     "2"
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef isQuotable (c : Char) : Bool :=\n  decide (c = '.' ∨ c = '\\\\' ∨ c = '+' ∨ c = '*' ∨ c = '?' ∨\n    c = '[' ∨ c = '^' ∨ c = ']' ∨ c = '(' ∨ c = '$' ∨ c = ')')\n\ndef impl : In → Out\n  | [] => []\n  | c :: cs =>\n      (if isQuotable c then ['\\\\', c] else [c]) ++ impl cs\n\ndef specQuotable (c : Char) : Bool :=\n  decide (c = '.' ∨ c = '\\\\' ∨ c = '+' ∨ c = '*' ∨ c = '?' ∨\n    c = '[' ∨ c = '^' ∨ c = ']' ∨ c = '(' ∨ c = '$' ∨ c = ')')\n\ndef countQuotablePrefix : In → Nat → Nat\n  | [], _ => 0\n  | _ :: _, 0 => 0\n  | c :: cs, n + 1 =>\n      (if specQuotable c then 1 else 0) + countQuotablePrefix cs n\n\n/-- The output length is the input length plus the number of characters that need quoting. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = x.length + countQuotablePrefix x x.length\n\n/-- Every character that needs quoting appears in the output after an added backslash. -/\ndef Spec.meta (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length →\n    specQuotable (x[i]!) = true →\n      y[(i + countQuotablePrefix x i)]? = some '\\\\' ∧\n      y[(i + countQuotablePrefix x i + 1)]? = some (x[i]!)\n\n/-- Every character that does not need quoting appears unchanged in the output. -/\ndef Spec.nonmeta (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length →\n    specQuotable (x[i]!) = false →\n      y[(i + countQuotablePrefix x i)]? = some (x[i]!)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.meta x y ∧ Spec.nonmeta x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.meta x y) := by\n  unfold Spec.meta; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.meta\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.nonmeta x y) := by\n  unfold Spec.nonmeta; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.nonmeta\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "length": "The output length is the input length plus the number of characters that need quoting.",
+   "meta": "Every character that needs quoting appears in the output after an added backslash.",
+   "nonmeta": "Every character that does not need quoting appears unchanged in the output."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1109,
+   "inputs": 1109,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 1477,
+    "judged": 1477,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 360,
+    "judged": 360,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 1837,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.length",
+    "Spec.meta",
+    "Spec.nonmeta"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def isQuotable (c : Char) : Bool :=\n  decide (c = '.' ∨ c = '\\\\' ∨ c = '+' ∨ c = '*' ∨ c = '?' ∨\n    c = '[' ∨ c = '^' ∨ c = ']' ∨ c = '(' ∨ c = '$' ∨ c = ')')\n\ndef impl : In → Out\n  | [] => []\n  | c :: cs =>\n      (if isQuotable c then ['\\\\', c] else [c]) ++ impl cs\n\ndef specQuotable (c : Char) : Bool :=\n  decide (c = '.' ∨ c = '\\\\' ∨ c = '+' ∨ c = '*' ∨ c = '?' ∨\n    c = '[' ∨ c = '^' ∨ c = ']' ∨ c = '(' ∨ c = '$' ∨ c = ')')\n\ndef countQuotablePrefix : In → Nat → Nat\n  | [], _ => 0\n  | _ :: _, 0 => 0\n  | c :: cs, n + 1 =>\n      (if specQuotable c then 1 else 0) + countQuotablePrefix cs n\n\n/-- The output length is the input length plus the number of characters that need quoting. -/\ndef Spec.length (x : In) (y : Out) : Prop :=\n  y.length = x.length + countQuotablePrefix x x.length\n\n/-- Every character that needs quoting appears in the output after an added backslash. -/\ndef Spec.meta (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length →\n    specQuotable (x[i]!) = true →\n      y[(i + countQuotablePrefix x i)]? = some '\\\\' ∧\n      y[(i + countQuotablePrefix x i + 1)]? = some (x[i]!)\n\n/-- Every character that does not need quoting appears unchanged in the output. -/\ndef Spec.nonmeta (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.length →\n    specQuotable (x[i]!) = false →\n      y[(i + countQuotablePrefix x i)]? = some (x[i]!)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.length x y ∧ Spec.meta x y ∧ Spec.nonmeta x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.length x y) := by\n  unfold Spec.length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.meta x y) := by\n  unfold Spec.meta; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.meta\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.nonmeta x y) := by\n  unfold Spec.nonmeta; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.nonmeta\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1109,
+    "inputs": 1109,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 1477,
+     "judged": 1477,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 360,
+     "judged": 360,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 1837,
+   "picked": [],
+   "own": [
+    {
+     "x": [],
+     "y": [],
+     "original": []
+    },
+    {
+     "x": [
+      "a"
+     ],
+     "y": [
+      "a"
+     ],
+     "original": [
+      "a"
+     ]
+    },
+    {
+     "x": [
+      "."
+     ],
+     "y": [
+      "\\",
+      "."
+     ],
+     "original": [
+      "\\",
+      "."
+     ]
+    }
+   ]
+  },
+  "attempt": 1
+ }
+}

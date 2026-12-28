@@ -1,0 +1,475 @@
+{
+ "slug": "nl2br",
+ "title": "HTML line breaks before newlines",
+ "what": "Returns the string with an HTML line break tag inserted before every newline, where \\r\\n, \\n\\r, \\n and \\r each count as one newline.",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/nl2br.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+ "effort": null,
+ "started": "2026-12-28T04:01:02",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.2,
+   "prove": 0.2,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char × Bool\nabbrev Out := List Char\ndef valid (_x : In) : Bool := true\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "8bdba7dae7a35ad2468a7721a15048eb47283dd2460af72e977d63b312c3985d",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "190e14f1586e",
+   "finish": "stop",
+   "in_tokens": 1732,
+   "out_tokens": 18250,
+   "reasoning_tokens": 17250,
+   "seconds": 410.51,
+   "cost": 0.07455624000000002
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "144e005708ac",
+   "finish": "stop",
+   "in_tokens": 2966,
+   "out_tokens": 8363,
+   "reasoning_tokens": 7434,
+   "seconds": 79.14,
+   "cost": 0.036377240000000005
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "b30ae36a1a59",
+   "finish": "stop",
+   "in_tokens": 1825,
+   "out_tokens": 10375,
+   "reasoning_tokens": 10372,
+   "seconds": 113.55,
+   "cost": 0.043494000000000005
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "190e14f1586e",
+   "fixes": [],
+   "lean": "def breakTag (isXhtml : Bool) : List Char :=\n  if isXhtml then ['<','b','r',' ','/','>'] else ['<','b','r','>']\n\ndef tagLen (b : Bool) : Nat := (breakTag b).length\n\ndef isNewlineChar (c : Char) : Bool :=\n  c == '\\r' || c == '\\n'\n\ndef optCharEq (o : Option Char) (c : Char) : Bool :=\n  o == some c\n\n/-- A newline character starts a match unless it is the second character of a cross pair whose first character started a match. -/\ndef start (l : List Char) : Nat -> Bool\n| 0 =>\n    optCharEq (l[0]?) '\\r' || optCharEq (l[0]?) '\\n'\n| n+1 =>\n    match l[n+1]? with\n    | some c =>\n      if isNewlineChar c then\n        match l[n]? with\n        | some p =>\n          if (p == '\\r' && c == '\\n') || (p == '\\n' && c == '\\r') then\n            ! start l n\n          else\n            true\n        | none => false\n      else\n        false\n    | none => false\n\ndef startsBefore (l : List Char) : Nat -> Nat\n| 0 => 0\n| i+1 => startsBefore l i + if start l i then 1 else 0\n\ndef numStarts (l : List Char) : Nat := startsBefore l l.length\n\ndef shift (l : List Char) (b : Bool) (i : Nat) : Nat :=\n  i + startsBefore l i * tagLen b + if start l i then tagLen b else 0\n\ndef tagStart (l : List Char) (b : Bool) (s : Nat) : Nat :=\n  s + startsBefore l s * tagLen b\n\ndef nl2brAux (tag : List Char) : List Char -> List Char\n| [] => []\n| c :: rest =>\n  if c == '\\r' then\n    match rest with\n    | '\\n' :: rest' => tag ++ ['\\r','\\n'] ++ nl2brAux tag rest'\n    | _ => tag ++ [c] ++ nl2brAux tag rest\n  else if c == '\\n' then\n    match rest with\n    | '\\r' :: rest' => tag ++ ['\\n','\\r'] ++ nl2brAux tag rest'\n    | _ => tag ++ [c] ++ nl2brAux tag rest\n  else\n    c :: nl2brAux tag rest\n\ndef impl (x : In) : Out :=\n  nl2brAux (breakTag x.2) x.1\n\n/-- The output has exactly the input length plus one tag for each newline sequence. -/\ndef Spec.has_length (x : In) (y : Out) : Prop :=\n  y.length = x.1.length + tagLen x.2 * numStarts x.1\n\n/-- Every original character appears in the output, shifted past earlier inserted tags. -/\ndef Spec.original_chars (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.1.length → y[shift x.1 x.2 i]? = x.1[i]?\n\n/-- Every inserted tag appears immediately before its newline sequence. -/\ndef Spec.tag_chars (x : In) (y : Out) : Prop :=\n  ∀ s, s < x.1.length → start x.1 s = true → ∀ k, k < tagLen x.2 → y[tagStart x.1 x.2 s + k]? = (breakTag x.2)[k]?\n\n/-- Every output position is either an original character or part of an inserted tag. -/\ndef Spec.covers (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length →\n    (∃ i, i < x.1.length ∧ j = shift x.1 x.2 i) ∨\n    (∃ s, s < x.1.length ∧ start x.1 s = true ∧ ∃ k, k < tagLen x.2 ∧ j = tagStart x.1 x.2 s + k)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.has_length x y ∧ Spec.original_chars x y ∧ Spec.tag_chars x y ∧ Spec.covers x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.has_length x y) := by\n  unfold Spec.has_length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.has_length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.original_chars x y) := by\n  unfold Spec.original_chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.original_chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.tag_chars x y) := by\n  unfold Spec.tag_chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.tag_chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.covers x y) := by\n  unfold Spec.covers; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.covers\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {
+    "has_length": "The output has exactly the input length plus one tag for each newline sequence.",
+    "original_chars": "Every original character appears in the output, shifted past earlier inserted tags.",
+    "tag_chars": "Every inserted tag appears immediately before its newline sequence.",
+    "covers": "Every output position is either an original character or part of an inserted tag."
+   },
+   "error": "Model.lean line 44: `def nl2brAux (tag : List Char) : List Char -> List Char`\nfail to show termination for\n  nl2brAux\nwith errors\nfailed to infer structural recursion:\nNot considering parameter tag of nl2brAux:\n  it is unchanged in the recursive calls\nCannot use parameter #2:\n  failed to eliminate recursive application\n    nl2brAux tag rest\n\n\nfailed to prove termination, possible solutions:\n  - Use `have`-expressions to prove the remaining goals\n  - Use `termination_by` to specify a different well-founded relation\n  - Use `decreasing_by` to specify your own tactic for discharging this kind of goal\nc : Char\nrest : List Char\nh✝ : (c == '\\x0d') = true\nx✝ : List Char\n⊢ sizeOf rest < 1 + (c.toNat + 4) + sizeOf x✝"
+  },
+  {
+   "stage": "write 1",
+   "round": 2,
+   "call": "144e005708ac",
+   "fixes": [],
+   "lean": "def breakTag (isXhtml : Bool) : List Char :=\n  if isXhtml then ['<','b','r',' ','/','>'] else ['<','b','r','>']\n\ndef tagLen (b : Bool) : Nat := (breakTag b).length\n\ndef isNewlineChar (c : Char) : Bool :=\n  c == '\\r' || c == '\\n'\n\ndef start (l : List Char) : Nat -> Bool\n| 0 =>\n    match l[0]? with\n    | some c => isNewlineChar c\n    | none => false\n| n+1 =>\n    match l[n+1]? with\n    | some c =>\n      if isNewlineChar c then\n        match l[n]? with\n        | some p =>\n          if (p == '\\r' && c == '\\n') || (p == '\\n' && c == '\\r') then\n            ! start l n\n          else\n            true\n        | none => false\n      else\n        false\n    | none => false\n\ndef startsBefore (l : List Char) : Nat -> Nat\n| 0 => 0\n| i+1 => startsBefore l i + if start l i then 1 else 0\n\ndef numStarts (l : List Char) : Nat := startsBefore l l.length\n\ndef shift (l : List Char) (b : Bool) (i : Nat) : Nat :=\n  i + startsBefore l i * tagLen b + if start l i then tagLen b else 0\n\ndef tagStart (l : List Char) (b : Bool) (s : Nat) : Nat :=\n  s + startsBefore l s * tagLen b\n\ndef nl2brAux (tag : List Char) : List Char -> List Char\n| [] => []\n| [c] =>\n  if isNewlineChar c then tag ++ [c] else [c]\n| c :: d :: rest =>\n  if (c == '\\r' && d == '\\n') || (c == '\\n' && d == '\\r') then\n    tag ++ [c, d] ++ nl2brAux tag rest\n  else if isNewlineChar c then\n    tag ++ [c] ++ nl2brAux tag (d :: rest)\n  else\n    c :: nl2brAux tag (d :: rest)\n\ndef impl (x : In) : Out :=\n  nl2brAux (breakTag x.2) x.1\n\n/-- The output has exactly the input length plus one tag for each newline sequence. -/\ndef Spec.has_length (x : In) (y : Out) : Prop :=\n  y.length = x.1.length + tagLen x.2 * numStarts x.1\n\n/-- Every original character appears in the output, shifted past earlier inserted tags. -/\ndef Spec.original_chars (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.1.length → y[shift x.1 x.2 i]? = x.1[i]?\n\n/-- Every inserted tag appears immediately before its newline sequence. -/\ndef Spec.tag_chars (x : In) (y : Out) : Prop :=\n  ∀ s, s < x.1.length → start x.1 s = true → ∀ k, k < tagLen x.2 → y[tagStart x.1 x.2 s + k]? = (breakTag x.2)[k]?\n\n/-- Every output position is either an original character or part of an inserted tag. -/\ndef Spec.covers (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length →\n    (∃ i, i < x.1.length ∧ j = shift x.1 x.2 i) ∨\n    (∃ s, s < x.1.length ∧ start x.1 s = true ∧ ∃ k, k < tagLen x.2 ∧ j = tagStart x.1 x.2 s + k)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.has_length x y ∧ Spec.original_chars x y ∧ Spec.tag_chars x y ∧ Spec.covers x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.has_length x y) := by\n  unfold Spec.has_length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.has_length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.original_chars x y) := by\n  unfold Spec.original_chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.original_chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.tag_chars x y) := by\n  unfold Spec.tag_chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.tag_chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.covers x y) := by\n  unfold Spec.covers; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.covers\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "has_length": "The output has exactly the input length plus one tag for each newline sequence.",
+    "original_chars": "Every original character appears in the output, shifted past earlier inserted tags.",
+    "tag_chars": "Every inserted tag appears immediately before its newline sequence.",
+    "covers": "Every output position is either an original character or part of an inserted tag."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.154427,
+ "stage_usd": {
+  "spec": 0.154427
+ },
+ "log": [
+  [
+   415.9,
+   "write 1 1 no: Model.lean line 44: `def nl2brAux (tag : List Char) : List Char -> List Char` fail to show termination for   nl2brAux with errors failed to infer stru"
+  ],
+  [
+   551.2,
+   "write 1 2 ok"
+  ],
+  [
+   690.3,
+   "round 0: impl differs on 0 of 1107; attacks {\"small change\":{\"pairs\":1853,\"judged\":1853,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":163,\"judged\":163,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   696.9,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 2016 pairs judged)"
+  ],
+  [
+   697.0,
+   "FINISHED: first Spec only  $0.1544"
+  ]
+ ],
+ "seconds": 697.0,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 5.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 40.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 11.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 1.9
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 21.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.8
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.8
+  }
+ ],
+ "original": {
+  "examples": 20,
+  "generated": 1087,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [
+     [],
+     true
+    ],
+    []
+   ],
+   [
+    [
+     [
+      "a"
+     ],
+     true
+    ],
+    [
+     "a"
+    ]
+   ],
+   [
+    [
+     [
+      "\r"
+     ],
+     true
+    ],
+    [
+     "<",
+     "b",
+     "r",
+     " ",
+     "/",
+     ">",
+     "\r"
+    ]
+   ],
+   [
+    [
+     [
+      "\r",
+      "\n"
+     ],
+     true
+    ],
+    [
+     "<",
+     "b",
+     "r",
+     " ",
+     "/",
+     ">",
+     "\r",
+     "\n"
+    ]
+   ],
+   [
+    [
+     [
+      "\n",
+      "\n"
+     ],
+     true
+    ],
+    [
+     "<",
+     "b",
+     "r",
+     " ",
+     "/",
+     ">",
+     "\n",
+     "<",
+     "b",
+     "r",
+     " ",
+     "/",
+     ">",
+     "\n"
+    ]
+   ],
+   [
+    [
+     [
+      "$",
+      "1",
+      "\n"
+     ],
+     false
+    ],
+    [
+     "$",
+     "1",
+     "<",
+     "b",
+     "r",
+     ">",
+     "\n"
+    ]
+   ],
+   [
+    [
+     [
+      "\n",
+      "\r",
+      "\n"
+     ],
+     true
+    ],
+    [
+     "<",
+     "b",
+     "r",
+     " ",
+     "/",
+     ">",
+     "\n",
+     "\r",
+     "<",
+     "b",
+     "r",
+     " ",
+     "/",
+     ">",
+     "\n"
+    ]
+   ],
+   [
+    [
+     [
+      "\n",
+      "\r",
+      "\n",
+      "\r"
+     ],
+     false
+    ],
+    [
+     "<",
+     "b",
+     "r",
+     ">",
+     "\n",
+     "\r",
+     "<",
+     "b",
+     "r",
+     ">",
+     "\n",
+     "\r"
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef breakTag (isXhtml : Bool) : List Char :=\n  if isXhtml then ['<','b','r',' ','/','>'] else ['<','b','r','>']\n\ndef tagLen (b : Bool) : Nat := (breakTag b).length\n\ndef isNewlineChar (c : Char) : Bool :=\n  c == '\\r' || c == '\\n'\n\ndef start (l : List Char) : Nat -> Bool\n| 0 =>\n    match l[0]? with\n    | some c => isNewlineChar c\n    | none => false\n| n+1 =>\n    match l[n+1]? with\n    | some c =>\n      if isNewlineChar c then\n        match l[n]? with\n        | some p =>\n          if (p == '\\r' && c == '\\n') || (p == '\\n' && c == '\\r') then\n            ! start l n\n          else\n            true\n        | none => false\n      else\n        false\n    | none => false\n\ndef startsBefore (l : List Char) : Nat -> Nat\n| 0 => 0\n| i+1 => startsBefore l i + if start l i then 1 else 0\n\ndef numStarts (l : List Char) : Nat := startsBefore l l.length\n\ndef shift (l : List Char) (b : Bool) (i : Nat) : Nat :=\n  i + startsBefore l i * tagLen b + if start l i then tagLen b else 0\n\ndef tagStart (l : List Char) (b : Bool) (s : Nat) : Nat :=\n  s + startsBefore l s * tagLen b\n\ndef nl2brAux (tag : List Char) : List Char -> List Char\n| [] => []\n| [c] =>\n  if isNewlineChar c then tag ++ [c] else [c]\n| c :: d :: rest =>\n  if (c == '\\r' && d == '\\n') || (c == '\\n' && d == '\\r') then\n    tag ++ [c, d] ++ nl2brAux tag rest\n  else if isNewlineChar c then\n    tag ++ [c] ++ nl2brAux tag (d :: rest)\n  else\n    c :: nl2brAux tag (d :: rest)\n\ndef impl (x : In) : Out :=\n  nl2brAux (breakTag x.2) x.1\n\n/-- The output has exactly the input length plus one tag for each newline sequence. -/\ndef Spec.has_length (x : In) (y : Out) : Prop :=\n  y.length = x.1.length + tagLen x.2 * numStarts x.1\n\n/-- Every original character appears in the output, shifted past earlier inserted tags. -/\ndef Spec.original_chars (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.1.length → y[shift x.1 x.2 i]? = x.1[i]?\n\n/-- Every inserted tag appears immediately before its newline sequence. -/\ndef Spec.tag_chars (x : In) (y : Out) : Prop :=\n  ∀ s, s < x.1.length → start x.1 s = true → ∀ k, k < tagLen x.2 → y[tagStart x.1 x.2 s + k]? = (breakTag x.2)[k]?\n\n/-- Every output position is either an original character or part of an inserted tag. -/\ndef Spec.covers (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length →\n    (∃ i, i < x.1.length ∧ j = shift x.1 x.2 i) ∨\n    (∃ s, s < x.1.length ∧ start x.1 s = true ∧ ∃ k, k < tagLen x.2 ∧ j = tagStart x.1 x.2 s + k)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.has_length x y ∧ Spec.original_chars x y ∧ Spec.tag_chars x y ∧ Spec.covers x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.has_length x y) := by\n  unfold Spec.has_length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.has_length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.original_chars x y) := by\n  unfold Spec.original_chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.original_chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.tag_chars x y) := by\n  unfold Spec.tag_chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.tag_chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.covers x y) := by\n  unfold Spec.covers; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.covers\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "has_length": "The output has exactly the input length plus one tag for each newline sequence.",
+   "original_chars": "Every original character appears in the output, shifted past earlier inserted tags.",
+   "tag_chars": "Every inserted tag appears immediately before its newline sequence.",
+   "covers": "Every output position is either an original character or part of an inserted tag."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1107,
+   "inputs": 1107,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 1853,
+    "judged": 1853,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 163,
+    "judged": 163,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 2016,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.has_length",
+    "Spec.original_chars",
+    "Spec.tag_chars",
+    "Spec.covers"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [
+    "isNewlineChar",
+    "breakTag"
+   ],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def breakTag (isXhtml : Bool) : List Char :=\n  if isXhtml then ['<','b','r',' ','/','>'] else ['<','b','r','>']\n\ndef tagLen (b : Bool) : Nat := (breakTag b).length\n\ndef isNewlineChar (c : Char) : Bool :=\n  c == '\\r' || c == '\\n'\n\ndef start (l : List Char) : Nat -> Bool\n| 0 =>\n    match l[0]? with\n    | some c => isNewlineChar c\n    | none => false\n| n+1 =>\n    match l[n+1]? with\n    | some c =>\n      if isNewlineChar c then\n        match l[n]? with\n        | some p =>\n          if (p == '\\r' && c == '\\n') || (p == '\\n' && c == '\\r') then\n            ! start l n\n          else\n            true\n        | none => false\n      else\n        false\n    | none => false\n\ndef startsBefore (l : List Char) : Nat -> Nat\n| 0 => 0\n| i+1 => startsBefore l i + if start l i then 1 else 0\n\ndef numStarts (l : List Char) : Nat := startsBefore l l.length\n\ndef shift (l : List Char) (b : Bool) (i : Nat) : Nat :=\n  i + startsBefore l i * tagLen b + if start l i then tagLen b else 0\n\ndef tagStart (l : List Char) (b : Bool) (s : Nat) : Nat :=\n  s + startsBefore l s * tagLen b\n\ndef nl2brAux (tag : List Char) : List Char -> List Char\n| [] => []\n| [c] =>\n  if isNewlineChar c then tag ++ [c] else [c]\n| c :: d :: rest =>\n  if (c == '\\r' && d == '\\n') || (c == '\\n' && d == '\\r') then\n    tag ++ [c, d] ++ nl2brAux tag rest\n  else if isNewlineChar c then\n    tag ++ [c] ++ nl2brAux tag (d :: rest)\n  else\n    c :: nl2brAux tag (d :: rest)\n\ndef impl (x : In) : Out :=\n  nl2brAux (breakTag x.2) x.1\n\n/-- The output has exactly the input length plus one tag for each newline sequence. -/\ndef Spec.has_length (x : In) (y : Out) : Prop :=\n  y.length = x.1.length + tagLen x.2 * numStarts x.1\n\n/-- Every original character appears in the output, shifted past earlier inserted tags. -/\ndef Spec.original_chars (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.1.length → y[shift x.1 x.2 i]? = x.1[i]?\n\n/-- Every inserted tag appears immediately before its newline sequence. -/\ndef Spec.tag_chars (x : In) (y : Out) : Prop :=\n  ∀ s, s < x.1.length → start x.1 s = true → ∀ k, k < tagLen x.2 → y[tagStart x.1 x.2 s + k]? = (breakTag x.2)[k]?\n\n/-- Every output position is either an original character or part of an inserted tag. -/\ndef Spec.covers (x : In) (y : Out) : Prop :=\n  ∀ j, j < y.length →\n    (∃ i, i < x.1.length ∧ j = shift x.1 x.2 i) ∨\n    (∃ s, s < x.1.length ∧ start x.1 s = true ∧ ∃ k, k < tagLen x.2 ∧ j = tagStart x.1 x.2 s + k)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.has_length x y ∧ Spec.original_chars x y ∧ Spec.tag_chars x y ∧ Spec.covers x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.has_length x y) := by\n  unfold Spec.has_length; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.has_length\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.original_chars x y) := by\n  unfold Spec.original_chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.original_chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.tag_chars x y) := by\n  unfold Spec.tag_chars; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.tag_chars\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.covers x y) := by\n  unfold Spec.covers; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.covers\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1107,
+    "inputs": 1107,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 1853,
+     "judged": 1853,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 163,
+     "judged": 163,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 2016,
+   "picked": [],
+   "own": [
+    {
+     "x": [
+      [],
+      true
+     ],
+     "y": [],
+     "original": []
+    },
+    {
+     "x": [
+      [],
+      false
+     ],
+     "y": [],
+     "original": []
+    },
+    {
+     "x": [
+      [
+       "a"
+      ],
+      true
+     ],
+     "y": [
+      "a"
+     ],
+     "original": [
+      "a"
+     ]
+    }
+   ]
+  },
+  "attempt": 1
+ }
+}

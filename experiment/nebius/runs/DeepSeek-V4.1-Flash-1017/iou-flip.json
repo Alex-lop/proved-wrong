@@ -1,0 +1,52 @@
+{
+ "slug": "iou-flip",
+ "title": "Who owes whom (Expensify)",
+ "what": "Two people keep a running tab; when one of them adds or deletes a request, this updates the balance and swaps who owes whom if the balance crosses zero.",
+ "repo": "Expensify/App",
+ "commit": "356ea9bbdcbcf8b2843818f24f00e7b862fd7369",
+ "path": "src/libs/IOUUtils.js",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T05:04:45",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := (Nat × Nat × Nat) × Nat × Nat × Bool\nabbrev Out := Nat × Nat × Nat × Bool\ndef valid (x : In) : Bool := decide (x.1.1 < 9007199254740992) && decide (x.1.2.1 < 9007199254740992) && decide (x.1.2.2 < 9007199254740992) && decide (x.2.1 < 9007199254740992) && decide (x.2.2.1 < 9007199254740992) && ((x.2.1 == x.1.1) == x.2.2.2 || decide (x.1.2.2 + x.2.2.1 < 9007199254740992))\n",
+ "done": false,
+ "label": "not reached",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "fd90d29b110bf326fffbc04d7d92422b467fe96c492bbd660c46d27b315d3dac",
+ "calls": [],
+ "specs": [],
+ "cost_usd": 0.0,
+ "stage_usd": {},
+ "log": [],
+ "not_reached": {
+  "step": "spec",
+  "why": "money"
+ }
+}

@@ -1,0 +1,398 @@
+{
+ "slug": "bisect-right",
+ "title": "Where to insert in a sorted list (d3 bisectRight)",
+ "what": "Finds where a new number goes in a sorted list so that it lands after any equal numbers already there.",
+ "repo": "d3/d3-array",
+ "commit": "6fda2773d31c2b3377d8b2dbd11a3e334a7cbc9e",
+ "path": "src/bisector.js",
+ "license": "BSD-3-Clause",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:35:47",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Nat × Nat\nabbrev Out := Nat\ndef valid (x : In) : Bool := (x.1.zip x.1.tail).all (fun p => Nat.ble p.1 p.2) && x.1.all (fun n => Nat.ble n 9007199254740991)\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "71ebcee2963965b96c9e24bdc427c25c11abb76628e7eb7a9f895ccb38a93a11",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "a7058c03f1f6",
+   "finish": "stop",
+   "in_tokens": 1438,
+   "out_tokens": 4524,
+   "reasoning_tokens": 4254,
+   "seconds": 29.73,
+   "cost": 0.00567204
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "a9fdb3d370ae",
+   "finish": "stop",
+   "in_tokens": 1797,
+   "out_tokens": 3344,
+   "reasoning_tokens": 3073,
+   "seconds": 23.13,
+   "cost": 0.004137948
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "9d1e7d17e799",
+   "finish": "stop",
+   "in_tokens": 1071,
+   "out_tokens": 4071,
+   "reasoning_tokens": 4067,
+   "seconds": 73.45,
+   "cost": 0.0052065
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "a7058c03f1f6",
+   "fixes": [],
+   "lean": "def countLe (l : List Nat) (n : Nat) : Nat :=\n  match l with\n  | [] => 0\n  | h :: t => if h ≤ n then countLe t n + 1 else countLe t n\n\ndef impl (x : In) : Out := countLe x.1 x.2\n\n/-- The position is no greater than the length of the list. -/\ndef Spec.in_bounds (x : In) (y : Out) : Prop := y ≤ x.1.length\n\n/-- Every element before the position is at most the new number. -/\ndef Spec.left_values (x : In) (y : Out) : Prop :=\n  ∀ i, i < y → x.1[i]! ≤ x.2\n\n/-- Every element at or after the position is greater than the new number. -/\ndef Spec.right_values (x : In) (y : Out) : Prop :=\n  ∀ i, y ≤ i → i < x.1.length → x.2 < x.1[i]!\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.in_bounds x y ∧ Spec.left_values x y ∧ Spec.right_values x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.in_bounds x y) := by\n  unfold Spec.in_bounds; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.in_bounds\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.left_values x y) := by\n  unfold Spec.left_values; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.left_values\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.right_values x y) := by\n  unfold Spec.right_values; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.right_values\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {
+    "in_bounds": "The position is no greater than the length of the list.",
+    "left_values": "Every element before the position is at most the new number.",
+    "right_values": "Every element at or after the position is greater than the new number."
+   },
+   "error": "Lean can't run `Spec.right_values` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it return `Bool`), a quantifier without a bound of the form `i < n` or `a ∈ l`, or a `match`."
+  },
+  {
+   "stage": "write 1",
+   "round": 2,
+   "call": "a9fdb3d370ae",
+   "fixes": [],
+   "lean": "def countLe (l : List Nat) (n : Nat) : Nat :=\n  match l with\n  | [] => 0\n  | h :: t => (if h ≤ n then 1 else 0) + countLe t n\n\ndef impl (x : In) : Out := countLe x.1 x.2\n\n/-- The position is no greater than the length of the list. -/\ndef Spec.in_bounds (x : In) (y : Out) : Prop := y ≤ x.1.length\n\n/-- Every element before the position is at most the new number. -/\ndef Spec.left_values (x : In) (y : Out) : Prop :=\n  ∀ i, i < y → x.1[i]! ≤ x.2\n\n/-- Every element at or after the position is greater than the new number. -/\ndef Spec.right_values (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.1.length → (y ≤ i → x.2 < x.1[i]!)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.in_bounds x y ∧ Spec.left_values x y ∧ Spec.right_values x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.in_bounds x y) := by\n  unfold Spec.in_bounds; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.in_bounds\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.left_values x y) := by\n  unfold Spec.left_values; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.left_values\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.right_values x y) := by\n  unfold Spec.right_values; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.right_values\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "in_bounds": "The position is no greater than the length of the list.",
+    "left_values": "Every element before the position is at most the new number.",
+    "right_values": "Every element at or after the position is greater than the new number."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.015016,
+ "stage_usd": {
+  "spec": 0.015016
+ },
+ "log": [
+  [
+   101.3,
+   "write 1 1 no: Lean can't run `Spec.right_values` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it return `Boo"
+  ],
+  [
+   194.8,
+   "write 1 2 ok"
+  ],
+  [
+   276.7,
+   "round 0: impl differs on 0 of 1110; attacks {\"small change\":{\"pairs\":88,\"judged\":88,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":33,\"judged\":33,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   289.4,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 121 pairs judged)"
+  ],
+  [
+   290.0,
+   "FINISHED: first Spec only  $0.0150"
+  ]
+ ],
+ "seconds": 290.0,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 67.6
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 64.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.4
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 5.3
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 7.4
+  }
+ ],
+ "original": {
+  "examples": 13,
+  "generated": 1097,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [
+     [],
+     5
+    ],
+    0
+   ],
+   [
+    [
+     [
+      5
+     ],
+     5
+    ],
+    1
+   ],
+   [
+    [
+     [
+      5
+     ],
+     4
+    ],
+    0
+   ],
+   [
+    [
+     [
+      5
+     ],
+     6
+    ],
+    1
+   ],
+   [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     0
+    ],
+    0
+   ],
+   [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     1
+    ],
+    1
+   ],
+   [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     3
+    ],
+    3
+   ],
+   [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     9
+    ],
+    3
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef countLe (l : List Nat) (n : Nat) : Nat :=\n  match l with\n  | [] => 0\n  | h :: t => (if h ≤ n then 1 else 0) + countLe t n\n\ndef impl (x : In) : Out := countLe x.1 x.2\n\n/-- The position is no greater than the length of the list. -/\ndef Spec.in_bounds (x : In) (y : Out) : Prop := y ≤ x.1.length\n\n/-- Every element before the position is at most the new number. -/\ndef Spec.left_values (x : In) (y : Out) : Prop :=\n  ∀ i, i < y → x.1[i]! ≤ x.2\n\n/-- Every element at or after the position is greater than the new number. -/\ndef Spec.right_values (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.1.length → (y ≤ i → x.2 < x.1[i]!)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.in_bounds x y ∧ Spec.left_values x y ∧ Spec.right_values x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.in_bounds x y) := by\n  unfold Spec.in_bounds; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.in_bounds\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.left_values x y) := by\n  unfold Spec.left_values; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.left_values\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.right_values x y) := by\n  unfold Spec.right_values; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.right_values\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "in_bounds": "The position is no greater than the length of the list.",
+   "left_values": "Every element before the position is at most the new number.",
+   "right_values": "Every element at or after the position is greater than the new number."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1110,
+   "inputs": 1110,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 88,
+    "judged": 88,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 33,
+    "judged": 33,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 121,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.in_bounds",
+    "Spec.left_values",
+    "Spec.right_values"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def countLe (l : List Nat) (n : Nat) : Nat :=\n  match l with\n  | [] => 0\n  | h :: t => (if h ≤ n then 1 else 0) + countLe t n\n\ndef impl (x : In) : Out := countLe x.1 x.2\n\n/-- The position is no greater than the length of the list. -/\ndef Spec.in_bounds (x : In) (y : Out) : Prop := y ≤ x.1.length\n\n/-- Every element before the position is at most the new number. -/\ndef Spec.left_values (x : In) (y : Out) : Prop :=\n  ∀ i, i < y → x.1[i]! ≤ x.2\n\n/-- Every element at or after the position is greater than the new number. -/\ndef Spec.right_values (x : In) (y : Out) : Prop :=\n  ∀ i, i < x.1.length → (y ≤ i → x.2 < x.1[i]!)\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.in_bounds x y ∧ Spec.left_values x y ∧ Spec.right_values x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.in_bounds x y) := by\n  unfold Spec.in_bounds; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.in_bounds\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.left_values x y) := by\n  unfold Spec.left_values; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.left_values\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.right_values x y) := by\n  unfold Spec.right_values; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.right_values\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1110,
+    "inputs": 1110,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 88,
+     "judged": 88,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 33,
+     "judged": 33,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 121,
+   "picked": [],
+   "own": [
+    {
+     "x": [
+      [
+       1,
+       2,
+       2,
+       2,
+       3
+      ],
+      2
+     ],
+     "y": 4,
+     "original": 4
+    },
+    {
+     "x": [
+      [],
+      5
+     ],
+     "y": 0,
+     "original": 0
+    },
+    {
+     "x": [
+      [
+       5
+      ],
+      5
+     ],
+     "y": 1,
+     "original": 1
+    }
+   ]
+  },
+  "attempt": 1
+ }
+}

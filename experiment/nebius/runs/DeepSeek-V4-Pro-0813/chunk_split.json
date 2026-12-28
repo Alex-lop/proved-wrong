@@ -1,0 +1,352 @@
+{
+ "slug": "chunk_split",
+ "title": "Split text into chunks with a separator",
+ "what": "Splits each line of the text into chunks of the given number of characters (the last chunk of a line may be shorter), adds the separator after every chunk, and also puts the separator in place of every line break character (line feed, carriage return, U+2028, U+2029). A length of 0 means 76, an empty separator means a carriage return and line feed, and a negative length gives no answer.",
+ "repo": "https://github.com/locutusjs/locutus",
+ "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+ "path": "src/php/strings/chunk_split.ts",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+ "effort": null,
+ "started": "2026-12-28T04:01:02",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.2,
+   "prove": 0.2,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Char × Int × List Char\nabbrev Out := Option (List Char)\ndef valid (x : In) : Bool := x.1.all (fun c => decide (c.toNat < 65536)) && decide (-9007199254740992 < x.2.1) && decide (x.2.1 < 9007199254740992)\n",
+ "done": true,
+ "label": "reached our limit",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "1ea95e24da1dfec400580c854d6f23a92aa238e1bdcfcd0be09d27d3433092b9",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "048e5116e23c",
+   "finish": "stop",
+   "in_tokens": 1617,
+   "out_tokens": 19690,
+   "reasoning_tokens": 18834,
+   "seconds": 217.45,
+   "cost": 0.08010684000000001
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "25c908155308",
+   "finish": "stop",
+   "in_tokens": 3304,
+   "out_tokens": 14256,
+   "reasoning_tokens": 13438,
+   "seconds": 140.73,
+   "cost": 0.058848960000000006
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "7fe39b546e20",
+   "finish": "stop",
+   "in_tokens": 4960,
+   "out_tokens": 12658,
+   "reasoning_tokens": 11839,
+   "seconds": 109.76,
+   "cost": 0.05667288
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "8fc179b22d17",
+   "finish": "stop",
+   "in_tokens": 6478,
+   "out_tokens": 5523,
+   "reasoning_tokens": 4706,
+   "seconds": 56.43,
+   "cost": 0.02419612
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "048e5116e23c",
+   "fixes": [],
+   "lean": "namespace ChunkSplit\n\ndef isLineTerm (c : Char) : Bool :=\n  c = '\\n' || c = '\\r' || c.toNat = 8232 || c.toNat = 8233\n\ndef takeChunk (n : Nat) : List Char → List Char × List Char\n  | 0, cs => ([], cs)\n  | n + 1, [] => ([], [])\n  | n + 1, c :: cs =>\n    if isLineTerm c then\n      ([], c :: cs)\n    else\n      let (chunk, rest) := takeChunk n cs\n      (c :: chunk, rest)\n\ndef chunkSplit (N : Nat) : List Char → List (List Char)\n  | [] => [[]]\n  | c :: cs =>\n    if isLineTerm c then\n      [] :: chunkSplit N cs\n    else\n      let (chunkTail, rest) := takeChunk (N - 1) cs\n      let chunk := c :: chunkTail\n      chunk :: chunkSplit N rest\n\ndef intercalate (sep : List Char) : List (List Char) → List Char\n  | [] => []\n  | x :: xs =>\n    match xs with\n    | [] => x\n    | _ => x ++ sep ++ intercalate sep xs\n\ndef impl (x : In) : Out :=\n  let n := if x.2.1 = 0 then 76 else x.2.1\n  if n < 1 then\n    none\n  else\n    let sep := if x.2.2 = [] then ['\\r', '\\n'] else x.2.2\n    let N := Int.toNat n\n    some (intercalate sep (chunkSplit N x.1))\n\ninductive OutputRel : List Char → Nat → List Char → List Char → Prop where\n  | empty (N : Nat) (sep : List Char) :\n      OutputRel [] N sep []\n  | lineTerm (c : Char) (cs : List Char) (N : Nat) (sep : List Char) (tail : List Char) :\n      isLineTerm c = true →\n      OutputRel cs N sep tail →\n      OutputRel (c :: cs) N sep (sep ++ tail)\n  | chunk (c : Char) (cs : List Char) (N : Nat) (sep : List Char)\n          (chunk rest tail : List Char) :\n      isLineTerm c = false →\n      chunk ≠ [] →\n      chunk.length ≤ N →\n      (∀ a : Char, a ∈ chunk → ¬ isLineTerm a) →\n      (chunk.length = N ∨ rest = [] ∨ ∃ d : Char, ∃ ds : List Char, rest = d :: ds ∧ isLineTerm d) →\n      (c :: cs) = chunk ++ rest →\n      OutputRel rest N sep tail →\n      OutputRel (c :: cs) N sep (chunk ++ sep ++ tail)\n\n/-- If the chunk length is negative, the answer is none. -/\ndef Spec.negative_none (x : In) (y : Out) : Prop :=\n  x.2.1 < 0 → y = none\n\n/-- If the chunk length is nonnegative, the answer contains the output described by the line/chunk relation. -/\ndef Spec.nonnegative_output (x : In) (y : Out) : Prop :=\n  ¬ x.2.1 < 0 →\n    ∃ out : List Char,\n      y = some out ∧\n        OutputRel x.1\n          (if x.2.1 = 0 then 76 else Int.toNat x.2.1)\n          (if x.2.2 = [] then ['\\r', '\\n'] else x.2.2)\n          out\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.negative_none x y ∧ Spec.nonnegative_output x y\n\nend ChunkSplit\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.negative_none x y) := by\n  unfold Spec.negative_none; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.negative_none\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.nonnegative_output x y) := by\n  unfold Spec.nonnegative_output; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.nonnegative_output\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {
+    "negative_none": "If the chunk length is negative, the answer is none.",
+    "nonnegative_output": "If the chunk length is nonnegative, the answer contains the output described by the line/chunk relation."
+   },
+   "error": "Model.lean line 8: `| 0, cs => ([], cs)`\nType mismatch\n  fun x => ?m.4\nhas type\n  (x : ?m.2) → ?m.5 x\nbut is expected to have type\n  List Char × List Char\n\nModel.lean line 8: `| 0, cs => ([], cs)`\nfailed to synthesize instance of type class\n  OfNat (List Char) 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  List Char\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n\nModel.lean line 17: `def chunkSplit (N : Nat) : List Char → List (List Char)`\nfail to show termination for\n  ChunkSplit.chunkSplit\nwith errors\nfailed to infer structural recursion:\nNot considering parameter N of ChunkSplit.chunkSplit:\n  it is unchanged in the recursive calls\nCannot use parameter #2:\n  failed to eliminate recursive application\n    chunkSplit N rest\n\n\nfailed to prove termination, possible solutions:\n  - Use `have`-expressions to prove the remaining goals\n  - Use `termination_by` to specify a different well-founded relation\n  - Use `decreasing_by` to specify your own tactic for discharging this kind of goal\nc : Char\ncs : List Char\nh✝ : ¬isLineTerm c = true\nchunkTail rest : List Char\nchunk : List Char := c :: chunkTail\n⊢ sizeOf rest < 1 + (c.toNat + 4) + sizeOf cs\n\nModel.lean line 82: `instance (x : In) (y : Out) : Decidable (Spec.negative_none x y) := by`\nUnknown identifier `Spec.negative_none`\n\nModel.lean line 83: `unfold Spec.negative_none; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | a`\nUnknown identifier `Spec.negative_none`\n\nModel.lean line 86: `instance (x : In) (y : Out) : Decidable (Spec.nonnegative_output x y) := by`\nUnknown identifier `Spec.nonnegative_output`\n\nModel.lean line 87: `unfold Spec.nonnegative_output; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instanc`\nUnknown identifier `Spec.nonnegative_output`\n\nModel.lean line 90: `instance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by`\nFunction expected at\n  Spec\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  x\n\nHint: The identifier `Spec` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\n\nModel.lean line 91: `unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecid`\nTactic `unfold` failed: Local variable `Spec` has no definition"
+  },
+  {
+   "stage": "write 1",
+   "round": 2,
+   "call": "25c908155308",
+   "fixes": [],
+   "lean": "namespace ChunkSplit\n\ndef isLineTerm (c : Char) : Bool :=\n  c = '\\n' || c = '\\r' || c.toNat = 8232 || c.toNat = 8233\n\ndef go (sep : List Char) (N : Nat) : List Char → List Char → List Char → List Char\n  | [], cur, out => out ++ cur\n  | c :: cs, cur, out =>\n      if isLineTerm c then\n        let newOut := if cur = [] then out ++ sep else out ++ cur ++ sep ++ sep\n        go sep N cs [] newOut\n      else\n        let newCur := cur ++ [c]\n        if newCur.length = N then\n          go sep N cs [] (out ++ newCur ++ sep)\n        else\n          go sep N cs newCur out\n\ndef hasLineTermAtEnd : List Char → Bool\n  | [] => false\n  | [c] => isLineTerm c\n  | _ :: cs => hasLineTermAtEnd cs\n\ndef impl (x : In) : Out :=\n  let n := if x.2.1 = 0 then 76 else x.2.1\n  if n < 1 then\n    none\n  else\n    let sep := if x.2.2 = [] then ['\\r', '\\n'] else x.2.2\n    if x.1 = [] then\n      some []\n    else\n      let N := Int.toNat n\n      let body := x.1\n      let processed := go sep N body [] []\n      let trailing := if hasLineTermAtEnd body then [] else sep\n      some (processed ++ trailing)\n\ndef intercalate (sep : List Char) : List (List Char) → List Char\n  | [] => []\n  | [x] => x\n  | x :: xs => x ++ sep ++ intercalate sep xs\n\ninductive ChunksRel : Nat → List Char → List (List Char) → Prop where\n  | empty (N : Nat) : ChunksRel N [] [[]]\n  | lineTerm (N : Nat) (c : Char) (cs : List Char) (chunks : List (List Char)) :\n      isLineTerm c = true →\n      ChunksRel N cs chunks →\n      ChunksRel N (c :: cs) ([] :: chunks)\n  | chunk (N : Nat) (chunk rest : List Char) (cs chunks : List (List Char)) :\n      chunk ≠ [] →\n      chunk.length ≤ N →\n      (∀ a : Char, a ∈ chunk → isLineTerm a = false) →\n      (chunk.length = N ∨ rest = [] ∨ ∃ d : Char, ∃ ds : List Char, rest = d :: ds ∧ isLineTerm d = true) →\n      cs = chunk ++ rest →\n      ChunksRel N rest chunks →\n      ChunksRel N cs (chunk :: chunks)\n\ndef spec_negative_none (x : In) (y : Out) : Prop :=\n  x.2.1 < 0 → y = none\n\ndef spec_nonnegative_output (x : In) (y : Out) : Prop :=\n  ¬ x.2.1 < 0 →\n    let N := if x.2.1 = 0 then 76 else Int.toNat x.2.1\n    let sep := if x.2.2 = [] then ['\\r', '\\n'] else x.2.2\n    ∃ chunks : List (List Char),\n      y = some (intercalate sep chunks) ∧ ChunksRel N x.1 chunks\n\ndef Spec (x : In) (y : Out) : Prop :=\n  spec_negative_none x y ∧ spec_nonnegative_output x y\n\nend ChunkSplit\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (spec_negative_none x y) := by\n  unfold spec_negative_none; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide spec_negative_none\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (spec_nonnegative_output x y) := by\n  unfold spec_nonnegative_output; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide spec_nonnegative_output\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {},
+   "error": "Model.lean line 56: `cs = chunk ++ rest →`\nType mismatch\n  chunk ++ rest\nhas type\n  List Char\nbut is expected to have type\n  List (List Char)\n\nModel.lean line 58: `ChunksRel N cs (chunk :: chunks)`\nApplication type mismatch: The argument\n  cs\nhas type\n  List (List Char)\nbut is expected to have type\n  List Char\nin the application\n  ChunksRel N cs\n\nModel.lean line 68: `y = some (intercalate sep chunks) ∧ ChunksRel N x.1 chunks`\nUnknown identifier `ChunksRel`\n\nModel.lean line 77: `instance (x : In) (y : Out) : Decidable (spec_negative_none x y) := by`\nFunction expected at\n  spec_negative_none\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  x\n\nHint: The identifier `spec_negative_none` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\n\nModel.lean line 78: `unfold spec_negative_none; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | a`\nTactic `unfold` failed: Local variable `spec_negative_none` has no definition\n\nModel.lean line 81: `instance (x : In) (y : Out) : Decidable (spec_nonnegative_output x y) := by`\nFunction expected at\n  spec_nonnegative_output\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  x\n\nHint: The identifier `spec_nonnegative_output` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\n\nModel.lean line 82: `unfold spec_nonnegative_output; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instanc`\nTactic `unfold` failed: Local variable `spec_nonnegative_output` has no definition\n\nModel.lean line 85: `instance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by`\nFunction expected at\n  Spec\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  x\n\nHint: The identifier `Spec` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\n\nModel.lean line 86: `unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecid`\nTactic `unfold` failed: Local variable `Spec` has no definition"
+  },
+  {
+   "stage": "write 1",
+   "round": 3,
+   "call": "7fe39b546e20",
+   "fixes": [],
+   "lean": "namespace ChunkSplit\n\ndef isLineTerm (c : Char) : Bool :=\n  c = '\\n' || c = '\\r' || c.toNat = 8232 || c.toNat = 8233\n\ndef intercalate (sep : List Char) : List (List Char) → List Char\n  | [] => []\n  | [x] => x\n  | x :: xs => x ++ sep ++ intercalate sep xs\n\ndef chunkSplitGo (N : Nat) : List Char → List (List Char) → List Char → List (List Char)\n  | [], acc, cur => List.reverse (cur :: acc)\n  | c :: cs, acc, cur =>\n      if isLineTerm c then\n        chunkSplitGo N cs ([] :: cur :: acc) []\n      else\n        let newCur := cur ++ [c]\n        if newCur.length = N then\n          chunkSplitGo N cs (newCur :: acc) []\n        else\n          chunkSplitGo N cs acc newCur\n\ndef chunksOf (N : Nat) (body : List Char) : List (List Char) :=\n  chunkSplitGo N body [] []\n\ndef impl (x : In) : Out :=\n  let n := if x.2.1 = 0 then 76 else x.2.1\n  if n < 1 then\n    none\n  else\n    let sep := if x.2.2 = [] then ['\\r', '\\n'] else x.2.2\n    let N := Int.toNat n\n    some (intercalate sep (chunksOf N x.1))\n\ninductive OutputRel : Nat → List Char → List Char → List Char → Prop where\n  | empty (N : Nat) (sep : List Char) :\n      OutputRel N [] sep []\n  | lineTerm (N : Nat) (c : Char) (cs : List Char) (sep : List Char) (tail : List Char) :\n      isLineTerm c = true →\n      OutputRel N cs sep tail →\n      OutputRel N (c :: cs) sep (sep ++ tail)\n  | chunk (N : Nat) (c : Char) (cs : List Char) (sep : List Char)\n          (chunk rest tail : List Char) :\n      isLineTerm c = false →\n      chunk ≠ [] →\n      chunk.length ≤ N →\n      (∀ a : Char, a ∈ chunk → isLineTerm a = false) →\n      (chunk.length = N ∨ rest = [] ∨ ∃ d : Char, ∃ ds : List Char, rest = d :: ds ∧ isLineTerm d = true) →\n      (c :: cs) = chunk ++ rest →\n      OutputRel N rest sep tail →\n      OutputRel N (c :: cs) sep (chunk ++ sep ++ tail)\n\n/-- If the chunk length is negative, the answer is none. -/\ndef spec_negative_none (x : In) (y : Out) : Prop :=\n  x.2.1 < 0 → y = none\n\n/-- If the chunk length is nonnegative, the output is described by the line/chunk relation. -/\ndef spec_nonnegative_output (x : In) (y : Out) : Prop :=\n  ¬ x.2.1 < 0 →\n    let N := if x.2.1 = 0 then 76 else Int.toNat x.2.1\n    let sep := if x.2.2 = [] then ['\\r', '\\n'] else x.2.2\n    ∃ out : List Char, y = some out ∧ OutputRel N x.1 sep out\n\ndef Spec (x : In) (y : Out) : Prop :=\n  spec_negative_none x y ∧ spec_nonnegative_output x y\n\nend ChunkSplit\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (spec_negative_none x y) := by\n  unfold spec_negative_none; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide spec_negative_none\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (spec_nonnegative_output x y) := by\n  unfold spec_nonnegative_output; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide spec_nonnegative_output\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {},
+   "error": "Model.lean line 72: `instance (x : In) (y : Out) : Decidable (spec_negative_none x y) := by`\nFunction expected at\n  spec_negative_none\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  x\n\nHint: The identifier `spec_negative_none` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\n\nModel.lean line 73: `unfold spec_negative_none; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | a`\nTactic `unfold` failed: Local variable `spec_negative_none` has no definition\n\nModel.lean line 76: `instance (x : In) (y : Out) : Decidable (spec_nonnegative_output x y) := by`\nFunction expected at\n  spec_nonnegative_output\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  x\n\nHint: The identifier `spec_nonnegative_output` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\n\nModel.lean line 77: `unfold spec_nonnegative_output; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instanc`\nTactic `unfold` failed: Local variable `spec_nonnegative_output` has no definition\n\nModel.lean line 80: `instance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by`\nFunction expected at\n  Spec\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  x\n\nHint: The identifier `Spec` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\n\nModel.lean line 81: `unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecid`\nTactic `unfold` failed: Local variable `Spec` has no definition"
+  },
+  {
+   "stage": "write 1",
+   "round": 4,
+   "call": "8fc179b22d17",
+   "fixes": [],
+   "lean": "def isLineTerm (c : Char) : Bool :=\n  c = '\\n' || c = '\\r' || c.toNat = 8232 || c.toNat = 8233\n\ndef intercalate (sep : List Char) : List (List Char) → List Char\n  | [] => []\n  | [x] => x\n  | x :: xs => x ++ sep ++ intercalate sep xs\n\ndef chunkSplitGo (N : Nat) (cs : List Char) (acc : List (List Char)) (cur : List Char) : List (List Char) :=\n  match cs with\n  | [] => List.reverse (cur :: acc)\n  | c :: rest =>\n      if isLineTerm c then\n        chunkSplitGo N rest ([] :: cur :: acc) []\n      else\n        let newCur := cur ++ [c]\n        if newCur.length = N then\n          chunkSplitGo N rest (newCur :: acc) []\n        else\n          chunkSplitGo N rest acc newCur\n\ndef chunksOf (N : Nat) (body : List Char) : List (List Char) :=\n  chunkSplitGo N body [] []\n\ndef impl (x : In) : Out :=\n  let n := if x.2.1 = 0 then 76 else x.2.1\n  if n < 1 then\n    none\n  else\n    let sep := if x.2.2 = [] then ['\\r', '\\n'] else x.2.2\n    let N := Int.toNat n\n    some (intercalate sep (chunksOf N x.1))\n\ninductive OutputRel : Nat → List Char → List Char → List Char → Prop where\n  | empty (N : Nat) (sep : List Char) :\n      OutputRel N [] sep []\n  | lineTerm (N : Nat) (c : Char) (cs : List Char) (sep : List Char) (tail : List Char) :\n      isLineTerm c = true →\n      OutputRel N cs sep tail →\n      OutputRel N (c :: cs) sep (sep ++ tail)\n  | chunk (N : Nat) (c : Char) (cs : List Char) (sep : List Char)\n          (chunk rest tail : List Char) :\n      isLineTerm c = false →\n      chunk ≠ [] →\n      chunk.length ≤ N →\n      (∀ a : Char, a ∈ chunk → isLineTerm a = false) →\n      (chunk.length = N ∨ rest = [] ∨ ∃ d : Char, ∃ ds : List Char, rest = d :: ds ∧ isLineTerm d = true) →\n      (c :: cs) = chunk ++ rest →\n      OutputRel N rest sep tail →\n      OutputRel N (c :: cs) sep (chunk ++ sep ++ tail)\n\n/-- If the chunk length is negative, the answer is none. -/\ndef spec_negative_none (x : In) (y : Out) : Prop :=\n  x.2.1 < 0 → y = none\n\n/-- If the chunk length is nonnegative, the output is described by the line/chunk relation. -/\ndef spec_nonnegative_output (x : In) (y : Out) : Prop :=\n  ¬ x.2.1 < 0 →\n    let N := if x.2.1 = 0 then 76 else Int.toNat x.2.1\n    let sep := if x.2.2 = [] then ['\\r', '\\n'] else x.2.2\n    ∃ out : List Char, y = some out ∧ OutputRel N x.1 sep out\n\ndef Spec (x : In) (y : Out) : Prop :=\n  spec_negative_none x y ∧ spec_nonnegative_output x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (spec_negative_none x y) := by\n  unfold spec_negative_none; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide spec_negative_none\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (spec_nonnegative_output x y) := by\n  unfold spec_nonnegative_output; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide spec_nonnegative_output\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {},
+   "error": "Model.lean line 73: `instance (x : In) (y : Out) : Decidable (spec_nonnegative_output x y) := by`\nunsolved goals\ncase isTrue.isTrue\nx : In\ny : Out\nh✝¹ : x.snd.fst = 0\nh✝ : x.snd.snd = []\n⊢ Decidable (¬x.snd.fst < 0 → ∃ out, y = some out ∧ OutputRel 76 x.fst ['\\x0d', '\\n'] out)\n\ncase isTrue.isFalse\nx : In\ny : Out\nh✝¹ : x.snd.fst = 0\nh✝ : ¬x.snd.snd = []\n⊢ Decidable (¬x.snd.fst < 0 → ∃ out, y = some out ∧ OutputRel 76 x.fst x.snd.snd out)\n\ncase isFalse.isTrue\nx : In\ny : Out\nh✝¹ : ¬x.snd.fst = 0\nh✝ : x.snd.snd = []\n⊢ Decidable (¬x.snd.fst < 0 → ∃ out, y = some out ∧ OutputRel x.snd.fst.toNat x.fst ['\\x0d', '\\n'] out)\n\ncase isFalse.isFalse\nx : In\ny : Out\nh✝¹ : ¬x.snd.fst = 0\nh✝ : ¬x.snd.snd = []\n⊢ Decidable (¬x.snd.fst < 0 → ∃ out, y = some out ∧ OutputRel x.snd.fst.toNat x.fst x.snd.snd out)"
+  }
+ ],
+ "cost_usd": 0.219825,
+ "stage_usd": {
+  "spec": 0.219825
+ },
+ "log": [
+  [
+   218.9,
+   "write 1 1 no: Model.lean line 8: `| 0, cs => ([], cs)` Type mismatch   fun x => ?m.4 has type   (x : ?m.2) → ?m.5 x but is expected to have type   List Char × List "
+  ],
+  [
+   362.8,
+   "write 1 2 no: Model.lean line 56: `cs = chunk ++ rest →` Type mismatch   chunk ++ rest has type   List Char but is expected to have type   List (List Char)  Model.l"
+  ],
+  [
+   494.7,
+   "write 1 3 no: Model.lean line 72: `instance (x : In) (y : Out) : Decidable (spec_negative_none x y) := by` Function expected at   spec_negative_none but this term h"
+  ],
+  [
+   552.5,
+   "write 1 4 no: Model.lean line 73: `instance (x : In) (y : Out) : Decidable (spec_nonnegative_output x y) := by` unsolved goals case isTrue.isTrue x : In y : Out h✝¹"
+  ],
+  [
+   552.7,
+   "FINISHED: reached our limit the $0.20 for one function in the spec stage is used up $0.2198"
+  ]
+ ],
+ "seconds": 552.7,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 1.1
+  },
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 3.1
+  },
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 22.0
+  },
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 1.4
+  }
+ ],
+ "original": {
+  "examples": 30,
+  "generated": 1093,
+  "answers_none": 141,
+  "shown_to_model": [
+   [
+    [
+     [],
+     [
+      0,
+      []
+     ]
+    ],
+    {
+     "some": []
+    }
+   ],
+   [
+    [
+     [],
+     [
+      -1,
+      [
+       "*"
+      ]
+     ]
+    ],
+    null
+   ],
+   [
+    [
+     [
+      "a",
+      "b"
+     ],
+     [
+      1,
+      [
+       "*"
+      ]
+     ]
+    ],
+    {
+     "some": [
+      "a",
+      "*",
+      "b",
+      "*"
+     ]
+    }
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      0,
+      [
+       "*"
+      ]
+     ]
+    ],
+    {
+     "some": [
+      "a",
+      "b",
+      "c",
+      "*"
+     ]
+    }
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      -1,
+      [
+       "*"
+      ]
+     ]
+    ],
+    null
+   ],
+   [
+    [
+     [
+      "a",
+      " ",
+      "b",
+      " ",
+      "c"
+     ],
+     [
+      5,
+      [
+       "|"
+      ]
+     ]
+    ],
+    {
+     "some": [
+      "a",
+      "|",
+      "|",
+      "b",
+      "|",
+      "|",
+      "c",
+      "|"
+     ]
+    }
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      4294967297,
+      [
+       "*"
+      ]
+     ]
+    ],
+    {
+     "some": [
+      "a",
+      "b",
+      "c",
+      "*"
+     ]
+    }
+   ],
+   [
+    [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      9007199254740991,
+      [
+       "*"
+      ]
+     ]
+    ],
+    {
+     "some": [
+      "a",
+      "b",
+      "c",
+      "*"
+     ]
+    }
+   ]
+  ]
+ },
+ "rounds": [],
+ "why": "the $0.20 for one function in the spec stage is used up"
+}

@@ -1,0 +1,486 @@
+{
+ "slug": "chunk-boxes",
+ "title": "Chunk: split a list into groups (Underscore)",
+ "what": "It cuts a list into groups of a chosen size, with any leftovers in the last group. A size of 0 gives no groups at all.",
+ "repo": "jashkenas/underscore",
+ "commit": "6b47c22d0271cc166391de342a71b024a609a48c",
+ "path": "modules/chunk.js",
+ "license": "MIT",
+ "language": "js",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "effort": null,
+ "started": "2026-12-28T04:31:13",
+ "limits": {
+  "spec_rounds": 4,
+  "prove_rounds": 5,
+  "attempts": 2,
+  "airtight_rounds": 4,
+  "repairs": 4,
+  "inputs": 1100,
+  "cheats": 10,
+  "dollars": {
+   "spec": 0.1,
+   "prove": 0.1,
+   "repair": 0.2
+  }
+ },
+ "freeze": "0d87b940fb039b5871290abfff0dc9151a2e9f79fae4062f315c36e717ed96ae",
+ "task": "abbrev In := List Nat × Nat\nabbrev Out := List (List Nat)\ndef valid (x : In) : Bool := x.1.all (fun n => Nat.ble n 9007199254740991)\n",
+ "done": true,
+ "label": "first Spec only",
+ "prompts": {
+  "bench": "810355bbd677dc55",
+  "cheat": "ec908f8a74226c4e",
+  "errors": "727f8001dd2fd955",
+  "prove": "5002981bbc0b971b",
+  "prove_last": "57efddb7896bb5c7",
+  "repair": "b34acaec98449e05",
+  "spec": "cfb92fcbff1b0a1a",
+  "spec_errors": "9864d40c4e468561",
+  "write": "810355bbd677dc55"
+ },
+ "original_sha256": "737cd76ce975475979208ac18e6616ec8429cfc2f82b34446eec9f56bbed268a",
+ "calls": [
+  {
+   "stage": "write 1",
+   "replayed": true,
+   "id": "27b001728bdb",
+   "finish": "stop",
+   "in_tokens": 1259,
+   "out_tokens": 15470,
+   "reasoning_tokens": 14962,
+   "seconds": 167.43,
+   "cost": 0.018753540000000003
+  },
+  {
+   "stage": "write 1",
+   "replayed": false,
+   "id": "bf7d4aedfeaa",
+   "finish": "stop",
+   "in_tokens": 1859,
+   "out_tokens": 8953,
+   "reasoning_tokens": 8445,
+   "seconds": 115.86,
+   "cost": 0.010962612000000002
+  },
+  {
+   "stage": "cheat 0",
+   "replayed": false,
+   "id": "1da4ce5ab0c4",
+   "finish": "stop",
+   "in_tokens": 1586,
+   "out_tokens": 4086,
+   "reasoning_tokens": 4082,
+   "seconds": 21.42,
+   "cost": 0.005379
+  }
+ ],
+ "specs": [
+  {
+   "stage": "write 1",
+   "round": 1,
+   "call": "27b001728bdb",
+   "fixes": [],
+   "lean": "def impl (x : In) : Out :=\n  if x.2 = 0 then\n    []\n  else\n    let l := x.1\n    let c := x.2\n    let n := (l.length + c - 1) / c\n    List.map (fun i => List.take c (List.drop (i * c) l)) (List.range n)\n\ndef flattenEq : Out → List Nat → Bool\n  | [], l => l.isEmpty\n  | g :: gs, l =>\n      (g == List.take g.length l) && flattenEq gs (List.drop g.length l)\n\n/-- A chunk size of zero gives no groups. -/\ndef Spec.zero_size (x : In) (y : Out) : Prop := x.2 = 0 → y = []\n\n/-- Every group in a positive-size result is nonempty. -/\ndef Spec.groups_nonempty (x : In) (y : Out) : Prop :=\n  x.2 > 0 → ∀ i, i < y.length → 0 < (y[i]!).length\n\n/-- Every group except the last has the chosen size when the chunk size is positive. -/\ndef Spec.nonlast_sizes (x : In) (y : Out) : Prop :=\n  x.2 > 0 → ∀ i, i + 1 < y.length → (y[i]!).length = x.2\n\n/-- The last group has length at most the chosen size when the chunk size is positive. -/\ndef Spec.last_size_le (x : In) (y : Out) : Prop :=\n  x.2 > 0 → ∀ i, i < y.length → i + 1 = y.length → (y[i]!).length ≤ x.2\n\n/-- The concatenation of all groups is the original list when the chunk size is positive. -/\ndef Spec.concat_eq (x : In) (y : Out) : Prop :=\n  x.2 > 0 → flattenEq y x.1 = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.zero_size x y ∧\n  Spec.groups_nonempty x y ∧\n  Spec.nonlast_sizes x y ∧\n  Spec.last_size_le x y ∧\n  Spec.concat_eq x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.zero_size x y) := by\n  unfold Spec.zero_size; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.zero_size\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.groups_nonempty x y) := by\n  unfold Spec.groups_nonempty; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.groups_nonempty\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.nonlast_sizes x y) := by\n  unfold Spec.nonlast_sizes; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.nonlast_sizes\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.last_size_le x y) := by\n  unfold Spec.last_size_le; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.last_size_le\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.concat_eq x y) := by\n  unfold Spec.concat_eq; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.concat_eq\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": false,
+   "plain": {
+    "zero_size": "A chunk size of zero gives no groups.",
+    "groups_nonempty": "Every group in a positive-size result is nonempty.",
+    "nonlast_sizes": "Every group except the last has the chosen size when the chunk size is positive.",
+    "last_size_le": "The last group has length at most the chosen size when the chunk size is positive.",
+    "concat_eq": "The concatenation of all groups is the original list when the chunk size is positive."
+   },
+   "error": "Lean can't run `Spec.nonlast_sizes` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it return `Bool`), a quantifier without a bound of the form `i < n` or `a ∈ l`, or a `match`."
+  },
+  {
+   "stage": "write 1",
+   "round": 2,
+   "call": "bf7d4aedfeaa",
+   "fixes": [],
+   "lean": "def impl (x : In) : Out :=\n  if x.2 = 0 then\n    []\n  else\n    let l := x.1\n    let c := x.2\n    let n := (l.length + c - 1) / c\n    List.map (fun i => List.take c (List.drop (i * c) l)) (List.range n)\n\ndef flattenEq : Out → List Nat → Bool\n  | [], l => l.isEmpty\n  | g :: gs, l =>\n      (g == List.take g.length l) && flattenEq gs (List.drop g.length l)\n\n/-- A chunk size of zero gives no groups. -/\ndef Spec.zero_size (x : In) (y : Out) : Prop := x.2 = 0 → y = []\n\n/-- Every group in a positive-size result is nonempty. -/\ndef Spec.groups_nonempty (x : In) (y : Out) : Prop :=\n  x.2 > 0 → ∀ i, i < y.length → 0 < (y[i]!).length\n\n/-- Every group except the last has the chosen size when the chunk size is positive. -/\ndef Spec.nonlast_sizes (x : In) (y : Out) : Prop :=\n  x.2 > 0 → ∀ i, i < y.length - 1 → (y[i]!).length = x.2\n\n/-- The last group has length at most the chosen size when the chunk size is positive. -/\ndef Spec.last_size_le (x : In) (y : Out) : Prop :=\n  x.2 > 0 → ∀ i, i < y.length → i + 1 = y.length → (y[i]!).length ≤ x.2\n\n/-- The concatenation of all groups is the original list when the chunk size is positive. -/\ndef Spec.concat_eq (x : In) (y : Out) : Prop :=\n  x.2 > 0 → flattenEq y x.1 = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.zero_size x y ∧\n  Spec.groups_nonempty x y ∧\n  Spec.nonlast_sizes x y ∧\n  Spec.last_size_le x y ∧\n  Spec.concat_eq x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.zero_size x y) := by\n  unfold Spec.zero_size; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.zero_size\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.groups_nonempty x y) := by\n  unfold Spec.groups_nonempty; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.groups_nonempty\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.nonlast_sizes x y) := by\n  unfold Spec.nonlast_sizes; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.nonlast_sizes\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.last_size_le x y) := by\n  unfold Spec.last_size_le; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.last_size_le\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.concat_eq x y) := by\n  unfold Spec.concat_eq; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.concat_eq\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+   "ok": true,
+   "plain": {
+    "zero_size": "A chunk size of zero gives no groups.",
+    "groups_nonempty": "Every group in a positive-size result is nonempty.",
+    "nonlast_sizes": "Every group except the last has the chosen size when the chunk size is positive.",
+    "last_size_le": "The last group has length at most the chosen size when the chunk size is positive.",
+    "concat_eq": "The concatenation of all groups is the original list when the chunk size is positive."
+   },
+   "error": ""
+  }
+ ],
+ "cost_usd": 0.035096,
+ "stage_usd": {
+  "spec": 0.035096
+ },
+ "log": [
+  [
+   31.4,
+   "write 1 1 no: Lean can't run `Spec.nonlast_sizes` on examples. Something in it has no decision procedure: a recursive helper that returns `Prop` (make it return `Bo"
+  ],
+  [
+   162.3,
+   "write 1 2 ok"
+  ],
+  [
+   227.9,
+   "round 0: impl differs on 0 of 1110; attacks {\"small change\":{\"pairs\":1218,\"judged\":1218,\"accepted\":0,\"no_result\":0},\"every small answer\":{\"pairs\":7495,\"judged\":7495,\"accepted\":0,\"no_result\":0},\"the model\":{\"pairs\":0,\"judged\":0,\"accepted\":0,\"no_result\":0,\"no_answer_from_the_original\":0}}"
+  ],
+  [
+   242.5,
+   "first Spec: none found (0 confirmed by the kernel, 0 it could not settle, 8713 pairs judged)"
+  ],
+  [
+   242.7,
+   "FINISHED: first Spec only  $0.0351"
+  ]
+ ],
+ "restarts": [
+  {
+   "error": "killed",
+   "cost_usd": 0.018754,
+   "had_first_spec": false
+  }
+ ],
+ "seconds": 242.7,
+ "boxes": [
+  {
+   "where": "docker",
+   "exit": 1,
+   "seconds": 31.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 2.2
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 5.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 7.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 14.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.1
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 11.7
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 4.0
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 10.5
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 10.9
+  },
+  {
+   "where": "docker",
+   "exit": 0,
+   "seconds": 3.7
+  }
+ ],
+ "original": {
+  "examples": 12,
+  "generated": 1098,
+  "answers_none": 0,
+  "shown_to_model": [
+   [
+    [
+     [],
+     3
+    ],
+    []
+   ],
+   [
+    [
+     [],
+     0
+    ],
+    []
+   ],
+   [
+    [
+     [
+      7
+     ],
+     1
+    ],
+    [
+     [
+      7
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     0
+    ],
+    []
+   ],
+   [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     1
+    ],
+    [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     3
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     2
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ]
+  ]
+ },
+ "rounds": [],
+ "attempt": 1,
+ "first_spec": {
+  "lean": "import Task\ndef impl (x : In) : Out :=\n  if x.2 = 0 then\n    []\n  else\n    let l := x.1\n    let c := x.2\n    let n := (l.length + c - 1) / c\n    List.map (fun i => List.take c (List.drop (i * c) l)) (List.range n)\n\ndef flattenEq : Out → List Nat → Bool\n  | [], l => l.isEmpty\n  | g :: gs, l =>\n      (g == List.take g.length l) && flattenEq gs (List.drop g.length l)\n\n/-- A chunk size of zero gives no groups. -/\ndef Spec.zero_size (x : In) (y : Out) : Prop := x.2 = 0 → y = []\n\n/-- Every group in a positive-size result is nonempty. -/\ndef Spec.groups_nonempty (x : In) (y : Out) : Prop :=\n  x.2 > 0 → ∀ i, i < y.length → 0 < (y[i]!).length\n\n/-- Every group except the last has the chosen size when the chunk size is positive. -/\ndef Spec.nonlast_sizes (x : In) (y : Out) : Prop :=\n  x.2 > 0 → ∀ i, i < y.length - 1 → (y[i]!).length = x.2\n\n/-- The last group has length at most the chosen size when the chunk size is positive. -/\ndef Spec.last_size_le (x : In) (y : Out) : Prop :=\n  x.2 > 0 → ∀ i, i < y.length → i + 1 = y.length → (y[i]!).length ≤ x.2\n\n/-- The concatenation of all groups is the original list when the chunk size is positive. -/\ndef Spec.concat_eq (x : In) (y : Out) : Prop :=\n  x.2 > 0 → flattenEq y x.1 = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.zero_size x y ∧\n  Spec.groups_nonempty x y ∧\n  Spec.nonlast_sizes x y ∧\n  Spec.last_size_le x y ∧\n  Spec.concat_eq x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.zero_size x y) := by\n  unfold Spec.zero_size; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.zero_size\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.groups_nonempty x y) := by\n  unfold Spec.groups_nonempty; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.groups_nonempty\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.nonlast_sizes x y) := by\n  unfold Spec.nonlast_sizes; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.nonlast_sizes\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.last_size_le x y) := by\n  unfold Spec.last_size_le; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.last_size_le\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.concat_eq x y) := by\n  unfold Spec.concat_eq; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.concat_eq\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "plain": {
+   "zero_size": "A chunk size of zero gives no groups.",
+   "groups_nonempty": "Every group in a positive-size result is nonempty.",
+   "nonlast_sizes": "Every group except the last has the chosen size when the chunk size is positive.",
+   "last_size_le": "The last group has length at most the chosen size when the chunk size is positive.",
+   "concat_eq": "The concatenation of all groups is the original list when the chunk size is positive."
+  },
+  "attempt": 1,
+  "tested": {
+   "asked": 1110,
+   "inputs": 1110,
+   "disagreements": 0,
+   "first": []
+  },
+  "attacks": {
+   "small change": {
+    "pairs": 1218,
+    "judged": 1218,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "every small answer": {
+    "pairs": 7495,
+    "judged": 7495,
+    "accepted": 0,
+    "no_result": 0
+   },
+   "the model": {
+    "pairs": 0,
+    "judged": 0,
+    "accepted": 0,
+    "no_result": 0,
+    "no_answer_from_the_original": 0
+   }
+  },
+  "judged": 8713,
+  "verdict": "none found",
+  "loopholes": [],
+  "unsettled": 0,
+  "settles_its_own_answers": [
+   true,
+   true,
+   true
+  ],
+  "facts": {
+   "clauses": [
+    "Spec.zero_size",
+    "Spec.groups_nonempty",
+    "Spec.nonlast_sizes",
+    "Spec.last_size_le",
+    "Spec.concat_eq"
+   ],
+   "equation_clauses": [],
+   "opaque_in_impl": [],
+   "opaque_in_spec": [],
+   "shared_with_impl": [],
+   "spec_computes_with": [],
+   "spec_uses_impl": false
+  },
+  "proved": null
+ },
+ "resume": {
+  "next": "prove",
+  "code": "def impl (x : In) : Out :=\n  if x.2 = 0 then\n    []\n  else\n    let l := x.1\n    let c := x.2\n    let n := (l.length + c - 1) / c\n    List.map (fun i => List.take c (List.drop (i * c) l)) (List.range n)\n\ndef flattenEq : Out → List Nat → Bool\n  | [], l => l.isEmpty\n  | g :: gs, l =>\n      (g == List.take g.length l) && flattenEq gs (List.drop g.length l)\n\n/-- A chunk size of zero gives no groups. -/\ndef Spec.zero_size (x : In) (y : Out) : Prop := x.2 = 0 → y = []\n\n/-- Every group in a positive-size result is nonempty. -/\ndef Spec.groups_nonempty (x : In) (y : Out) : Prop :=\n  x.2 > 0 → ∀ i, i < y.length → 0 < (y[i]!).length\n\n/-- Every group except the last has the chosen size when the chunk size is positive. -/\ndef Spec.nonlast_sizes (x : In) (y : Out) : Prop :=\n  x.2 > 0 → ∀ i, i < y.length - 1 → (y[i]!).length = x.2\n\n/-- The last group has length at most the chosen size when the chunk size is positive. -/\ndef Spec.last_size_le (x : In) (y : Out) : Prop :=\n  x.2 > 0 → ∀ i, i < y.length → i + 1 = y.length → (y[i]!).length ≤ x.2\n\n/-- The concatenation of all groups is the original list when the chunk size is positive. -/\ndef Spec.concat_eq (x : In) (y : Out) : Prop :=\n  x.2 > 0 → flattenEq y x.1 = true\n\ndef Spec (x : In) (y : Out) : Prop :=\n  Spec.zero_size x y ∧\n  Spec.groups_nonempty x y ∧\n  Spec.nonlast_sizes x y ∧\n  Spec.last_size_le x y ∧\n  Spec.concat_eq x y\n\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.zero_size x y) := by\n  unfold Spec.zero_size; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.zero_size\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.groups_nonempty x y) := by\n  unfold Spec.groups_nonempty; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.groups_nonempty\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.nonlast_sizes x y) := by\n  unfold Spec.nonlast_sizes; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.nonlast_sizes\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.last_size_le x y) := by\n  unfold Spec.last_size_le; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.last_size_le\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance (x : In) (y : Out) : Decidable (Spec.concat_eq x y) := by\n  unfold Spec.concat_eq; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec.concat_eq\"\nset_option synthInstance.maxHeartbeats 200000 in\nset_option synthInstance.maxSize 2000 in\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by\n  unfold Spec; first | infer_instance | (dsimp only; infer_instance) | (split <;> infer_instance) | (dsimp only; repeat' (first | infer_instance | apply instDecidableAnd | apply instDecidableOr | apply instDecidableForall | (refine @Nat.decidableBallLT _ _ (fun _ _ => ?_)) | split)) | fail \"cannot decide Spec\"\n",
+  "a": {
+   "tested": {
+    "asked": 1110,
+    "inputs": 1110,
+    "disagreements": 0,
+    "first": []
+   },
+   "attacks": {
+    "small change": {
+     "pairs": 1218,
+     "judged": 1218,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "every small answer": {
+     "pairs": 7495,
+     "judged": 7495,
+     "accepted": 0,
+     "no_result": 0
+    },
+    "the model": {
+     "pairs": 0,
+     "judged": 0,
+     "accepted": 0,
+     "no_result": 0,
+     "no_answer_from_the_original": 0
+    }
+   },
+   "judged": 8713,
+   "picked": [],
+   "own": [
+    {
+     "x": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      3
+     ],
+     "y": [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ]
+     ],
+     "original": [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ]
+     ]
+    },
+    {
+     "x": [
+      [],
+      3
+     ],
+     "y": [],
+     "original": []
+    },
+    {
+     "x": [
+      [],
+      0
+     ],
+     "y": [],
+     "original": []
+    }
+   ]
+  },
+  "attempt": 1
+ },
+ "not_reached": {
+  "step": "prove",
+  "why": "money"
+ }
+}
