@@ -1,6 +1,6 @@
 /* What the page says. Verdicts are not in this file: they come from data.js, which is what Lean printed.
-   Level 1 is a real saved run (run.json). Lean proves its spec accepts exactly the splits "spec2" accepts, for every bill
-   (lean/Same.lean), so the saved verdicts for spec2 are its verdicts too. */
+   Levels 1 and 2 are one real saved conversation (run.json). Lean proves the model's two specs accept exactly the splits
+   "spec2" and "spec3" accept, for every bill (lean/Same.lean), so those saved verdicts are the model's verdicts too. */
 window.LEVELS = [
   {
     game: 'split', spec: 'spec2',
@@ -9,14 +9,14 @@ window.LEVELS = [
     head: 'The spec: all the proof promises',
     adds: ['One share each. 0¢ counts.', 'The shares add up to the bill.'],
     forgot: 'You never said evenly. The program didn’t ask, and the proof didn’t mind.',
-    fix: 'Say “evenly”'
+    fix: '“No, that’s wrong.”'
   },
   {
     spec: 'spec3',
     title: 'Same cheat. Now it’s\u00a0refused.',
-    lede: 'We said evenly. That’s one more promise, and new code that keeps it.',
+    lede: 'We showed the model its own answer and said “No, that’s wrong.” It wrote a new program, spec and proof, and Lean accepted them.',
     head: 'The spec now',
-    adds: ['Shares differ by a cent at most.'],
+    adds: ['Every share is 33¢ or 34¢ on this bill.'],
     ask: 'Three splits still pass. Does it matter who pays the extra cent?',
     fix: 'Yes, say who pays', fine: 'No, any is fine',
     fineTitle: 'Three fair answers, and\u00a0any will do.',

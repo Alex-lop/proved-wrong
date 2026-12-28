@@ -74,7 +74,7 @@ h1:focus { outline: none; }
 details { border-top: 1px solid var(--hair); } details:last-of-type { border-bottom: 1px solid var(--hair); }
 .ask { min-height: 44px; display: flex; align-items: center; color: var(--muted); font-size: .88rem; border-bottom: 1px solid var(--hair); text-decoration: none; } .ask:hover { color: var(--ink); }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--muted); font-size: .88rem; list-style: none; }
-summary::before { content: '+'; width: 1.2em; font-family: var(--mono); } details[open] summary::before { content: '–'; } summary:hover { color: var(--ink); }
+summary::before { content: '+' / ''; width: 1.2em; font-family: var(--mono); } details[open] summary::before { content: '–' / ''; } summary:hover { color: var(--ink); }
 pre { margin: 0 0 14px; padding: 14px; max-height: 320px; overflow: auto; background: #0a0e14; border: 1px solid var(--hair-strong); font-size: .8rem; line-height: 1.55; tab-size: 2; }
 
 figure { position: relative; margin: 0; }

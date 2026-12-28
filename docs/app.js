@@ -89,7 +89,7 @@
   function saySplit() {
     var fair = Math.max.apply(null, pick) - Math.min.apply(null, pick) < 2;
     if (!L) {
-      if (pick[0] === 100) return verdict(stamp('Accepted') + '<p class="big">The AI’s answer: you 100¢, Ana 0¢, Ben 0¢.</p><p class="more">Now you try. Drag the ring to the bottom and pay nothing.</p>');
+      if (pick[0] === 100) return verdict(stamp('Accepted') + '<p class="big">The AI: you 100¢, Ana 0¢, Ben 0¢.</p><p class="more">Now you try. Drag the ring to the bottom and pay nothing.</p>');
       verdict(stamp('Accepted', !fair) + '<p class="big">' + (pick[0] ? 'You pay ' + cents(pick[0]) + '. ' : 'You pay nothing. ') + (fair ? 'Fair, and it passes too.' : 'The same proof accepts that too.') + '</p><p class="more">' + step.forgot + '</p>', !fair);
       return button(step.fix, true, function () { go(1); });
     }
@@ -108,12 +108,14 @@
     verdict('<p class="big">' + y + (says ? ': leap year. ' : ': not a leap year. ') + 'Correct.</p>' + (tries > 3 ? '<p class="more">Hint: try the years that end in 00.</p>' : ''));
     if (tries > 12) button('Show me', false, function () { pick = [2000]; say(); kick(); });
   }
-  function done() { button('Start again', false, function () { go(0); }); }
+  function done() {
+    var more = $('meant'); if (more) button('What did you forget to say?', true, function () { more.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); more.querySelector('h2').focus({ preventScroll: true }); });
+    button('Start again', false, function () { go(0); }); }
 
   function askLean() {
-    var ai = !L, yes = game.accepts(pick), leap = game === GAMES.leap;
+    var ai = [SAVED.real, SAVED.repair][L], yes = game.accepts(pick), leap = game === GAMES.leap;
     var claim = leap ? 'Spec ' + pick[0] + ' true' : ai ? 'Spec (100, 3) (some [' + pick.join(', ') + '])' : step.spec.replace('spec', 'Spec') + ' (100, 2) [' + pick.join(', ') + ']';
-    var src = ai ? 'abbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\n\n/- From here on, the model wrote every line. -/\n\n' + SAVED.real.source.trim() + '\n\n/- The model’s file ends here. The rest is ours. -/' : SAVED[leap ? 'leap' : 'split'].source;
+    var src = ai ? 'abbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\n\n/- From here on, the model wrote every line. -/\n\n' + ai.source.trim() + '\n\n/- The model’s file ends here. The rest is ours. -/' : SAVED[leap ? 'leap' : 'split'].source;
     if (!leap && !ai) src = src.slice(0, src.indexOf('theorem impl_addsUp'));  /* the specs are enough to judge an answer */
     return 'https://live.lean-lang.org/#code=' + encodeURIComponent('/- Your answer is the last theorem in this file. No red mark on it means Lean agrees.\n   Change the numbers and Lean checks again. -/\n\n' + src.trim() + '\n\ntheorem yours : ' + (yes ? '' : '¬ ') + claim + ' := by decide\n#print axioms yours\n');
   }
@@ -150,11 +152,12 @@
     count(n);
     $('title').textContent = step.title; $('lede').innerHTML = step.lede; promises(); tally(); chips();
     var name = game === GAMES.leap ? 'leap' : 'split', K = ['up', 'down', 'sq'];
-    var ai = !n; $('lean').textContent = ai ? '-- The model wrote every line below. We changed nothing.\n\n' + SAVED.real.source : SAVED[name].source;
+    var ai = [SAVED.real, SAVED.repair][n]; $('lean').textContent = ai ? '-- The model wrote every line below. We changed nothing.\n\n' + ai.source : SAVED[name].source;
     $('legend').innerHTML = (goal > 6 ? game.legend : game.legend.slice(0, 2)).map(function (t, i) { return '<span><i class="k ' + K[i] + '"></i>' + t + '</span>'; }).join('');
     $('slide-label').textContent = game.label; $('slide').min = game.min; $('slide').max = game.max;
-    $('source').innerHTML = ai ? 'A saved run of ' + SAVED.real.model + ' on Nebius Token Factory: ' + SAVED.real.seconds + ' seconds, $' + SAVED.real.dollars + '. The prompt asked for a spec “written naturally, the way you would explain it to a colleague”. ' + SAVED.real.odds + ' <a href="run.json">See the whole run</a>.'
-      : name === 'split' ? 'Claude wrote this fix and its proof by hand, not the model in level 1. Every accepted or refused mark is saved from Lean ' + SAVED.split.lean + '.'
+    $('source').innerHTML = !n ? 'A saved run of ' + SAVED.real.model + ' on Nebius Token Factory: ' + SAVED.real.seconds + ' seconds, $' + SAVED.real.dollars + '. The prompt asked for a spec “written naturally, the way you would explain it to a colleague”. ' + SAVED.real.odds + ' <a href="run.json">See the whole run</a>.'
+      : n === 1 ? 'The same conversation, saved: ' + SAVED.repair.seconds + ' more seconds, $' + SAVED.repair.dollars + '. We told the model what its program answers and that its spec accepts it, then “No, that’s wrong.” Lean refused two tries and accepted the third. We ran this second round once. <a href="run.json">See the whole run</a>.'
+      : name === 'split' ? 'Claude wrote this last promise and its proof by hand, not the model. Every accepted or refused mark is saved from Lean ' + SAVED.split.lean + '.'
       : 'Our own example, written to make this point. Lean ' + SAVED.leap.lean + ' checked the proofs. The right answers come from your browser’s calendar.';
     layout(); say();
     if (!first) { $('title').focus({ preventScroll: true }); if ($('level').getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
