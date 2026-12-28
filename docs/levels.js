@@ -8,35 +8,26 @@ window.LEVELS = [
     lede: 'We asked DeepSeek V4 Pro to “split an amount of cents into n shares”, with a proof. <b>Nobody said evenly.</b> Two of its four programs make you pay it all. Lean, a proof checker, accepted this proof.',
     head: 'All the proof promises (the spec)',
     adds: ['Everyone gets a share. 0¢ counts as one.', 'The shares add up to the bill.'],
-    forgot: 'The program didn’t ask, and the proof didn’t mind.',
+    forgot: 'The program didn’t ask, and the spec doesn’t care.',
     fix: '“No, that’s wrong.”'
   },
   {
     spec: 'spec3',
-    title: 'Same cheat. Now it’s\u00a0refused.',
+    title: 'Same split. Now it’s\u00a0refused.',
     lede: 'We showed the model its own answer and said “No, that’s wrong.” It wrote a new program, spec and proof, and Lean accepted them.',
     head: 'The spec now',
     adds: ['Every share is 33¢ or 34¢ on this bill.'],
-    ask: 'Three splits still pass. Does it matter who pays the extra cent?',
-    fix: 'Yes: me first, then Ana', fine: 'No, any is fine',
-    fineTitle: 'Three fair answers, and\u00a0any will do.',
-    fineLede: 'Lean proves that for every bill, only who pays the extra cents can change.'
-  },
-  {
-    spec: 'spec4',
-    title: 'Now there’s nothing left\u00a0to\u00a0steal.',
-    lede: 'Lean proves this spec allows nothing except what this program does, for every bill.',
-    head: 'The spec now',
-    adds: ['Bigger shares come first: you, Ana, Ben.'],
+    ask: 'These three still fit:',
+    loose: 'One cent is still loose: who pays the extra one? Claude, another AI, closed that in <a href="lean/Split.lean">a spec of its own</a>.',
     next: 'One last proof'
   },
   {
     game: 'leap', spec: 'spec',
     title: 'This one has no loopholes. It’s still wrong.',
-    lede: 'A leap year checker. Lean proves its spec allows nothing except what this program does. Find the year it gets wrong.',
+    lede: 'A leap year checker of ours. Its spec is the program’s own rule, copied out, and Lean proves this spec allows nothing except what this program does. Find the year it gets wrong.',
     head: 'All the proof promises (the spec)',
     adds: ['It says yes exactly when 4 divides the year and 100 does not.'],
     doneTitle: 'Proved. And wrong.',
-    doneLede: 'The program keeps its promise, and the promise was wrong. No proof can tell you that you asked for the wrong thing.'
+    doneLede: 'The program keeps its promise, and the promise was wrong. This proof can’t tell you the promise is wrong.'
   }
 ];

@@ -61,6 +61,8 @@ function draw(moved) {
   box.classList.add('still'); right.replaceChildren(box, tryBox());
   if (moved) box.focus({ preventScroll: true });
 }
+// your answers as a test file for the program you end up with
+const testsOf = () => `// ${d.req}: what I meant\nimport assert from 'node:assert/strict';\n// ${d.sig.split('//')[0].trim()}\n` + asked.filter(([, o]) => o !== '!').map(([j, o]) => `assert.deepEqual(f(${d.tests[j].map(x => JSON.stringify(x)).join(', ')}), ${o});\n`).join('');
 function end(box, r, n, total, marks) {
   if (!asked.length) { box.append(el('p', 'label', 'Nothing to ask you'), el('p', 'say', `All ${total} programs gave the same answers.`), el('p', 'note', `We compared them on ${d.tests.length} inputs. Another input could still split them.`), marks); return; }
   const mine = o => asked.every(([j, a]) => o[j] === a), fresh = r.say ? r.say.fresh : [], good = fresh.filter(mine), s = good.length * 2 > fresh.length ? r.say.s : null;
@@ -83,6 +85,8 @@ function end(box, r, n, total, marks) {
   if (gap) box.append(gap);
   const code = el('details', '', el('summary', '', n === 1 ? 'The program that agrees with you' : `The ${n} programs that agree with you`)); d.programs.filter(p => d.readings[p.c] === r).forEach((p, i) => code.append(el('p', 'note', `${i + 1}. ${p.m}`), el('pre', '', p.code))); box.append(code);
   const nx = DATA[(DATA.indexOf(d) + 1) % DATA.length]; box.append(el('p', 'actions', btn('btn btn-go', 'Next: ' + nx.req, () => { start(nx, true); root.scrollIntoView(); }), btn('btn', 'Start again', () => start(d, true))));
+  const ends = [s && ['Copy the sentence', s], ['Copy your answers as tests', testsOf()]].filter(Boolean);
+  code.before(el('p', 'actions', ...ends.map(([label, text]) => { const b = btn('btn', label, () => navigator.clipboard.writeText(text).then(() => b.textContent = 'Copied', () => b.textContent = 'The browser said no')); return b; })));
 }
 // the visitor's own input: the saved programs run in runner.html, a sandboxed frame with no network
 let tried = null, turn = 0;
@@ -97,7 +101,7 @@ function tryBox() {
     if (K.ok && !K.ok(args)) return out.replaceChildren(el('p', 'note', 'Those programs can’t use that. Try something closer to the example.'));
     out.replaceChildren(el('p', 'note', 'Running…')); const res = (await window.runPrograms(d.programs.map(p => p.code), [args])).map(r => r[0]); if (me !== turn) return; tried = { raw, args, res }; show(); out.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
   show();
-  return el('section', 'try', el('p', 'label', 'Try your own'), form, out);
+  return el('section', 'try', el('p', 'label', `Try your own ${K.things.slice(0, -1)}`), form, out);
 }
 // Your own request. Only the local app (python3 -m proved_wrong) has a server to ask the models; it sends their programs here as text,
 // and they run in runner.html like the saved ones. Everything a model wrote is added as text, never as HTML.

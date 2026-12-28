@@ -5,7 +5,7 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var cents = function (n) { return n + '¢'; }, same = function (a, b) { return a.join() === b.join(); };
   var num = function (n) { return n.toLocaleString('en-US'); };
-  var L = 0, step, game, pick, moved = false, fine = false, tries = 0, wasLie = false;
+  var L = 0, step, game, pick, moved = false, tries = 0, wasLie = false;
 
   /* even shares, extra cents first: only used to place the ring and name the code's own answer in levels 2 and 3 */
   function split(c, n) { return Array.from({ length: n }, function (_, i) { return Math.floor(c / n) + (i < c % n ? 1 : 0); }); }
@@ -30,7 +30,7 @@
       snap: function (y) { return y[0] < 5 ? [0, y[1], 100 - y[1]] : y; },
       slider: function (y) { return y[0]; }, out: function (y) { return cents(y[0]); }, speak: function (y) { return 'You pay ' + y[0] + ' cents, Ana ' + y[1] + ', Ben ' + y[2]; },
       fromSlider: function (v) { return [v].concat(split(100 - v, 2)); },
-      legend: ['accepted', 'refused', 'the AI’s answer'], noun: ['way to split $1 passes', 'ways to split $1 pass']
+      legend: ['fits the spec', 'refused', 'the AI’s answer'], noun: ['way to split $1 fits', 'ways to split $1 fit']
     },
     leap: {
       right: null, start: [2024], min: 1900, max: 2100, label: 'Year',
@@ -79,7 +79,7 @@
   }
   var tallyFrom = 0;
   function kick() { if (!raf) raf = requestAnimationFrame(draw); }
-  function tally() { $('tally').innerHTML = game.noun ? '<b>' + num(shown) + '</b>' + game.noun[shown === 1 ? 0 : 1] + '<br>the proof' : ''; }
+  function tally() { $('tally').innerHTML = game.noun ? '<b>' + num(shown) + '</b>' + game.noun[shown === 1 ? 0 : 1] + '<br>the spec' : ''; }
 
   /* ---- the words ---- */
   function stamp(word, lie) { return '<p class="stamp' + (lie ? ' lie' + (wasLie ? '' : ' fresh') : '') + '">' + word + '</p>'; }
@@ -90,13 +90,12 @@
     var fair = Math.max.apply(null, pick) - Math.min.apply(null, pick) < 2;
     if (!L) {
       if (pick[0] === 100) return verdict(stamp('Accepted') + '<p class="big">The AI: you 100¢, Ana 0¢, Ben 0¢.</p><p class="more">Now you try. Drag the ring to the bottom and pay nothing.</p>');
-      verdict(stamp('Accepted', !fair) + '<p class="big">' + (pick[0] ? 'You pay ' + cents(pick[0]) + '. ' : 'You pay nothing. ') + (fair ? 'Fair, and it passes too.' : 'The same proof accepts that too.') + '</p><p class="more">' + step.forgot + '</p>', !fair);
+      verdict(stamp('Accepted', !fair) + '<p class="big">' + (pick[0] ? 'You pay ' + cents(pick[0]) + '. ' : 'You pay nothing. ') + (fair ? 'Fair, and the spec accepts it too.' : 'The spec accepts that too. The proof still holds.') + '</p><p class="more">' + step.forgot + '</p>', !fair);
       return button(step.fix, true, function () { go(1); });
     }
-    if ((L === 2 || fine) && !moved) return verdict('<p class="big">Proved means it keeps its promises. Someone still has to choose them.</p>');
-    if (!game.accepts(pick)) verdict(stamp('Refused') + '<p class="big">It breaks a promise:</p><p class="more">' + LEVELS[fair ? 2 : 1].adds[0] + '</p>');
-    else verdict(stamp('Accepted') + '<p class="big">' + (same(pick, game.right) ? 'That’s what the code gives.' : 'Also fair.') + '</p>');
-    if (L === 1 && !fine) { button(step.fix, false, function () { go(2); }); button(step.fine, false, stop); }
+    if (!game.accepts(pick)) verdict(stamp('Refused') + '<p class="big">It breaks a promise:</p><p class="more">' + step.adds[0] + '</p>');
+    else verdict(stamp('Accepted') + '<p class="big">' + (same(pick, game.right) ? 'That’s the AI’s answer now.' : 'Also fair.') + '</p>');
+    $('actions').innerHTML = '<span class="more">' + step.loose + '</span>'; button(step.next, true, function () { go(2); });
   }
   function sayLeap() {
     var y = pick[0], says = game.accepts(pick), truth = calendar(y);
@@ -109,7 +108,7 @@
     if (tries > 12) button('Show me', false, function () { pick = [2000]; say(); kick(); });
   }
   function done() {
-    var more = $('meant'); if (more) button('What did you forget to say?', true, function () { more.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); more.querySelector('h2').focus({ preventScroll: true }); });
+    var more = $('meant'); if (more) button('What did you forget to say?', true, function () { more.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); [].forEach.call(more.querySelectorAll('.pick button'), function (b) { if (b.textContent === 'split a bill between friends') b.click(); }); more.querySelector('h2').focus({ preventScroll: true }); });
     button('Start again', false, function () { go(0); }); }
 
   function askLean() {
@@ -123,30 +122,27 @@
     $('ask').href = askLean();
     $('actions').innerHTML = '';
     if (step.game === 'leap') sayLeap(); else saySplit();
-    if (step.next || fine) button(LEVELS[2].next, true, function () { go(3); });
     var s = $('slide'); s.value = game.slider(pick); s.setAttribute('aria-valuetext', game.speak(pick)); $('slide-out').textContent = game.out(pick);
     [].forEach.call(document.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', String(c.dataset.y === pick.join())); });
   }
   function chips() {
     $('chips').innerHTML = ''; if (!game.right || goal > 6 || goal === 1) return;
-    var p = document.createElement('p'), box = document.createElement('div'); p.textContent = fine ? 'Still passing:' : step.ask; $('chips').append(p, box);
+    var p = document.createElement('p'), box = document.createElement('div'); p.textContent = step.ask; $('chips').append(p, box);
     marks.forEach(function (m) { if (m.want) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.y = m.y.join();
       b.innerHTML = m.y.map(cents).join(' ') + '<small>' + (same(m.y, game.right) ? 'the AI’s answer' : 'you, Ana, Ben') + '</small>'; b.onclick = function () { move(m.y); reveal(); }; box.append(b); });
   }
   function promises() {
     var all = []; for (var i = L; i >= 0; i--) { all = LEVELS[i].adds.map(function (t) { return [t, i === L && !step.fresh]; }).concat(all); if (LEVELS[i].game) break; }
     $('promise-head').textContent = step.head;
-    $('promises').innerHTML = all.map(function (a) { return '<li>' + (a[1] && !step.game && !fine ? '<b>New</b>' : '') + a[0] + '</li>'; }).join('');
+    $('promises').innerHTML = all.map(function (a) { return '<li>' + (a[1] && !step.game ? '<b>New</b>' : '') + a[0] + '</li>'; }).join('');
   }
-  function stop() { fine = true; moved = false; count(2); chips(); promises(); $('title').textContent = step.fineTitle; $('lede').textContent = step.fineLede; say(); $('title').focus({ preventScroll: true }); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
 
   function count(n) { $('level').innerHTML = 'Level ' + (n + 1) + ' of ' + LEVELS.length + '<span aria-hidden="true">' + LEVELS.map(function (_, i) { return '<i class="' + (i < n ? 'done' : i === n ? 'now' : '') + '"></i>'; }).join('') + '</span>'; }
   function go(n) {
-    var old = game, first = !step; L = n; step = LEVELS[n]; fine = moved = wasLie = false; tries = 0; from = pick || null;
+    var old = game, first = !step; L = n; step = LEVELS[n]; moved = wasLie = false; tries = 0; from = pick || null;
     for (var i = n; i >= 0; i--) if (LEVELS[i].game) { game = GAMES[LEVELS[i].game]; break; }
     if (game !== old || n === 0) { marks = game.marks(); marks.forEach(function (m) { m.fall = 0; }); pick = game.start.slice(); from = pick; shown = marks.length; }
     if (game === GAMES.split) game.right = n ? CODES : AI;
-    if (n === 2) pick = game.right.slice();
     marks.forEach(function (m) { m.want = game.accepts(m.y) ? 0 : 1; if (game !== old && first) m.fall = m.want; });
     tallyFrom = shown; goal = marks.filter(function (m) { return !m.want; }).length; if (first || n === 0) shown = goal; fellAt = performance.now();
     count(n);
@@ -157,7 +153,6 @@
     $('slide-label').textContent = game.label; $('slide').min = game.min; $('slide').max = game.max;
     $('source').innerHTML = !n ? 'A saved run of ' + SAVED.real.model + ' on Nebius Token Factory: ' + SAVED.real.seconds + ' seconds, $' + SAVED.real.dollars + '. The prompt asked for a spec “written naturally, the way you would explain it to a colleague”. ' + SAVED.real.odds + ' <a href="run.json">See the whole run</a>.'
       : n === 1 ? 'The same conversation, saved: ' + SAVED.repair.seconds + ' more seconds, $' + SAVED.repair.dollars + '. We told the model what its program answers and that its spec accepts it, then “No, that’s wrong.” Lean refused two tries and accepted the third. We ran this second round once. The proof that only the order can change, on any bill, was written by Claude, another AI. <a href="run.json">See the whole run</a>.'
-      : name === 'split' ? 'DeepSeek didn’t write this last promise or its proof. Claude, another AI, did. Every accepted or refused mark is saved from Lean ' + SAVED.split.lean + '.'
       : 'Our own example, written to make this point. Lean ' + SAVED.leap.lean + ' checked the proofs. The right answers come from your browser’s calendar.';
     layout(); say();
     if (!first) { $('title').focus({ preventScroll: true }); if ($('level').getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }

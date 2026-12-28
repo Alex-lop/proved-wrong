@@ -1,6 +1,6 @@
 /* Uses the site's colours and type (base.css). Everything is under .meant, so it can be lifted into another page. */
 .meant { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); column-gap: clamp(32px, 6vw, 84px); padding-block: clamp(28px, 7vh, 64px) 48px; align-items: start; }
-.meant h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); margin-bottom: 16px; }
+.meant h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 16px; }
 .meant .lede { color: var(--muted); } .meant .lede b { color: var(--ink); font-weight: 620; }
 .meant .pick { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
 .meant .pick button { min-height: 44px; padding: 6px 12px; background: none; border: 1px solid var(--hair); color: var(--muted); font: 400 .88rem/1.2 var(--sans); cursor: pointer; }
@@ -25,5 +25,6 @@
 .meant .still .answer:hover { border-color: var(--hair-strong); }
 .meant .backfire { margin: 28px 0; padding: 18px 16px 4px; border: 1px solid var(--hair-strong); background: var(--bg-raised); } .meant .backfire .asked { margin-bottom: 8px; font-size: 1.35rem; }
 .meant .backfire .result { margin: 0 0 14px; color: var(--red); font: 620 1.35rem/1.35 var(--sans); white-space: pre-wrap; }
-@media (max-width: 900px) { .meant { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding-block: 20px 36px; } .meant h2 { font-size: 1.85rem; margin-bottom: 8px; } .meant .pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 14px calc(-1 * var(--pad)) 0; padding: 0 var(--pad) 4px; } .meant .pick button { white-space: nowrap; } .meant .marks { gap: 3px; } }
+@media (max-width: 900px) { .meant { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding-block: 20px 36px; } .meant h2 { font-size: 1.6rem; margin-bottom: 8px; } .meant .pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 14px calc(-1 * var(--pad)) 0; padding: 0 var(--pad) 4px; } .meant .pick button { white-space: nowrap; } .meant .marks { gap: 3px; } }
 .meant .own { display: grid; gap: 10px; justify-items: start; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--hair); } .meant .own label { width: 100%; } .meant .own .note { margin: 0; }
+.meant .actions + details { margin-top: 18px; }
