@@ -141,7 +141,7 @@ function kindOf(params) {
     args: raw => { try { return raw.map((v, i) => read(params[i], v)); } catch { return null; } }, ok: a => a !== null };
 }
 async function own(req) {
-  const got = await gather({ request: req }, 'Asking the models'); if (!got) return;
+  const got = await gather({ request: req }, 'Asking five models on Nebius Token Factory'); if (!got) return;
   const mine = ctl, outs = await window.runPrograms(got.programs.map(p => p.code), got.tests); if (mine !== ctl) return;
   const readings = [], programs = [], seen = new Map();
   got.programs.forEach((p, i) => { const out = outs[i], k = JSON.stringify(out); if (out.every(o => o === '!')) return; // it never ran
@@ -165,7 +165,7 @@ else fetch('/api/status').then(r => r.ok ? r.json() : null).catch(() => null).th
   if (!st.key) return hint('Set NEBIUS_API_KEY and start it again to type your own request.');
   const f = el('input'); f.type = 'text'; f.required = true; f.minLength = 3; f.maxLength = 300; f.placeholder = 'round a price'; const go = el('button', 'btn btn-go', 'Ask the models'); go.type = 'submit';
   const top = el('a', '', 'Your own request'); top.href = '#own'; document.querySelector('.top').lastElementChild.before(top);
-  const form = el('form', 'own', el('label', '', 'Your own request', f), go, el('p', 'note', `About 20 programs from 5 models, on your key. It stops at $${st.limit.toFixed(2)}.`));
+  const form = el('form', 'own', el('label', '', 'Your own request', f), go, el('p', 'note', `Up to 20 programs from 5 models on Nebius Token Factory, on your key. It stops at $${st.limit.toFixed(2)}.`));
   form.id = 'own'; form.onsubmit = e => { e.preventDefault(); own(f.value.trim()); }; left.append(form);
 }).catch(() => {});
 const url = new URLSearchParams(location.search); start(DATA[+(url.get('r') ?? 2)] || DATA[0]); // the date first: the visitor has seen enough bills

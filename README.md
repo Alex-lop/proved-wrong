@@ -21,7 +21,7 @@ export NEBIUS_API_KEY=...     # a Nebius Token Factory key
 python3 -m proved_wrong
 ```
 
-1. Five models write about 20 programs for your request.
+1. Five models write up to 20 programs for your request.
 2. The programs run on the same inputs, with no network and none of your files.
 3. Where they disagree, you pick the answer you meant.
 4. You get your answers as JavaScript tests and, if new programs follow it, one sentence to add to your request.

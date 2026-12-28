@@ -147,6 +147,10 @@ def test():
     assert e[0]["asked"] == 20 == kinds.count("program") + kinds.count("failed") and kinds.count("failed") >= 2, kinds
     assert e[1]["tests"] == SHAPE["tests"][:4], "a useless input got through, or one that isn't JSON broke the rest"
     assert 0 < e[-2]["spent"] < 0.01 and len(Fake.calls) == 22
+    Fake.delay = 1.0  # calls overlap, so money is reserved while the first answers come back
+    costs = [x["spent"] for x in ask(p, name)[1] if x["type"] == "cost"]
+    Fake.delay = 0.0
+    assert costs == sorted(costs), "the amount spent went down during a run"
 
     # one program that never comes doesn't hold up the other 19
     Fake.calls.clear()

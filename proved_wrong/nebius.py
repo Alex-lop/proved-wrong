@@ -121,7 +121,7 @@ def _ledger(entry=None, reserve=0.0):
             f.write(json.dumps(entry) + "\n")
             f.flush()
             os.fsync(f.fileno())
-        return sum(e["cost"] for e in rows)
+        return sum(e["cost"] for e in rows if e["state"] != "reserved")
 
 
 def _reserve(row, worst, wait=1200):
@@ -138,6 +138,7 @@ def _reserve(row, worst, wait=1200):
 
 
 def spent():
+    """Settled calls only. What open calls have reserved counts towards the stop, not as spent."""
     return _ledger()
 
 

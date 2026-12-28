@@ -1,6 +1,6 @@
 """What did you forget to say? In the terminal: python3 -m proved_wrong ask "split a full name"
 
-About 20 programs from several models, run on the same inputs. You're asked only where they disagree. At the end you get one sentence
+Up to 20 programs from several models, run on the same inputs. You're asked only where they disagree. At the end you get one sentence
 and your answers as tests. Only those two go to standard output, so `... ask "split a full name" | pbcopy` works.
 A program a model wrote runs only in Docker, without network and without your files.
 """
@@ -133,7 +133,7 @@ def main(argv):
     docker_or_exit()
     app.load(a.limit)
 
-    say(f"Asking {len(app.MODELS)} models for {sum(app.MODELS.values())} programs…")
+    say(f"Asking {len(app.MODELS)} models on Nebius Token Factory for up to {sum(app.MODELS.values())} programs…")
     got = gather(request)
     tests = got["tests"]
     outs = [o for o in run(got["programs"], tests) if any(x != "!" for x in o)]
