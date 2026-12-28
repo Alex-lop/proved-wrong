@@ -101,14 +101,14 @@
     var y = pick[0], says = game.accepts(pick), truth = calendar(y);
     if (says !== truth) {
       verdict(stamp('Proved. And wrong.', true) + '<p class="big">You found it. ' + y + ' was a leap year, and the program says no.</p><p class="more">The spec refuses the right answer, because nobody wrote down the rule for years that 400 divides.</p>', true);
-      $('title').textContent = step.doneTitle; $('lede').textContent = step.doneLede; done(); return;
+      $('title').textContent = step.doneTitle; $('lede').textContent = step.doneLede; if (!document.querySelector('.real')) $('source').insertAdjacentHTML('afterbegin', step.doneReal); done(); return;
     }
     if (!moved) return verdict('<p class="big">Tap a year, or slide.</p>');
     verdict('<p class="big">' + y + (says ? ': leap year. ' : ': not a leap year. ') + 'Correct.</p>' + (tries > 3 ? '<p class="more">Hint: try the years that end in 00.</p>' : ''));
     if (tries > 12) button('Show me', false, function () { pick = [2000]; say(); kick(); });
   }
   function done() {
-    var more = $('fair-title'); if (more) button('Does it just split badly?', true, function () { more.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); more.focus({ preventScroll: true }); });
+    var more = $('fair-title'); if (more) button('Back to the bill', true, function () { more.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); more.focus({ preventScroll: true }); });
     button('Start again', false, function () { go(0); }); }
 
   function askLean() {
@@ -164,6 +164,8 @@
   function reveal() { $('play').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); }
   $('slide').oninput = function () { move(game.fromSlider(+this.value)); };
   $('slide').onchange = function () { this.focus({ preventScroll: true }); reveal(); };
+  // that focus is for the arrow keys, so its outline waits until a key is pressed
+  addEventListener('pointerdown', function () { document.documentElement.classList.add('ptr'); }, true); addEventListener('keydown', function () { document.documentElement.classList.remove('ptr'); }, true);
   function nearest(e) {
     var r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, best = marks[0], bd = 1e9;
     marks.forEach(function (m) { var d = (m.px - x) * (m.px - x) + (m.py - y) * (m.py - y); if (d < bd) { bd = d; best = m; } }); return game.snap ? game.snap(best.y) : best.y;
