@@ -14,9 +14,9 @@ A proof tells you the code keeps its promises. It can't tell you that you asked 
 
 **For anyone who hands coding tasks to an AI: find out what you forgot to say before the code gets written.**
 
-We typed "turn a duration like 1h30m into seconds" and got 20 programs from five models. For "30 m", 8 of them say 0 and only 5 say 1800. Here you see that first, and you pick.
+We typed "turn a duration like 1h30m into seconds" and got 19 programs from five models. For "1 hour 30 minutes", 10 of them say 0 and only 5 say 5,400. Here you see that first, and you pick.
 
-It wouldn't have caught the bill: without a proof, 39 of 40 programs split it evenly, and the other one lost a cent. It only asks where programs disagree, and it doesn't use proofs.
+It wouldn't have caught the bill: without a proof, 39 of 40 programs split every ordinary bill we tried evenly, and the other one lost a cent. It only asks where programs disagree, and it doesn't use proofs.
 
 ```
 git clone https://github.com/Alex-lop/proved-wrong
