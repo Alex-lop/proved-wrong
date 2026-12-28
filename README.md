@@ -35,7 +35,7 @@ It needs Python 3.9 or later, on macOS or Linux, and stops at $0.50 unless you c
 
 **Does the question help? We couldn't tell.** On 100 small programming tasks (MBPP), the most common program was right 87 times before our question and 88 times after one answer. In only 3 tasks could an answer have helped: in 87 the most common program was right already, and in 10 no program was. [Rule, code and every result](experiment/mbpp).
 
-For 5 of 50 popular Stack Overflow titles, the tool's first question was about an input people would really use, with at least two models behind each of two answers. For 17 it had nothing to ask. Two AI agents judged the inputs, without seeing the answers. [Rule, code and every result](experiment/popular-titles).
+For 5 of 50 popular Stack Overflow titles, the tool's first question was about an input people would really use, with at least two models behind each of two answers. For 17 it had nothing to ask. Two AI agents judged the inputs, without seeing the answers. We've changed how the command picks its first question since. [Rule, code and every result](experiment/popular-titles).
 
 **Do you write Lean?** `python3 -m proved_wrong attack` looks for other answers that a spec accepts, with your own Lean. Without a file it takes the split from the page. Then give it yours. Lean can run code from a file, so only use it on files you'd open in your editor.
 

@@ -35,7 +35,7 @@ Some titles ask for nearly the same thing. Counting each of those once, it's 5 o
 
 ## Files
 
-- `test/asked/<id>.json`: every program and every result for one title. `test/raw/<id>.json`: what the tool got back from the models.
+- `test/asked/<id>.json`: every program and every result for one title. `test/raw/<id>.json`: what the tool got back from the models. The single calls aren't here, so `test-raw.sha256` names files you won't find.
 - `test/look.txt`: what the readers saw. `test/ordinary-a.raw.txt` and `test/ordinary-b.raw.txt`: their replies.
 - `python3 run.py count test` counts again, without Docker and without a key. It needs this repo's `proved_wrong/` and `docs/` at the commit named in `frozen.sha256`, in a folder called `tool/`. `freeze.sh` shows how we put them there.
 

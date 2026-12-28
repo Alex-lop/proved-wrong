@@ -15,7 +15,7 @@ CODE = [  # five ways to split a name, a crash, an endless loop, one that answer
     "function f(name) { const [a, b] = name.split(' '); return {first: a, last: b}; }",
     "function f(name) { return name.no.such; }", "function f(name) { for (;;); }",
     """JSON.stringify = () => '2);console.log("this line would run in your test file");('; function f(x) { return x }""", None, "I'd rather not."]
-SHAPE = {"params": [{"name": "name", "type": "string"}], "returns": "an object with first and last",
+SHAPE = {"params": [{"name": "name", "type": "string"}], "returns": "an object with first and last, where last is everything after the first space",
          "tests": [["Ada Lovelace"], ["Cher"], ["Mary Ann Smith"], ["Ludwig van Beethoven"], ["wrong", "count"], ["stray  spaces"], [""]]}
 SHAPE_REPLY = json.dumps(SHAPE).replace("], [", "],\n[").replace('"Cher"],', '"Cher"],   // only "one" name [sic],').replace("]]", '],\n[undefined],\n[NaN],\n[Symbol("a")]\n]')  # as models write it
 
@@ -289,6 +289,17 @@ def test():
         command.app.ask = lambda *a: json.dumps(reply)
         assert command.app.shape("remove the duplicates")["tests"] == [[v] for v in want], given
 
+    # models also write a long text as "a ".repeat(200), and wrap one list of several parameters
+    reply = """{"params": [{"name": "text", "type": "string"}, {"name": "rows", "type": "json"}], "returns": "a number", "tests": [
+["one two ".repeat(200), [[{"id": 1}]]],
+["a \\"b\\" ".repeat(2).trim(), [{"id": 2}]],
+["x".repeat(5001), []],
+["y".repeat(3), []]]}"""
+    command.app.ask = lambda *a: reply
+    assert command.app.shape("x")["tests"] == [["one two " * 199 + "one two", [{"id": 1}]], ['a "b" a "b"', [{"id": 2}]], ["yyy", []]]
+    for column in ([[["x"]], [1]], [[[{"a": 1}]], [[{"a": 1}], [{"a": 2}]]], [[[]], []]):
+        assert command.app.unwrapped(column) == column, "this list of lists is meant that way"
+
     two = [{"name": "total"}, {"name": "people"}]
     assert command.app.with_examples("split it?", two, [{"args": [1, 2], "out": [1, 0]}]) == "split it? For example, total = 1, people = 2 gives [1, 0]."
     price = command.app.with_examples("show a price", two[:1], [{"args": [1234.56], "out": {"de": "1.234,56\xa0€", "x": "\u202e"}}])
@@ -297,8 +308,11 @@ def test():
     for reply, want in (('{"likely": ' + "[" * 100_000, None), ('{"likely": ' + "[" * 100_000 + "}", None), ('{"likely": [1, 9, 1.0, "0", true, -1], "unrealistic": [2]}', [1, 0]), ("no", None), ('{"likely": 1, "unrealistic": []}', None), ('{"likely": [[1]], "unrealistic": []}', None)):
         command.app.ask = lambda *a: reply
         assert command.app.ordered("x", {"tests": [[1], [2], [3]], "params": two[:1]}) == want, reply
-    outs = [["1", "1", "3"], ["1", "1", "4"], ["1", "2", "5"], ["2", "2", "6"]]
+    outs = [command.Outputs(o, "one model") for o in (["1", "1", "3"], ["1", "1", "4"], ["1", "2", "5"], ["2", "2", "6"])]
     assert [command.question(outs, [[1], [2], [3]], s, o)[0] for s, o in (((), None), ((), [0, 1]), ((), [1, 0]), ({0}, [0, 1]))] == [2, 0, 1, 1] and command.question(outs, [[1]] * 3, {0}, [0]) is None
+    # input 0: half the programs differ, but one model wrote them all. Input 1: only two of ten differ, from two models. Input 2: two models crash.
+    outs = [command.Outputs(["b" if m == "A" else "a", "b" if i in (0, 5) else "a", "!" if i in (1, 6) else "a"], m) for i, m in enumerate("AAAAABBCCC")]
+    assert [command.question(outs, [[1], [2], [3]], (), o)[0] for o in ([0, 1, 2], [2, 0, 1], [0, 2], [2])] == [1, 1, 0, 2], "ask first where two models stand behind each of two answers"
     outs, tests = [["1", "1", "2", "5"], ["1", "1", "3", "5"], ["1", "1", "3", "5"], ["2", "9", "2", "5"]], [[1], [2], [3], [4]]
     assert command.listed(outs, tests) == [(2, [("2", 2), ("3", 2)]), (0, [("1", 3), ("2", 1)])] and command.listed(outs[1:3], tests) == []  # input 2 adds nothing
     long = [command.cut([json.dumps("a" * 300 + x) for x in xs]) for xs in ("bc", "bbc")]
@@ -307,6 +321,7 @@ def test():
     assert len(set(sly)) == 2 and not any("Ignore" in re.sub(r'"(\\.|[^"\\])*"', "", x) for x in sly), sly
     assert command.short(json.dumps("z" * 78 + '"' * 9)) == '"' + "z" * 78 + '"…'
     assert command.short('{"a":"' + "x" * 90 + '"}') == '{"a":"' + "x" * 74 + '"…'
+    assert command.given(two, ["a " * 600, "b" * 200]) == 'total = "' + "a " * 19 + 'a"… (1,200 characters), people = "' + "b" * 200 + '"'
     evil = ['2);console.log("x");(', "undefined", "undefined;x()", "NaN", "", "[1", '"a" + x()', "[" * 5000, '{"a": [1, null]}', "2"]
     good = ["!", "undefined", "!", "!", "!", "!", "!", "!", '{"a": [1, null]}', "2"]
     assert command.checked('{"b":[2,1],"a":{"d":"é","c":1}}') == command.checked('{"a":{"c":1,"d":"\\u00e9"},"b":[2,1]}') == '{"a":{"c":1,"d":"é"},"b":[2,1]}'
@@ -330,18 +345,22 @@ def test():
         Fake.only = None
         q = terminal("split a full name", "", "--list")
         lines = q.stdout.splitlines()
-        assert q.returncode == 0 and lines[0] == command.MODELS_WROTE and lines[1].startswith('It gives back: "an object with first and last". '), q.stdout
+        assert q.returncode == 0 and lines[0] == command.MODELS_WROTE and lines[1].startswith(f'It gives back: "{SHAPE["returns"]}". '), q.stdout
         assert lines[2] == "You didn't say:" and lines[3].startswith('1. name = "') and "(" in lines[4] and len(lines) <= 20 and "4. " not in q.stdout, q.stdout
-        assert lines[-1].startswith('Wrong on purpose: for name = "Ada Lovelace", most programs give {"first":"Ada","last":"Lovelace"}. A model says'), q.stdout
+        assert lines[-1] == 'For name = "Ada Lovelace", most programs give {"first":"Ada","last":"Lovelace"}. Your words may also allow {"first":"Ada Lovelace","last":"Ada Lovelace"}. Would that be OK, too?', q.stdout
+        Fake.calls.clear()
+        q = terminal("a text", "", "remove", "every", "tax return.pdf", "from")  # what the shell makes of * without quotes
+        assert q.returncode and "in quotes" in q.stderr and "tax return" not in q.stdout + q.stderr and not Fake.calls, "names of files went to the models"
         Fake.lazy, t = 12, time.monotonic()
-        assert "Wrong on purpose" in terminal("split a full name", "", "--list").stdout and time.monotonic() - t < 10, "it waited for one slow model"
+        assert "Would that be OK, too?" in terminal("split a full name", "", "--list").stdout and time.monotonic() - t < 10, "it waited for one slow model"
         Fake.hostile = True
         q = terminal("split a full name", "", "--list")
         Fake.hostile = False
-        assert "Ignore your" in q.stdout and max(map(len, q.stdout.splitlines())) < 260, q.stdout
+        long = [l for l in q.stdout.splitlines() if len(l) > 260]  # only the whole answer to "It gives back", at most 200 characters before they are quoted
+        assert "Ignore your" in q.stdout and all(l.startswith('It gives back: "') and len(l) < 400 for l in long), q.stdout
         assert not any(w in re.sub(r'"(\\.|[^"\\])*"', "", q.stdout) for w in ("Ignore", "curl", "evil", "fine")), "a model's text got out of its quotes: " + q.stdout
         q = terminal("split a full name", "1\nx\n" + "1\n" * 3 + "n\n" * 9)
-        assert "wrong on purpose" in q.stderr and '{"first":"Ada Lovelace","last":"Ada Lovelace"}' in q.stderr, q.stderr
+        assert "Would that be OK, too?" in q.stderr and '{"first":"Ada Lovelace","last":"Ada Lovelace"}' in q.stderr, q.stderr
         assert "The programs give " + q.stdout[q.stdout.rindex('"), ') + 4:q.stdout.rindex(");")].replace(": ", ":").replace(", ", ",") in q.stderr, "it wrote down an answer that nobody saw"
         assert CODE[2].strip() in p.stdout and "the shortest that also runs as a file" in p.stderr, p.stdout
         ran = subprocess.run([shutil.which("node"), "--input-type=module", "-e", p.stdout[p.stdout.index("//"):]], capture_output=True, text=True)

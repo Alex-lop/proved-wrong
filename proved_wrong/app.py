@@ -150,11 +150,30 @@ def is_json(text):
         return False
 
 
+def repeated(m):
+    """A string, or the finished text for "ab ".repeat(200). Too long: left as it is, and that input is dropped."""
+    n = int(m[2] or 0)
+    try:
+        text = json.loads(m[1]) if n else ""
+    except ValueError:
+        return m[0]
+    return json.dumps((text * n).strip()) if 0 < len(text) * n <= 5000 else m[0]
+
+
+def unwrapped(column):
+    """The values of one parameter. A list of objects that is wrapped once too often loses the extra list, unless one of the others is a list of lists."""
+    extra = [isinstance(v, list) and len(v) == 1 and isinstance(v[0], list) and v[0] != [] and all(isinstance(x, dict) for x in v[0]) for v in column]
+    if any(isinstance(v, list) and not e and any(isinstance(x, list) for x in v) for v, e in zip(column, extra)):
+        return column
+    return [v[0] if e else v for v, e in zip(column, extra)]
+
+
 def shape(request):
     """The function's parameters and some inputs, chosen by a model and checked here."""
     try:
         text = re.search(r"\{.*\}", ask(WRITER, SIGNATURE % request, 5000), re.S)[0]
         text = re.sub(r"(?m)(\],?)[ \t]*//.*$", r"\1", text)  # models like to explain an input behind it
+        text = re.sub(r'("(?:[^"\\\n]|\\.)*")(?:\.repeat\((\d{1,4})\)(?:\.trim\(\))?)?', repeated, text)
         lines = [l for l in text.split("\n") if not re.fullmatch(r"\s*\[.*\],?\s*", l) or is_json(l.strip().rstrip(","))]
         d = json.loads(re.sub(r",(\s*\])", r"\1", "\n".join(lines)), parse_constant=int)
         params = [{"name": p["name"], "type": p["type"]} for p in d["params"]]
@@ -162,6 +181,7 @@ def shape(request):
                  and not any(isinstance(v, str) and re.search(r"^\s|\s$|\s\s|^$", v) for v in t)][:40]  # nobody means a stray space
         if len(params) == 1 and tests and all(isinstance(v, list) and len(v) == 1 and isinstance(v[0], list) for v, in tests):
             tests = [v for v, in tests]  # one list, wrapped once too often in every input
+        tests = [list(t) for t in zip(*map(unwrapped, zip(*tests)))]
         if 0 < len(params) < 6 and tests and all(re.fullmatch(r"[A-Za-z_]\w{0,30}", p["name"]) and p["type"] in TYPES for p in params):
             names, types = ", ".join(p["name"] for p in params), "; ".join(f'{p["name"]}: {p["type"]}' for p in params)
             returns = d["returns"]
@@ -188,7 +208,7 @@ def program(model, request, sig, prompt=PROGRAM, **more):
 def ordered(request, s):
     """The numbers of the inputs a real person would use, the most likely first. The model never sees an answer. None: no usable reply."""
     try:
-        lines = "\n".join(f"{i}. {json.dumps(t, ensure_ascii=False)}" for i, t in enumerate(s["tests"]))
+        lines = "\n".join(f"{i}. {json.dumps(t, ensure_ascii=False)[:300]}" for i, t in enumerate(s["tests"]))
         d = json.loads(re.search(r"\{.*\}", ask(WRITER, ORDER % (request, ", ".join(p["name"] for p in s["params"]), lines), 3000), re.S)[0])
         every, likely, odd = range(len(s["tests"])), list(dict.fromkeys(d["likely"])), d["unrealistic"]
         return [i for i in likely if type(i) is int and i in every] + [i for i in every if i not in likely and i not in odd]
@@ -459,7 +479,7 @@ def main():
     url = f"http://127.0.0.1:{server.server_port}/"
     print(f"Proved Wrong is at {url}  (Ctrl+C stops it)")
     print(f"NEBIUS_API_KEY found: you can type your own request, up to ${a.limit:.2f}." if has_key()
-          else "No usable NEBIUS_API_KEY: the saved runs work, your own requests don't.", flush=True)
+          else "No usable NEBIUS_API_KEY: the saved runs work, your own requests don't. You get a key at https://tokenfactory.nebius.com.", flush=True)
     if not a.no_browser:
         webbrowser.open(url)
     try:

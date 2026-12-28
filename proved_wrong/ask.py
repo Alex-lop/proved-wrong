@@ -35,7 +35,10 @@ def show(out):
 
 
 def given(params, args):
-    return clean(", ".join(f"{p['name']} = {json.dumps(v, ensure_ascii=False)}" for p, v in zip(params, args)))
+    def value(v):
+        text = json.dumps(v, ensure_ascii=False)
+        return f"{short(text, 40)} ({len(v):,} characters)" if isinstance(v, str) and len(v) > 200 else text
+    return clean(", ".join(f"{p['name']} = {value(v)}" for p, v in zip(params, args)))
 
 
 def docker_or_exit():
@@ -79,7 +82,7 @@ def run(codes, tests):
 
 
 def gather(request, answers=(), examples=False, started=lambda: None):
-    got = {"programs": [], "tests": [], "order": None, "sentence": None, "asked": 0, "sig": "", "params": [], "returns": ""}
+    got = {"programs": [], "models": [], "tests": [], "order": None, "sentence": None, "asked": 0, "sig": "", "params": [], "returns": ""}
     for e in app.guarded(app.meant(request, list(answers), examples)):
         if e["type"] == "start":
             got.update(sig=e["sig"], asked=e["asked"], params=e["params"], returns=clean(e["returns"]))
@@ -92,25 +95,35 @@ def gather(request, answers=(), examples=False, started=lambda: None):
             got["order"] = e["order"]
         elif e["type"] == "program":
             got["programs"].append(e["code"])
+            got["models"].append(e["model"])
         elif e["type"] == "error":
             sys.exit(clean(e["message"]))
     return got
 
 
+class Outputs(list):
+    """What one program gives back for each input, and the model that wrote it."""
+    def __init__(self, outs, model):
+        super().__init__(outs)
+        self.model = model
+
+
 def question(outs, tests, skipped, order=None):
     """The next input to ask about, and the answers to it. The same rule as next() in docs/meant.js.
-    With an order, that's the first input in it where at least a quarter of the programs differ from the most common answer.
+    With an order, that's the first input in it where two answers each come from at least two models. Then it isn't one model's bug. A crash is no answer.
+    If there's none: the first one where at least a quarter of the programs differ from the most common answer.
     Otherwise, and without an order: the one that leaves the fewest programs on average. Short inputs win near-ties."""
-    best = None
-    for j in range(len(tests)) if order is None else order:
-        groups = collections.Counter(o[j] for o in outs)
-        if len(groups) > 1 and j not in skipped:
-            if order is not None and len(groups) <= 5 and max(groups.values()) <= .75 * len(outs):
-                return j, groups.most_common()
-            score = sum(n * n for n in groups.values()) / len(outs) ** 2 + .004 * len(json.dumps(tests[j])) + (.5 if len(groups) > 5 else 0)
-            if best is None or score < best[0]:
-                best = score, j, groups.most_common()
-    return best and best[1:]
+    groups = {j: collections.Counter(o[j] for o in outs) for j in (range(len(tests)) if order is None else order) if j not in skipped}
+    groups = {j: g for j, g in groups.items() if len(g) > 1}
+    if order is not None:
+        models = lambda j, out: len({o.model for o in outs if o[j] == out})
+        for good in (lambda j, g: sum(out != "!" and models(j, out) > 1 for out in g) > 1, lambda j, g: max(g.values()) <= .75 * len(outs)):
+            for j, g in groups.items():
+                if len(g) <= 5 and good(j, g):
+                    return j, g.most_common()
+    score = lambda j: sum(n * n for n in groups[j].values()) / len(outs) ** 2 + .004 * len(json.dumps(tests[j])) + (.5 if len(groups[j]) > 5 else 0)
+    best = min(groups, key=score, default=None)
+    return None if best is None else (best, groups[best].most_common())
 
 
 def tricks(request):
@@ -185,7 +198,7 @@ def print_list(params, outs, tests, order=None):
 def print_twist(params, outs, tests, twist):
     j, wrong = twist
     usual, wrong = cut([show(collections.Counter(o[j] for o in outs).most_common(1)[0][0]), show(wrong)])
-    print(f"Wrong on purpose: for {short(given(params, tests[j]))}, most programs give {usual}. A model says this fits your words, too: {wrong}. Is that OK as well?")
+    print(f"For {short(given(params, tests[j]))}, most programs give {usual}. Your words may also allow {wrong}. Would that be OK, too?")
 
 
 def choose(n):
@@ -203,9 +216,12 @@ def main(argv):
     a.add_argument("request", help='for example "split a full name"')
     a.add_argument("--limit", type=float, default=0.5, help="the most to spend on Token Factory, in dollars (default 0.50)")
     a.add_argument("--list", action="store_true", help="print up to three open questions and stop, for example for a coding agent")
-    a = a.parse_args(argv)
+    a, more = a.parse_known_args(argv)
+    if more:  # never put them together: without quotes, the shell turns a * into the names of your files
+        sys.exit(f'Put your request in quotes: {ME} ask "split a full name"\nFor the options: {ME} ask --help')
     if not app.has_key():
-        sys.exit(f"Set NEBIUS_API_KEY to a Token Factory key first. Without one, `{ME}` still plays the saved runs.")
+        sys.exit(("NEBIUS_API_KEY is set, but it doesn't look like a key." if os.environ.get("NEBIUS_API_KEY") else "Set NEBIUS_API_KEY first. You get a key at https://tokenfactory.nebius.com.")
+                 + f" Without one, `{ME}` still plays the saved runs.")
     try:
         request, *_ = app.read_body(json.dumps({"request": a.request}))
     except app.Plain as e:
@@ -218,13 +234,13 @@ def main(argv):
     early = threading.Thread(target=lambda: codes.extend(tricks(request)), daemon=True)
     got = gather(request, started=early.start)  # the ones that are wrong on purpose are written at the same time
     tests = got["tests"]
-    outs = run(got["programs"], tests)
+    outs = [Outputs(*x) for x in zip(run(got["programs"], tests), got["models"])]
     ran = list(zip(got["programs"], outs))
     outs = [o for o in outs if any(x != "!" for x in o)]
     if not outs:
         sys.exit("None of the programs ran.")
     order = got["order"] if got["order"] and question(outs, tests, (), got["order"]) else None  # if only unusual inputs split them, ask about those
-    gives = f"It gives back: {json.dumps(got['returns'][:60], ensure_ascii=False)}. Not what you want? Say it in your request."  # the first model decided this for you
+    gives = f"It gives back: {json.dumps(got['returns'], ensure_ascii=False)}. Not what you want? Say it in your request."  # the first model decided this for you
     if a.list:  # often read by a coding agent, so nothing a model wrote may look like our own words
         print(MODELS_WROTE + "\n" + gives)
         print_list(got["params"], outs, tests, order)
@@ -257,8 +273,8 @@ def main(argv):
         if found and found[0]:
             j, twist = found[0]
             if len({o[j] for o in outs}) == 1 and outs[0][j] not in ("!", twist):
-                say("\nWe also asked for programs that keep to your words and are wrong on purpose. " + given(got["params"], tests[j]))
-                say(f"  The programs give {show(outs[0][j])}\n  A model says this fits your words, too: {show(twist)}\nIs that OK as well? y or n:")
+                say("\nOne more: your words may allow another answer. " + given(got["params"], tests[j]))
+                say(f"  The programs give {show(outs[0][j])}\n  A model says your words also allow {show(twist)}\nWould that be OK, too? y or n:")
                 if yes_or_no():
                     skipped.add(j)
                 else:
