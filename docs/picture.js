@@ -53,7 +53,8 @@ return (d, useExample) => {
       form.onsubmit = async e => { e.preventDefault(); const list = rows.filter(r => r.on.checked).map(r => ({ args: r.ins.map(i => value(i.f, i.type)), out: value(r.out.f, r.out.type) })); // a field that doesn't parse says so
         const wrong = rows.filter(r => r.on.checked).flatMap(r => [...r.ins, r.out]).find(i => !i.f.checkValidity()); if (wrong) return wrong.f.reportValidity();
         if (!list.length) return no.onclick(); go.disabled = true; for (const x of list) if (await useExample(x.args, x.out) === false) break; };
-      said.replaceChildren(el('p', 'label', 'Both models read this. Is it right?'), form); go.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      const seen = el('img'); seen.src = image; seen.alt = 'Your picture'; seen.style.cssText = 'display:block;max-width:100%;max-height:240px;margin:0 0 14px'; // two models can agree and still be wrong
+      said.replaceChildren(el('p', 'label', 'Both models read this. Does it match your picture?'), seen, form); go.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     };
   };
   return box;

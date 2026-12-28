@@ -31,3 +31,14 @@ pictures are few. "…" and three dots look the same in a picture, and we didn't
 Each rule was fixed with hashes (`RULE.sha256`, `RULE2.sha256`) before its first counted call. There was one reply per picture and model, and no third test. All
 replies are in `replies/`. Both tests cost $0.07 together. To count again without a key or any cost, in this folder:
 `PYTHONPATH=../nebius python3 read2.py count`, and `python3 read.py count nvidia/Nemotron-3.5-Super-VL` for the first test.
+
+## After the tests: two pictures through the finished page
+
+These two runs count towards nothing above. We didn't keep the replies, because the app doesn't. All 8 calls together cost $0.005.
+
+- **Two models can agree and still be wrong.** One of our own test pictures says "Given: Omar N." and has no middle name. This time the function also
+  gave back a middle name, and both models wrote "Omar", "N.", "Haddad". They fitted the result to the function instead of reading it. In the
+  tests every picture matched its function, so they couldn't show this. A second try with the same picture filled in nothing, because the two differed.
+  That's why the page now shows your picture next to what was read, and nothing counts before you confirm it.
+- **A real screenshot,** `after/badges-screenshot.jpg`, of a table we made up, for a request that isn't in the tests ("get the initials of a name").
+  Both rows were read correctly, twice, in under 4 seconds. The other columns were left out.
