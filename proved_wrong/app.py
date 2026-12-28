@@ -402,7 +402,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return
         if self.path == "/api/status":
             c = cost()
-            return self.reply(200, [{"key": has_key(), "spent": c["spent"], "limit": c["limit"]}])
+            return self.reply(200, [{"key": has_key(), "me": ME, "spent": c["spent"], "limit": c["limit"]}])
         super().do_GET()
 
     def do_HEAD(self):

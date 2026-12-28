@@ -203,7 +203,7 @@ def print_twist(params, outs, tests, twist):
 
 def choose(n):
     while True:
-        say(f"Which one did you mean? 1 to {n}, or Enter if it doesn't matter:")
+        say(f"Which one did you mean? {'1 to ' * (n > 1)}{n}, or Enter if it doesn't matter:")
         a = input().strip()
         if not a:
             return None
@@ -252,7 +252,7 @@ def main(argv):
         if twist:
             print_twist(got["params"], outs, tests, twist)
         return say(f"This cost ${app.nebius.spent():.4f}.")
-    total, answers, skipped, wrong, found = len(outs), {}, set(), {}, []
+    total, answers, skipped, wrong, found, fine = len(outs), {}, set(), {}, [], ""
     aside = threading.Thread(target=lambda every=outs: early.join() or found.append(twisted(request, every, tests, codes)), daemon=True)
     aside.start()  # while you answer the first questions
     agreed = [j for j in range(len(tests)) if len({o[j] for o in outs}) == 1 and outs[0][j] != "!"][:2]  # so the sentence doesn't break what was fine
@@ -261,9 +261,10 @@ def main(argv):
         while q := question(outs, tests, skipped, order):
             j, groups = q
             say("\nYou didn't say. " + given(got["params"], tests[j]))
+            groups.sort(key=lambda g: g[0] == "!")  # nobody means a crash, so it's shown, but not to choose
             for k, (out, n) in enumerate(groups, 1):
-                say(f"  {k}. {show(out)}   ({n} program{'s' * (n > 1)})")
-            k = choose(len(groups))
+                say(f"  {'-' if out == '!' else k}. {show(out)}   ({n} program{'s' * (n > 1)})")
+            k = choose(len(groups) - (groups[-1][0] == "!"))
             if k is None:
                 skipped.add(j)
             else:
@@ -277,6 +278,7 @@ def main(argv):
                 say(f"  The programs give {show(outs[0][j])}\n  A model says your words also allow {show(twist)}\nWould that be OK, too? y or n:")
                 if yes_or_no():
                     skipped.add(j)
+                    fine = f"You said {show(twist)} would be OK, too, for {given(got['params'], tests[j])}. We didn't check if this still allows it.\n"
                 else:
                     answers[j], wrong[j] = outs[0][j], twist
     except EOFError:
@@ -307,14 +309,14 @@ def main(argv):
             still = [v["words"] for v in app.guarded(app.fits(request, [{"args": tests[j], "out": x} for j, x in wrong.items()], text)) if v["type"] == "vote"] if wrong else []
             loose = wrong and (len(still) < len(wrong) or max(still) * 2 > app.VOTES)
             if good * 2 > of and not loose:
-                say(f"{good} of {of} new programs, given only this sentence, answered the way you did.\n")
+                say(f"{good} of {of} new programs, given only this sentence, gave the answers you picked.\n{fine}")
                 print(text + "\n")
             else:
                 say(f'The model wrote "{text}", but ' + (f"{show(next(iter(wrong.values())))} still fits those words." if loose else f"only {good} of {of} new programs did what you meant.")
                     + "\nSo we try your own request, with your answers as examples…")
                 text, good, of = follow(mine, True)
                 if good * 2 > of:
-                    say(f"No single sentence did it. Your request with examples did: {good} of {of} new programs follow it.\n")
+                    say(f"No single sentence did it. Your request with examples did: {good} of {of} new programs follow it.\n{fine}")
                     print(text + "\n")
                 else:
                     say(f"That didn't work either: {good} of {of} new programs follow it.\n")
@@ -329,7 +331,7 @@ def main(argv):
     code = next((c.strip("\n") for c, o in zip(left, strict) if all(o[j] == want for j, want in real.items())), None)
     say(f"{len(outs)} of {total} programs gave all your answers. " + ("Here is the shortest that also runs as a file, with your answers as tests. A model wrote it, so read it before you use it.\n" if code
         else "None of them can be printed as a file that runs, so here are only your answers as tests.\n"))
-    print(f"// {clean(request)}: what I meant\nimport assert from 'node:assert/strict';\n\n{code or '// ' + got['sig'].split('//')[0].strip()}\n")
+    print(f"// {clean(request)}: what I meant\nimport assert from 'node:assert/strict';\n\n{code or '// f is your function: ' + got['sig'].split('//')[0].strip()}\n")
     for j, o in real.items():
         print(f"assert.deepEqual(f({', '.join(literal(v) for v in tests[j])}), {o if o == 'undefined' else literal(json.loads(o))});")
     if order and (left := [j for j in range(len(tests)) if j not in order and len({o[j] for o in outs}) > 1]):

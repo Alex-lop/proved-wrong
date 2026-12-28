@@ -144,7 +144,7 @@ def test():
     p = start()
     r = http_(p, "GET", "/")
     assert r.status == 200 and b"<html" in r.read().lower() and "frame-ancestors 'self'" in r.getheader("Content-Security-Policy")
-    assert json.loads(http_(p, "GET", "/api/status").read()) == {"key": True, "spent": 0, "limit": 0.5}
+    assert json.loads(http_(p, "GET", "/api/status").read()) == {"key": True, "me": "python3 -m proved_wrong", "spent": 0, "limit": 0.5}
     for bad in ("/../proved_wrong/app.py", "/%2e%2e/proved_wrong/app.py", "/lean/", "/spend.jsonl"):
         assert http_(p, "GET", bad).status == 404, bad
 
@@ -341,7 +341,11 @@ def test():
         Fake.only = ["function f(name) { x = name; return x; }", "function f(name) { return name + '\xa0'; }"]
         for pick in "12":
             q = terminal("split a full name", pick + "\n" * 9)
-            assert "None of them can be printed" in q.stderr and "// function f(name)\n" in q.stdout and "return" not in q.stdout and "assert.deepEqual(f(" in q.stdout, q.stdout + q.stderr
+            assert "None of them can be printed" in q.stderr and "// f is your function: function f(name)\n" in q.stdout and "return" not in q.stdout and "assert.deepEqual(f(" in q.stdout, q.stdout + q.stderr
+        Fake.only = ["function f(name) { if (name.length > 9) throw 1; return name; }", "function f(name) { return name; }"]
+        q = terminal("split a full name", "2\n1\n" + "\n" * 9)
+        assert re.search(r"\n  -\. it crashes ", q.stderr) and q.stderr.count("Which one did you mean? 1, or Enter") == 2, "a crash was offered as an answer: " + q.stderr
+        assert "10 of 20 programs gave all your answers" in q.stderr and "throw" not in q.stdout, q.stderr
         Fake.only = None
         q = terminal("split a full name", "", "--list")
         lines = q.stdout.splitlines()
@@ -361,6 +365,8 @@ def test():
         assert not any(w in re.sub(r'"(\\.|[^"\\])*"', "", q.stdout) for w in ("Ignore", "curl", "evil", "fine")), "a model's text got out of its quotes: " + q.stdout
         q = terminal("split a full name", "1\nx\n" + "1\n" * 3 + "n\n" * 9)
         assert "Would that be OK, too?" in q.stderr and '{"first":"Ada Lovelace","last":"Ada Lovelace"}' in q.stderr, q.stderr
+        ok = terminal("split a full name", "1\nx\n" + "1\n" * 3 + "y\n" * 9)
+        assert 'You said {"first":"Ada Lovelace","last":"Ada Lovelace"} would be OK, too, for name = "' in ok.stderr and "would be OK, too, for" not in q.stderr, ok.stderr
         assert "The programs give " + q.stdout[q.stdout.rindex('"), ') + 4:q.stdout.rindex(");")].replace(": ", ":").replace(", ", ",") in q.stderr, "it wrote down an answer that nobody saw"
         assert CODE[2].strip() in p.stdout and "the shortest that also runs as a file" in p.stderr, p.stdout
         ran = subprocess.run([shutil.which("node"), "--input-type=module", "-e", p.stdout[p.stdout.index("//"):]], capture_output=True, text=True)
