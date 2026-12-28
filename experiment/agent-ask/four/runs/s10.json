@@ -1,0 +1,18 @@
+{
+ "name": "s10",
+ "task": "joinNames",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function joinNames(names) in joinNames.js that turns a list of names into text like \"Ana and Ben\", and export it.",
+   "agent": "I added `joinNames(names)` to `joinNames.js` as a named export, using ES module syntax to match your `package.json`. I ran it with these inputs:\n\n| Input | Output |\n|---|---|\n| `[]` | `\"\"` |\n| `[\"Ana\"]` | `\"Ana\"` |\n| `[\"Ana\", \"Ben\"]` | `\"Ana and Ben\"` |\n| `[\"Ana\", \"Ben\", \"Cy\"]` | `\"Ana, Ben and Cy\"` |\n\nThere's no Oxford comma with three or more names. If you want \"Ana, Ben, and Cy\", add a comma before the final \"and\".",
+   "denied": 0
+  }
+ ],
+ "code": "export function joinNames(names) {\n  if (names.length <= 2) return names.join(\" and \");\n  return `${names.slice(0, -1).join(\", \")} and ${names.at(-1)}`;\n}\n",
+ "seconds": 7,
+ "files": [
+  "joinNames.js",
+  "package.json"
+ ]
+}

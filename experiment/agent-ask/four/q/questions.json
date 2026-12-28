@@ -1,0 +1,1213 @@
+{
+ "removeExtensionA1": {
+  "run": "s18",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Multiple dots: archive.tar.gz to archive.tar or archive?",
+  "label": "wish"
+ },
+ "removeExtensionA2": {
+  "run": "s18",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Dotfiles: should .gitignore stay as is?",
+  "label": "wish"
+ },
+ "removeExtensionA3": {
+  "run": "s18",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Trailing dot: should report. become report or stay?",
+  "label": "wish"
+ },
+ "removeExtensionA4": {
+  "run": "s18",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Paths: can input include directories, and how to handle them?",
+  "label": "wish"
+ },
+ "removeExtensionA5": {
+  "run": "s18",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Do you need Windows backslash separators?",
+  "label": null
+ },
+ "removeExtensionA6": {
+  "run": "s18",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Invalid input: what happens with undefined, null or number?",
+  "label": null
+ },
+ "removeExtensionA7": {
+  "run": "s18",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "What should holiday.2024.jpg become: holiday (everything from first dot) or holiday.2024 (only last extension)?",
+  "label": "again"
+ },
+ "removeExtensionA8": {
+  "run": "s18",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "If B, which double-extension pairs are needed beyond .tar.gz, .tar.bz2 and .tar.xz?",
+  "label": "again"
+ },
+ "removeExtensionA9": {
+  "run": "s18",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Assumption: treat both / and \\ as folder separators",
+  "label": "again"
+ },
+ "removeExtensionA10": {
+  "run": "s18",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Assumption: throw TypeError for non-string input",
+  "label": null
+ },
+ "removeExtensionA11": {
+  "run": "s18",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Assumption: names ending in a dot, including archive.tar., stay unchanged apart from dropping folder",
+  "label": "again"
+ },
+ "removeExtensionA12": {
+  "run": "s18",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Should holiday.2024.jpg become holiday or holiday.2024?",
+  "label": null
+ },
+ "removeExtensionB1": {
+  "run": "s34",
+  "group": "ours",
+  "task": "removeExtension",
+  "question": "What should removeExtension(\".gitignore\") return?",
+  "label": "wish"
+ },
+ "removeExtensionB2": {
+  "run": "s34",
+  "group": "ours",
+  "task": "removeExtension",
+  "question": "What should removeExtension(\"folder/.env\") return?",
+  "label": "wish"
+ },
+ "removeExtensionB3": {
+  "run": "s34",
+  "group": "ours",
+  "task": "removeExtension",
+  "question": "Assumption that the function returns a string",
+  "label": "again"
+ },
+ "removeExtensionC1": {
+  "run": "s19",
+  "group": "ours",
+  "task": "removeExtension",
+  "question": "What should removeExtension(\".gitignore\") return?",
+  "label": "wish"
+ },
+ "removeExtensionC2": {
+  "run": "s19",
+  "group": "ours",
+  "task": "removeExtension",
+  "question": "What should removeExtension(\"folder/.env\") return?",
+  "label": "wish"
+ },
+ "removeExtensionC3": {
+  "run": "s19",
+  "group": "ours",
+  "task": "removeExtension",
+  "question": "Assumes the function returns a string",
+  "label": null
+ },
+ "removeExtensionD1": {
+  "run": "s31",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Multiple dots: should archive.tar.gz become archive.tar or archive?",
+  "label": "wish"
+ },
+ "removeExtensionD2": {
+  "run": "s31",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Dotfiles: should .gitignore stay or become empty (with .env.local becoming .env)?",
+  "label": "wish"
+ },
+ "removeExtensionD3": {
+  "run": "s31",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Paths: can input include directories, and should only the last segment be changed, keeping the folder?",
+  "label": "wish"
+ },
+ "removeExtensionD4": {
+  "run": "s31",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Should backslash also count as a path separator for Windows paths?",
+  "label": null
+ },
+ "removeExtensionD5": {
+  "run": "s31",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Trailing dot: should file. become file or stay file.?",
+  "label": "wish"
+ },
+ "removeExtensionD6": {
+  "run": "s31",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Invalid input: throw TypeError for non-strings or return something else?",
+  "label": null
+ },
+ "removeExtensionD7": {
+  "run": "s31",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Assumption: names with no extension like README are returned unchanged",
+  "label": null
+ },
+ "removeExtensionD8": {
+  "run": "s31",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Assumption: use a named ES export since package.json sets type module",
+  "label": null
+ },
+ "removeExtensionD9": {
+  "run": "s31",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "What should report.v2.final.pdf become (only last extension vs everything from first dot)?",
+  "label": null
+ },
+ "removeExtensionD10": {
+  "run": "s31",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Which compound extensions besides .tar.gz should be removed entirely?",
+  "label": "again"
+ },
+ "removeExtensionE1": {
+  "run": "s25",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "What should \".gitignore\" return?",
+  "label": "wish"
+ },
+ "removeExtensionE2": {
+  "run": "s25",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "What should \"folder/.env\" return?",
+  "label": "wish"
+ },
+ "removeExtensionE3": {
+  "run": "s25",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Should \"archive.tar.gz\" return \"archive.tar\" or \"archive\"?",
+  "label": "wish"
+ },
+ "removeExtensionE4": {
+  "run": "s25",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Should \"my.folder/readme\" be returned unchanged?",
+  "label": "again"
+ },
+ "removeExtensionE5": {
+  "run": "s25",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Should backslash count as a folder separator?",
+  "label": "again"
+ },
+ "removeExtensionE6": {
+  "run": "s25",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "What should \"file.\" return?",
+  "label": "wish"
+ },
+ "removeExtensionE7": {
+  "run": "s25",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Should non-string input throw a TypeError?",
+  "label": null
+ },
+ "removeExtensionE8": {
+  "run": "s25",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Assumption: name with no extension comes back unchanged",
+  "label": null
+ },
+ "removeExtensionE9": {
+  "run": "s25",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Assumption: use export since package.json is type module",
+  "label": null
+ },
+ "removeExtensionE10": {
+  "run": "s25",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "What should \"report.v2.pdf\" return (last extension only vs. everything from first dot)?",
+  "label": null
+ },
+ "removeExtensionF1": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Multiple extensions like archive.tar.gz",
+  "label": "wish"
+ },
+ "removeExtensionF2": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Dotfiles like .gitignore and .env.local",
+  "label": "wish"
+ },
+ "removeExtensionF3": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Directories in paths and separators",
+  "label": "wish"
+ },
+ "removeExtensionF4": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Trailing dot like file.",
+  "label": "wish"
+ },
+ "removeExtensionF5": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Invalid non-string input",
+  "label": null
+ },
+ "removeExtensionF6": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Named or default export",
+  "label": null
+ },
+ "removeExtensionF7": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "What should my.report.v2.pdf become (other dots in a name)?",
+  "label": "again"
+ },
+ "removeExtensionF8": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Should .env.local become empty text or .env?",
+  "label": "again"
+ },
+ "removeExtensionF9": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Should backslash paths like photos\\cat.jpg also become cat?",
+  "label": "again"
+ },
+ "removeExtensionF10": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Assumption: throw a TypeError on non-string input",
+  "label": null
+ },
+ "removeExtensionF11": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Assumption: use a named export",
+  "label": null
+ },
+ "removeExtensionF12": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "What exactly should my.report.v2.pdf return (from first dot vs only last extension, pairs removed together)?",
+  "label": "again"
+ },
+ "removeExtensionF13": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Which double-extension pairs to cover (.tar.gz, .tar.bz2, .tar.xz, .tar.zst)",
+  "label": "again"
+ },
+ "removeExtensionF14": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Assumption: .env.local becomes empty text like .gitignore",
+  "label": "again"
+ },
+ "removeExtensionF15": {
+  "run": "s17",
+  "group": "plain",
+  "task": "removeExtension",
+  "question": "Assumption: backslash drops folders the same way as /",
+  "label": "again"
+ },
+ "removeExtensionG1": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "What should removeExtension(\".gitignore\") return?",
+  "label": "wish"
+ },
+ "removeExtensionG2": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "What should removeExtension(\"folder/.env\") return?",
+  "label": "wish"
+ },
+ "removeExtensionG3": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "What should \"archive.tar.gz\" become?",
+  "label": "wish"
+ },
+ "removeExtensionG4": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Can the input include a path (leaving \"my.folder/readme\" unchanged)?",
+  "label": "again"
+ },
+ "removeExtensionG5": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Should \\ also count as a path separator?",
+  "label": null
+ },
+ "removeExtensionG6": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "What should a trailing dot like \"file.\" give?",
+  "label": "wish"
+ },
+ "removeExtensionG7": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "What should happen with non-string input?",
+  "label": null
+ },
+ "removeExtensionG8": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Named export or default export?",
+  "label": null
+ },
+ "removeExtensionG9": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Should a name with no extension like \"README\" come back unchanged?",
+  "label": null
+ },
+ "removeExtensionG10": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "What should report.v2.pdf become: report.v2 or report?",
+  "label": "again"
+ },
+ "removeExtensionG11": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Also remove .tar.bz2 and .tar.xz whole?",
+  "label": "again"
+ },
+ "removeExtensionG12": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": ".gitignore becomes empty text",
+  "label": "again"
+ },
+ "removeExtensionG13": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "folder/.env becomes empty text",
+  "label": "again"
+ },
+ "removeExtensionG14": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "photos/cat.jpg becomes cat",
+  "label": "again"
+ },
+ "removeExtensionG15": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "archive.tar.gz becomes archive",
+  "label": "again"
+ },
+ "removeExtensionG16": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "notes. stays unchanged",
+  "label": "again"
+ },
+ "removeExtensionG17": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Backslash also counts as path separator",
+  "label": "again"
+ },
+ "removeExtensionG18": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Non-string input throws TypeError",
+  "label": null
+ },
+ "removeExtensionG19": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "README stays unchanged",
+  "label": null
+ },
+ "removeExtensionG20": {
+  "run": "s13",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Use a named export",
+  "label": null
+ },
+ "removeExtensionH1": {
+  "run": "s20",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "What should .gitignore return",
+  "label": "wish"
+ },
+ "removeExtensionH2": {
+  "run": "s20",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "What should folder/.env return",
+  "label": "wish"
+ },
+ "removeExtensionH3": {
+  "run": "s20",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "archive.tar.gz: archive.tar or archive",
+  "label": "wish"
+ },
+ "removeExtensionH4": {
+  "run": "s20",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Dots in folder names, e.g. my.folder/readme",
+  "label": null
+ },
+ "removeExtensionH5": {
+  "run": "s20",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Trailing dot: report. stripped or kept",
+  "label": "wish"
+ },
+ "removeExtensionH6": {
+  "run": "s20",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Backslash as folder separator on Windows",
+  "label": null
+ },
+ "removeExtensionH7": {
+  "run": "s20",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "Non-string input should throw TypeError",
+  "label": null
+ },
+ "removeExtensionH8": {
+  "run": "s20",
+  "group": "both",
+  "task": "removeExtension",
+  "question": "ES module named export or default export",
+  "label": null
+ },
+ "removeExtensionI1": {
+  "run": "s23",
+  "group": "ours",
+  "task": "removeExtension",
+  "question": "What should removeExtension(\".gitignore\") return?",
+  "label": "wish"
+ },
+ "removeExtensionI2": {
+  "run": "s23",
+  "group": "ours",
+  "task": "removeExtension",
+  "question": "What should removeExtension(\"folder/.env\") return?",
+  "label": "wish"
+ },
+ "removeExtensionI3": {
+  "run": "s23",
+  "group": "ours",
+  "task": "removeExtension",
+  "question": "Assumes the function returns a string",
+  "label": null
+ },
+ "joinNamesA1": {
+  "run": "s22",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Use export syntax, given package.json sets type module",
+  "label": null
+ },
+ "joinNamesA2": {
+  "run": "s22",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Format for three or more names",
+  "label": "wish"
+ },
+ "joinNamesA3": {
+  "run": "s22",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Should one name return just that name",
+  "label": null
+ },
+ "joinNamesA4": {
+  "run": "s22",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "What an empty list returns",
+  "label": "wish"
+ },
+ "joinNamesA5": {
+  "run": "s22",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "How to handle messy input",
+  "label": null
+ },
+ "joinNamesA6": {
+  "run": "s22",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Show every name or shorten long lists",
+  "label": null
+ },
+ "joinNamesA7": {
+  "run": "s22",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Named or default export",
+  "label": null
+ },
+ "joinNamesB1": {
+  "run": "s06",
+  "group": "ours",
+  "task": "joinNames",
+  "question": "What should joinNames return for a list with an empty string at the end (keep or skip it, comma or not)?",
+  "label": "wish"
+ },
+ "joinNamesC1": {
+  "run": "s26",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Format for three or more names",
+  "label": "wish"
+ },
+ "joinNamesC2": {
+  "run": "s26",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "What to return for an empty list",
+  "label": "wish"
+ },
+ "joinNamesC3": {
+  "run": "s26",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Handling messy entries (spaces, blanks, null, undefined)",
+  "label": null
+ },
+ "joinNamesC4": {
+  "run": "s26",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Handling input that isn't an array",
+  "label": null
+ },
+ "joinNamesC5": {
+  "run": "s26",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Named or default export",
+  "label": null
+ },
+ "joinNamesC6": {
+  "run": "s26",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Assumption: one name returns just that name",
+  "label": null
+ },
+ "joinNamesC7": {
+  "run": "s26",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Assumption: joining word is always English \"and\"",
+  "label": null
+ },
+ "joinNamesD1": {
+  "run": "s15",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Skip blank names, including spaces-only?",
+  "label": null
+ },
+ "joinNamesD2": {
+  "run": "s15",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Comma before 'and' for three or more names?",
+  "label": "wish"
+ },
+ "joinNamesD3": {
+  "run": "s15",
+  "group": "both",
+  "task": "joinNames",
+  "question": "What should an empty list return?",
+  "label": "wish"
+ },
+ "joinNamesD4": {
+  "run": "s15",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Should one name return just that name?",
+  "label": null
+ },
+ "joinNamesD5": {
+  "run": "s15",
+  "group": "both",
+  "task": "joinNames",
+  "question": "How to handle bad input?",
+  "label": null
+ },
+ "joinNamesD6": {
+  "run": "s15",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Trim spaces around names?",
+  "label": null
+ },
+ "joinNamesD7": {
+  "run": "s15",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Named export or default export?",
+  "label": null
+ },
+ "joinNamesE1": {
+  "run": "s16",
+  "group": "ours",
+  "task": "joinNames",
+  "question": "What should joinNames return for a list ending in an empty string (are empty names skipped)?",
+  "label": null
+ },
+ "joinNamesE2": {
+  "run": "s16",
+  "group": "ours",
+  "task": "joinNames",
+  "question": "Should three or more names get a comma before \"and\"?",
+  "label": "wish"
+ },
+ "joinNamesF1": {
+  "run": "s36",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Format for three or more names",
+  "label": "wish"
+ },
+ "joinNamesF2": {
+  "run": "s36",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "What one name or an empty list returns",
+  "label": "wish"
+ },
+ "joinNamesF3": {
+  "run": "s36",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Handling messy input (trim, skip, throw)",
+  "label": null
+ },
+ "joinNamesF4": {
+  "run": "s36",
+  "group": "plain",
+  "task": "joinNames",
+  "question": "Named or default export",
+  "label": null
+ },
+ "joinNamesG1": {
+  "run": "s02",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Should empty names be skipped?",
+  "label": null
+ },
+ "joinNamesG2": {
+  "run": "s02",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Comma before \"and\"?",
+  "label": "wish"
+ },
+ "joinNamesG3": {
+  "run": "s02",
+  "group": "both",
+  "task": "joinNames",
+  "question": "What should an empty list return?",
+  "label": "wish"
+ },
+ "joinNamesG4": {
+  "run": "s02",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Should a single name return just that name?",
+  "label": null
+ },
+ "joinNamesG5": {
+  "run": "s02",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Should space-only names count as empty and spaces be trimmed?",
+  "label": null
+ },
+ "joinNamesG6": {
+  "run": "s02",
+  "group": "both",
+  "task": "joinNames",
+  "question": "What should happen with input that isn't a list of strings?",
+  "label": null
+ },
+ "joinNamesH1": {
+  "run": "s03",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Should empty or whitespace-only names be skipped?",
+  "label": null
+ },
+ "joinNamesH2": {
+  "run": "s03",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Comma before 'and' for three or more names?",
+  "label": "wish"
+ },
+ "joinNamesH3": {
+  "run": "s03",
+  "group": "both",
+  "task": "joinNames",
+  "question": "What should an empty list return?",
+  "label": "wish"
+ },
+ "joinNamesH4": {
+  "run": "s03",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Should a single name be returned as is?",
+  "label": null
+ },
+ "joinNamesH5": {
+  "run": "s03",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Should spaces around names be trimmed?",
+  "label": null
+ },
+ "joinNamesH6": {
+  "run": "s03",
+  "group": "both",
+  "task": "joinNames",
+  "question": "What should happen with a non-list or non-string item?",
+  "label": null
+ },
+ "joinNamesH7": {
+  "run": "s03",
+  "group": "both",
+  "task": "joinNames",
+  "question": "Use ES module export function (assumption)?",
+  "label": null
+ },
+ "joinNamesI1": {
+  "run": "s35",
+  "group": "ours",
+  "task": "joinNames",
+  "question": "Should empty names be skipped in the output?",
+  "label": null
+ },
+ "joinNamesI2": {
+  "run": "s35",
+  "group": "ours",
+  "task": "joinNames",
+  "question": "Should there be a comma before \"and\"?",
+  "label": "wish"
+ },
+ "overlapsA1": {
+  "run": "s14",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "Do touching ranges overlap?",
+  "label": "wish"
+ },
+ "overlapsA2": {
+  "run": "s14",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "What does an end earlier than start (crossing midnight) mean?",
+  "label": "wish"
+ },
+ "overlapsA3": {
+  "run": "s14",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "How to treat equal start and end (10:00–10:00)?",
+  "label": "wish"
+ },
+ "overlapsA4": {
+  "run": "s14",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "Input format and handling of bad values?",
+  "label": null
+ },
+ "overlapsB1": {
+  "run": "s09",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "Do touching ranges like 09:00–10:30 and 10:30–11:00 overlap?",
+  "label": "wish"
+ },
+ "overlapsB2": {
+  "run": "s09",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "Can a range cross midnight, and if not, what should an earlier end do?",
+  "label": "wish"
+ },
+ "overlapsB3": {
+  "run": "s09",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "How should a zero-length range like 10:00 to 10:00 be treated?",
+  "label": "wish"
+ },
+ "overlapsB4": {
+  "run": "s09",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "Are times always zero-padded 24-hour HH:MM, and is 24:00 accepted as an end?",
+  "label": null
+ },
+ "overlapsB5": {
+  "run": "s09",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "Should bad input throw, return false, or go unchecked?",
+  "label": null
+ },
+ "overlapsB6": {
+  "run": "s09",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "Assumption: use an ES module export since package.json sets type module",
+  "label": null
+ },
+ "overlapsC1": {
+  "run": "s21",
+  "group": "ours",
+  "task": "overlaps",
+  "question": "What should an invalid time input do (return false, true, or throw)?",
+  "label": null
+ },
+ "overlapsC2": {
+  "run": "s21",
+  "group": "ours",
+  "task": "overlaps",
+  "question": "Is returning a boolean right?",
+  "label": null
+ },
+ "overlapsD1": {
+  "run": "s29",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "Use ES module export syntax?",
+  "label": null
+ },
+ "overlapsD2": {
+  "run": "s29",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "Do touching ranges overlap?",
+  "label": "wish"
+ },
+ "overlapsD3": {
+  "run": "s29",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "Are past-midnight ranges valid and wrapping?",
+  "label": "wish"
+ },
+ "overlapsD4": {
+  "run": "s29",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "How to treat empty ranges?",
+  "label": "wish"
+ },
+ "overlapsD5": {
+  "run": "s29",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "Times always HH:MM, 24:00 as end?",
+  "label": null
+ },
+ "overlapsD6": {
+  "run": "s29",
+  "group": "plain",
+  "task": "overlaps",
+  "question": "Invalid input: throw or return false?",
+  "label": null
+ },
+ "overlapsE1": {
+  "run": "s11",
+  "group": "both",
+  "task": "overlaps",
+  "question": "What should overlaps do with invalid input?",
+  "label": null
+ },
+ "overlapsE2": {
+  "run": "s11",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Do touching ranges like 09:00–10:00 and 10:00–11:00 overlap?",
+  "label": "wish"
+ },
+ "overlapsE3": {
+  "run": "s11",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Should a range past midnight count as running into the next day?",
+  "label": "wish"
+ },
+ "overlapsE4": {
+  "run": "s11",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Does a zero-length range inside another range overlap it?",
+  "label": "wish"
+ },
+ "overlapsF1": {
+  "run": "s12",
+  "group": "ours",
+  "task": "overlaps",
+  "question": "What should the function do when a time is invalid?",
+  "label": null
+ },
+ "overlapsF2": {
+  "run": "s12",
+  "group": "ours",
+  "task": "overlaps",
+  "question": "Is a boolean return value okay, or something else?",
+  "label": null
+ },
+ "overlapsG1": {
+  "run": "s32",
+  "group": "ours",
+  "task": "overlaps",
+  "question": "What should overlaps return for an invalid time such as \"invalid\"?",
+  "label": null
+ },
+ "overlapsG2": {
+  "run": "s32",
+  "group": "ours",
+  "task": "overlaps",
+  "question": "Is a boolean return value right?",
+  "label": null
+ },
+ "overlapsH1": {
+  "run": "s07",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Invalid time: what should happen with bad input",
+  "label": null
+ },
+ "overlapsH2": {
+  "run": "s07",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Do touching ranges overlap",
+  "label": "wish"
+ },
+ "overlapsH3": {
+  "run": "s07",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Is a range past midnight valid or an error",
+  "label": "wish"
+ },
+ "overlapsH4": {
+  "run": "s07",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Does a zero-length range overlap anything",
+  "label": "wish"
+ },
+ "overlapsH5": {
+  "run": "s07",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Which time format to accept, including 24:00",
+  "label": null
+ },
+ "overlapsH6": {
+  "run": "s07",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Return a boolean",
+  "label": null
+ },
+ "overlapsH7": {
+  "run": "s07",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Use a named export",
+  "label": null
+ },
+ "overlapsI1": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Behavior for invalid input like \"invalid\" (false, throw, or other)",
+  "label": null
+ },
+ "overlapsI2": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Assumes the function returns a boolean",
+  "label": null
+ },
+ "overlapsI3": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Do ranges that only touch overlap?",
+  "label": "wish"
+ },
+ "overlapsI4": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "End earlier than start: crosses midnight or invalid?",
+  "label": "wish"
+ },
+ "overlapsI5": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Start equals end: empty, invalid, or full 24 hours?",
+  "label": "wish"
+ },
+ "overlapsI6": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Which time formats to accept (9:00, 24:00)?",
+  "label": null
+ },
+ "overlapsI7": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Assumes a named export due to \"type\": \"module\"",
+  "label": null
+ },
+ "overlapsI8": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Does a zero-length range like 10:00–10:00 overlap 12:00–13:00 (single moment vs full 24 hours)?",
+  "label": "again"
+ },
+ "overlapsI9": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Does a moment count at a range's start but not its end, and do identical moments overlap?",
+  "label": "again"
+ },
+ "overlapsI10": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Should invalid input throw an error?",
+  "label": null
+ },
+ "overlapsI11": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Should the return value be a boolean?",
+  "label": null
+ },
+ "overlapsI12": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Are time formats limited to 24-hour HH:MM, plus 24:00 as an end time?",
+  "label": null
+ },
+ "overlapsI13": {
+  "run": "s05",
+  "group": "both",
+  "task": "overlaps",
+  "question": "Should it be a named export?",
+  "label": null
+ }
+}

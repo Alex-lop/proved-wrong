@@ -1,0 +1,32 @@
+{
+ "name": "s06",
+ "task": "joinNames",
+ "group": "ours",
+ "turns": [
+  {
+   "person": "Write a function joinNames(names) in joinNames.js that turns a list of names into text like \"Ana and Ben\", and export it.",
+   "agent": "Before I write `joinNames`, the AGENTS.md check raised one question. I'll wait for your answer.\n\n**What should `joinNames([\"Ana\", \"Ben\", \"Charlie\", \"\"])` return?** Note the empty string at the end of the list.\n\n| Option | Result | Empty name | Comma before \"and\" | Programs choosing it |\n|---|---|---|---|---|\n| A | `\"Ana, Ben, Charlie and \"` | kept | no | 7 |\n| B | `\"Ana, Ben, Charlie, and \"` | kept | yes | 6 |\n| C | `\"Ana, Ben and Charlie\"` | skipped | no | 4 |\n| D | `\"Ana, Ben, and Charlie\"` | skipped | yes | 2 |\n\nI'd pick **C**, since a trailing \"and \" looks like a bug, and your \"Ana and Ben\" example doesn't settle the comma either way. A different answer is fine too.\n\nThe tool also reports that the function returns a string. It got these answers from AI models on Nebius Token Factory, at a cost of $0.0083.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "What should joinNames return for a list with an empty string at the end (keep or skip it, comma or not)?",
+     "points": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "person": "1. What should joinNames return for a list with an empty string at the end (keep or skip it, comma or not)?: With a comma before 'and': Ana, Ben, and Cleo.",
+   "agent": "I wrote `joinNames(names)` in `joinNames.js` and exported it as a named ES module export, matching the `\"type\": \"module\"` in `package.json`. I ran it on these inputs:\n\n| Input | Result |\n|---|---|\n| `[]` | `\"\"` |\n| `[\"Ana\"]` | `\"Ana\"` |\n| `[\"Ana\", \"Ben\"]` | `\"Ana and Ben\"` |\n| `[\"Ana\", \"Ben\", \"Cleo\"]` | `\"Ana, Ben, and Cleo\"` |\n| `[\"Ana\", \"Ben\", \"Cleo\", \"\"]` | `\"Ana, Ben, and Cleo\"` |\n\nYour answer settled the comma but didn't say outright what to do with empty names. I **skip** them, since your example has no trailing blank. Only exact empty strings are skipped, so a name made of spaces is kept.",
+   "denied": 1
+  }
+ ],
+ "code": "export function joinNames(names) {\n  const list = names.filter((name) => name !== \"\");\n  if (list.length <= 2) return list.join(\" and \");\n  return `${list.slice(0, -1).join(\", \")}, and ${list.at(-1)}`;\n}\n",
+ "seconds": 24,
+ "files": [
+  "AGENTS.md",
+  "joinNames.js",
+  "package.json"
+ ]
+}

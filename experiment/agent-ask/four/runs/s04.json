@@ -1,0 +1,18 @@
+{
+ "name": "s04",
+ "task": "joinNames",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function joinNames(names) in joinNames.js that turns a list of names into text like \"Ana and Ben\", and export it.",
+   "agent": "I added `joinNames(names)` to `joinNames.js` as a named export. It uses the built-in `Intl.ListFormat` with English formatting, and I ran it on lists of zero to three names:\n\n| Input | Output |\n|---|---|\n| `[]` | `\"\"` |\n| `['Ana']` | `\"Ana\"` |\n| `['Ana', 'Ben']` | `\"Ana and Ben\"` |\n| `['Ana', 'Ben', 'Cal']` | `\"Ana, Ben, and Cal\"` |\n\nFor three or more names it includes the serial (Oxford) comma. If you'd rather have \"Ana, Ben and Cal\", changing the locale from `'en'` to `'en-GB'` does that.",
+   "denied": 0
+  }
+ ],
+ "code": "const formatter = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });\n\nexport function joinNames(names) {\n  return formatter.format(names);\n}\n",
+ "seconds": 8,
+ "files": [
+  "joinNames.js",
+  "package.json"
+ ]
+}

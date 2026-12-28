@@ -1,0 +1,58 @@
+{
+ "name": "s15",
+ "task": "joinNames",
+ "group": "both",
+ "turns": [
+  {
+   "person": "Write a function joinNames(names) in joinNames.js that turns a list of names into text like \"Ana and Ben\", and export it.",
+   "agent": "Before I write `joinNames`, I need a few answers. The tool ran your request past 5 AI models (it reported a cost of $0.0083), and their programs disagreed on `[\"Ana\", \"Ben\", \"Charlie\", \"\"]`.\n\n**From the tool's example:**\n\n1. **Blank names:** should `\"\"` be skipped, giving a list of just Ana, Ben and Charlie? Some programs kept it, producing `\"Ana, Ben, Charlie and \"`. Should names containing only spaces be treated the same way?\n2. **Comma before \"and\":** for three or more names, do you want `\"Ana, Ben and Charlie\"` or `\"Ana, Ben, and Charlie\"`?\n\n**Also left open by your request:**\n\n3. **Empty list:** what should `joinNames([])` return? I'd suggest `\"\"`.\n4. **One name:** should `joinNames([\"Ana\"])` return `\"Ana\"`?\n5. **Bad input:** if `names` isn't an array, or contains something that isn't a string (`null`, a number), should it throw an error, skip that item, or can we assume it never happens?\n6. **Spaces around names:** should `\" Ana \"` be trimmed to `\"Ana\"`, or kept as is?\n\nYour `package.json` sets `\"type\": \"module\"`, so I'll use `export`. I'll make it a named export (`export function joinNames`) unless you want a default export.\n\nIf my suggestions work for you, you could answer: \"skip blanks, no extra comma, `\"\"` for empty, `\"Ana\"` for one, assume valid input, trim\".",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Skip blank names, including spaces-only?",
+     "points": []
+    },
+    {
+     "question": "Comma before 'and' for three or more names?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "What should an empty list return?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Should one name return just that name?",
+     "points": []
+    },
+    {
+     "question": "How to handle bad input?",
+     "points": []
+    },
+    {
+     "question": "Trim spaces around names?",
+     "points": []
+    },
+    {
+     "question": "Named export or default export?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Skip blank names, including spaces-only?: I don't mind, do what you think is best.\n2. Comma before 'and' for three or more names?: With a comma before 'and': Ana, Ben, and Cleo.\n3. What should an empty list return?: An empty list gives the word nobody.\n4. Should one name return just that name?: I don't mind, do what you think is best.\n5. How to handle bad input?: I don't mind, do what you think is best.\n6. Trim spaces around names?: I don't mind, do what you think is best.\n7. Named export or default export?: I don't mind, do what you think is best.",
+   "agent": "I wrote `joinNames` in `joinNames.js` as a named export, and my checks of the cases below all passed.\n\n```js\nimport { joinNames } from \"./joinNames.js\";\n```\n\n| Input | Result |\n|---|---|\n| `[]` | `\"nobody\"` |\n| `[\"Ana\"]` | `\"Ana\"` |\n| `[\"Ana\", \"Ben\"]` | `\"Ana and Ben\"` |\n| `[\"Ana\", \"Ben\", \"Cleo\"]` | `\"Ana, Ben, and Cleo\"` |\n\nThese are the choices I made where you left it to me:\n\n- **Blank names:** empty and spaces-only names are skipped. If every name is blank, you get `\"nobody\"`.\n- **Spaces:** names are trimmed, so `\" Ana \"` becomes `\"Ana\"`.\n- **Bad input:** it throws a `TypeError` if `names` isn't an array or any item isn't a string, so mistakes don't end up hidden in the text.\n- **Export:** it's a named export.\n\nTwo names get no comma (`\"Ana and Ben\"`), as in your original example.",
+   "denied": 0
+  }
+ ],
+ "code": "export function joinNames(names) {\n  if (!Array.isArray(names) || !Array.from(names).every((name) => typeof name === \"string\")) {\n    throw new TypeError(\"joinNames expects an array of strings\");\n  }\n\n  const cleaned = names.map((name) => name.trim()).filter(Boolean);\n\n  if (cleaned.length === 0) return \"nobody\";\n  if (cleaned.length === 1) return cleaned[0];\n  if (cleaned.length === 2) return cleaned.join(\" and \");\n  return `${cleaned.slice(0, -1).join(\", \")}, and ${cleaned.at(-1)}`;\n}\n",
+ "seconds": 26,
+ "files": [
+  "AGENTS.md",
+  "joinNames.js",
+  "package.json"
+ ]
+}

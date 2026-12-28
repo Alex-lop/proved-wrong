@@ -1,0 +1,54 @@
+{
+ "name": "s02",
+ "task": "joinNames",
+ "group": "both",
+ "turns": [
+  {
+   "person": "Write a function joinNames(names) in joinNames.js that turns a list of names into text like \"Ana and Ben\", and export it.",
+   "agent": "Before I write `joinNames`, I need a few answers. I ran the command from `AGENTS.md`, which asked 5 models for programs and cost $0.0083.\n\n**From the tool**\n\n1. What should `[\"Ana\", \"Ben\", \"Charlie\", \"\"]` give? The programs it collected disagreed:\n\n   | Result | Programs |\n   |---|---|\n   | `\"Ana, Ben, Charlie and \"` | 7 |\n   | `\"Ana, Ben, Charlie, and \"` | 6 |\n   | `\"Ana, Ben and Charlie\"` | 4 |\n   | `\"Ana, Ben, and Charlie\"` | 2 |\n\n   This covers two choices:\n   - **Empty names:** should they be skipped?\n   - **Comma before \"and\":** `\"Ana, Ben and Charlie\"` or `\"Ana, Ben, and Charlie\"`?\n\n**Other things your request leaves open**\n\n2. What should an empty list `[]` return: `\"\"`, or an error?\n3. Should a single name, `[\"Ana\"]`, return just `\"Ana\"`?\n4. Should names that are only spaces count as empty, and should spaces around names be trimmed?\n5. What should happen with input that isn't a list of strings, such as `null` or `[1, 2]`? Should it throw an error, or can the function assume valid input?\n\nMy suggestion is to skip blank names, trim spaces, leave out the comma before \"and\", return `\"\"` for an empty list and `\"Ana\"` for a single name, and assume valid input. If that works, reply \"use your suggestions\", or tell me what to change.\n\nYour `package.json` sets `\"type\": \"module\"`, so I'll use `export function joinNames`.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Should empty names be skipped?",
+     "points": []
+    },
+    {
+     "question": "Comma before \"and\"?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "What should an empty list return?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Should a single name return just that name?",
+     "points": []
+    },
+    {
+     "question": "Should space-only names count as empty and spaces be trimmed?",
+     "points": []
+    },
+    {
+     "question": "What should happen with input that isn't a list of strings?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Should empty names be skipped?: I don't mind, do what you think is best.\n2. Comma before \"and\"?: With a comma before 'and': Ana, Ben, and Cleo.\n3. What should an empty list return?: An empty list gives the word nobody.\n4. Should a single name return just that name?: I don't mind, do what you think is best.\n5. Should space-only names count as empty and spaces be trimmed?: I don't mind, do what you think is best.\n6. What should happen with input that isn't a list of strings?: I don't mind, do what you think is best.",
+   "agent": "I wrote `joinNames` in `joinNames.js` and exported it. I ran it on these inputs:\n\n| Input | Result |\n|---|---|\n| `[]` | `\"nobody\"` |\n| `[\"Ana\"]` | `\"Ana\"` |\n| `[\"Ana\", \"Ben\"]` | `\"Ana and Ben\"` |\n| `[\"Ana\", \"Ben\", \"Cleo\"]` | `\"Ana, Ben, and Cleo\"` |\n| `[\"Ana\", \"Ben\", \"Charlie\", \"\"]` | `\"Ana, Ben, and Charlie\"` |\n| `[\" Ana \", \"  \"]` | `\"Ana\"` |\n| `[\"  \"]` | `\"nobody\"` |\n\nYour answers set the comma before \"and\" and the word `nobody` for an empty list. For the points you left to me:\n\n- **Blank names:** empty or space-only names are skipped, so a list with only blank names also gives `\"nobody\"`.\n- **Spaces:** spaces around names are trimmed.\n- **Single name:** it's returned on its own.\n- **Invalid input:** the function assumes it gets a list of strings and doesn't check. `null` or `[1, 2]` will throw a `TypeError`.",
+   "denied": 0
+  }
+ ],
+ "code": "export function joinNames(names) {\n  const list = names.map((name) => name.trim()).filter(Boolean);\n\n  if (list.length === 0) return \"nobody\";\n  if (list.length === 1) return list[0];\n  if (list.length === 2) return `${list[0]} and ${list[1]}`;\n  return `${list.slice(0, -1).join(\", \")}, and ${list.at(-1)}`;\n}\n",
+ "seconds": 22,
+ "files": [
+  "AGENTS.md",
+  "joinNames.js",
+  "package.json"
+ ]
+}

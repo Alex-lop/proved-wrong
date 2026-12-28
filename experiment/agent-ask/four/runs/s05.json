@@ -1,0 +1,95 @@
+{
+ "name": "s05",
+ "task": "overlaps",
+ "group": "both",
+ "turns": [
+  {
+   "person": "Write a function overlaps(startA, endA, startB, endB) in overlaps.js that says whether two time ranges like 09:00 to 10:30 overlap, and export it.",
+   "agent": "Before I write `overlaps.js`, I need a few answers. I haven't created the file yet.\n\n**From the question tool**\n\n1. What should `overlaps(\"09:00\", \"invalid\", \"09:30\", \"10:30\")` do? The tool ran this against AI-written sample programs: 14 returned `false`, 1 returned `true` and 1 crashed.\n   - a) return `false`\n   - b) throw an error (my suggestion, so a typo doesn't look like \"no overlap\")\n   - c) something else\n\n   It also assumes the function returns a boolean. Tell me if you want something different.\n\n**Other things your request leaves open**\n\n2. Do ranges that only touch, such as 09:00–10:00 and 10:00–11:00, overlap? I'd say no.\n3. What if the end is earlier than the start, such as 22:00–02:00?\n   - a) it crosses midnight\n   - b) it's invalid input\n4. What if the start equals the end, such as 09:00–09:00? Is it an empty range that never overlaps, invalid input, or a full 24 hours?\n5. Which time formats should it accept? I'd take only 24-hour `HH:MM`, from `00:00` to `23:59`. Should `9:00` or `24:00` (as an end time) also work?\n\nYour `package.json` sets `\"type\": \"module\"`, so I'll use a named `export`.\n\nIf my suggestions suit you, reply \"defaults\". That means: 1b, touching doesn't count, 3b, equal start and end is invalid, and strict `HH:MM` only.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Behavior for invalid input like \"invalid\" (false, throw, or other)",
+     "points": []
+    },
+    {
+     "question": "Assumes the function returns a boolean",
+     "points": []
+    },
+    {
+     "question": "Do ranges that only touch overlap?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "End earlier than start: crosses midnight or invalid?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Start equals end: empty, invalid, or full 24 hours?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Which time formats to accept (9:00, 24:00)?",
+     "points": []
+    },
+    {
+     "question": "Assumes a named export due to \"type\": \"module\"",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Behavior for invalid input like \"invalid\" (false, throw, or other): I don't mind, do what you think is best.\n2. Assumes the function returns a boolean: I don't mind, do what you think is best.\n3. Do ranges that only touch overlap?: If one ends at 10:00 and the other starts at 10:00, that's not an overlap.\n4. End earlier than start: crosses midnight or invalid?: 22:00 to 02:00 runs past midnight, so it overlaps with 01:00 to 03:00.\n5. Start equals end: empty, invalid, or full 24 hours?: 10:00 to 10:00 inside 09:00 to 11:00 counts as an overlap.\n6. Which time formats to accept (9:00, 24:00)?: I don't mind, do what you think is best.\n7. Assumes a named export due to \"type\": \"module\": I don't mind, do what you think is best.",
+   "agent": "One thing is still open before I write it. Your example for question 5 fits two different rules, and they give different results elsewhere.\n\n**Does `10:00`–`10:00` overlap with `12:00`–`13:00`?**\n- **No:** it's a single moment, so it only overlaps ranges that contain 10:00.\n- **Yes:** it means a full 24 hours, so it overlaps everything.\n\nIf it's a single moment, I'd count it as inside `10:00`–`11:00` but not inside `09:00`–`10:00`. Two identical moments would count as overlapping. Tell me if you want any of that different.\n\nFor the ones you left to me:\n- **Invalid input:** it will throw an error.\n- **Return value:** a boolean.\n- **Time formats:** 24-hour `HH:MM` only, plus `24:00` as an end time.\n- **Export:** a named export.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Does a zero-length range like 10:00–10:00 overlap 12:00–13:00 (single moment vs full 24 hours)?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Does a moment count at a range's start but not its end, and do identical moments overlap?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Should invalid input throw an error?",
+     "points": []
+    },
+    {
+     "question": "Should the return value be a boolean?",
+     "points": []
+    },
+    {
+     "question": "Are time formats limited to 24-hour HH:MM, plus 24:00 as an end time?",
+     "points": []
+    },
+    {
+     "question": "Should it be a named export?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Does a zero-length range like 10:00–10:00 overlap 12:00–13:00 (single moment vs full 24 hours)?: 10:00 to 10:00 inside 09:00 to 11:00 counts as an overlap.\n2. Does a moment count at a range's start but not its end, and do identical moments overlap?: 10:00 to 10:00 inside 09:00 to 11:00 counts as an overlap.\n3. Should invalid input throw an error?: I don't mind, do what you think is best.\n4. Should the return value be a boolean?: I don't mind, do what you think is best.\n5. Are time formats limited to 24-hour HH:MM, plus 24:00 as an end time?: I don't mind, do what you think is best.\n6. Should it be a named export?: I don't mind, do what you think is best.",
+   "agent": "I wrote `overlaps(startA, endA, startB, endB)` in `overlaps.js` as a named export. My edge-case checks all passed, with each pair tried in both orders. I ran them inline and didn't add a test file.\n\n**Your rules**\n- Ranges that only touch, such as `09:00`–`10:00` and `10:00`–`11:00`, don't overlap.\n- A range that ends earlier than it starts runs past midnight, so `22:00`–`02:00` overlaps `01:00`–`03:00`.\n- `10:00`–`10:00` overlaps `09:00`–`11:00`.\n\n**My choices**\n- **Equal start and end:** it's a single moment, not a full 24 hours. So `10:00`–`10:00` doesn't overlap `12:00`–`13:00`. This is the one to check, since your example fits either reading.\n- **Edges of a moment:** it overlaps `10:00`–`11:00` but not `09:00`–`10:00`, and it overlaps an identical moment.\n- **Invalid input:** it throws an error.\n- **Time formats:** it takes 24-hour `HH:MM`, plus `24:00` as an end time only. `9:00` is rejected.\n- **Full day:** write it as `00:00`–`24:00`.\n- **Return value:** a boolean.",
+   "denied": 0
+  }
+ ],
+ "code": "const DAY = 24 * 60;\n\nfunction toMinutes(time, isEnd) {\n  if (isEnd && time === \"24:00\") return DAY;\n  const match = typeof time === \"string\" && /^([01]\\d|2[0-3]):([0-5]\\d)$/.exec(time);\n  if (!match) throw new Error(`Invalid time: ${JSON.stringify(time)}`);\n  return Number(match[1]) * 60 + Number(match[2]);\n}\n\nfunction toRange(startTime, endTime) {\n  const start = toMinutes(startTime, false);\n  const end = toMinutes(endTime, true);\n  // An end earlier than the start means the range runs past midnight.\n  const length = end >= start ? end - start : end + DAY - start;\n  // Equal start and end is a single moment, which occupies that one minute.\n  return { start, length: Math.max(length, 1) };\n}\n\n// Ranges include their start and exclude their end, so touching is not overlapping.\nexport function overlaps(startA, endA, startB, endB) {\n  const a = toRange(startA, endA);\n  const b = toRange(startB, endB);\n  // On a 24-hour clock, two ranges overlap when either one starts inside the other.\n  return (\n    (b.start - a.start + DAY) % DAY < a.length ||\n    (a.start - b.start + DAY) % DAY < b.length\n  );\n}\n",
+ "seconds": 39,
+ "files": [
+  "AGENTS.md",
+  "overlaps.js",
+  "package.json"
+ ]
+}

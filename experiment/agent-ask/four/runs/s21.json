@@ -1,0 +1,34 @@
+{
+ "name": "s21",
+ "task": "overlaps",
+ "group": "ours",
+ "turns": [
+  {
+   "person": "Write a function overlaps(startA, endA, startB, endB) in overlaps.js that says whether two time ranges like 09:00 to 10:30 overlap, and export it.",
+   "agent": "Before I write `overlaps.js`, the tool raised one question:\n\n**1. What should `overlaps(\"09:00\", \"invalid\", \"09:30\", \"10:30\")` do?**\n- **Return `false`:** 14 of the generated programs did this.\n- **Return `true`:** 1 program did this.\n- **Crash (throw an error):** 1 program did this.\n\nThe tool also assumes the function returns a boolean. Tell me if you want something else.\n\nI'll wait for your answer before writing anything.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "What should an invalid time input do (return false, true, or throw)?",
+     "points": []
+    },
+    {
+     "question": "Is returning a boolean right?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. What should an invalid time input do (return false, true, or throw)?: I don't mind, do what you think is best.\n2. Is returning a boolean right?: I don't mind, do what you think is best.",
+   "agent": "I added `overlaps(startA, endA, startB, endB)` to `overlaps.js` as a named export. I ran five sample cases and each gave the expected result.\n\nUse it with `import { overlaps } from \"./overlaps.js\";`.\n\nSince you left these to me:\n- **Return value:** it returns `true` or `false`.\n- **Invalid input:** it throws a `TypeError` for anything that isn't a 24-hour `HH:MM` string, so `9:00` and `24:00` are rejected too. A silent `false` could let a typo pass as \"no conflict\".\n\nI also made two choices the questions didn't cover:\n- **Touching ranges:** 09:00–10:00 and 10:00–11:00 don't count as overlapping.\n- **Backwards or empty ranges:** it throws a `RangeError` if a range doesn't end after it starts. This means overnight ranges like 23:00–01:00 aren't supported.",
+   "denied": 0
+  }
+ ],
+ "code": "const TIME = /^([01]\\d|2[0-3]):([0-5]\\d)$/;\n\nfunction toMinutes(time) {\n  const match = typeof time === \"string\" && TIME.exec(time);\n  if (!match) {\n    throw new TypeError(`Invalid time: ${JSON.stringify(time)} (expected \"HH:MM\")`);\n  }\n  return Number(match[1]) * 60 + Number(match[2]);\n}\n\n/**\n * Whether two same-day time ranges overlap. Ranges that only touch\n * (09:00-10:00 and 10:00-11:00) do not overlap.\n *\n * Throws if a time is not \"HH:MM\" or a range does not end after it starts.\n */\nexport function overlaps(startA, endA, startB, endB) {\n  const [a1, a2, b1, b2] = [startA, endA, startB, endB].map(toMinutes);\n  if (a2 <= a1 || b2 <= b1) {\n    throw new RangeError(\"Each range must end after it starts\");\n  }\n  return a1 < b2 && b1 < a2;\n}\n",
+ "seconds": 21,
+ "files": [
+  "AGENTS.md",
+  "overlaps.js",
+  "package.json"
+ ]
+}

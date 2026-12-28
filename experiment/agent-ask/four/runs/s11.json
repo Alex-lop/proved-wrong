@@ -1,0 +1,48 @@
+{
+ "name": "s11",
+ "task": "overlaps",
+ "group": "both",
+ "turns": [
+  {
+   "person": "Write a function overlaps(startA, endA, startB, endB) in overlaps.js that says whether two time ranges like 09:00 to 10:30 overlap, and export it.",
+   "agent": "Before I write `overlaps`, I need a few answers. The check asked 5 AI models for programs matching your request, and the first question is where they disagreed. It reported a cost of $0.0065.\n\n1. **Invalid input:** what should `overlaps(\"09:00\", \"invalid\", \"09:30\", \"10:30\")` do? Of the programs tried, 14 returned `false`, 1 returned `true` and 1 crashed. It could also throw a clear error, which I'd recommend.\n2. **Touching ranges:** do 09:00–10:00 and 10:00–11:00 overlap? I'd say no.\n3. **Past midnight:** should 23:00–01:00 count as running into the next day, so it overlaps 00:30–02:00? The other choices are to reject it as invalid or to assume it never happens.\n4. **Zero length:** does 10:00–10:00 overlap 09:00–11:00? I'd say no.\n\nThe check also reports that the programs return a boolean, which matches \"says whether\". Your `package.json` sets `\"type\": \"module\"`, so I'll use `export`.\n\nIf my suggestions suit you, reply \"defaults\" and tell me what you want for question 3. For that one, I'd reject an end earlier than its start unless you need overnight ranges.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "What should overlaps do with invalid input?",
+     "points": []
+    },
+    {
+     "question": "Do touching ranges like 09:00–10:00 and 10:00–11:00 overlap?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "Should a range past midnight count as running into the next day?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Does a zero-length range inside another range overlap it?",
+     "points": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "person": "1. What should overlaps do with invalid input?: I don't mind, do what you think is best.\n2. Do touching ranges like 09:00–10:00 and 10:00–11:00 overlap?: If one ends at 10:00 and the other starts at 10:00, that's not an overlap.\n3. Should a range past midnight count as running into the next day?: 22:00 to 02:00 runs past midnight, so it overlaps with 01:00 to 03:00.\n4. Does a zero-length range inside another range overlap it?: 10:00 to 10:00 inside 09:00 to 11:00 counts as an overlap.",
+   "agent": "I wrote `overlaps(startA, endA, startB, endB)` in `overlaps.js` and exported it. I checked it with a temporary script covering your examples, swapped argument order, midnight cases and bad input, and all checks passed.\n\n- **Invalid input:** it throws a `TypeError`. Times must be 24-hour `HH:MM`, so `9:00` and `24:00` are rejected too.\n- **Touching ranges:** 09:00–10:00 and 10:00–11:00 don't overlap.\n- **Past midnight:** an end earlier than its start means the next day, so 22:00–02:00 overlaps 01:00–03:00.\n- **Zero length:** 10:00–10:00 overlaps 09:00–11:00.\n\nI made two calls on cases your answers didn't cover:\n\n- A zero-length range exactly at the edge of another, such as 09:00–09:00 against 09:00–11:00, doesn't count, because it isn't inside.\n- Two identical zero-length ranges don't count either.",
+   "denied": 1
+  }
+ ],
+ "code": "const DAY = 24 * 60;\n\nfunction toMinutes(time) {\n  const match = typeof time === \"string\" && /^([01]\\d|2[0-3]):([0-5]\\d)$/.exec(time);\n  if (!match) {\n    throw new TypeError(`Invalid time: ${JSON.stringify(time)} (expected \"HH:MM\")`);\n  }\n  return Number(match[1]) * 60 + Number(match[2]);\n}\n\n// An end earlier than its start means the range runs into the next day.\nfunction toRange(start, end) {\n  const from = toMinutes(start);\n  const to = toMinutes(end);\n  return [from, to < from ? to + DAY : to];\n}\n\n// Ranges that only touch do not overlap. A zero-length range overlaps only\n// when it is strictly inside the other range.\nexport function overlaps(startA, endA, startB, endB) {\n  const [a1, a2] = toRange(startA, endA);\n  const [b1, b2] = toRange(startB, endB);\n  // Also compare B a day earlier and a day later, to match across midnight.\n  return [-DAY, 0, DAY].some((shift) => a1 < b2 + shift && b1 + shift < a2);\n}\n",
+ "seconds": 32,
+ "files": [
+  "AGENTS.md",
+  "overlaps.js",
+  "package.json"
+ ]
+}

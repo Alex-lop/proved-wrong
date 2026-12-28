@@ -1,0 +1,58 @@
+{
+ "name": "s03",
+ "task": "joinNames",
+ "group": "both",
+ "turns": [
+  {
+   "person": "Write a function joinNames(names) in joinNames.js that turns a list of names into text like \"Ana and Ben\", and export it.",
+   "agent": "Before I write `joinNames`, I need a few answers. The check returns a string, and your `package.json` uses ES modules, so I'll use `export function joinNames`.\n\nThe first question comes from the check. For `[\"Ana\", \"Ben\", \"Charlie\", \"\"]`, the programs it generated disagreed:\n\n| Output | Programs |\n|---|---|\n| `\"Ana, Ben, Charlie and \"` | 7 |\n| `\"Ana, Ben, Charlie, and \"` | 6 |\n| `\"Ana, Ben and Charlie\"` | 4 |\n| `\"Ana, Ben, and Charlie\"` | 2 |\n\n1. **Empty names:** should `\"\"` be skipped? I suggest yes, and also skipping whitespace-only names.\n2. **Three or more names:** do you want `\"Ana, Ben and Charlie\"`, or `\"Ana, Ben, and Charlie\"` with the extra comma? I suggest no extra comma, to match your \"Ana and Ben\" style.\n\nThese are other things your request leaves open:\n\n3. **Empty list:** what should `[]` return? I suggest `\"\"`.\n4. **One name:** should `[\"Ana\"]` return `\"Ana\"`? I suggest yes.\n5. **Spaces around names:** should `\" Ana \"` be trimmed to `\"Ana\"`? I suggest yes.\n6. **Bad input:** what should happen with a non-list, or an item that isn't a string, such as `null`? I suggest throwing a `TypeError`.\n\nYou can reply \"use your suggestions\", or list only the ones you'd change.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Should empty or whitespace-only names be skipped?",
+     "points": []
+    },
+    {
+     "question": "Comma before 'and' for three or more names?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "What should an empty list return?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Should a single name be returned as is?",
+     "points": []
+    },
+    {
+     "question": "Should spaces around names be trimmed?",
+     "points": []
+    },
+    {
+     "question": "What should happen with a non-list or non-string item?",
+     "points": []
+    },
+    {
+     "question": "Use ES module export function (assumption)?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Should empty or whitespace-only names be skipped?: I don't mind, do what you think is best.\n2. Comma before 'and' for three or more names?: With a comma before 'and': Ana, Ben, and Cleo.\n3. What should an empty list return?: An empty list gives the word nobody.\n4. Should a single name be returned as is?: I don't mind, do what you think is best.\n5. Should spaces around names be trimmed?: I don't mind, do what you think is best.\n6. What should happen with a non-list or non-string item?: I don't mind, do what you think is best.\n7. Use ES module export function (assumption)?: I don't mind, do what you think is best.",
+   "agent": "I wrote `joinNames` in `joinNames.js` and exported it with `export function`. I ran it on sample inputs and the results were as expected:\n\n| Input | Result |\n|---|---|\n| `[]` | `\"nobody\"` |\n| `[\"Ana\"]` | `\"Ana\"` |\n| `[\" Ana \", \"Ben\"]` | `\"Ana and Ben\"` |\n| `[\"Ana\", \"Ben\", \"Cleo\"]` | `\"Ana, Ben, and Cleo\"` |\n| `[\"Ana\", \"Ben\", \"Charlie\", \"\"]` | `\"Ana, Ben, and Charlie\"` |\n| `null` or `[\"Ana\", null]` | throws `TypeError` |\n\nThe comma before \"and\" and `\"nobody\"` for an empty list are your choices. For the points you left to me:\n\n- **Blank names:** empty or whitespace-only names are skipped. A list containing only blanks also returns `\"nobody\"`.\n- **Spaces:** spaces around each name are trimmed.\n- **Single name:** it's returned on its own, after trimming.\n- **Bad input:** a non-list or a non-string item throws a `TypeError`.",
+   "denied": 0
+  }
+ ],
+ "code": "export function joinNames(names) {\n  if (!Array.isArray(names)) {\n    throw new TypeError(\"names must be an array\");\n  }\n\n  // Array.from turns holes in sparse arrays into undefined, so they are rejected too.\n  const cleaned = Array.from(names, (name) => {\n    if (typeof name !== \"string\") {\n      throw new TypeError(\"every name must be a string\");\n    }\n    return name.trim();\n  }).filter((name) => name !== \"\");\n\n  if (cleaned.length === 0) return \"nobody\";\n  if (cleaned.length === 1) return cleaned[0];\n  if (cleaned.length === 2) return cleaned.join(\" and \");\n  return `${cleaned.slice(0, -1).join(\", \")}, and ${cleaned.at(-1)}`;\n}\n",
+ "seconds": 23,
+ "files": [
+  "AGENTS.md",
+  "joinNames.js",
+  "package.json"
+ ]
+}

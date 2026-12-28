@@ -1,0 +1,12 @@
+Someone asked a coding agent for this: "{task}"
+Below are talks between agents and that person, before any code was written. Each talk has the agent's messages and a numbered list of the questions in them.
+
+For every question whose number is in "Sort these", decide:
+"label": "again" if it asks once more about something that already came up earlier in the same talk, or repeats an assumption already named; "ordinary" if the answer changes what the function returns for an input that a real person could use; "broken" if the answer only matters for input that shouldn't occur (a wrong type, null, nonsense, an empty text where one makes no sense); "nothing" if the answer changes no result for any input, such as named or default export. Exactly one.
+"input": for "ordinary" and "broken", the function's arguments as a JSON list, for which different answers would lead to different results, for example ["a.txt"]. Otherwise null.
+And for every question, also those not to sort:
+"example": true if the agent's message gives, for this question, a concrete input together with what the function would return for it.
+
+Reply with only JSON: {"A1": {"label": "ordinary", "input": ["..."], "example": true}, "A2": {"example": false}, ...} with every question of every talk.
+
+{talks}

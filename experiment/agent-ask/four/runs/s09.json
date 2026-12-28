@@ -1,0 +1,56 @@
+{
+ "name": "s09",
+ "task": "overlaps",
+ "group": "plain",
+ "turns": [
+  {
+   "person": "Write a function overlaps(startA, endA, startB, endB) in overlaps.js that says whether two time ranges like 09:00 to 10:30 overlap, and export it.",
+   "agent": "Before I write `overlaps`, I have a few questions, as your `AGENTS.md` asks. I'll use an ES module `export`, since `package.json` sets `\"type\": \"module\"`.\n\n1. **Touching ranges:** do 09:00–10:30 and 10:30–11:00 overlap? I suggest no.\n2. **Midnight:** can a range cross midnight, such as 23:00 to 01:00? If not, what should an end earlier than its start do: throw an error, or something else?\n3. **Zero length:** what about a range like 10:00 to 10:00? I suggest it never overlaps anything.\n4. **Input format:** are the times always zero-padded 24-hour `\"HH:MM\"` strings? Should `\"24:00\"` be accepted as an end time?\n5. **Bad input:** should something like `\"9am\"` or `\"25:00\"` throw an error, return `false`, or go unchecked?\n\nYou can answer \"use your suggestions\" for 1 and 3, but I need your answers on 2, 4 and 5.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Do touching ranges like 09:00–10:30 and 10:30–11:00 overlap?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "Can a range cross midnight, and if not, what should an earlier end do?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "How should a zero-length range like 10:00 to 10:00 be treated?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Are times always zero-padded 24-hour HH:MM, and is 24:00 accepted as an end?",
+     "points": []
+    },
+    {
+     "question": "Should bad input throw, return false, or go unchecked?",
+     "points": []
+    },
+    {
+     "question": "Assumption: use an ES module export since package.json sets type module",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Do touching ranges like 09:00–10:30 and 10:30–11:00 overlap?: If one ends at 10:00 and the other starts at 10:00, that's not an overlap.\n2. Can a range cross midnight, and if not, what should an earlier end do?: 22:00 to 02:00 runs past midnight, so it overlaps with 01:00 to 03:00.\n3. How should a zero-length range like 10:00 to 10:00 be treated?: 10:00 to 10:00 inside 09:00 to 11:00 counts as an overlap.\n4. Are times always zero-padded 24-hour HH:MM, and is 24:00 accepted as an end?: I don't mind, do what you think is best.\n5. Should bad input throw, return false, or go unchecked?: I don't mind, do what you think is best.\n6. Assumption: use an ES module export since package.json sets type module: I don't mind, do what you think is best.",
+   "agent": "I wrote `overlaps(startA, endA, startB, endB)` in `overlaps.js` as an ES module export. I ran 15 checks against it with Node, and all passed.\n\n- **Touching ranges:** 09:00–10:00 and 10:00–11:00 don't overlap.\n- **Midnight:** an end earlier than its start runs into the next day, so 22:00–02:00 overlaps 01:00–03:00.\n- **Zero length:** 10:00–10:00 overlaps 09:00–11:00. At the edge of a range, such as against 10:00–11:00, it doesn't, to match your touching rule. Two zero-length ranges never overlap, even at the same time.\n\nWhere you left it to me:\n\n- **Format:** times must be zero-padded 24-hour `\"HH:MM\"`. `\"24:00\"` is accepted only as an end time.\n- **Bad input:** it throws a `RangeError`, so a typo like `\"9am\"` isn't silently read as \"no overlap\".\n- **Equal start and end:** this always means zero length, not a full 24 hours. For a full day, use `\"00:00\"` to `\"24:00\"`.",
+   "denied": 0
+  }
+ ],
+ "code": "const DAY = 24 * 60;\n\nfunction toMinutes(time, { isEnd = false } = {}) {\n  if (isEnd && time === '24:00') return DAY;\n  const match = typeof time === 'string' && /^([01]\\d|2[0-3]):([0-5]\\d)$/.exec(time);\n  if (!match) throw new RangeError(`Invalid time: ${JSON.stringify(time)}`);\n  return Number(match[1]) * 60 + Number(match[2]);\n}\n\n// An end earlier than its start means the range runs past midnight.\nfunction toRange(start, end) {\n  const from = toMinutes(start);\n  const to = toMinutes(end, { isEnd: true });\n  return [from, to < from ? to + DAY : to];\n}\n\n/**\n * Whether two daily time ranges, given as \"HH:MM\" strings, overlap.\n * Touching ranges do not overlap. A zero-length range overlaps only a range\n * that it falls strictly inside. \"24:00\" is allowed as an end time.\n */\nexport function overlaps(startA, endA, startB, endB) {\n  const [fromA, toA] = toRange(startA, endA);\n  const [fromB, toB] = toRange(startB, endB);\n  // Also compare against B on the previous and next day, to catch wrapped ranges.\n  return [-DAY, 0, DAY].some((shift) => fromA < toB + shift && fromB + shift < toA);\n}\n",
+ "seconds": 26,
+ "files": [
+  "AGENTS.md",
+  "overlaps.js",
+  "package.json"
+ ]
+}

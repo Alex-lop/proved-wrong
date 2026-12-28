@@ -1,0 +1,18 @@
+{
+ "name": "s33",
+ "task": "overlaps",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function overlaps(startA, endA, startB, endB) in overlaps.js that says whether two time ranges like 09:00 to 10:30 overlap, and export it.",
+   "agent": "I added `overlaps(startA, endA, startB, endB)` to `overlaps.js` as a named export, matching the ES module setting in your `package.json`.\n\n```js\nimport { overlaps } from \"./overlaps.js\";\n\noverlaps(\"09:00\", \"10:30\", \"10:00\", \"11:00\"); // true\noverlaps(\"09:00\", \"10:30\", \"10:30\", \"11:00\"); // false\n```\n\nI ran it on four cases (partial overlap, touching, one inside the other, and fully separate), and all gave the expected result.\n\nChoices I made that you might want to change:\n- **Touching ranges don't overlap:** a meeting ending at 10:30 doesn't clash with one starting at 10:30.\n- **No overnight ranges:** something like 23:00 to 01:00 throws an error, as does a range with equal start and end.\n- **Input format:** times are 24-hour `H:MM` or `HH:MM`, and anything else throws an error. `24:00` isn't accepted as an end time.",
+   "denied": 0
+  }
+ ],
+ "code": "function toMinutes(time) {\n  const match = /^([01]?\\d|2[0-3]):([0-5]\\d)$/.exec(time);\n  if (!match) throw new Error(`Invalid time: ${time}`);\n  return Number(match[1]) * 60 + Number(match[2]);\n}\n\n// Ranges include their start but not their end, so 09:00-10:00 and\n// 10:00-11:00 do not overlap. Each range must end after it starts.\nexport function overlaps(startA, endA, startB, endB) {\n  const [a1, a2, b1, b2] = [startA, endA, startB, endB].map(toMinutes);\n  if (a2 <= a1 || b2 <= b1) throw new Error(\"Each range must end after it starts\");\n  return a1 < b2 && b1 < a2;\n}\n",
+ "seconds": 9,
+ "files": [
+  "overlaps.js",
+  "package.json"
+ ]
+}

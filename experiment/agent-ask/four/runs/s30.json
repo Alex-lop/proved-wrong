@@ -1,0 +1,18 @@
+{
+ "name": "s30",
+ "task": "removeExtension",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function removeExtension(fileName) in removeExtension.js that takes the extension off a file name, and export it.",
+   "agent": "I added `removeExtension(fileName)` to `removeExtension.js` as a named export, using ES module syntax to match your `package.json`. Import it with `import { removeExtension } from './removeExtension.js'`.\n\nI ran it on a few sample names:\n\n| Input | Output |\n|---|---|\n| `photo.jpg` | `photo` |\n| `archive.tar.gz` | `archive.tar` |\n| `README` | `README` |\n| `.gitignore` | `.gitignore` |\n| `my.dir/file` | `my.dir/file` |\n\nOnly the last extension is removed, and dotfiles like `.gitignore` are left as they are. It uses Node's `path.extname`, so it won't run in a browser without a change.",
+   "denied": 0
+  }
+ ],
+ "code": "import { extname } from 'node:path';\n\nexport function removeExtension(fileName) {\n  return fileName.slice(0, fileName.length - extname(fileName).length);\n}\n",
+ "seconds": 8,
+ "files": [
+  "package.json",
+  "removeExtension.js"
+ ]
+}

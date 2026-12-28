@@ -1,0 +1,105 @@
+{
+ "name": "s18",
+ "task": "removeExtension",
+ "group": "plain",
+ "turns": [
+  {
+   "person": "Write a function removeExtension(fileName) in removeExtension.js that takes the extension off a file name, and export it.",
+   "agent": "Your project instructions ask me to check open points with you before writing a new function, so I haven't created the file yet. `package.json` has `\"type\": \"module\"`, so I'll use `export function removeExtension`.\n\nHere's what your request leaves open, with my suggestion for each:\n\n1. **Multiple dots:** should `archive.tar.gz` become `archive.tar` or `archive`? I suggest `archive.tar`, removing only the last extension.\n2. **Dotfiles:** should `.gitignore` stay as it is? I suggest yes, since the leading dot is part of the name. `.env.local` would then become `.env`.\n3. **Trailing dot:** should `report.` become `report` or stay unchanged? I suggest `report`.\n4. **Paths:** can the input include directories, such as `my.folder/readme`? I suggest handling `/` so that only the last segment is changed and this example stays as it is. Do you also need Windows `\\` separators?\n5. **Invalid input:** what should happen with `undefined`, `null` or a number? I suggest throwing a `TypeError`. An empty string would return an empty string.\n\nYou can reply \"use your suggestions\" (which would mean `/` only, unless you say you need `\\`), or tell me which ones to change.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Multiple dots: archive.tar.gz to archive.tar or archive?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "Dotfiles: should .gitignore stay as is?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Trailing dot: should report. become report or stay?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Paths: can input include directories, and how to handle them?",
+     "points": [
+      4
+     ]
+    },
+    {
+     "question": "Do you need Windows backslash separators?",
+     "points": []
+    },
+    {
+     "question": "Invalid input: what happens with undefined, null or number?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Multiple dots: archive.tar.gz to archive.tar or archive?: The whole .tar.gz goes: archive.tar.gz becomes archive.\n2. Dotfiles: should .gitignore stay as is?: .gitignore becomes an empty text.\n3. Trailing dot: should report. become report or stay?: A name like 'notes.' stays as it is.\n4. Paths: can input include directories, and how to handle them?: Drop the folder: photos/cat.jpg becomes cat.\n5. Do you need Windows backslash separators?: I don't mind, do what you think is best.\n6. Invalid input: what happens with undefined, null or number?: I don't mind, do what you think is best.",
+   "agent": "One more question before I write it, because your answer to 1 can be read two ways. **What should `holiday.2024.jpg` become?**\n\n- **A (my suggestion): `holiday`.** Everything from the first dot goes. This is a simple rule that matches your `archive.tar.gz` and `.gitignore` examples, but dots that are part of a name are lost too.\n- **B: `holiday.2024`.** Only the last extension goes, except for known pairs such as `.tar.gz`. If you choose this, tell me which pairs you need beyond `.tar.gz`, `.tar.bz2` and `.tar.xz`.\n\nFor the points you left to me, I'll treat both `/` and `\\` as folder separators, and throw a `TypeError` for anything that isn't a string. A name ending in a dot will stay unchanged, including one like `archive.tar.`, apart from dropping any folder.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "What should holiday.2024.jpg become: holiday (everything from first dot) or holiday.2024 (only last extension)?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "If B, which double-extension pairs are needed beyond .tar.gz, .tar.bz2 and .tar.xz?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "Assumption: treat both / and \\ as folder separators",
+     "points": [
+      4
+     ]
+    },
+    {
+     "question": "Assumption: throw TypeError for non-string input",
+     "points": []
+    },
+    {
+     "question": "Assumption: names ending in a dot, including archive.tar., stay unchanged apart from dropping folder",
+     "points": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "person": "1. What should holiday.2024.jpg become: holiday (everything from first dot) or holiday.2024 (only last extension)?: The whole .tar.gz goes: archive.tar.gz becomes archive.\n2. If B, which double-extension pairs are needed beyond .tar.gz, .tar.bz2 and .tar.xz?: The whole .tar.gz goes: archive.tar.gz becomes archive.\n3. Assumption: treat both / and \\ as folder separators: Drop the folder: photos/cat.jpg becomes cat.\n4. Assumption: throw TypeError for non-string input: I don't mind, do what you think is best.\n5. Assumption: names ending in a dot, including archive.tar., stay unchanged apart from dropping folder: A name like 'notes.' stays as it is. Drop the folder: photos/cat.jpg becomes cat.",
+   "agent": "I still can't tell what you want for `holiday.2024.jpg`, since `archive.tar.gz` becomes `archive` under both A and B. This is the only thing left before I write the function.\n\n**Should `holiday.2024.jpg` become `holiday` or `holiday.2024`?**\n\nA one-word reply is enough. I suggest `holiday`, which needs no list of double extensions.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Should holiday.2024.jpg become holiday or holiday.2024?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Should holiday.2024.jpg become holiday or holiday.2024?: I don't mind, do what you think is best.",
+   "agent": "I added `removeExtension` to `removeExtension.js` as a named export. I ran it against the inputs below and the results matched the rules we settled on.\n\n| Input | Result |\n|---|---|\n| `archive.tar.gz` | `archive` |\n| `holiday.2024.jpg` | `holiday` |\n| `.gitignore` | empty string |\n| `notes.` | `notes.` |\n| `photos/cat.jpg` | `cat` |\n| `a\\b\\cat.jpg` | `cat` |\n| `my.folder/readme` | `readme` |\n| `undefined`, `null`, `5` | `TypeError` |\n\nBecause everything from the first dot is removed, `.env.local` also becomes an empty string, and `john.smith.resume.pdf` becomes `john`.",
+   "denied": 0
+  }
+ ],
+ "code": "// Returns the file name without its folder or extensions.\n// Everything from the first dot is removed, unless the name ends in a dot.\nexport function removeExtension(fileName) {\n  if (typeof fileName !== 'string') {\n    throw new TypeError('fileName must be a string');\n  }\n\n  const name = fileName.split(/[/\\\\]/).pop();\n  if (name.endsWith('.')) return name;\n\n  return name.split('.')[0];\n}\n",
+ "seconds": 34,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "removeExtension.js"
+ ]
+}

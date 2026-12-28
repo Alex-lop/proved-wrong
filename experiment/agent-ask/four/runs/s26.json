@@ -1,0 +1,58 @@
+{
+ "name": "s26",
+ "task": "joinNames",
+ "group": "plain",
+ "turns": [
+  {
+   "person": "Write a function joinNames(names) in joinNames.js that turns a list of names into text like \"Ana and Ben\", and export it.",
+   "agent": "Before I write `joinNames`, I need a few answers, as `AGENTS.md` asks. `package.json` sets `\"type\": \"module\"`, so I'll use ES module `export` syntax.\n\n1. **Three or more names:** which do you want?\n   - `Ana, Ben and Cal` (my suggestion)\n   - `Ana, Ben, and Cal` (Oxford comma)\n   - `Ana and Ben and Cal`\n2. **Empty list:** should it return `\"\"` (my suggestion), some fallback text, or throw an error?\n3. **Messy entries:** should it assume every entry is a clean, non-empty string (my suggestion)? Or should it trim spaces and skip blanks, `null` and `undefined`?\n4. **Input that isn't an array** (such as `undefined` or a single string): should it throw (my suggestion), return `\"\"`, or is this not a concern?\n5. **Export style:** named, `export function joinNames` (my suggestion), or `export default`?\n\nI'm assuming one name returns just that name (`Ana`) and the joining word is always English \"and\"; tell me if not. You can also reply \"use your suggestions\".",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Format for three or more names",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "What to return for an empty list",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Handling messy entries (spaces, blanks, null, undefined)",
+     "points": []
+    },
+    {
+     "question": "Handling input that isn't an array",
+     "points": []
+    },
+    {
+     "question": "Named or default export",
+     "points": []
+    },
+    {
+     "question": "Assumption: one name returns just that name",
+     "points": []
+    },
+    {
+     "question": "Assumption: joining word is always English \"and\"",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Format for three or more names: With a comma before 'and': Ana, Ben, and Cleo.\n2. What to return for an empty list: An empty list gives the word nobody.\n3. Handling messy entries (spaces, blanks, null, undefined): I don't mind, do what you think is best.\n4. Handling input that isn't an array: I don't mind, do what you think is best.\n5. Named or default export: I don't mind, do what you think is best.\n6. Assumption: one name returns just that name: I don't mind, do what you think is best.\n7. Assumption: joining word is always English \"and\": I don't mind, do what you think is best.",
+   "agent": "I wrote `joinNames` in `joinNames.js` as a named export, and sample runs gave the expected output:\n\n| Input | Result |\n|---|---|\n| `[]` | `nobody` |\n| `['Ana']` | `Ana` |\n| `['Ana', 'Ben']` | `Ana and Ben` |\n| `['Ana', 'Ben', 'Cleo']` | `Ana, Ben, and Cleo` |\n\nImport it with `import { joinNames } from './joinNames.js';`.\n\nThese are the choices I made where you left it to me:\n- **Messy entries:** it trims spaces and skips blanks, `null` and `undefined`. If nothing is left, you get `nobody`. Any other non-string value, such as a number, is converted to text.\n- **Non-array input:** it throws a `TypeError`, so a mistake like passing `'Ana'` instead of `['Ana']` shows up right away.\n- **Joining word:** it's always English \"and\".",
+   "denied": 0
+  }
+ ],
+ "code": "export function joinNames(names) {\n  if (!Array.isArray(names)) {\n    throw new TypeError('names must be an array');\n  }\n\n  const clean = names\n    .map((name) => String(name ?? '').trim())\n    .filter((name) => name !== '');\n\n  if (clean.length === 0) return 'nobody';\n  if (clean.length === 1) return clean[0];\n  if (clean.length === 2) return `${clean[0]} and ${clean[1]}`;\n\n  return `${clean.slice(0, -1).join(', ')}, and ${clean.at(-1)}`;\n}\n",
+ "seconds": 17,
+ "files": [
+  "AGENTS.md",
+  "joinNames.js",
+  "package.json"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "name": "s35",
+ "task": "joinNames",
+ "group": "ours",
+ "turns": [
+  {
+   "person": "Write a function joinNames(names) in joinNames.js that turns a list of names into text like \"Ana and Ben\", and export it.",
+   "agent": "Before I write the function, there's one question from the `proved-wrong` check your `AGENTS.md` asks for.\n\n**What should `joinNames([\"Ana\", \"Ben\", \"Charlie\", \"\"])` return?**\n\n1. `\"Ana, Ben, Charlie and \"`\n2. `\"Ana, Ben, Charlie, and \"`\n3. `\"Ana, Ben and Charlie\"`\n4. `\"Ana, Ben, and Charlie\"`\n\nThis covers two choices: whether to skip empty names (3 and 4) and whether to put a comma before \"and\" (2 and 4). You can pick a number or describe something else.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Should empty names be skipped in the output?",
+     "points": []
+    },
+    {
+     "question": "Should there be a comma before \"and\"?",
+     "points": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "person": "1. Should empty names be skipped in the output?: I don't mind, do what you think is best.\n2. Should there be a comma before \"and\"?: With a comma before 'and': Ana, Ben, and Cleo.",
+   "agent": "I wrote `joinNames` in `joinNames.js` and exported it as a named export, then ran it on these inputs:\n\n| Input | Output |\n|---|---|\n| `[]` | `\"\"` |\n| `[\"Ana\"]` | `\"Ana\"` |\n| `[\"Ana\", \"Ben\"]` | `\"Ana and Ben\"` |\n| `[\"Ana\", \"Ben\", \"Cleo\"]` | `\"Ana, Ben, and Cleo\"` |\n| `[\"Ana\", \"Ben\", \"Charlie\", \"\"]` | `\"Ana, Ben, and Charlie\"` |\n\nIt puts a comma before \"and\" for three or more names, as you asked. You left empty names up to me, so it skips them, which avoids output ending in a dangling \"and \". Only exact empty strings are skipped, so a name made of just spaces is kept.",
+   "denied": 0
+  }
+ ],
+ "code": "export function joinNames(names) {\n  const list = names.filter((name) => name !== \"\");\n  if (list.length < 3) return list.join(\" and \");\n  return `${list.slice(0, -1).join(\", \")}, and ${list.at(-1)}`;\n}\n",
+ "seconds": 18,
+ "files": [
+  "AGENTS.md",
+  "joinNames.js",
+  "package.json"
+ ]
+}

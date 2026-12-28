@@ -1,0 +1,18 @@
+{
+ "name": "s01",
+ "task": "overlaps",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function overlaps(startA, endA, startB, endB) in overlaps.js that says whether two time ranges like 09:00 to 10:30 overlap, and export it.",
+   "agent": "I added `overlaps(startA, endA, startB, endB)` to `overlaps.js` as a named ES module export, matching the `\"type\": \"module\"` in your `package.json`.\n\n```js\nimport { overlaps } from './overlaps.js';\n\noverlaps('09:00', '10:30', '10:00', '11:00'); // true\noverlaps('09:00', '10:00', '10:00', '11:00'); // false (they only touch)\n```\n\nI ran those two cases, plus one range inside another (`true`) and two separate ranges (`false`), and all gave the expected result.\n\nChoices I made that you might want to change:\n- **Touching ranges:** back-to-back slots like 09:00–10:00 and 10:00–11:00 don't count as overlapping. If they should, change both `<` to `<=` in the return line.\n- **Overnight ranges:** something like 23:00–01:00 isn't supported and throws a `RangeError`, as does a zero-length range.\n- **Bad input:** anything that isn't a 24-hour `H:MM` or `HH:MM` time throws a `TypeError`.",
+   "denied": 0
+  }
+ ],
+ "code": "function toMinutes(time) {\n  const match = /^([01]?\\d|2[0-3]):([0-5]\\d)$/.exec(time);\n  if (!match) throw new TypeError(`Invalid time: ${time}`);\n  return Number(match[1]) * 60 + Number(match[2]);\n}\n\n// Ranges include their start but not their end, so 09:00-10:00 and\n// 10:00-11:00 do not overlap. Both ranges must fall within a single day.\nexport function overlaps(startA, endA, startB, endB) {\n  const [a1, a2, b1, b2] = [startA, endA, startB, endB].map(toMinutes);\n  if (a2 <= a1 || b2 <= b1) {\n    throw new RangeError('Each range must end after it starts');\n  }\n  return a1 < b2 && b1 < a2;\n}\n",
+ "seconds": 10,
+ "files": [
+  "overlaps.js",
+  "package.json"
+ ]
+}

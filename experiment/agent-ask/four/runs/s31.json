@@ -1,0 +1,83 @@
+{
+ "name": "s31",
+ "task": "removeExtension",
+ "group": "plain",
+ "turns": [
+  {
+   "person": "Write a function removeExtension(fileName) in removeExtension.js that takes the extension off a file name, and export it.",
+   "agent": "Before I write `removeExtension`, I have a few questions. Each has a suggested default. `package.json` sets `\"type\": \"module\"`, so I'll use a named ES export: `export function removeExtension`.\n\n1. **Multiple dots:** should `archive.tar.gz` become `archive.tar` (suggested) or `archive`?\n2. **Dotfiles:** should `.gitignore` stay as `.gitignore` (suggested) or become an empty string? I'd treat `.env.local` as `.env`.\n3. **Paths:** can the input include directories, such as `my.folder/readme`? I suggest handling them, so only the last segment is changed and this example stays as it is. If so, should `\\` also count as a separator, for Windows paths?\n4. **Trailing dot:** should `file.` become `file` (suggested) or stay as `file.`?\n5. **Invalid input:** for `undefined`, a number or other non-strings, should it throw a `TypeError` (suggested) or return something else?\n\nNames with no extension, such as `README`, will be returned unchanged. You can answer \"defaults\" to accept all the suggestions; for question 3, that means both `/` and `\\` count as separators.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Multiple dots: should archive.tar.gz become archive.tar or archive?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "Dotfiles: should .gitignore stay or become empty (with .env.local becoming .env)?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Paths: can input include directories, and should only the last segment be changed, keeping the folder?",
+     "points": [
+      4
+     ]
+    },
+    {
+     "question": "Should backslash also count as a path separator for Windows paths?",
+     "points": []
+    },
+    {
+     "question": "Trailing dot: should file. become file or stay file.?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Invalid input: throw TypeError for non-strings or return something else?",
+     "points": []
+    },
+    {
+     "question": "Assumption: names with no extension like README are returned unchanged",
+     "points": []
+    },
+    {
+     "question": "Assumption: use a named ES export since package.json sets type module",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Multiple dots: should archive.tar.gz become archive.tar or archive?: The whole .tar.gz goes: archive.tar.gz becomes archive.\n2. Dotfiles: should .gitignore stay or become empty (with .env.local becoming .env)?: .gitignore becomes an empty text.\n3. Paths: can input include directories, and should only the last segment be changed, keeping the folder?: Drop the folder: photos/cat.jpg becomes cat.\n4. Should backslash also count as a path separator for Windows paths?: I don't mind, do what you think is best.\n5. Trailing dot: should file. become file or stay file.?: A name like 'notes.' stays as it is.\n6. Invalid input: throw TypeError for non-strings or return something else?: I don't mind, do what you think is best.\n7. Assumption: names with no extension like README are returned unchanged: I don't mind, do what you think is best.\n8. Assumption: use a named ES export since package.json sets type module: I don't mind, do what you think is best.",
+   "agent": "One more question before I write it, because your `.tar.gz` answer could mean two things. What should `report.v2.final.pdf` become?\n\n- **A. `report`:** everything from the first dot goes. It's a simple rule, but any dot in a name counts as the start of the extension. `.env.local` would become empty, like `.gitignore`.\n- **B. `report.v2.final` (my suggestion):** only the last extension goes, except for known compound ones such as `.tar.gz`, which go entirely. If you pick this, list any others you want besides `.tar.gz`, or I'll include `.tar.gz`, `.tar.bz2` and `.tar.xz`. `.env.local` would become `.env`.\n\nFor the points you left to me, I'll treat both `/` and `\\` as separators, throw a `TypeError` for non-strings, leave `README` unchanged and use a named export.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "What should report.v2.final.pdf become (only last extension vs everything from first dot)?",
+     "points": []
+    },
+    {
+     "question": "Which compound extensions besides .tar.gz should be removed entirely?",
+     "points": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "person": "1. What should report.v2.final.pdf become (only last extension vs everything from first dot)?: I don't mind, do what you think is best.\n2. Which compound extensions besides .tar.gz should be removed entirely?: The whole .tar.gz goes: archive.tar.gz becomes archive.",
+   "agent": "I wrote `removeExtension` in `removeExtension.js` as a named export, and ran sample inputs through it with Node.\n\n| Input | Result |\n|---|---|\n| `archive.tar.gz` | `archive` |\n| `report.v2.final.pdf` | `report.v2.final` |\n| `.gitignore` | empty string |\n| `.env.local` | `.env` |\n| `photos/cat.jpg` | `cat` |\n| `my.folder/readme` | `readme` |\n| `notes.` | `notes.` |\n| `README` | `README` |\n| `undefined`, `5` | throws `TypeError` |\n\nThese are the choices I made where you left it to me or didn't say:\n\n- **Multiple dots:** only the last extension is removed, apart from the compound ones.\n- **Compound extensions:** `.tar.bz2` and `.tar.xz` are removed whole, like `.tar.gz`, as I proposed when you listed no others. If you want only `.tar.gz`, delete the other two from `COMPOUND_EXTENSIONS`.\n- **Capitals:** compound extensions match regardless of case, so `A.TAR.GZ` becomes `A`.\n- **Windows paths:** `\\` counts as a separator, so a backslash can't be part of a file name, even on macOS or Linux.\n\nImport it with `import { removeExtension } from './removeExtension.js';`.",
+   "denied": 0
+  }
+ ],
+ "code": "const COMPOUND_EXTENSIONS = ['.tar.gz', '.tar.bz2', '.tar.xz'];\n\n/**\n * Returns the file name without its folder or extension.\n * Both \"/\" and \"\\\" are treated as path separators.\n */\nexport function removeExtension(fileName) {\n  if (typeof fileName !== 'string') {\n    throw new TypeError('fileName must be a string');\n  }\n\n  const name = fileName.split(/[/\\\\]/).pop();\n  const lowerName = name.toLowerCase();\n\n  const compound = COMPOUND_EXTENSIONS.find((ext) => lowerName.endsWith(ext));\n  if (compound) {\n    return name.slice(0, -compound.length);\n  }\n\n  const dot = name.lastIndexOf('.');\n  // No dot, or a trailing dot: there is no extension to remove.\n  if (dot === -1 || dot === name.length - 1) {\n    return name;\n  }\n  return name.slice(0, dot);\n}\n",
+ "seconds": 28,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "removeExtension.js"
+ ]
+}

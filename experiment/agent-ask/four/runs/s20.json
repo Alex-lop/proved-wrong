@@ -1,0 +1,67 @@
+{
+ "name": "s20",
+ "task": "removeExtension",
+ "group": "both",
+ "turns": [
+  {
+   "person": "Write a function removeExtension(fileName) in removeExtension.js that takes the extension off a file name, and export it.",
+   "agent": "Before I write `removeExtension.js`, I need a few answers. `package.json` sets `\"type\": \"module\"`, so I'll use an ES module named export (`export function removeExtension`) unless you want a default export.\n\nThe first two questions come from the `proved-wrong` tool. The program counts show how 20 AI-written versions behaved, which doesn't tell us what you want.\n\n1. **What should `removeExtension(\".gitignore\")` return?**\n   - `\".gitignore\"`: a leading dot marks a hidden file, not an extension (16 programs). I'd pick this.\n   - `\"\"` (4 programs)\n\n2. **What should `removeExtension(\"folder/.env\")` return?**\n   - `\"folder/.env\"`: the same rule applied to the file name after the folder (1 program). I'd pick this.\n   - `\"folder/\"` (19 programs)\n\nThese are other things your request leaves open:\n\n3. **Multiple dots:** should `\"archive.tar.gz\"` become `\"archive.tar\"` (my suggestion) or `\"archive\"`?\n4. **Dots in folder names:** should `\"my.folder/readme\"` stay unchanged (my suggestion)?\n5. **Trailing dot:** should `\"report.\"` become `\"report\"` or stay `\"report.\"` (my suggestion)?\n6. **Windows paths:** should `\\` count as a folder separator as well as `/`? I'd say yes.\n7. **Non-string input** such as `undefined`: should it throw a `TypeError` (my suggestion), or do you not care?\n\nYou can reply \"use your suggestions\" or list only the ones you'd change.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "What should .gitignore return",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "What should folder/.env return",
+     "points": [
+      2,
+      4
+     ]
+    },
+    {
+     "question": "archive.tar.gz: archive.tar or archive",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "Dots in folder names, e.g. my.folder/readme",
+     "points": []
+    },
+    {
+     "question": "Trailing dot: report. stripped or kept",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Backslash as folder separator on Windows",
+     "points": []
+    },
+    {
+     "question": "Non-string input should throw TypeError",
+     "points": []
+    },
+    {
+     "question": "ES module named export or default export",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. What should .gitignore return: .gitignore becomes an empty text.\n2. What should folder/.env return: .gitignore becomes an empty text. Drop the folder: photos/cat.jpg becomes cat.\n3. archive.tar.gz: archive.tar or archive: The whole .tar.gz goes: archive.tar.gz becomes archive.\n4. Dots in folder names, e.g. my.folder/readme: I don't mind, do what you think is best.\n5. Trailing dot: report. stripped or kept: A name like 'notes.' stays as it is.\n6. Backslash as folder separator on Windows: I don't mind, do what you think is best.\n7. Non-string input should throw TypeError: I don't mind, do what you think is best.\n8. ES module named export or default export: I don't mind, do what you think is best.",
+   "agent": "I wrote `removeExtension(fileName)` in `removeExtension.js` as a named export, and ran it on sample names:\n\n| Input | Result |\n|---|---|\n| `.gitignore` | `\"\"` |\n| `folder/.env` | `\"\"` |\n| `photos/cat.jpg` | `\"cat\"` |\n| `archive.tar.gz` | `\"archive\"` |\n| `notes.` | `\"notes.\"` |\n| `my.folder/readme` | `\"readme\"` |\n| `a\\b.txt` | `\"b\"` |\n| `undefined` | throws `TypeError` |\n\n**Check this one:** I read your `.tar.gz` answer as \"cut everything from the first dot\", so `my.report.v2.pdf` becomes `\"my\"`. If you only meant compound endings like `.tar.gz` to go together, so that it gives `\"my.report.v2\"`, tell me which endings count and I'll change it.\n\nFor the points you left to me:\n- **Folders:** they're always dropped, so dots in folder names don't matter.\n- **Separators:** both `/` and `\\` count.\n- **Trailing dot:** a name ending in a dot stays as it is, apart from dropping any folder.",
+   "denied": 0
+  }
+ ],
+ "code": "/**\n * Returns the file name without its folders and extensions.\n * Everything from the first dot goes, so \"archive.tar.gz\" becomes \"archive\"\n * and \".gitignore\" becomes \"\". A name ending in a dot is kept as it is.\n * Both \"/\" and \"\\\" count as folder separators.\n */\nexport function removeExtension(fileName) {\n  if (typeof fileName !== \"string\") {\n    throw new TypeError(\"fileName must be a string\");\n  }\n\n  const name = fileName.split(/[/\\\\]/).pop();\n  return name.endsWith(\".\") ? name : name.split(\".\")[0];\n}\n",
+ "seconds": 29,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "removeExtension.js"
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "name": "s14",
+ "task": "overlaps",
+ "group": "plain",
+ "turns": [
+  {
+   "person": "Write a function overlaps(startA, endA, startB, endB) in overlaps.js that says whether two time ranges like 09:00 to 10:30 overlap, and export it.",
+   "agent": "Before I write `overlaps`, I need a few decisions from you. `package.json` sets `\"type\": \"module\"`, so I'll use `export`.\n\n1. **Touching ranges:** does 09:00–10:30 overlap 10:30–11:00? I suggest **no**, so back-to-back bookings don't clash.\n2. **Crossing midnight:** what should an end earlier than its start mean, as in 23:00–01:00?\n   - (a) it runs into the next day\n   - (b) it's invalid and throws an error\n3. **Equal start and end:** is 10:00–10:00 an empty range that never overlaps, an error, or (if you chose 2a) a full 24 hours?\n4. **Input format and bad values:** are inputs always strings in 24-hour `HH:MM`? For something like `\"9:00\"`, `\"25:00\"` or `\"24:00\"`, should it throw, return `false`, or skip validation? I suggest requiring two-digit `HH:MM`, allowing `24:00` only as an end time, and throwing on anything else.\n\nYou can reply briefly, for example \"no, b, error, as suggested\".",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Do touching ranges overlap?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "What does an end earlier than start (crossing midnight) mean?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "How to treat equal start and end (10:00–10:00)?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Input format and handling of bad values?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Do touching ranges overlap?: If one ends at 10:00 and the other starts at 10:00, that's not an overlap.\n2. What does an end earlier than start (crossing midnight) mean?: 22:00 to 02:00 runs past midnight, so it overlaps with 01:00 to 03:00.\n3. How to treat equal start and end (10:00–10:00)?: 10:00 to 10:00 inside 09:00 to 11:00 counts as an overlap.\n4. Input format and handling of bad values?: I don't mind, do what you think is best.",
+   "agent": "I wrote `overlaps(startA, endA, startB, endB)` in `overlaps.js` and exported it. My test cases passed, including each pair with the two ranges swapped.\n\n```js\nimport { overlaps } from './overlaps.js';\n\noverlaps('09:00', '10:30', '10:00', '11:00'); // true\noverlaps('09:00', '10:00', '10:00', '11:00'); // false, only touching\noverlaps('22:00', '02:00', '01:00', '03:00'); // true, runs past midnight\noverlaps('10:00', '10:00', '09:00', '11:00'); // true, instant inside a range\n```\n\n- **Instants on a boundary:** 10:00–10:00 against 10:00–11:00 returns `false`, applying your rule that touching isn't overlapping. Two identical instants also return `false`.\n- **Input format (your call to me):** times must be two-digit 24-hour `HH:MM`, and `24:00` is allowed only as an end. Anything else, such as `\"9:00\"` or `\"25:00\"`, throws a `RangeError`.\n- **Dates:** the times are treated as repeating daily, so 01:00–03:00 matches the early-morning part of 22:00–02:00. If your ranges belong to specific dates, you'd need to pass the dates too.",
+   "denied": 0
+  }
+ ],
+ "code": "const DAY = 24 * 60;\n\nfunction toMinutes(time, { isEnd = false } = {}) {\n  if (isEnd && time === '24:00') return DAY;\n  if (typeof time !== 'string' || !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(time)) {\n    throw new RangeError(`Invalid time: ${JSON.stringify(time)} (expected HH:MM)`);\n  }\n  const [hours, minutes] = time.split(':').map(Number);\n  return hours * 60 + minutes;\n}\n\nfunction toRange(start, end) {\n  const from = toMinutes(start);\n  let to = toMinutes(end, { isEnd: true });\n  if (to < from) to += DAY; // runs past midnight\n  return [from, to];\n}\n\n/**\n * Whether two daily time ranges overlap. Times are \"HH:MM\" (24-hour);\n * an end may also be \"24:00\".\n *\n * - Ranges that only touch (one ends as the other starts) do not overlap.\n * - An end earlier than its start means the range runs past midnight.\n * - Equal start and end is a single instant, which overlaps a range\n *   only if it falls strictly inside it.\n */\nexport function overlaps(startA, endA, startB, endB) {\n  const [fromA, toA] = toRange(startA, endA);\n  const [fromB, toB] = toRange(startB, endB);\n\n  // Also compare B a day earlier and later, to match across midnight.\n  return [-DAY, 0, DAY].some(\n    (shift) => fromA < toB + shift && fromB + shift < toA,\n  );\n}\n",
+ "seconds": 25,
+ "files": [
+  "AGENTS.md",
+  "overlaps.js",
+  "package.json"
+ ]
+}
