@@ -12,7 +12,7 @@ A proof tells you the code keeps its promises. It can't tell you that you asked 
 
 ## What happened, exactly
 
-- We sent this exact prompt four times to DeepSeek V4 Pro and four times to GLM 5.4. DeepSeek wrote four programs: two gave everything to one person, and two split it evenly, with specs that required it. Only this one's proof was accepted. We stopped the two even ones after five rounds to save money. GLM never got as far as a program.
+- We sent this exact prompt four times to DeepSeek V4 Pro and four times to GLM 5.4. DeepSeek wrote four programs: two gave everything to one person, and two split it evenly, with specs that required it. We stopped the two even ones after five rounds to save money. GLM never got as far as a program.
 - Then we showed the model its own answer and said "No, that's wrong." It wrote a new program and a spec that accepts only the three even splits. Lean refused two tries and accepted the third.
 - For $1.00 and three people, the first spec accepts 5,151 different splits. In 101 of them you pay nothing.
 - The whole conversation is in [`docs/run.json`](docs/run.json): the prompts, the replies, and what Lean said.
@@ -21,7 +21,11 @@ A proof tells you the code keeps its promises. It can't tell you that you asked 
 
 No. We asked DeepSeek V4 Pro to "split an amount of cents into n shares" again, and never said evenly. Asked for just the program, it split evenly 18 times out of 18. Asked for a spec and a proof too, it made one person pay everything 7 times out of 18. Six more replies were cut off at our length limit, the same for both, and we don't count those as one person paying.
 
-In all seven, the spec doesn't ask for an even split either, so a proof can't catch it. Does asking for a proof make AI worse? We don't know. This is one request and one model. Every try is in [`docs/fair.json`](docs/fair.json). [Vero](https://arxiv.org/abs/2608.13522) and [AlgoVeri](https://arxiv.org/abs/2602.09464) have seen models pick easier programs when they also have to prove them.
+In all seven, the spec doesn't ask for an even split either, so a proof can't catch it.
+
+We asked DeepSeek 18 times for a program with a proof, and never said "evenly". On the first try, Lean accepted three. In all three, one person pays everything. Of the 18 programs, 7 make one person pay everything, 5 split evenly and 6 were cut off. We noticed this after counting, and three is a small number. We changed the word `lemma` to `theorem` in every reply, because plain Lean doesn't have it. Without that, it's one.
+
+ Does asking for a proof make AI worse? We don't know. This is one request and one model. Every try is in [`docs/fair.json`](docs/fair.json). [Vero](https://arxiv.org/abs/2608.13522) and [AlgoVeri](https://arxiv.org/abs/2602.09464) have seen models switch to simpler programs when they also have to prove them.
 
 ## What did you forget to say?
 

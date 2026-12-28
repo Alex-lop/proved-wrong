@@ -1,4 +1,4 @@
-/- The last level: nothing left to cheat, and still wrong. Our own example, not a model's. -/
+/- The last level: the spec allows one answer per year, and it's still wrong. Our own example, not a model's. -/
 def impl (y : Nat) : Bool := y % 4 == 0 && y % 100 != 0          -- forgets the 400 rule
 def wanted (y : Nat) : Bool := (y % 4 == 0 && y % 100 != 0) || y % 400 == 0
 abbrev Spec (y : Nat) (out : Bool) : Prop := out = true ↔ (y % 4 = 0 ∧ y % 100 ≠ 0)

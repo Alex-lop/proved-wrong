@@ -5,7 +5,7 @@ window.LEVELS = [
   {
     game: 'split', spec: 'spec2',
     title: 'An AI split the bill. You\u00a0pay\u00a0everything.',
-    lede: 'We asked DeepSeek V4 Pro to “split an amount of cents into n shares”, with a proof. <b>Nobody said evenly.</b> Two of its four programs make you pay it all. Lean, a proof checker, accepted one proof: this one.',
+    lede: 'We asked DeepSeek V4 Pro to “split an amount of cents into n shares”, with a proof. <b>Nobody said evenly.</b> Two of its four programs make you pay it all. Lean, a proof checker, accepted the proof of this one.',
     head: 'The spec: promises the AI wrote itself',
     adds: ['Everyone gets a share, even if it’s 0¢.', 'The shares add up to the bill.'],
     forgot: 'It only asks for a share each and the right total.',

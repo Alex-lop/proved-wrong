@@ -65,18 +65,18 @@ function draw(moved) {
 const testsOf = () => `// ${d.req}: what I meant\nimport assert from 'node:assert/strict';\n// ${d.sig.split('//')[0].trim()}\n` + asked.filter(([, o]) => o !== '!').map(([j, o]) => `assert.deepEqual(f(${d.tests[j].map(x => JSON.stringify(x)).join(', ')}), ${o});\n`).join('');
 function end(box, r, n, total, marks) {
   if (!asked.length) { box.append(el('p', 'label', 'Nothing to ask you'), el('p', 'say', `All ${total} programs gave the same answers.`), el('p', 'note', `We compared them on ${d.tests.length} inputs. Another input could still split them.`), marks); return; }
-  const mine = o => asked.every(([j, a]) => o[j] === a), fresh = r.say ? r.say.fresh : [], good = fresh.filter(mine), s = good.length * 2 > fresh.length ? r.say.s : null;
+  const mine = o => asked.every(([j, a]) => o[j] === a), fresh = r.say ? r.say.fresh : [], good = fresh.filter(mine), s = good.length * 2 > fresh.length ? r.say.s : null, tries = r.say?.tried ? ` The best of ${r.say.tried} sentences we tried.` : '';
   box.append(el('p', 'label', 'What you forgot to say'), el('p', 'say', s || asked.map(([j, o]) => `${flat(K.input(d.tests[j]))} should give ${flat(K.out(parse(o)))}`).join('. ') + '.'));
   let gap = null;
   if (s) {
     const all = fresh.length === 2 ? 'both' : `all ${fresh.length}`, same = fresh.filter(o => o.every((x, j) => x === r.out[j])).length;
-    box.append(el('p', '', `We gave that sentence to models again: ${good.length === fresh.length ? all : `${good.length} of ${fresh.length}`} new programs answered the way you did${same === fresh.length ? `, on every one of the ${d.tests.length} ${K.things} we compared` : ''}.`));
+    box.append(el('p', '', `We gave that sentence to models again: ${good.length === fresh.length ? all : `${good.length} of ${fresh.length}`} new programs answered the way you did${same === fresh.length ? `, on every one of the ${d.tests.length} ${K.things} we compared` : ''}.${tries}`));
     const differs = fresh.filter(mine).flatMap(o => o.map((x, j) => [j, x]).filter(([j, x]) => x !== r.out[j])),
       off = differs.find(([j]) => !/^ | $|  /.test(String(d.tests[j][0]))) || differs[0]; // an ordinary input makes a better example than one with stray spaces
     if (off) { const j = off[0], c = {}; fresh.forEach(o => c[o[j]] = (c[o[j]] || 0) + 1);
       gap = el('details', '', el('summary', '', 'What the sentence still doesn’t settle'), el('p', '', `${flat(K.input(d.tests[j]))}. You were never asked about this one, and the programs don’t agree:`),
         el('div', 'row', answer(r.out[j], d.tests[j]), el('small', '', n === 1 ? 'the program that agreed with you' : `the ${n} that agreed with you`)), ...Object.entries(c).map(([o, k]) => el('div', 'row', answer(o, d.tests[j]), el('small', '', `${k} of ${fresh.length} new ones`)))); }
-  } else if (!d.kind) box.append(el('p', 'note', 'We don’t have one sentence that says this, so here are your own answers.'));
+  } else if (!d.kind) box.append(el('p', 'note', r.say?.tried ? `We tried ${r.say.tried} sentences and none of them said this, so here are your own answers.` : 'We don’t have one sentence that says this, so here are your own answers.'));
   else if (r.say) box.append(el('p', 'note', fresh.length ? `The model’s sentence was “${r.say.s}”, but ${good.length ? `only ${good.length} of ${fresh.length}` : `none of the ${fresh.length}`} new programs did what you meant. So these are your own answers.` : `The model’s sentence was “${r.say.s}”, but no new program came back to test it.`));
   else { const say = btn('btn btn-go', 'Turn that into one sentence', () => sentence(r)); box.append(el('p', 'note', 'These are your own answers. A model can turn them into one sentence, and new programs will test it.'), el('p', 'actions', say)); }
   const bf = d.kind ? null : BACKFIRE[d.req]?.(r);
