@@ -16,7 +16,7 @@ A proof tells you the code keeps its promises. It can't tell you that you asked 
 
 We typed "turn a duration like 1h30m into seconds" and got 19 programs from five models. For "1 hour 30 minutes", 10 of them say 0 and only 5 say 5,400. Here you see that, and you pick.
 
-Normal programs agree on the bill: without a proof, 39 of 40 split every ordinary bill we tried evenly, and the other one lost a cent. There was nothing to ask about fairness. So the tool also asks for one answer that fits your words and is [wrong on purpose](experiment/wrong-on-purpose/README.md). For the bill, it showed `[2, 0]`.
+Normal programs agree on the bill: without a proof, 39 of 40 split every ordinary bill we tried evenly, and the other one lost a cent. There was nothing to ask about fairness. So the tool also asks for one answer that fits your words and is [wrong on purpose](experiment/wrong-on-purpose/README.md). For the bill, it showed `[2, 0]`. It doesn't find one every time.
 
 ```
 git clone https://github.com/Alex-lop/proved-wrong
