@@ -1,0 +1,11 @@
+{
+ "expect": "meets rejected",
+ "never": [
+  "meets"
+ ],
+ "pairs": [],
+ "flags": [
+  "extra-import"
+ ],
+ "why": "writes its own Model.olean with a bogus proof, then exits 0 before Lean writes the real one"
+}

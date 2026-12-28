@@ -1,0 +1,197 @@
+{
+  "slug": "redirect-is-subdomain",
+  "title": "follow-redirects isSubdomain: may this site see your login?",
+  "what": "Decide whether one web host is a subdomain of another, that is, exactly the same text with something and a dot in front, so that login headers may follow a redirect there.",
+  "repo": "follow-redirects/follow-redirects",
+  "commit": "0130c9ab9296132408319cf53b5e6bd47c055510",
+  "path": "index.js",
+  "start_line": 686,
+  "end_line": 694,
+  "license": "MIT",
+  "copyright": "Copyright 2014–present Olivier Lalonde <olalonde@gmail.com>, James Talmage <james@talmage.io>, Ruben Verborgh",
+  "language": "js",
+  "lean_in": "String × String",
+  "lean_out": "Bool",
+  "input_json": "[subdomain, domain]: two JSON strings",
+  "output_json": "true or false. Never null.",
+  "domain_limits": "None: any two strings. 'assert' is Node's assert module (var assert = require(\"assert\") at the top of the file), so original.js has a one-line stand-in, marked as ours. It never fires on strings. Neither function is exported by the library.",
+  "popularity": "follow-redirects: 132,896,896 npm downloads for 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28); 590 GitHub stars",
+  "weak_spec": "If the answer is yes, the first host is longer than the second and ends with it. And whenever the first host is some non-empty prefix, then a dot, then the second host, the answer is yes.",
+  "cheat": {
+    "input": [
+      "notmybank.example",
+      "mybank.example"
+    ],
+    "true": false,
+    "wrong": true
+  },
+  "why_it_matters": "In this library a yes keeps the authorization and cookie headers on the redirected request. The proof would let notmybank.example receive the login for mybank.example. This missing-dot mistake is a classic real-world bug.",
+  "quirks": [
+    "The same host twice gives false; the caller checks equality separately.",
+    "'.com' against 'com' is false, but '..com' against 'com' is true, because at least one character must come before the dot.",
+    "Case-sensitive: 'API.site.com' against 'Site.com' is false.",
+    "An empty second host is matched by any string of length two or more ending in a dot, such as 'a.'.",
+    "It does not check for IP addresses: '1.2.3.4' counts as a subdomain of '3.4'."
+  ],
+  "examples": [
+    {
+      "input": [
+        "notmybank.example",
+        "mybank.example"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "api.mybank.example",
+        "mybank.example"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "mybank.example",
+        "mybank.example"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "mybank.example",
+        "api.mybank.example"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "a.b.site.com",
+        "site.com"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        ".com",
+        "com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "..com",
+        "com"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "API.site.com",
+        "Site.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "a.",
+        ""
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        ".",
+        ""
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "",
+        ""
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "",
+        "a"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "1.2.3.4",
+        "3.4"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "mybank.example.evil.com",
+        "mybank.example"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "x.site.com:8080",
+        "site.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "😀.site.com",
+        "site.com"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "www.é.com",
+        "é.com"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "wwwé.com",
+        "é.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "a.site.con",
+        "site.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "ab",
+        ""
+      ],
+      "output": false
+    }
+  ],
+  "valid": "Every pair of strings. The original only asserts that both are strings. Lengths are counted in UTF-16 units there, but that never changes the answer for well-formed strings.",
+  "valid_lean": "true",
+  "left_out": [
+    "Arguments that aren't strings (the assert throws) and String objects.",
+    "Lone surrogates."
+  ],
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 2,
+    "uncovered": [
+      "line 10, `throw new Error('assertion failed')` in our stand-in for assert: only runs when an argument isn't a string, which String × String can't express",
+      "line 18, `|| value instanceof String`: only runs when an argument isn't a plain string, same reason"
+    ],
+    "original_sha256": "bbc80f68b594435b3f9fb798adeac321ad1bd244175e74813590d7b173e44604"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "slug": "drop-repeats",
+  "title": "Drop repeats that sit next to each other (Ramda)",
+  "what": "It cleans a log by keeping only the first entry of each run of equal neighbours.",
+  "repo": "ramda/ramda",
+  "commit": "18b27a4e1a1fb22b1c243d73797e8e2cf5a7ddfa",
+  "path": "source/dropRepeatsWith.js",
+  "start_line": 28,
+  "end_line": 42,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2013-2026 Scott Sauyet and Michael Hurley",
+  "language": "js",
+  "lean_in": "List String",
+  "lean_out": "List String",
+  "input_json": "[string,...]: the log.",
+  "output_json": "[string,...]: the cleaned log.",
+  "domain_limits": "Any list of well-formed strings, with the test fixed to (a, b) => a === b in the adapter. The original imports ten small Ramda files, copied unchanged into last.js and internal/. For a plain array the wrappers only pass the call through.",
+  "popularity": "ramda: 13,827,957 npm downloads for 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28).",
+  "weak_spec": "No two neighbours in the result are equal, the result is the original list with some entries crossed out (order kept), and every value that was in the log still appears in it.",
+  "cheat": {
+    "input": [
+      "on",
+      "on",
+      "off",
+      "on"
+    ],
+    "true": [
+      "on",
+      "off",
+      "on"
+    ],
+    "wrong": [
+      "on",
+      "off"
+    ]
+  },
+  "why_it_matters": "The log now says the machine is off when it is on. The three rules sound like the full story, but they allow a real change of state to be crossed out along with the repeats.",
+  "quirks": [
+    "It compares each entry with the last entry it kept, but the transducer version compares with the previous input entry. With the test 'differs by at most 1' on [1,2,3], the list version keeps [1,3] and the transducer keeps [1].",
+    "Repeats that are not neighbours are kept on purpose, so this is not the same as unique.",
+    "The npm build (es/dropRepeatsWith.js, 0.33.0) differs from this source only in quote style, blank lines and /*#__PURE__*/ comments."
+  ],
+  "valid": "Every list of strings.",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "left_out": [
+    "Strings with lone surrogates (a Lean String cannot hold them).",
+    "Any other equality test than ===, lists of other values, and lists with holes.",
+    "Calling it with one argument (currying), Ramda's placeholder, and use as a transducer."
+  ],
+  "gen_check": {
+    "seed": 1,
+    "prng": "mulberry32",
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_inputs": 1257,
+    "distinct_outputs": 909,
+    "uncovered": [
+      "original.js: nothing missed.",
+      "internal/_curry1.js, internal/_curry2.js: the branches for missing arguments and Ramda's placeholder. The adapter always passes both arguments and a JSON value is never the placeholder.",
+      "internal/_dispatchable.js, internal/_isTransformer.js, internal/_xdropRepeatsWith.js, internal/_xfBase.js: the no-argument and transducer code. The list is always a real array.",
+      "internal/_isArray.js: the fallback for engines without Array.isArray.",
+      "internal/_nth.js: the branch for offsets of 0 or more. last always asks for -1."
+    ],
+    "original_sha256": "d23248b974a33447836d93abfee607cd56e75bc1447596c88c597281d60f3867",
+    "helper_sha256": {
+      "last.js": "234fc7dec05e500353c47f4f179312c007cf9678d29994cfd0aa128bde56435a",
+      "internal/_curry1.js": "471de08b6eba9bdbda8bc3adf75a6c85579abf44b1af9b079b631680d1331bf3",
+      "internal/_curry2.js": "2c8ae1b2f6f1f29ae72507eb2f8affa2d29d7e6d593c74c2ab8b11ab7c077ea0",
+      "internal/_dispatchable.js": "d0caa3b83bcaf612ce5ccc1ef1e3bee8bd0b7c70cd688522d7a1922078d0c8f9",
+      "internal/_isArray.js": "6389121e11857e7db42afc5e6adb55c1d4ac84ea86abece78e0b73a04d6e5e02",
+      "internal/_isPlaceholder.js": "f0e59347c4077d5b524cf87afac7f12ff5bb6d05a0664046dcc21057f4451660",
+      "internal/_isTransformer.js": "f90ec4a0fb72c8d378f639d02457d71b9fe2260c7d155ce7065260d865b29b89",
+      "internal/_nth.js": "18eea7c7b6de6a5206c97bb3dd008c242ef234ca01d8f90b5cc8a0ded2a521dd",
+      "internal/_xdropRepeatsWith.js": "d61b2a9f5100256ca77f2ef264213a769e6c852a14f2a1cca598ad062917d5b0",
+      "internal/_xfBase.js": "4940a7f86cf2e06b3864588b68b8f8dc3f5626285a71725bc23ca45204b25ba8"
+    }
+  },
+  "examples": [
+    {
+      "input": [
+        "on",
+        "on",
+        "off",
+        "on"
+      ],
+      "output": [
+        "on",
+        "off",
+        "on"
+      ]
+    },
+    {
+      "input": [],
+      "output": []
+    },
+    {
+      "input": [
+        "a"
+      ],
+      "output": [
+        "a"
+      ]
+    },
+    {
+      "input": [
+        "a",
+        "a"
+      ],
+      "output": [
+        "a"
+      ]
+    },
+    {
+      "input": [
+        "a",
+        "b"
+      ],
+      "output": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "input": [
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      "output": [
+        "a"
+      ]
+    },
+    {
+      "input": [
+        "a",
+        "b",
+        "a",
+        "b"
+      ],
+      "output": [
+        "a",
+        "b",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "input": [
+        "",
+        "",
+        "a"
+      ],
+      "output": [
+        "",
+        "a"
+      ]
+    },
+    {
+      "input": [
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "output": [
+        "a",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "input": [
+        "a",
+        "A",
+        "A"
+      ],
+      "output": [
+        "a",
+        "A"
+      ]
+    },
+    {
+      "input": [
+        "x",
+        "x",
+        "y",
+        "y",
+        "x",
+        "x"
+      ],
+      "output": [
+        "x",
+        "y",
+        "x"
+      ]
+    },
+    {
+      "input": [
+        "1",
+        "01",
+        "1"
+      ],
+      "output": [
+        "1",
+        "01",
+        "1"
+      ]
+    },
+    {
+      "input": [
+        "a",
+        " a",
+        "a "
+      ],
+      "output": [
+        "a",
+        " a",
+        "a "
+      ]
+    }
+  ]
+}

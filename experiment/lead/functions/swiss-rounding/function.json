@@ -1,0 +1,127 @@
+{
+  "slug": "swiss-rounding",
+  "title": "Round a price up to 5 cents (money-math)",
+  "what": "It rounds a price up to the next 5 cents, for places that have no 1 or 2 cent coins. A price that is already a multiple of 5 cents stays the same.",
+  "repo": "ikr/money-math",
+  "commit": "af683318ee28f837b7bfe5fa569cf7699b589afb",
+  "path": "money.js",
+  "start_line": 229,
+  "end_line": 238,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2012-2015 Ivan Krechetov",
+  "language": "js",
+  "lean_in": "Nat",
+  "lean_out": "Nat",
+  "input_json": "a number of cents, the same in Lean",
+  "output_json": "a number of cents, the same in Lean",
+  "domain_limits": "Every whole number of cents. The original works on text such as \"1.02\"; the adapter converts with the library's own centsToAmount and amountToCents.",
+  "popularity": "6,224 npm downloads in the week 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28); 101 GitHub stars",
+  "weak_spec": "The result is a whole multiple of 5 cents and is never less than the original price.",
+  "cheat": {
+    "input": 102,
+    "true": 105,
+    "wrong": 10000
+  },
+  "why_it_matters": "A $1.02 coffee rounds up to $100. It is a multiple of 5 cents and it is not below the price, which is all the spec asked. Nobody said it had to be the next one.",
+  "quirks": [
+    "On text, \"1.02\" gives \"1.05\" and a wrong answer of \"100.00\" passes the spec.",
+    "Negative amounts go wrong in the original: \"-1.02\" becomes \"-0.99\", which is not a multiple of 5 cents.",
+    "An amount with one decimal is misread: \"1.5\" comes back as \"0.15\".",
+    "money.js in the published money-math 2.6.3 is identical."
+  ],
+  "helper_files": [
+    "node_modules/jsbn (jsbn 1.1.0, MIT, Copyright (c) 2003-2005 Tom Wu). In a browser, load it as a plain script before original.js and use the global Money."
+  ],
+  "source": "    Money.roundUpTo5Cents = function (amount) {\n        var lastDigit = parseInt(amount.substr(-1), 10),\n            additon = \"0.00\";\n\n        if ((lastDigit % 5) !== 0) {\n            additon = \"0.0\" + (5 - (lastDigit % 5));\n        }\n\n        return Money.add(amount, additon);\n    };\n",
+  "examples": [
+    {
+      "input": 102,
+      "output": 105
+    },
+    {
+      "input": 0,
+      "output": 0
+    },
+    {
+      "input": 1,
+      "output": 5
+    },
+    {
+      "input": 4,
+      "output": 5
+    },
+    {
+      "input": 5,
+      "output": 5
+    },
+    {
+      "input": 6,
+      "output": 10
+    },
+    {
+      "input": 9,
+      "output": 10
+    },
+    {
+      "input": 10,
+      "output": 10
+    },
+    {
+      "input": 99,
+      "output": 100
+    },
+    {
+      "input": 100,
+      "output": 100
+    },
+    {
+      "input": 101,
+      "output": 105
+    },
+    {
+      "input": 996,
+      "output": 1000
+    },
+    {
+      "input": 1234,
+      "output": 1235
+    },
+    {
+      "input": 99999,
+      "output": 100000
+    },
+    {
+      "input": 1000000,
+      "output": 1000000
+    },
+    {
+      "input": 9007199254740989,
+      "output": 9007199254740990
+    }
+  ],
+  "valid": "Every whole number of cents is valid. The library puts no upper limit on amounts: \"_Amounts_ on input and output are arbitrary large and precise\" (README, https://github.com/ikr/money-math/blob/af683318ee28f837b7bfe5fa569cf7699b589afb/README.md).",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "left_out": [
+    "Negative amounts: Nat has none, and the original gets them wrong (see quirks).",
+    "Text that is not an amount with exactly two decimals, such as \"1.5\" or \"abc\". The README says amounts must match /^\\-?\\d+\\.\\d\\d$/.",
+    "Amounts written with extra leading zeros, such as \"007.00\": a number of cents has only one spelling.",
+    "Comparing at 2^53 - 1 cents and above. The original is exact there, but its answer no longer fits in a JSON number read by JavaScript, so the adapter's number comes out rounded (9007199254740991 gives 9007199254740996, not ...995). gen stops at 2^53 - 2. Do not count a difference or a cheat above that."
+  ],
+  "gen_check": {
+    "seed": 1,
+    "rng": "mulberry32",
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_inputs": 1083,
+    "distinct_outputs": 729,
+    "uncovered": [
+      "centsToAmount, lines 110-112: the branch for an argument that is not text. The adapter always passes text.",
+      "centsToAmount, lines 114-115: the two minus-sign cases. A Nat is never negative.",
+      "The other functions in money.js (format, subtract, mul, div, percent and so on) are never called by roundUpTo5Cents.",
+      "Lines 10 and 17-20: the loader's branches for a browser. Node takes the other ones."
+    ],
+    "original_sha256": "1836455b7a891d934c1565a55200faa19873a480e5625d6205d19564523831be"
+  }
+}

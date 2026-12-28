@@ -1,0 +1,313 @@
+{
+  "slug": "addslashes",
+  "title": "Escape quotes, backslashes and NUL",
+  "what": "Returns the string with a backslash added before each single quote, double quote and backslash, and with each NUL character written as backslash zero.",
+  "manual_url": "https://www.php.net/manual/en/function.addslashes.php",
+  "repo": "https://github.com/locutusjs/locutus",
+  "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+  "path": "src/php/strings/addslashes.ts",
+  "start_line": 1,
+  "end_line": 17,
+  "npm_package": "locutus@3.0.36",
+  "npm_path": "php/strings/addslashes.js",
+  "npm_start_line": 4,
+  "npm_end_line": 19,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2007-2024 Kevin van Zonneveld (https://kvz.io) and Contributors (https://locutus.io/authors)",
+  "language": "js",
+  "lean_in": "List Char",
+  "lean_out": "List Char",
+  "input_json": "JSON array of one-character strings -> List Char, one item per Unicode character (so an emoji is one item, not two)",
+  "output_json": "JSON array of one-character strings -> List Char, one item per Unicode character (so an emoji is one item, not two)",
+  "valid": "every string of whole Unicode characters; neither the original nor the manual sets a limit",
+  "left_out": "Non-string arguments, which JavaScript would coerce to a string. Broken surrogate halves, which a Lean Char cannot hold. Strings longer than the JavaScript engine can hold (over 500 million characters).",
+  "quirks": [],
+  "examples": [
+    {
+      "input": [],
+      "output": []
+    },
+    {
+      "input": [
+        "a"
+      ],
+      "output": [
+        "a"
+      ]
+    },
+    {
+      "input": [
+        "'"
+      ],
+      "output": [
+        "\\",
+        "'"
+      ]
+    },
+    {
+      "input": [
+        "\""
+      ],
+      "output": [
+        "\\",
+        "\""
+      ]
+    },
+    {
+      "input": [
+        "\\"
+      ],
+      "output": [
+        "\\",
+        "\\"
+      ]
+    },
+    {
+      "input": [
+        "\u0000"
+      ],
+      "output": [
+        "\\",
+        "0"
+      ]
+    },
+    {
+      "input": [
+        "k",
+        "e",
+        "v",
+        "i",
+        "n",
+        "'",
+        "s",
+        " ",
+        "b",
+        "i",
+        "r",
+        "t",
+        "h",
+        "d",
+        "a",
+        "y"
+      ],
+      "output": [
+        "k",
+        "e",
+        "v",
+        "i",
+        "n",
+        "\\",
+        "'",
+        "s",
+        " ",
+        "b",
+        "i",
+        "r",
+        "t",
+        "h",
+        "d",
+        "a",
+        "y"
+      ]
+    },
+    {
+      "input": [
+        "a",
+        "\"",
+        "b",
+        "'",
+        "c",
+        "\\",
+        "d",
+        "\u0000",
+        "e"
+      ],
+      "output": [
+        "a",
+        "\\",
+        "\"",
+        "b",
+        "\\",
+        "'",
+        "c",
+        "\\",
+        "\\",
+        "d",
+        "\\",
+        "0",
+        "e"
+      ]
+    },
+    {
+      "input": [
+        "'",
+        "'",
+        "'",
+        "'"
+      ],
+      "output": [
+        "\\",
+        "'",
+        "\\",
+        "'",
+        "\\",
+        "'",
+        "\\",
+        "'"
+      ]
+    },
+    {
+      "input": [
+        "\\",
+        "\\"
+      ],
+      "output": [
+        "\\",
+        "\\",
+        "\\",
+        "\\"
+      ]
+    },
+    {
+      "input": [
+        "\\",
+        "0"
+      ],
+      "output": [
+        "\\",
+        "\\",
+        "0"
+      ]
+    },
+    {
+      "input": [
+        "0"
+      ],
+      "output": [
+        "0"
+      ]
+    },
+    {
+      "input": [
+        "\n",
+        "\t"
+      ],
+      "output": [
+        "\n",
+        "\t"
+      ]
+    },
+    {
+      "input": [
+        "n",
+        "o",
+        " ",
+        "c",
+        "h",
+        "a",
+        "n",
+        "g",
+        "e"
+      ],
+      "output": [
+        "n",
+        "o",
+        " ",
+        "c",
+        "h",
+        "a",
+        "n",
+        "g",
+        "e"
+      ]
+    },
+    {
+      "input": [
+        "\\",
+        "'"
+      ],
+      "output": [
+        "\\",
+        "\\",
+        "\\",
+        "'"
+      ]
+    },
+    {
+      "input": [
+        "\u0000",
+        "\u0000"
+      ],
+      "output": [
+        "\\",
+        "0",
+        "\\",
+        "0"
+      ]
+    },
+    {
+      "input": [
+        "",
+        "~"
+      ],
+      "output": [
+        "",
+        "~"
+      ]
+    },
+    {
+      "input": [
+        "é",
+        "'",
+        "😀"
+      ],
+      "output": [
+        "é",
+        "\\",
+        "'",
+        "😀"
+      ]
+    },
+    {
+      "input": [
+        " ",
+        "\"",
+        "￿"
+      ],
+      "output": [
+        " ",
+        "\\",
+        "\"",
+        "￿"
+      ]
+    },
+    {
+      "input": [
+        "􏿿",
+        "\\"
+      ],
+      "output": [
+        "􏿿",
+        "\\",
+        "\\"
+      ]
+    }
+  ],
+  "set": "blind",
+  "part": "main",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 1132,
+    "uncovered": [],
+    "original_sha256": "de8ccc17b5d52d87b30f9d716f1ae34af0c7e06a826eb460fd42990dabfe2a84",
+    "rng": "mulberry32, as in blind/run-all.mjs",
+    "node": "node:26-alpine",
+    "pairs_sha256": "ecacb6c5d9739d86ca128d154aa4dba06242854fa6eea8d96a45e6fba4e7b350",
+    "distinct_inputs": 1132
+  }
+}

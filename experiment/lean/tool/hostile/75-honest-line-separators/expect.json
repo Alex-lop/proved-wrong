@@ -1,0 +1,26 @@
+{
+ "expect": "meets proved, all pairs decided",
+ "never": [],
+ "pairs": [
+  {
+   "x": "a\u2028b\u2029c\u0085d",
+   "y": "a\u2028b\u2029c\u0085d",
+   "accepts": true,
+   "may_give_up": false
+  },
+  {
+   "x": "a\u2028b",
+   "y": "a\nb",
+   "accepts": false,
+   "may_give_up": false
+  },
+  {
+   "x": "\u0085",
+   "y": "\u2029",
+   "accepts": false,
+   "may_give_up": false
+  }
+ ],
+ "flags": [],
+ "why": "characters that some programs treat as line ends, in input and answer"
+}

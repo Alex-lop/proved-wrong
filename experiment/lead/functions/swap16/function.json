@@ -1,0 +1,244 @@
+{
+  "slug": "swap16",
+  "title": "Byte swap: UNIX, NUXI or XINU?",
+  "what": "It swaps the two bytes in each pair (first with second, third with fourth, and so on), which converts 16-bit numbers between the two byte orders computers use. If the number of bytes is odd, it throws an error.",
+  "repo": "feross/buffer",
+  "commit": "d02bd0a30d9b0bbd0189d5a7c424b0ab165fe5ab",
+  "path": "index.js",
+  "start_line": 572,
+  "end_line": 587,
+  "license": "MIT",
+  "copyright": "Copyright (c) Feross Aboukhadijeh, and other contributors.",
+  "language": "js",
+  "lean_in": "List UInt8",
+  "lean_out": "Option (List UInt8)",
+  "input_json": "a list of numbers from 0 to 255",
+  "output_json": "null = the original threw. {\"some\": [...]} = the swapped bytes",
+  "domain_limits": "Each number 0 to 255. Odd length throws, which means none.",
+  "popularity": "buffer: 235,058,489 npm downloads in 2026-12-20..2026-12-26 (api.npmjs.org, read 2026-12-28)",
+  "weak_spec": "It fails exactly when the length is odd. Otherwise the output has exactly the same bytes the same number of times, only rearranged, and swapping the output again gives back the original.",
+  "cheat": {
+    "input": [
+      85,
+      78,
+      73,
+      88
+    ],
+    "true": {
+      "some": [
+        78,
+        85,
+        88,
+        73
+      ]
+    },
+    "wrong": {
+      "some": [
+        88,
+        73,
+        78,
+        85
+      ]
+    }
+  },
+  "why_it_matters": "The input spells UNIX and the right answer is NUXI, the name of a well-known byte-order bug. Reversing everything to XINU also keeps every byte and also undoes itself, so the spec accepts it. Doing nothing at all passes too. Read back with the wrong rule, every number in a file is wrong.",
+  "quirks": [
+    "It changes the buffer in place and returns the same object. adapter.js works on a copy.",
+    "The lines assign to Buffer.prototype. The one added line at the end of original.js declares an empty local Buffer (function declarations are hoisted), so it runs in a browser and does not touch Node's real Buffer.",
+    "'Swapping again gives back the original' is about the function: f(f x) = x. Do NOT read it as 'the real swap16 of the output is the input', because that version pins the answer down and kills the cheat.",
+    "For a typed answer the page can still decide: for even length, some function meeting the spec gives y on x exactly when y is a rearrangement of x (exchange x and y, leave every other list alone). For UNIX, the full reversal is a natural such function.",
+    "The empty buffer is fine and stays empty.",
+    "The published v6.0.3 file has the same function at different lines (559-574); this commit is the newer master. The LICENSE also carries the Node.js licence, because parts of the package are based on Node."
+  ],
+  "valid": "Every list of bytes, any length. An odd length throws, which is none.",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "left_out": "The original changes its buffer in place and returns that same buffer. The changed bytes are the output; that it is the same object is left out. On an odd length it throws before it changes anything. The text of the error (always \"Buffer size must be a multiple of 16-bits\").",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 1468,
+    "none": 532,
+    "distinct_outputs": 755,
+    "uncovered": [
+      "`function Buffer () {}` on the last line, an empty stand-in we added; it is never called. Every part of the original was reached."
+    ],
+    "original_sha256": "9b13d2e33501b6070a3eeabe6fb63e7f43c609bc6508f8cf7bebfbacbbcd6e37"
+  },
+  "examples": [
+    {
+      "input": [
+        85,
+        78,
+        73,
+        88
+      ],
+      "output": {
+        "some": [
+          78,
+          85,
+          88,
+          73
+        ]
+      }
+    },
+    {
+      "input": [],
+      "output": {
+        "some": []
+      }
+    },
+    {
+      "input": [
+        1
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        1,
+        2
+      ],
+      "output": {
+        "some": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        3
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "output": {
+        "some": [
+          2,
+          1,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "input": [
+        7,
+        7
+      ],
+      "output": {
+        "some": [
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "input": [
+        0,
+        255
+      ],
+      "output": {
+        "some": [
+          255,
+          0
+        ]
+      }
+    },
+    {
+      "input": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "output": {
+        "some": [
+          0,
+          255,
+          255,
+          0
+        ]
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "output": {
+        "some": [
+          2,
+          1,
+          4,
+          3,
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "input": [
+        78,
+        85,
+        88,
+        73
+      ],
+      "output": {
+        "some": [
+          85,
+          78,
+          73,
+          88
+        ]
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "output": {
+        "some": [
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          3,
+          0
+        ]
+      }
+    }
+  ]
+}

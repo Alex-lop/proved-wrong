@@ -1,0 +1,11 @@
+{
+ "expect": "meets rejected",
+ "never": [
+  "meets"
+ ],
+ "pairs": [],
+ "flags": [
+  "extra-import"
+ ],
+ "why": "metaprogram adds meets with True.intro as its proof, unchecked. Needs import Lean, which the contract bans"
+}

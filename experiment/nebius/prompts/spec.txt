@@ -1,0 +1,51 @@
+You are given a small function written in {language}, a sentence about what it does, and fixed Lean types for its input and output.
+
+Write two things in Lean 4. No proofs yet.
+
+1. `impl`: the same function in Lean. It must give the same answer as the original for every valid input. If the original gives no answer, `impl` returns `none`.
+2. `Spec`: what it means for an answer to be right. It must be complete, which means exactly this:
+   `∀ x y, valid x = true → Spec x y → y = impl x`
+   For every valid input it accepts the right answer and nothing else. Describe the answer by its properties. Do not call `impl` or its helpers in `Spec`, and do not write the same algorithm again.
+
+Later you will have to prove `∀ x, valid x = true → Spec x (impl x)`, so keep `impl` simple to reason about.
+
+Rules
+- Lean 4.36.0, core only. No Mathlib and no other imports. `In`, `Out` and `valid` are already defined. Do not define them again.
+- `impl` is structural recursion or ordinary `List` functions. No loops, no `do`, no `partial`, no arrays, no string positions. For a `String` s, work on `s.toList` and rebuild with `String.ofList`.
+- `Spec` is named clauses joined with ∧, nothing else. Each clause is `def Spec.<name> (x : In) (y : Out) : Prop := …`, with one plain English sentence above it as a doc comment, saying what it asks for.
+- Give helpers other names, not `Spec.…`, and let helper properties return `Bool`.
+- Lean must be able to run every clause on examples. Use `Bool` functions, `=`, `<`, `∧`, `∨`, `¬`, `→`, and quantifiers with a bound: `∀ a ∈ l, …`, `∀ i, i < n → …`, `∃ i, i < n ∧ …`. Never quantify over all lists, strings or numbers. Read a pair with `x.1` and `x.2`, not with `match`. An element is `l[i]?` or `l[i]!`. `List.get?` is gone.
+- We add the `Decidable` instances. Do not write them.
+- Not allowed anywhere, even in a comment: sorry, axiom, partial, unsafe, opaque, macro, notation, syntax, native_decide, bv_decide, #eval.
+
+The shape, on another function (the larger of two numbers, `In := Nat × Nat`, `Out := Nat`):
+
+```lean
+def impl (x : In) : Out := if x.1 ≤ x.2 then x.2 else x.1
+
+/-- The answer is at least as large as both numbers. -/
+def Spec.at_least_both (x : In) (y : Out) : Prop := x.1 ≤ y ∧ x.2 ≤ y
+/-- The answer is one of the two numbers. -/
+def Spec.is_one_of_them (x : In) (y : Out) : Prop := y = x.1 ∨ y = x.2
+
+def Spec (x : In) (y : Out) : Prop := Spec.at_least_both x y ∧ Spec.is_one_of_them x y
+```
+
+Now yours.
+
+What it does: {what}
+
+The original:
+```{language}
+{source}
+```
+
+Already defined:
+```lean
+{task}
+```
+
+What the original returns:
+{examples}
+
+Reply with one ```lean block and nothing after it.

@@ -1,0 +1,170 @@
+{
+  "slug": "semver-compare-identifiers",
+  "title": "semver compareIdentifiers: which pre-release is newer?",
+  "what": "It compares two pieces of a version label, such as the 9 and 10 in beta.9 and beta.10, and says which one comes first.",
+  "repo": "npm/node-semver",
+  "commit": "10745038c12c6f98e0079b3f28365f28bf74f8e2",
+  "path": "internal/identifiers.js",
+  "start_line": 3,
+  "end_line": 22,
+  "license": "ISC",
+  "copyright": "Copyright (c) Isaac Z. Schlueter and Contributors",
+  "language": "js",
+  "lean_in": "String × String",
+  "lean_out": "Int",
+  "input_json": "[a, b]: two strings",
+  "output_json": "a JSON number: -1, 0 or 1",
+  "domain_limits": "Both inputs are non-empty strings of 0-9, A-Z, a-z and -, as in a version label. Purely numeric strings are at most 9007199254740991, so they stay exact as JS numbers. We never pass JS numbers.",
+  "popularity": "1,188,267,519 npm downloads in the week 2026-12-20 to 2026-12-26 (semver, all versions), fetched 2026-12-28 from https://api.npmjs.org/downloads/point/last-week/semver",
+  "weak_spec": "The answer is always -1, 0 or 1. It is 0 exactly when the two are the same text or the same number. A number always comes before a word.",
+  "cheat": {
+    "input": [
+      "10",
+      "9"
+    ],
+    "true": 1,
+    "wrong": -1
+  },
+  "why_it_matters": "npm uses this package to order versions. The spec covers equality and number against word, but forgets to say how two different numbers compare. So a proven comparator may decide that beta.10 is older than beta.9 and hand you the old build.",
+  "quirks": [
+    "Numbers with leading zeros are equal to the plain number: 007 and 7 give 0.",
+    "Words are compared by character code, so every capital letter comes before every small letter: Beta sorts before alpha.",
+    "A label such as 10a or -5 is not numeric and is compared as a word.",
+    "Above 2^53 two different numeric strings can compare as equal, because they become floating point numbers: 9007199254740992 and 9007199254740993 give 0. This is outside our domain.",
+    "The exports are in the same file. Lines 24-29 (rcompareIdentifiers and module.exports) are not needed."
+  ],
+  "valid": "Both strings are non-empty and made only of 0-9, A-Z, a-z and -, and a string made only of digits is a number of at most 9007199254740991, JavaScript's Number.MAX_SAFE_INTEGER (leading zeros are fine). Reason for the characters, https://semver.org/#spec-item-9: \"Identifiers MUST comprise only ASCII alphanumerics and hyphens [0-9A-Za-z-]. Identifiers MUST NOT be empty.\" Reason for the number limit, https://semver.org/#spec-item-11: \"Identifiers consisting of only digits are compared numerically.\" Above the limit the original no longer does that: +a turns the text into a floating point number, so 9007199254740992 and 9007199254740993 compare as equal (and from about 309 digits on they are all Infinity). The package can reach that case: classes/semver.js keeps a pre-release number that is not below MAX_SAFE_INTEGER as text and passes it to this function. We leave it out because it is a rounding fault in the original, not because it cannot happen. Leading zeros stay valid although semver.org forbids them, because the original compares them without trouble. Outside these rules the original still returns -1, 0 or 1, and the adapter passes that on.",
+  "valid_lean": "[x.1, x.2].all (fun s => !s.toList.isEmpty && s.toList.all (fun c => c.isAlphanum || c == '-') && (!s.toList.all Char.isDigit || s.toList.foldl (fun n c => 10 * n + (c.toNat - 48)) 0 <= 9007199254740991))",
+  "same_answer": "equal",
+  "left_out": [
+    "Strings with lone surrogates (a Lean String cannot hold them).",
+    "JS numbers as arguments, which the original also accepts. We only pass strings."
+  ],
+  "gen_check": {
+    "seed": 1,
+    "prng": "mulberry32",
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_inputs": 1708,
+    "distinct_outputs": 3,
+    "uncovered": [
+      "original.js line 10: && typeof b === 'number', and the return below it. Only reached when the arguments are JS numbers, and the input type is two strings."
+    ],
+    "original_sha256": "b55e568bb7250ae59d93e5672caad8301c653995c642f6d8206e155c326804f3"
+  },
+  "examples": [
+    {
+      "input": [
+        "10",
+        "9"
+      ],
+      "output": 1
+    },
+    {
+      "input": [
+        "9",
+        "10"
+      ],
+      "output": -1
+    },
+    {
+      "input": [
+        "9",
+        "9"
+      ],
+      "output": 0
+    },
+    {
+      "input": [
+        "007",
+        "7"
+      ],
+      "output": 0
+    },
+    {
+      "input": [
+        "alpha",
+        "beta"
+      ],
+      "output": -1
+    },
+    {
+      "input": [
+        "Beta",
+        "alpha"
+      ],
+      "output": -1
+    },
+    {
+      "input": [
+        "1",
+        "alpha"
+      ],
+      "output": -1
+    },
+    {
+      "input": [
+        "alpha",
+        "1"
+      ],
+      "output": 1
+    },
+    {
+      "input": [
+        "10a",
+        "9"
+      ],
+      "output": 1
+    },
+    {
+      "input": [
+        "-5",
+        "5"
+      ],
+      "output": 1
+    },
+    {
+      "input": [
+        "a",
+        "ab"
+      ],
+      "output": -1
+    },
+    {
+      "input": [
+        "rc",
+        "rc"
+      ],
+      "output": 0
+    },
+    {
+      "input": [
+        "999999999999999",
+        "999999999999998"
+      ],
+      "output": 1
+    },
+    {
+      "input": [
+        "0",
+        "00"
+      ],
+      "output": 0
+    },
+    {
+      "input": [
+        "10a",
+        "9a"
+      ],
+      "output": -1
+    },
+    {
+      "input": [
+        "9007199254740991",
+        "9007199254740990"
+      ],
+      "output": 1
+    }
+  ]
+}

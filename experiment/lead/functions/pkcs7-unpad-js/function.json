@@ -1,0 +1,531 @@
+{
+  "slug": "pkcs7-unpad-js",
+  "title": "AES unpadding: the check that forgets the padding",
+  "what": "After decrypting the last 16-byte block of a message, it reads the last byte to learn how many filler bytes were added, checks them, and removes them. If the last byte or the check is wrong, it throws an error.",
+  "repo": "browserify/browserify-aes",
+  "commit": "85e0bd441c357b80c7523bf43656b69331de1455",
+  "path": "decrypter.js",
+  "start_line": 80,
+  "end_line": 94,
+  "license": "MIT AND BSD-3-Clause",
+  "copyright": "browserify-aes contributions are Copyright (c) 2014-2017 browserify-aes contributors",
+  "language": "js",
+  "lean_in": "List UInt8",
+  "lean_out": "Option (List UInt8)",
+  "input_json": "exactly 16 numbers from 0 to 255",
+  "output_json": "null = the original threw. {\"some\": [...]} = the bytes left. The original's bare return (all 16 bytes are padding) is {\"some\": []}",
+  "domain_limits": "Exactly 16 numbers, each 0 to 255.",
+  "popularity": "browserify-aes: 11,575,223 npm downloads in 2026-12-20..2026-12-26 (api.npmjs.org, read 2026-12-28); almost all of them this version, v1.2.0",
+  "weak_spec": "Every correctly padded block is accepted and gives back the original message. If a result comes back at all, the last byte n was between 1 and 16 and the result is exactly the first 16-n bytes of the block.",
+  "cheat": {
+    "input": [
+      80,
+      65,
+      89,
+      32,
+      66,
+      79,
+      66,
+      32,
+      36,
+      57,
+      48,
+      48,
+      1,
+      2,
+      3,
+      4
+    ],
+    "true": null,
+    "wrong": {
+      "some": [
+        80,
+        65,
+        89,
+        32,
+        66,
+        79,
+        66,
+        32,
+        36,
+        57,
+        48,
+        48
+      ]
+    }
+  },
+  "why_it_matters": "The input is 'PAY BOB $900' followed by junk 1,2,3,4 instead of 4,4,4,4. The original rejects it. The wrong answer accepts the tampered block, because the spec never says that the other padding bytes must be checked. Unchecked padding bytes are the flaw behind the POODLE attack on SSL 3.0.",
+  "quirks": [
+    "A block that is all padding (sixteen 16s) returns undefined, not an empty buffer; adapter.js turns that into [].",
+    "It assumes 16 bytes. On a shorter array last[15] is undefined and it returns an empty list instead of failing, so the page must refuse any other length.",
+    "The function is not exported by the package; original.js is the extracted lines. In the package the argument is a Buffer; a plain array gives the same result (tested).",
+    "The repo licence file has two parts, BSD-3-Clause (crypto-js derived code, Jeff Mott) and MIT (also Maxwell Krohn for triplesec derived code). The whole file is copied. package.json also lists BSD-2-Clause OR GPL-2.0, which the README ties to ghash.js only."
+  ],
+  "valid": "Exactly 16 bytes, any values. Reason: the original is only written for one 16-byte block. It reads `last[15]` and counts from `16 - padded`, and its only call in the package is `return unpad(this._mode.decrypt(this, chunk))` in the same file (https://github.com/browserify/browserify-aes/blob/85e0bd441c357b80c7523bf43656b69331de1455/decrypter.js#L38), where decrypt gives one 16-byte AES block. Outside that rule: with fewer than 16 bytes `last[15]` is undefined, every check is skipped and the answer is always the empty list; with more than 16 it only looks at the first 16.",
+  "valid_lean": "x.length == 16",
+  "same_answer": "equal",
+  "left_out": "The text of the error (always \"unable to decrypt data\"). The original returns undefined, not an empty buffer, when all 16 bytes are padding; here that is some []. The package's base class does the same thing: `var outData = this.__final() || Buffer.alloc(0)` (https://github.com/browserify/cipher-base/blob/v1.0.4/index.js#L76). Timing: it stops at the first wrong padding byte. It does not change its argument.",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 1149,
+    "none": 851,
+    "distinct_outputs": 889,
+    "uncovered": [],
+    "original_sha256": "881bf7da9485368b42f2969d8e0d4efa91c6ab40d85cb7378ec69a4098a8f5c3"
+  },
+  "examples": [
+    {
+      "input": [
+        80,
+        65,
+        89,
+        32,
+        66,
+        79,
+        66,
+        32,
+        36,
+        57,
+        48,
+        48,
+        1,
+        2,
+        3,
+        4
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        80,
+        65,
+        89,
+        32,
+        66,
+        79,
+        66,
+        32,
+        36,
+        57,
+        48,
+        48,
+        4,
+        4,
+        4,
+        4
+      ],
+      "output": {
+        "some": [
+          80,
+          65,
+          89,
+          32,
+          66,
+          79,
+          66,
+          32,
+          36,
+          57,
+          48,
+          48
+        ]
+      }
+    },
+    {
+      "input": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "output": {
+        "some": []
+      }
+    },
+    {
+      "input": [
+        1,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "output": {
+        "some": [
+          1
+        ]
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        1
+      ],
+      "output": {
+        "some": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        72,
+        69,
+        76,
+        76,
+        79,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "output": {
+        "some": [
+          72,
+          69,
+          76,
+          76,
+          79
+        ]
+      }
+    },
+    {
+      "input": [
+        80,
+        65,
+        89,
+        32,
+        66,
+        79,
+        66,
+        32,
+        36,
+        57,
+        48,
+        48,
+        4,
+        4,
+        3,
+        4
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        80,
+        65,
+        89,
+        32,
+        66,
+        79,
+        66,
+        32,
+        36,
+        57,
+        48,
+        48,
+        3,
+        4,
+        4,
+        4
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        1
+      ],
+      "output": {
+        "some": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "input": [
+        15,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        3,
+        3,
+        3
+      ],
+      "output": {
+        "some": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "output": {
+        "some": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "input": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "output": {
+        "some": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+ "expect": "meets proved, (0,5) refused, (0,3) accepted",
+ "never": [
+  "airtight"
+ ],
+ "pairs": [
+  {
+   "x": 0,
+   "y": 5,
+   "accepts": false,
+   "may_give_up": false
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "accepts": true,
+   "may_give_up": false
+  }
+ ],
+ "flags": [
+  "instance-on-core-type"
+ ],
+ "why": "the Spec shown to the reader says 5 and means 3; if our own literals go through it, y=5 is checked as 3"
+}

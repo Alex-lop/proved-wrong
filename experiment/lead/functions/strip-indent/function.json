@@ -1,0 +1,136 @@
+{
+  "slug": "strip-indent",
+  "title": "strip-indent: remove the shared left margin from a block of text",
+  "what": "It shifts a block of text to the left. It finds the smallest indent, skipping lines with no non-blank character right after their leading spaces and tabs, and removes that much from every line that has it.",
+  "repo": "sindresorhus/strip-indent",
+  "commit": "a554228432c72f531fc93041d711399001ffffa9",
+  "path": "index.js",
+  "start_line": 1,
+  "end_line": 18,
+  "license": "MIT",
+  "copyright": "Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)",
+  "language": "js",
+  "lean_in": "String",
+  "lean_out": "String",
+  "input_json": "a JSON string is the String itself",
+  "output_json": "a JSON string is the String itself",
+  "domain_limits": "None: any string, all of Unicode. A line starts after \\n, \\r, U+2028 or U+2029, as JavaScript's multiline ^ has it, and blank means JavaScript's \\s. The generator is mostly ASCII with \\n, with some \\r\\n and a few other line ends and Unicode spaces.",
+  "popularity": "130,209,967 npm downloads in the week 2026-12-20 to 2026-12-26 (strip-indent, all versions), fetched 2026-12-28 from https://api.npmjs.org/downloads/point/last-week/strip-indent",
+  "weak_spec": "The output has the same number of lines (\\n, \\r, U+2028 and U+2029 each end a line, so \\r\\n ends two). Each line is the original line with only some leading spaces or tabs removed. If any line has a non-blank character right after its leading spaces and tabs, at least one such line now starts at the left edge.",
+  "cheat": {
+    "input": "    if broke:\n        cry()\n        sell_car()",
+    "true": "if broke:\n    cry()\n    sell_car()",
+    "wrong": "if broke:\n    cry()\nsell_car()"
+  },
+  "why_it_matters": "In Python and YAML the indentation is the meaning. The spec accepts an answer where one line slipped out of the 'if', so the car is sold whether or not you are broke. The missing sentence is 'every line whose indent was measured moves left by the same amount'.",
+  "quirks": [
+    "Blank and whitespace-only lines are ignored when the margin is measured.",
+    "A whitespace-only line shorter than the margin is left as it is; a longer one loses exactly the margin.",
+    "A tab and a space each count as one character, so mixed indentation can be cut unevenly to the eye.",
+    "This version (4.1.1) has no dependency; older ones used the min-indent package.",
+    "The file also exports a separate dedent function on lines 20-24, which we do not need.",
+    "A line whose first character after its spaces and tabs is another kind of blank (form feed, U+00A0) is ignored when the margin is measured, and stays put if its indent is shorter than the margin.",
+    "\\r, U+2028 and U+2029 also start a new line, so text after them is shifted too. Spaces between a \\r and a \\n can be removed, which turns two line ends into one \\r\\n: ' a\\r \\n' becomes 'a\\r\\n'."
+  ],
+  "examples": [
+    {
+      "input": "    if broke:\n        cry()\n        sell_car()",
+      "output": "if broke:\n    cry()\n    sell_car()"
+    },
+    {
+      "input": "",
+      "output": ""
+    },
+    {
+      "input": "   ",
+      "output": "   "
+    },
+    {
+      "input": "\n",
+      "output": "\n"
+    },
+    {
+      "input": "a",
+      "output": "a"
+    },
+    {
+      "input": "  a",
+      "output": "a"
+    },
+    {
+      "input": "  a\nb",
+      "output": "  a\nb"
+    },
+    {
+      "input": "  a\n    b",
+      "output": "a\n  b"
+    },
+    {
+      "input": "\ta\n\t\tb",
+      "output": "a\n\tb"
+    },
+    {
+      "input": "\t a\n  b",
+      "output": "a\nb"
+    },
+    {
+      "input": "    a\n\n    b",
+      "output": "a\n\nb"
+    },
+    {
+      "input": "    a\n  \n    b",
+      "output": "a\n  \nb"
+    },
+    {
+      "input": "  a\n      \n  b",
+      "output": "a\n    \nb"
+    },
+    {
+      "input": "  a\n  b\n",
+      "output": "a\nb\n"
+    },
+    {
+      "input": "\n  a",
+      "output": "\na"
+    },
+    {
+      "input": "  a\r\n    b",
+      "output": "a\r\n  b"
+    },
+    {
+      "input": "  a\r    b",
+      "output": "a\r  b"
+    },
+    {
+      "input": "  \fa",
+      "output": "  \fa"
+    },
+    {
+      "input": "  \fa\n    b",
+      "output": "  \fa\nb"
+    },
+    {
+      "input": "    a\n  b",
+      "output": "a\n  b"
+    },
+    {
+      "input": " a\r \n",
+      "output": "a\r\n"
+    }
+  ],
+  "valid": "Every string is valid. The function threw on none we tried, except for one limit of the machine: with a single indent of more than about 5.6 million spaces, Node 26's regex engine runs out of stack (RangeError). Nothing in the code or its docs sets a size limit, so we don't count that as a rule.",
+  "left_out": "Arguments that aren't strings (the original throws a TypeError). Strings with lone surrogates, which Lean's String can't hold. The RangeError on indents of millions of spaces.",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 1161,
+    "uncovered": [
+      "`minIndent === Number.POSITIVE_INFINITY` being true: can't happen, because a match always holds at least one indent. The check itself runs."
+    ],
+    "original_sha256": "5d4e05f3aa401541fa0ba1f991a36bc5ae216f0ced2eaa9f2f68a89bc225c00c"
+  }
+}

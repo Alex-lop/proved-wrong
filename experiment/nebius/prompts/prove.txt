@@ -1,0 +1,24 @@
+Here is a Lean 4 file. It compiles, and `Spec` held for `impl` on every example we ran.
+
+```lean
+{task}
+{model}
+```
+
+Prove what is still open, with these exact statements:
+
+```lean
+{goals}
+```
+{last}
+Rules
+- Lean 4.36.0, core only: no Mathlib, so no `linarith`, `ring`, `norm_num`, `positivity`, `push_neg`, `by_contra`, `use`, `lemma`, `Finset` or `Multiset`. You do have `omega`, `simp`, `simp_all`, `grind`, `decide`, `split`, `rcases`, `obtain`, `rintro`, `induction … with`, `fun_induction`, `cases`, `ext`, `refine`, `constructor`.
+- Your text is added to the end of that file. Do not repeat or change what is in it. Write small helper theorems first, then the open theorems.
+- Every theorem that Lean accepts is kept, even when others fail. So prove several small facts, each on its own, instead of one long proof.
+- `omega` and `simp` do not see through `In`, `Out`, `impl`, `Spec` or the clauses. Unfold them first, for example `intro x hx; simp only [Spec.name, impl]`, and give variables their real types.
+- Prove facts about each helper function by induction, for all values of its arguments. Generalise accumulators before the induction.
+- Not allowed, even in a comment: sorry, axiom, partial, unsafe, opaque, macro, notation, syntax, native_decide, bv_decide, #eval.
+
+Core lemmas that often help: List.mem_cons, List.mem_append, List.length_append, List.length_map, List.getElem_map, List.ext_getElem, List.map_append, List.foldl_append, List.mem_filter, List.filter_append, List.count_append, List.count_cons, List.pairwise_cons, List.pairwise_append, List.perm_iff_count, List.Perm.eq_of_pairwise, List.mergeSort_perm, List.take_append_drop, List.append_cancel_left, String.toList_ofList, String.ofList_toList, Nat.div_add_mod, Nat.mod_lt.
+
+Reply with one ```lean block and nothing after it.

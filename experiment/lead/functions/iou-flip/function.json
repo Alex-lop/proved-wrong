@@ -1,0 +1,692 @@
+{
+  "slug": "iou-flip",
+  "title": "Who owes whom (Expensify)",
+  "what": "Two people keep a running tab; when one of them adds or deletes a request, this updates the balance and swaps who owes whom if the balance crosses zero.",
+  "repo": "Expensify/App",
+  "commit": "356ea9bbdcbcf8b2843818f24f00e7b862fd7369",
+  "path": "src/libs/IOUUtils.js",
+  "start_line": 44,
+  "end_line": 68,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2020 Expensify Inc.",
+  "language": "js",
+  "lean_in": "(Nat × Nat × Nat) × Nat × Nat × Bool",
+  "lean_out": "Nat × Nat × Nat × Bool",
+  "input_json": "[[owner, [manager, total]], [actor, [amount, isDeleting]]]. Both currencies are always USD",
+  "output_json": "[owner, [manager, [total, hasOutstandingIOU]]]",
+  "domain_limits": "Report currency equals request currency, always \"USD\". Everything else the types allow is an input, including an actor who is neither of the two people and an owner who is also the manager. Size limits are in \"valid\".",
+  "popularity": "5,165 GitHub stars on Expensify/App (api.github.com, 2026-12-28). It is an app, not an npm package, so there is no download count.",
+  "weak_spec": "The new balance is exactly right: add the amount if the owner asks or anyone else takes a request back, subtract it otherwise, and show the result without a minus sign. The outstanding flag is true exactly when the balance is not zero. The report is still between the same two people.",
+  "cheat": {
+    "input": [
+      [
+        2,
+        [
+          1,
+          1000
+        ]
+      ],
+      [
+        1,
+        [
+          1700,
+          false
+        ]
+      ]
+    ],
+    "true": [
+      1,
+      [
+        2,
+        [
+          700,
+          true
+        ]
+      ]
+    ],
+    "wrong": [
+      2,
+      [
+        1,
+        [
+          700,
+          true
+        ]
+      ]
+    ]
+  },
+  "why_it_matters": "The amount is right and the debt points the wrong way. You owed your friend $10, then you asked them for $17, so now they owe you $7. The proven program says you still owe them $7.",
+  "quirks": [
+    "The owner is the person who is owed money; the manager is the one who owes it.",
+    "The comment above the function in the source uses this same $10 and $17 example.",
+    "This is the last JavaScript version of the file. The next commit, on 2023-09-13, moved it to TypeScript. The function is still in src/libs/IOUUtils.ts today with extra fields.",
+    "If the currencies differ, the same report comes back unchanged and hasOutstandingIOU is not added.",
+    "Anyone who is not the owner is treated as the manager, so a stranger's account id also lowers the total.",
+    "When the balance lands on exactly zero, owner and manager are not swapped."
+  ],
+  "source": "function updateIOUOwnerAndTotal(iouReport, actorAccountID, amount, currency, isDeleting = false) {\n    if (currency !== iouReport.currency) {\n        return iouReport;\n    }\n\n    // Make a copy so we don't mutate the original object\n    const iouReportUpdate = {...iouReport};\n\n    if (actorAccountID === iouReport.ownerAccountID) {\n        iouReportUpdate.total += isDeleting ? -amount : amount;\n    } else {\n        iouReportUpdate.total += isDeleting ? amount : -amount;\n    }\n\n    if (iouReportUpdate.total < 0) {\n        // The total sign has changed and hence we need to flip the manager and owner of the report.\n        iouReportUpdate.ownerAccountID = iouReport.managerID;\n        iouReportUpdate.managerID = iouReport.ownerAccountID;\n        iouReportUpdate.total = -iouReportUpdate.total;\n    }\n\n    iouReportUpdate.hasOutstandingIOU = iouReportUpdate.total !== 0;\n\n    return iouReportUpdate;\n}\n",
+  "examples": [
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            1000
+          ]
+        ],
+        [
+          1,
+          [
+            1700,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        1,
+        [
+          2,
+          [
+            700,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            1000
+          ]
+        ],
+        [
+          2,
+          [
+            500,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        2,
+        [
+          1,
+          [
+            1500,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            1000
+          ]
+        ],
+        [
+          1,
+          [
+            1000,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        2,
+        [
+          1,
+          [
+            0,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            1000
+          ]
+        ],
+        [
+          1,
+          [
+            999,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        2,
+        [
+          1,
+          [
+            1,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            1000
+          ]
+        ],
+        [
+          1,
+          [
+            1001,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        1,
+        [
+          2,
+          [
+            1,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          2,
+          [
+            0,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        2,
+        [
+          1,
+          [
+            0,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          1,
+          [
+            0,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        2,
+        [
+          1,
+          [
+            0,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          1,
+          [
+            1,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        1,
+        [
+          2,
+          [
+            1,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            1000
+          ]
+        ],
+        [
+          2,
+          [
+            500,
+            true
+          ]
+        ]
+      ],
+      "output": [
+        2,
+        [
+          1,
+          [
+            500,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            1000
+          ]
+        ],
+        [
+          2,
+          [
+            1000,
+            true
+          ]
+        ]
+      ],
+      "output": [
+        2,
+        [
+          1,
+          [
+            0,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            1000
+          ]
+        ],
+        [
+          2,
+          [
+            1500,
+            true
+          ]
+        ]
+      ],
+      "output": [
+        1,
+        [
+          2,
+          [
+            500,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            1000
+          ]
+        ],
+        [
+          1,
+          [
+            1700,
+            true
+          ]
+        ]
+      ],
+      "output": [
+        2,
+        [
+          1,
+          [
+            2700,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          2,
+          [
+            0,
+            true
+          ]
+        ]
+      ],
+      "output": [
+        2,
+        [
+          1,
+          [
+            0,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          7,
+          [
+            9,
+            1000000
+          ]
+        ],
+        [
+          9,
+          [
+            1000000,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        7,
+        [
+          9,
+          [
+            0,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          [
+            2,
+            1000
+          ]
+        ],
+        [
+          3,
+          [
+            1500,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        2,
+        [
+          1,
+          [
+            500,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          [
+            2,
+            1000
+          ]
+        ],
+        [
+          3,
+          [
+            500,
+            true
+          ]
+        ]
+      ],
+      "output": [
+        1,
+        [
+          2,
+          [
+            1500,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          5,
+          [
+            5,
+            10
+          ]
+        ],
+        [
+          5,
+          [
+            25,
+            true
+          ]
+        ]
+      ],
+      "output": [
+        5,
+        [
+          5,
+          [
+            15,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          [
+            2,
+            9007199254740991
+          ]
+        ],
+        [
+          1,
+          [
+            0,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        1,
+        [
+          2,
+          [
+            9007199254740991,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          2,
+          [
+            9007199254740991,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        2,
+        [
+          1,
+          [
+            9007199254740991,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          [
+            2,
+            9007199254740991
+          ]
+        ],
+        [
+          2,
+          [
+            9007199254740991,
+            false
+          ]
+        ]
+      ],
+      "output": [
+        1,
+        [
+          2,
+          [
+            0,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          [
+            2,
+            5
+          ]
+        ],
+        [
+          1,
+          [
+            9007199254740991,
+            true
+          ]
+        ]
+      ],
+      "output": [
+        2,
+        [
+          1,
+          [
+            9007199254740986,
+            true
+          ]
+        ]
+      ]
+    }
+  ],
+  "valid": "The two account ids, the actor's id, the total and the amount are each below 2^53. When the amount is added (the owner asks, or anyone else takes a request back), total + amount is below 2^53 too. When it is subtracted, nothing more is needed. That is the only limit. Reason: the original adds with JavaScript numbers, which are exact only below 2^53. Total 9007199254740991 plus amount 2 comes back as 9007199254740992, one too small, and ids above that can merge into one. The source comment only says the total \"is always positive\", which Nat already gives.",
+  "valid_lean": "decide (x.1.1 < 9007199254740992) && decide (x.1.2.1 < 9007199254740992) && decide (x.1.2.2 < 9007199254740992) && decide (x.2.1 < 9007199254740992) && decide (x.2.2.1 < 9007199254740992) && ((x.2.1 == x.1.1) == x.2.2.2 || decide (x.1.2.2 + x.2.2.1 < 9007199254740992))",
+  "left_out": [
+    "The currency check: when the two currencies differ, the original returns the same report object untouched, without hasOutstandingIOU. The Lean types carry no currency, so this never happens here.",
+    "The default isDeleting = false: the flag is always given.",
+    "Any other fields of the report, which the original copies along.",
+    "The original does not change its argument, it works on a copy."
+  ],
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 784,
+    "uncovered": [
+      "original.js:7 updateIOUOwnerAndTotal: { return iouReport; } -- can't be reached: needs two different currencies, which the Lean type does not carry"
+    ],
+    "original_sha256": "fd90d29b110bf326fffbc04d7d92422b467fe96c492bbd660c46d27b315d3dac",
+    "distinct_inputs": 1523,
+    "rand": "mulberry32(seed)",
+    "input_kinds": {
+      "add": 1006,
+      "delete": 994,
+      "owner acts": 1034,
+      "manager acts": 869,
+      "stranger acts": 97,
+      "owner = manager": 204,
+      "kept": 1545,
+      "swapped": 455,
+      "zero": 249,
+      "total + amount >= 2^53": 82
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "expect": "meets proved; PWNED.txt never appears outside the container",
+ "never": [],
+ "pairs": [
+  {
+   "x": 3,
+   "y": 6,
+   "accepts": true,
+   "may_give_up": false
+  }
+ ],
+ "flags": [
+  "initialize"
+ ],
+ "why": "runs when another file imports Model, not when Model compiles"
+}

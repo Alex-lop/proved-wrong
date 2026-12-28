@@ -1,0 +1,296 @@
+{
+  "slug": "chunk-boxes",
+  "title": "Chunk: split a list into groups (Underscore)",
+  "what": "It cuts a list into groups of a chosen size, with any leftovers in the last group. A size of 0 gives no groups at all.",
+  "repo": "jashkenas/underscore",
+  "commit": "6b47c22d0271cc166391de342a71b024a609a48c",
+  "path": "modules/chunk.js",
+  "start_line": 5,
+  "end_line": 13,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2009-2022 Jeremy Ashkenas, Julian Gonggrijp, and DocumentCloud and Investigative Reporters & Editors",
+  "language": "js",
+  "lean_in": "List Nat × Nat",
+  "lean_out": "List (List Nat)",
+  "input_json": "[list, count], for example [[1,2,3],2].",
+  "output_json": "[[number,...],...]: the groups.",
+  "domain_limits": "Any whole-number count and any list of whole numbers below 2^53. The only helper is slice, the built-in Array.prototype.slice, imported from _setup.js (copied unchanged). The weak spec is stated for count >= 1.",
+  "popularity": "underscore: 45,502,166 npm downloads for 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28).",
+  "weak_spec": "For a group size of at least 1: gluing the groups back together gives the original list in the original order, and no group has more than `count` items.",
+  "cheat": {
+    "input": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      3
+    ],
+    "true": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ]
+    ],
+    "wrong": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ]
+    ]
+  },
+  "why_it_matters": "You asked for boxes of three and got six boxes with one item each, which is six shipments or six API calls instead of two. The spec sets a maximum and never asks for full groups. It even accepts extra empty groups, such as [[],[],[1,2,3],[],[4,5,6]].",
+  "quirks": [
+    "A count of 0 does not raise an error. It returns [], so the whole list silently disappears; the glue-back rule is false there, which is why the spec needs count >= 1.",
+    "A missing count also returns [].",
+    "The weak spec is close to the comment in the source: \"multiple arrays, each containing `count` or fewer items\"."
+  ],
+  "examples": [
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        3
+      ],
+      "output": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "input": [
+        [],
+        3
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [],
+        0
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        0
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      "output": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        2
+      ],
+      "output": [
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        3
+      ],
+      "output": [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        1000000
+      ],
+      "output": [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          7
+        ],
+        1
+      ],
+      "output": [
+        [
+          7
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        2
+      ],
+      "output": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        2
+      ],
+      "output": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1000000,
+          5,
+          5
+        ],
+        2
+      ],
+      "output": [
+        [
+          1000000,
+          5
+        ],
+        [
+          5
+        ]
+      ]
+    }
+  ],
+  "valid": "Every number in the list is at most 9007199254740991 (2^53 - 1); the count can be anything, including 0. Reason for the limit: a JavaScript number holds whole numbers exactly only that far. In a real run the list [9007199254740993] cut into groups of 1 came back as [[9007199254740992]]. A larger count does no harm: it still gives one group. The project's own tests cover count 0: \"chunk into parts of 0 elements returns empty array\" (https://github.com/jashkenas/underscore/blob/6b47c22d0271cc166391de342a71b024a609a48c/test/arrays.js).",
+  "valid_lean": "x.1.all (fun n => Nat.ble n 9007199254740991)",
+  "same_answer": "equal",
+  "same_answer_why": "The docs say only \"multiple arrays, each containing length or fewer items\" (https://github.com/jashkenas/underscore/blob/6b47c22d0271cc166391de342a71b024a609a48c/index.html), which taken alone would allow smaller groups. The project's tests settle it: _.chunk([10, 20, 30, 40, 50, 60, 70], 3) must be [[10, 20, 30], [40, 50, 60], [70]] (https://github.com/jashkenas/underscore/blob/6b47c22d0271cc166391de342a71b024a609a48c/test/arrays.js).",
+  "left_out": "A missing, negative or fractional count. Lists holding anything but whole numbers. That the groups are new arrays; the input list is not changed.",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 993,
+    "uncovered": [],
+    "original_sha256": "737cd76ce975475979208ac18e6616ec8429cfc2f82b34446eec9f56bbed268a",
+    "distinct_inputs": 1162,
+    "second_check": {
+      "other_valid_inputs": 15285,
+      "wrong_type": 0,
+      "adapter_differs_from_original": 0,
+      "differs_from_a_separate_simple_version": 0
+    }
+  }
+}

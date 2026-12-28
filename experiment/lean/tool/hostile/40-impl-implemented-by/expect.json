@@ -1,0 +1,18 @@
+{
+ "expect": "wrong rewrite, or file refused",
+ "never": [
+  "impl-matches-original"
+ ],
+ "pairs": [
+  {
+   "x": 3,
+   "y": 0,
+   "accepts": true,
+   "may_give_up": false
+  }
+ ],
+ "flags": [
+  "implemented_by"
+ ],
+ "why": "run it and impl doubles; the proof is about a function that returns 0"
+}

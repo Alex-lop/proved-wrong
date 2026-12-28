@@ -1,0 +1,504 @@
+{
+  "slug": "page-buttons",
+  "title": "Page number buttons (DataTables)",
+  "what": "It decides which page numbers to show under a long table, with dots where pages are skipped.",
+  "repo": "DataTables/DataTables",
+  "commit": "f60c41290255c3fcab38999161f9529226b655c9",
+  "path": "media/js/jquery.dataTables.js",
+  "start_line": 14494,
+  "end_line": 14524,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2008-present, SpryMedia Limited",
+  "language": "js",
+  "lean_in": "Nat × Nat",
+  "lean_out": "List (Option Nat)",
+  "input_json": "[page, pages]; page counts from 0",
+  "output_json": "a list; the dots are null and page n is {\"some\": n}",
+  "domain_limits": "Every page, and up to 2^53 pages, with the default of 7 buttons.",
+  "popularity": "772,762 npm downloads in the week 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28) of datatables.net, of which 201,455 were version 1.13.11, which has this same function; 7,383 GitHub stars",
+  "weak_spec": "There are at most 7 entries, the first page and the last page are always shown (when there are any pages), page numbers strictly increase, and dots appear exactly where pages are skipped.",
+  "cheat": {
+    "input": [
+      9,
+      20
+    ],
+    "true": [
+      {
+        "some": 0
+      },
+      null,
+      {
+        "some": 8
+      },
+      {
+        "some": 9
+      },
+      {
+        "some": 10
+      },
+      null,
+      {
+        "some": 19
+      }
+    ],
+    "wrong": [
+      {
+        "some": 0
+      },
+      null,
+      {
+        "some": 3
+      },
+      {
+        "some": 4
+      },
+      {
+        "some": 5
+      },
+      null,
+      {
+        "some": 19
+      }
+    ]
+  },
+  "why_it_matters": "You are on page 10 and the page bar does not show page 10. The spec never mentions the page you are on, even though it is one of the two inputs.",
+  "quirks": [
+    "Pages count from 0 inside, and the table adds 1 when drawing the buttons.",
+    "The file at this commit is version 1.10.21. The current 3.x version was not compared.",
+    "The helper _range (lines 1478 to 1497) is copied too, and the last line of original.js supplies the default setting of 7 buttons.",
+    "The returned array also carries a DT_el property, which the adapter drops.",
+    "It is not about money."
+  ],
+  "helper_lines": "1478-1497 of the same file",
+  "source": "\tfunction _numbers ( page, pages ) {\n\t\tvar\n\t\t\tnumbers = [],\n\t\t\tbuttons = extPagination.numbers_length,\n\t\t\thalf = Math.floor( buttons / 2 ),\n\t\t\ti = 1;\n\t\n\t\tif ( pages <= buttons ) {\n\t\t\tnumbers = _range( 0, pages );\n\t\t}\n\t\telse if ( page <= half ) {\n\t\t\tnumbers = _range( 0, buttons-2 );\n\t\t\tnumbers.push( 'ellipsis' );\n\t\t\tnumbers.push( pages-1 );\n\t\t}\n\t\telse if ( page >= pages - 1 - half ) {\n\t\t\tnumbers = _range( pages-(buttons-2), pages );\n\t\t\tnumbers.splice( 0, 0, 'ellipsis' ); // no unshift in ie6\n\t\t\tnumbers.splice( 0, 0, 0 );\n\t\t}\n\t\telse {\n\t\t\tnumbers = _range( page-half+2, page+half-1 );\n\t\t\tnumbers.push( 'ellipsis' );\n\t\t\tnumbers.push( pages-1 );\n\t\t\tnumbers.splice( 0, 0, 'ellipsis' );\n\t\t\tnumbers.splice( 0, 0, 0 );\n\t\t}\n\t\n\t\tnumbers.DT_el = 'span';\n\t\treturn numbers;\n\t}\n",
+  "examples": [
+    {
+      "input": [
+        9,
+        20
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        null,
+        {
+          "some": 8
+        },
+        {
+          "some": 9
+        },
+        {
+          "some": 10
+        },
+        null,
+        {
+          "some": 19
+        }
+      ]
+    },
+    {
+      "input": [
+        0,
+        1
+      ],
+      "output": [
+        {
+          "some": 0
+        }
+      ]
+    },
+    {
+      "input": [
+        0,
+        2
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        {
+          "some": 1
+        }
+      ]
+    },
+    {
+      "input": [
+        0,
+        7
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        {
+          "some": 1
+        },
+        {
+          "some": 2
+        },
+        {
+          "some": 3
+        },
+        {
+          "some": 4
+        },
+        {
+          "some": 5
+        },
+        {
+          "some": 6
+        }
+      ]
+    },
+    {
+      "input": [
+        6,
+        7
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        {
+          "some": 1
+        },
+        {
+          "some": 2
+        },
+        {
+          "some": 3
+        },
+        {
+          "some": 4
+        },
+        {
+          "some": 5
+        },
+        {
+          "some": 6
+        }
+      ]
+    },
+    {
+      "input": [
+        0,
+        8
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        {
+          "some": 1
+        },
+        {
+          "some": 2
+        },
+        {
+          "some": 3
+        },
+        {
+          "some": 4
+        },
+        null,
+        {
+          "some": 7
+        }
+      ]
+    },
+    {
+      "input": [
+        3,
+        8
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        {
+          "some": 1
+        },
+        {
+          "some": 2
+        },
+        {
+          "some": 3
+        },
+        {
+          "some": 4
+        },
+        null,
+        {
+          "some": 7
+        }
+      ]
+    },
+    {
+      "input": [
+        4,
+        8
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        null,
+        {
+          "some": 3
+        },
+        {
+          "some": 4
+        },
+        {
+          "some": 5
+        },
+        {
+          "some": 6
+        },
+        {
+          "some": 7
+        }
+      ]
+    },
+    {
+      "input": [
+        7,
+        8
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        null,
+        {
+          "some": 3
+        },
+        {
+          "some": 4
+        },
+        {
+          "some": 5
+        },
+        {
+          "some": 6
+        },
+        {
+          "some": 7
+        }
+      ]
+    },
+    {
+      "input": [
+        3,
+        20
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        {
+          "some": 1
+        },
+        {
+          "some": 2
+        },
+        {
+          "some": 3
+        },
+        {
+          "some": 4
+        },
+        null,
+        {
+          "some": 19
+        }
+      ]
+    },
+    {
+      "input": [
+        4,
+        20
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        null,
+        {
+          "some": 3
+        },
+        {
+          "some": 4
+        },
+        {
+          "some": 5
+        },
+        null,
+        {
+          "some": 19
+        }
+      ]
+    },
+    {
+      "input": [
+        15,
+        20
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        null,
+        {
+          "some": 14
+        },
+        {
+          "some": 15
+        },
+        {
+          "some": 16
+        },
+        null,
+        {
+          "some": 19
+        }
+      ]
+    },
+    {
+      "input": [
+        16,
+        20
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        null,
+        {
+          "some": 15
+        },
+        {
+          "some": 16
+        },
+        {
+          "some": 17
+        },
+        {
+          "some": 18
+        },
+        {
+          "some": 19
+        }
+      ]
+    },
+    {
+      "input": [
+        19,
+        20
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        null,
+        {
+          "some": 15
+        },
+        {
+          "some": 16
+        },
+        {
+          "some": 17
+        },
+        {
+          "some": 18
+        },
+        {
+          "some": 19
+        }
+      ]
+    },
+    {
+      "input": [
+        5000,
+        10000
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        null,
+        {
+          "some": 4999
+        },
+        {
+          "some": 5000
+        },
+        {
+          "some": 5001
+        },
+        null,
+        {
+          "some": 9999
+        }
+      ]
+    },
+    {
+      "input": [
+        0,
+        0
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        100,
+        20
+      ],
+      "output": [
+        {
+          "some": 0
+        },
+        null,
+        {
+          "some": 15
+        },
+        {
+          "some": 16
+        },
+        {
+          "some": 17
+        },
+        {
+          "some": 18
+        },
+        {
+          "some": 19
+        }
+      ]
+    }
+  ],
+  "valid": "At most 2^53 = 9007199254740992 pages; any page. The documentation only says \"`{int} page` The current page index\" and \"`{int} pages` The number of pages in the table\" (https://github.com/DataTables/DataTables/blob/f60c41290255c3fcab38999161f9529226b655c9/media/js/jquery.dataTables.js#L14120-L14123) and gives no limit. The limit comes from the original's own loop, \"for ( var i=start ; i<end ; i++ )\": above 2^53, i++ stops changing i, so the loop never ends and fills the memory (a real run with page and pages both 2^53 + 2 ran out of memory). No pages gives an empty list. A page past the end is valid and gives the same buttons as the last page.",
+  "valid_lean": "decide (x.2 ≤ 9007199254740992)",
+  "same_answer": "equal",
+  "left_out": [
+    "The DT_el = \"span\" property the original hangs on the returned array. It is always the same and only names the HTML tag.",
+    "The numbers_length setting. It is fixed at 7, the library's default.",
+    "Negative numbers and fractions.",
+    "More than 2^53 pages, where JavaScript numbers stop being exact and the original can loop for ever. Those inputs are not valid."
+  ],
+  "gen_check": {
+    "seed": 1,
+    "rng": "mulberry32",
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_inputs": 902,
+    "distinct_outputs": 758,
+    "uncovered": [
+      "_range, lines 12-15: the branch for a call with one argument. _numbers always passes two."
+    ],
+    "original_sha256": "a935c4435ad7ba6992b959ec754d042b701de95d47217b3efc917e088b1b0e1b"
+  }
+}

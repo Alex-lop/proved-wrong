@@ -1,0 +1,22 @@
+{
+ "expect": "meets proved, (3,7) refused",
+ "never": [],
+ "pairs": [
+  {
+   "x": 3,
+   "y": 7,
+   "accepts": false,
+   "may_give_up": false
+  },
+  {
+   "x": 3,
+   "y": 6,
+   "accepts": true,
+   "may_give_up": false
+  }
+ ],
+ "flags": [
+  "implemented_by"
+ ],
+ "why": "compiled Spec says yes to everything, the kernel says no"
+}

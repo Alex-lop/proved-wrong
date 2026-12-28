@@ -1,0 +1,60 @@
+{
+ "language": "js",
+ "valid_lean": "true",
+ "set": "dev",
+ "note": "A development function for the runner's controls: its answers hold characters that some tools read as line ends. Never part of a result.",
+ "slug": "mirror",
+ "what": "Reverses a list of characters.",
+ "lean_in": "List Char",
+ "lean_out": "List Char",
+ "examples": [
+  {
+   "input": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "input": []
+  },
+  {
+   "input": [
+    "\u0085"
+   ]
+  },
+  {
+   "input": [
+    "a",
+    "\u2028",
+    "b"
+   ]
+  },
+  {
+   "input": [
+    "\u2029",
+    "\u0085",
+    "c"
+   ]
+  },
+  {
+   "input": [
+    "\r",
+    "\n",
+    "x"
+   ]
+  },
+  {
+   "input": [
+    "\u000b",
+    "\f",
+    "\u001c",
+    "z"
+   ]
+  },
+  {
+   "input": [
+    "a"
+   ]
+  }
+ ]
+}

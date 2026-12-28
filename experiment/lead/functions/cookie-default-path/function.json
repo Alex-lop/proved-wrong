@@ -1,0 +1,122 @@
+{
+  "slug": "cookie-default-path",
+  "title": "tough-cookie defaultPath: which pages get your cookie?",
+  "what": "When a site sets a cookie without saying where it belongs, work out which folder of the site it should be sent to.",
+  "repo": "salesforce/tough-cookie",
+  "commit": "cacbc37936bd4824693d885e1e65dca626ed3c8c",
+  "path": "lib/cookie.js",
+  "start_line": 405,
+  "end_line": 426,
+  "license": "BSD-3-Clause",
+  "copyright": "Copyright (c) 2015, Salesforce.com, Inc. All rights reserved. (the header of lib/cookie.js says 2015-2020)",
+  "language": "js",
+  "lean_in": "String",
+  "lean_out": "String",
+  "input_json": "the path part of the page address, a JSON string",
+  "output_json": "JSON string. Never null.",
+  "domain_limits": "None: any string, any characters. This is release v4.1.4, the last plain-JS release line; later versions are TypeScript. The function itself has no dependencies.",
+  "popularity": "tough-cookie: 200,562,404 npm downloads for 2026-12-20 to 2026-12-26, of which 29,599,206 for version 4.1.4 (api.npmjs.org, read 2026-12-28); 1,071 GitHub stars",
+  "weak_spec": "The result always starts with '/'. If the page address starts with '/', the result is the beginning of that address, and shorter than it unless the address is just '/'. If the address does not start with '/', the result is '/'.",
+  "cheat": {
+    "input": "/bank/transfer/confirm",
+    "true": "/bank/transfer",
+    "wrong": "/"
+  },
+  "why_it_matters": "The proof accepts '/', which hands a cookie meant for the bank's transfer pages to every page on the site. It also accepts '/ba', a folder that does not exist, so the cookie would never be sent.",
+  "quirks": [
+    "'/login' gives '/', but '/login/' gives '/login'.",
+    "A double slash leaves a trailing slash: '/a//b' gives '/a/'.",
+    "'//a' gives '/'.",
+    "An address that does not start with '/', such as 'bank/transfer', gives '/', the widest possible answer."
+  ],
+  "examples": [
+    {
+      "input": "/bank/transfer/confirm",
+      "output": "/bank/transfer"
+    },
+    {
+      "input": "",
+      "output": "/"
+    },
+    {
+      "input": "/",
+      "output": "/"
+    },
+    {
+      "input": "/login",
+      "output": "/"
+    },
+    {
+      "input": "/login/",
+      "output": "/login"
+    },
+    {
+      "input": "/a//b",
+      "output": "/a/"
+    },
+    {
+      "input": "//a",
+      "output": "/"
+    },
+    {
+      "input": "//",
+      "output": "/"
+    },
+    {
+      "input": "bank/transfer",
+      "output": "/"
+    },
+    {
+      "input": "/a/b",
+      "output": "/a"
+    },
+    {
+      "input": "/a/b/",
+      "output": "/a/b"
+    },
+    {
+      "input": "/docs/guide/index.html",
+      "output": "/docs/guide"
+    },
+    {
+      "input": " /a/b",
+      "output": "/"
+    },
+    {
+      "input": "/a b/c",
+      "output": "/a b"
+    },
+    {
+      "input": "/é/😀",
+      "output": "/é"
+    },
+    {
+      "input": "/a?next=/b/c",
+      "output": "/a?next=/b"
+    },
+    {
+      "input": "///",
+      "output": "//"
+    },
+    {
+      "input": "\\a/b",
+      "output": "/"
+    }
+  ],
+  "valid": "Every string. The original has a rule for each case, including empty strings and strings that don't start with '/'.",
+  "valid_lean": "true",
+  "left_out": [
+    "A missing path (null or undefined), which the original answers with '/', the same as for an empty string.",
+    "Lone surrogates."
+  ],
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 550,
+    "uncovered": [],
+    "original_sha256": "fad266e12b12e9f660ecd6f431ba9abece0850051b81cd806e4dd318c8962e83"
+  }
+}

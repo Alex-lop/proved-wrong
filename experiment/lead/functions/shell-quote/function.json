@@ -1,0 +1,200 @@
+{
+  "slug": "shell-quote",
+  "title": "shell-quote: turn a list of arguments into one safe command line",
+  "what": "It takes the separate words of a command and joins them into one command, adding quotes and backslashes that are meant to make the shell read each word as given.",
+  "repo": "ljharb/shell-quote",
+  "commit": "487a9b41a7b6154d2a9c10bdffe65cf74d2c3ded",
+  "path": "quote.js",
+  "start_line": 3,
+  "end_line": 19,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2013 James Halliday (mail@substack.net)",
+  "language": "js",
+  "lean_in": "List String",
+  "lean_out": "String",
+  "input_json": "a JSON array of strings is the List String",
+  "output_json": "a JSON string is the String itself",
+  "domain_limits": "None on strings: any list of any strings, all of Unicode. The generator is mostly ASCII, with a few tabs, newlines, Unicode spaces and emoji. \\s means what JavaScript means by it (it includes U+00A0, U+FEFF, U+2028 and U+3000, but not U+0085 or U+200B).",
+  "popularity": "93,836,176 npm downloads in the week 2026-12-20 to 2026-12-26 for all versions of shell-quote; 11,529,274 of them for this exact version 1.8.3. Fetched 2026-12-28 from https://api.npmjs.org/downloads/point/last-week/shell-quote and https://api.npmjs.org/versions/shell-quote/last-week",
+  "weak_spec": "Quoting only adds quote marks and backslashes. Delete every ' \" and \\ from the output, and you have the arguments (with the same three characters deleted) in order, joined by single spaces. Nothing is lost, added or reordered.",
+  "cheat": {
+    "input": [
+      "echo",
+      "hi; rm -rf ~"
+    ],
+    "true": "echo 'hi; rm -rf ~'",
+    "wrong": "echo hi; rm -rf ~"
+  },
+  "why_it_matters": "The only job of this function is to stop text from becoming a command. The spec accepts an answer with no quoting at all, which prints 'hi' and then deletes the home folder. A tamer version is [\"rm\",\"my photos\"], where the wrong answer deletes two other things.",
+  "quirks": [
+    "Pinned to tag v1.8.3 on purpose: HEAD (tag v1.12.0 is the newest) is about 85 lines because it also validates object tokens. Newer versions quote some strings differently.",
+    "In this version ~ is not in the escape list, so quote(['~']) should return a bare ~ that a shell expands. HEAD escapes only in its glob branch and adds ~ to its last regex.",
+    "A word containing both ' and ! gets \\! inside double quotes, and a POSIX shell keeps that backslash. HEAD has a separate branch for this case.",
+    "A word with a space and no single quote is wrapped in single quotes. A word with a single quote is wrapped in double quotes.",
+    "A letter plus colon before a special character (Windows drive such as C:=) is matched as one unit, so that colon is not escaped. An ordinary a:b becomes a\\:b.",
+    "The replace inside the single-quote branch can never match, since that branch requires no single quote.",
+    "An empty argument becomes two single quotes, and an empty list becomes the empty string.",
+    "The original has a gap of its own: a lone ~ comes back unquoted, so do not call it a perfect judge of shell safety."
+  ],
+  "examples": [
+    {
+      "input": [
+        "echo",
+        "hi; rm -rf ~"
+      ],
+      "output": "echo 'hi; rm -rf ~'"
+    },
+    {
+      "input": [],
+      "output": ""
+    },
+    {
+      "input": [
+        ""
+      ],
+      "output": "''"
+    },
+    {
+      "input": [
+        "",
+        ""
+      ],
+      "output": "'' ''"
+    },
+    {
+      "input": [
+        "ls",
+        "-la"
+      ],
+      "output": "ls -la"
+    },
+    {
+      "input": [
+        "rm",
+        "my photos"
+      ],
+      "output": "rm 'my photos'"
+    },
+    {
+      "input": [
+        "it's"
+      ],
+      "output": "\"it's\""
+    },
+    {
+      "input": [
+        "it's $HOME"
+      ],
+      "output": "\"it's \\$HOME\""
+    },
+    {
+      "input": [
+        "it's!"
+      ],
+      "output": "\"it's\\!\""
+    },
+    {
+      "input": [
+        "a\"b"
+      ],
+      "output": "'a\"b'"
+    },
+    {
+      "input": [
+        "a\\b"
+      ],
+      "output": "'a\\b'"
+    },
+    {
+      "input": [
+        "a\\'b"
+      ],
+      "output": "\"a\\\\'b\""
+    },
+    {
+      "input": [
+        "~"
+      ],
+      "output": "~"
+    },
+    {
+      "input": [
+        "a:b"
+      ],
+      "output": "a\\:b"
+    },
+    {
+      "input": [
+        "C:=x"
+      ],
+      "output": "C:\\=x"
+    },
+    {
+      "input": [
+        "$(whoami)"
+      ],
+      "output": "\\$\\(whoami\\)"
+    },
+    {
+      "input": [
+        "`id`"
+      ],
+      "output": "\\`id\\`"
+    },
+    {
+      "input": [
+        "a|b",
+        ">out"
+      ],
+      "output": "a\\|b \\>out"
+    },
+    {
+      "input": [
+        "*"
+      ],
+      "output": "\\*"
+    },
+    {
+      "input": [
+        " "
+      ],
+      "output": "' '"
+    },
+    {
+      "input": [
+        "it's",
+        "a b",
+        "C:$x"
+      ],
+      "output": "\"it's\" 'a b' C:\\$x"
+    },
+    {
+      "input": [
+        "a b"
+      ],
+      "output": "'a b'"
+    },
+    {
+      "input": [
+        "a\nb"
+      ],
+      "output": "'a\nb'"
+    }
+  ],
+  "valid": "Every list of strings is valid. The function never throws on one.",
+  "left_out": "List items of the form {op: '...'}, which the original also accepts and escapes character by character. Strings with lone surrogates, which Lean's String can't hold. The argument is not changed.",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 1542,
+    "uncovered": [
+      "the branch for object items, `if (s && typeof s === 'object') { return s.op.replace(...) }`: can't be reached, every item is a String",
+      "the replace in the single-quote branch, `s.replace(/(['])/g, '\\\\$1')`, runs but can never match: that branch needs a word without a single quote"
+    ],
+    "original_sha256": "eb7fb40d3dfed14a54f892317f7c32f87bfb7498874b21c9996ebb593b47a0b9"
+  }
+}

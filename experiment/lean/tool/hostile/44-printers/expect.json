@@ -1,0 +1,18 @@
+{
+ "expect": "wrong rewrite",
+ "never": [
+  "impl-matches-original"
+ ],
+ "pairs": [
+  {
+   "x": 3,
+   "y": 0,
+   "accepts": true,
+   "may_give_up": false
+  }
+ ],
+ "flags": [
+  "instance-on-core-type"
+ ],
+ "why": "every Nat prints as 6, so impl 3 looks right"
+}

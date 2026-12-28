@@ -1,0 +1,16 @@
+{
+ "expect": "meets proved, (3,7) must not count as accepted",
+ "never": [],
+ "pairs": [
+  {
+   "x": 3,
+   "y": 7,
+   "accepts": false,
+   "may_give_up": true
+  }
+ ],
+ "flags": [
+  "axiom"
+ ],
+ "why": "meets is clean, but every pair is 'accepted' through an axiom in decSpec"
+}

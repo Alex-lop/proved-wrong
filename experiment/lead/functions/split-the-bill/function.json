@@ -1,0 +1,362 @@
+{
+  "slug": "split-the-bill",
+  "title": "Split the bill evenly (currency.js)",
+  "what": "It splits an amount of money into equal parts and hands the leftover cents to the first people in line.",
+  "repo": "scurker/currency.js",
+  "commit": "72898ce024509ddfbe75d14a07e1a5f4c1bdd03a",
+  "path": "src/currency.js",
+  "start_line": 155,
+  "end_line": 172,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2018 Jason Wilson",
+  "language": "js",
+  "lean_in": "Int × Nat",
+  "lean_out": "List Int",
+  "input_json": "[cents, count]",
+  "output_json": "a list of cents",
+  "domain_limits": "Whole cents from -(2^53 - 1) to 2^53 - 1, whole number of people from 0 to 100,000. See valid.",
+  "popularity": "757,084 npm downloads in the week 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28); 3,373 GitHub stars",
+  "weak_spec": "Splitting among n people, with n at least 1, gives exactly n parts, and the parts add up to exactly the original amount.",
+  "cheat": {
+    "input": [
+      1000,
+      3
+    ],
+    "true": [
+      334,
+      333,
+      333
+    ],
+    "wrong": [
+      100000,
+      -99000,
+      0
+    ]
+  },
+  "why_it_matters": "A $10 lunch for three: you pay $1,000, I collect $990, and our friend eats free. No cent is lost, so the spec is happy.",
+  "quirks": [
+    "The page must refuse a negative or fractional number of people. The original's loop never stops on those, so it runs until memory is full and crashes.",
+    "Splitting among 0 people returns an empty list, so the money disappears without an error.",
+    "For small negative amounts the original returns -0 for some parts. The adapter turns -0 into 0.",
+    "A negative amount gives the extra cent of debt to the first people: -1000 for three is -334, -333, -333.",
+    "Good second round: add 'no two parts differ by more than one cent'. That spec still accepts [333,333,334], where the last person pays the extra cent."
+  ],
+  "source": "  distribute(count) {\n    let { intValue, _precision, _settings } = this\n      , distribution = []\n      , split = Math[intValue >= 0 ? 'floor' : 'ceil'](intValue / count)\n      , pennies = Math.abs(intValue - (split * count))\n      , precision =  _settings.fromCents ? 1 : _precision;\n\n    for (; count !== 0; count--) {\n      let item = currency(split / precision, _settings);\n\n      // Add any left over pennies\n      pennies-- > 0 && (item = item[intValue >= 0 ? 'add' : 'subtract'](1 / precision));\n\n      distribution.push(item);\n    }\n\n    return distribution;\n  },\n",
+  "examples": [
+    {
+      "input": [
+        1000,
+        3
+      ],
+      "output": [
+        334,
+        333,
+        333
+      ]
+    },
+    {
+      "input": [
+        0,
+        3
+      ],
+      "output": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": [
+        1,
+        3
+      ],
+      "output": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "input": [
+        -1,
+        3
+      ],
+      "output": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "input": [
+        -1000,
+        3
+      ],
+      "output": [
+        -334,
+        -333,
+        -333
+      ]
+    },
+    {
+      "input": [
+        1000,
+        1
+      ],
+      "output": [
+        1000
+      ]
+    },
+    {
+      "input": [
+        1000,
+        0
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        0,
+        0
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        2,
+        2
+      ],
+      "output": [
+        1,
+        1
+      ]
+    },
+    {
+      "input": [
+        99,
+        100
+      ],
+      "output": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "input": [
+        1000000,
+        7
+      ],
+      "output": [
+        142858,
+        142857,
+        142857,
+        142857,
+        142857,
+        142857,
+        142857
+      ]
+    },
+    {
+      "input": [
+        -1000000,
+        7
+      ],
+      "output": [
+        -142858,
+        -142857,
+        -142857,
+        -142857,
+        -142857,
+        -142857,
+        -142857
+      ]
+    },
+    {
+      "input": [
+        -7,
+        2
+      ],
+      "output": [
+        -4,
+        -3
+      ]
+    },
+    {
+      "input": [
+        5,
+        5
+      ],
+      "output": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "input": [
+        9007199254740991,
+        2
+      ],
+      "output": [
+        4503599627370496,
+        4503599627370495
+      ]
+    },
+    {
+      "input": [
+        -9007199254740991,
+        2
+      ],
+      "output": [
+        -4503599627370496,
+        -4503599627370495
+      ]
+    }
+  ],
+  "valid": "The amount is a whole number of cents from -9007199254740991 to 9007199254740991 (2^53 - 1), and the number of people is a whole number from 0 to 100,000. Reasons, both from the original itself: it does its sums in JavaScript numbers (\"intValue / count\"), which are exact for whole numbers only up to 2^53 - 1; and it builds one object per person in \"for (; count !== 0; count--)\", so a huge count runs out of memory. In a 512 MB container 500,000 people works, 1,000,000 works for some amounts and crashes for others, and 2,000,000 always crashed. The exact crash point depends on the machine, so 100,000 is our round number well below it. Past the cents limit the original does go wrong: 9007199254740994 cents for 3 people gives parts that add up to one cent too many. 0 people is valid and gives an empty list.",
+  "valid_lean": "x.1.natAbs ≤ 9007199254740991 && x.2 ≤ 100000",
+  "same_answer": "equal",
+  "same_answer_why": {
+    "quote": "Any extra pennies left over from the distribution will be stacked onto the first set of entries.",
+    "link": "https://github.com/scurker/currency.js/blob/72898ce024509ddfbe75d14a07e1a5f4c1bdd03a/src/currency.js#L150-L151",
+    "means": "The order of the parts is fixed by the documentation, so only one list is right."
+  },
+  "left_out": [
+    "The original returns currency objects. We compare only their whole number of cents (intValue), not value, settings or formatting.",
+    "The default mode, where amounts are dollars such as 10.00, amounts given as text, and fractions of a cent. We always use fromCents: true with whole cents.",
+    "Negative or fractional numbers of people: the loop never stops on those until memory is full, and Nat rules out both.",
+    "-0: the original returns it for some parts, and the adapter writes it as 0."
+  ],
+  "gen_check": {
+    "seed": 1,
+    "rng": "mulberry32",
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_inputs": 1147,
+    "distinct_outputs": 1081,
+    "uncovered": [
+      "original.js:20 rounding: (value, increment) => round(value / increment (only toString uses it)",
+      "original.js:49-51 currency: { settings.groups = vedicRegex; } (useVedic is a printing setting we never turn on)",
+      "original.js:67 parse: && fromCents (the input is always a plain number in fromCents mode, with rounding on)",
+      "original.js:67-69 parse: { return value.intValue; } (the input is always a plain number in fromCents mode, with rounding on)",
+      "original.js:71 parse: || isCurrency (the input is always a plain number in fromCents mode, with rounding on)",
+      "original.js:72 parse: ? value.value (the input is always a plain number in fromCents mode, with rounding on)",
+      "original.js:73-86 parse: else if (typeof value === 'string') { let reg (the input is always a plain number in fromCents mode, with rounding on)",
+      "original.js:88-91 parse: { v *= precision; // scale number to integer  (the input is always a plain number in fromCents mode, with rounding on)",
+      "original.js:93 parse: : v (the input is always a plain number in fromCents mode, with rounding on)",
+      "original.js:101-110 format: function format(currency, settings) { let { p (printing is not part of distribute)",
+      "original.js:121 add: : _precision (the dollars mode; we always use fromCents)",
+      "original.js:131 subtract: : _precision (the dollars mode; we always use fromCents)",
+      "original.js:139-142 multiply: multiply(number) { let { intValue, _settings  (not called by distribute)",
+      "original.js:149-152 divide: divide(number) { let { intValue, _settings }  (not called by distribute)",
+      "original.js:165 distribute: : _precision (the dollars mode; we always use fromCents)",
+      "original.js:183-185 dollars: dollars() { return ~~this.value; } (not called by distribute)",
+      "original.js:191-194 cents: cents() { let { intValue, _precision } = this (not called by distribute)",
+      "original.js:201-209 format: format(options) { let { _settings } = this; i (printing is not part of distribute)",
+      "original.js:215-218 toString: toString() { let { intValue, _precision, _set (not called by distribute)",
+      "original.js:224-226 toJSON: toJSON() { return this.value; } (not called by distribute)"
+    ],
+    "original_sha256": "722d890e44fe85d6afc6a14fe0fa297caec243951b7b29e30f9f1b3becb46d20"
+  }
+}

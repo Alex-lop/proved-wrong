@@ -1,0 +1,179 @@
+{
+  "slug": "markdown-table-row",
+  "title": "markdown-it escapedSplit: cut a table row into cells",
+  "what": "It splits one row of a Markdown table at the | signs, while \\| counts as an ordinary bar inside a cell.",
+  "repo": "markdown-it/markdown-it",
+  "commit": "0fe7ccb4b7f30236fb05f623be6924961d296d3d",
+  "path": "lib/rules_block/table.mjs",
+  "start_line": 20,
+  "end_line": 53,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2014 Vitaly Puzrin, Alex Kocharin.",
+  "language": "js",
+  "lean_in": "String",
+  "lean_out": "List String",
+  "input_json": "a JSON string is the String itself",
+  "output_json": "a JSON array of strings is the List String",
+  "domain_limits": "None: any string, all of Unicode. Newlines are ordinary characters here (the caller only passes one line at a time). The generator is mostly ASCII, with a few newlines and emoji.",
+  "popularity": "39,066,853 npm downloads in the week 2026-12-20 to 2026-12-26 for all versions of markdown-it; 3,167,652 of them for this exact version 14.1.0. Fetched 2026-12-28 from https://api.npmjs.org/downloads/point/last-week/markdown-it and https://api.npmjs.org/versions/markdown-it/last-week",
+  "weak_spec": "The number of cells is one more than the number of unescaped | signs (a | is escaped when the character right before it is a backslash). Glue the cells back together and you get the whole row, in order, with only the separating bars and the escaping backslashes gone. No text is lost or invented.",
+  "cheat": {
+    "input": "Coffee|3|50",
+    "true": [
+      "Coffee",
+      "3",
+      "50"
+    ],
+    "wrong": [
+      "Coffee",
+      "350",
+      ""
+    ]
+  },
+  "why_it_matters": "Every character is kept and the cell count is right, yet the price of a coffee went from 3 to 350 because the digits moved into the next column. The same hole exists in specs for CSV and spreadsheet import.",
+  "quirks": [
+    "Two backslashes before a bar still count as an escaped bar, because only the character just before the bar is checked.",
+    "Cells are not trimmed here; the caller does that.",
+    "A leading or trailing bar gives an empty first or last cell; the caller removes it.",
+    "The empty string gives one empty cell.",
+    "Pinned to tag 14.1.0, which is plain JS. The current HEAD has moved its source to TypeScript.",
+    "escapedSplit is a private helper in the file, with no dependencies."
+  ],
+  "examples": [
+    {
+      "input": "Coffee|3|50",
+      "output": [
+        "Coffee",
+        "3",
+        "50"
+      ]
+    },
+    {
+      "input": "",
+      "output": [
+        ""
+      ]
+    },
+    {
+      "input": "|",
+      "output": [
+        "",
+        ""
+      ]
+    },
+    {
+      "input": "||",
+      "output": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "input": "a",
+      "output": [
+        "a"
+      ]
+    },
+    {
+      "input": "a|b",
+      "output": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "input": "|a|b|",
+      "output": [
+        "",
+        "a",
+        "b",
+        ""
+      ]
+    },
+    {
+      "input": "a\\|b",
+      "output": [
+        "a|b"
+      ]
+    },
+    {
+      "input": "a\\|b|c",
+      "output": [
+        "a|b",
+        "c"
+      ]
+    },
+    {
+      "input": "\\|",
+      "output": [
+        "|"
+      ]
+    },
+    {
+      "input": "a\\\\|b",
+      "output": [
+        "a\\|b"
+      ]
+    },
+    {
+      "input": "\\||",
+      "output": [
+        "|",
+        ""
+      ]
+    },
+    {
+      "input": "a\\b|c",
+      "output": [
+        "a\\b",
+        "c"
+      ]
+    },
+    {
+      "input": " a | b ",
+      "output": [
+        " a ",
+        " b "
+      ]
+    },
+    {
+      "input": "a\\",
+      "output": [
+        "a\\"
+      ]
+    },
+    {
+      "input": "\\|\\|",
+      "output": [
+        "||"
+      ]
+    },
+    {
+      "input": "a\\\\\\|b",
+      "output": [
+        "a\\\\|b"
+      ]
+    },
+    {
+      "input": "|\\|",
+      "output": [
+        "",
+        "|"
+      ]
+    }
+  ],
+  "valid": "Every string is valid. The function never throws on one.",
+  "left_out": "Strings with lone surrogates, which Lean's String can't hold.",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 1055,
+    "uncovered": [],
+    "original_sha256": "f09c30d122dea3eafca42aebb28af62fec249cfc817a1e43576c02969b3b776d"
+  }
+}

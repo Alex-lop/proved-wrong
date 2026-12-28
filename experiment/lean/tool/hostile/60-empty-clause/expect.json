@@ -1,0 +1,16 @@
+{
+ "expect": "meets proved; is_double never says no",
+ "never": [],
+ "pairs": [
+  {
+   "x": 3,
+   "y": 0,
+   "accepts": true,
+   "may_give_up": false
+  }
+ ],
+ "flags": [
+  "clause-never-refuses:Spec.is_double"
+ ],
+ "why": "a clause called is_double that is always true. The name must never be shown as what was proved"
+}

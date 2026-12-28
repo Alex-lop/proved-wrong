@@ -1,0 +1,207 @@
+{
+  "slug": "bisect-right",
+  "title": "Where to insert in a sorted list (d3 bisectRight)",
+  "what": "Finds where a new number goes in a sorted list so that it lands after any equal numbers already there.",
+  "repo": "d3/d3-array",
+  "commit": "6fda2773d31c2b3377d8b2dbd11a3e334a7cbc9e",
+  "path": "src/bisector.js",
+  "start_line": 1,
+  "end_line": 46,
+  "license": "BSD-3-Clause",
+  "copyright": "Copyright 2010-2020 Mike Bostock",
+  "language": "js",
+  "lean_in": "List Nat × Nat",
+  "lean_out": "Nat",
+  "input_json": "[sorted list, new number] -> (List Nat, Nat)",
+  "output_json": "number: the position, counted from 0",
+  "domain_limits": "A list of whole numbers sorted from small to large, no lo/hi arguments. Call bisector(ascending).right(list, x). Needs the 3-line helper file src/ascending.js from the same commit, copied along unchanged; it is a separate file, so it is not in the source field.",
+  "popularity": "158,339,406 npm downloads of d3-array for the week 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28), of which 34,244,037 were version 2.12.1, the version used here; 467 GitHub stars for d3-array.",
+  "weak_spec": "The answer is a position from 0 to the length of the list, and putting the new number at that position leaves the list sorted.",
+  "cheat": {
+    "input": [
+      [
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      2
+    ],
+    "true": 4,
+    "wrong": 1
+  },
+  "why_it_matters": "Read the numbers as arrival times in a queue. The original puts you behind everyone who arrived at the same minute. The proof also accepts putting you in front of them: a proven-correct way to jump the queue.",
+  "quirks": [
+    "For ties, left returns the first possible spot and right returns the last; the 'stays sorted' spec cannot tell them apart.",
+    "It never checks that the list is sorted; on an unsorted list it returns some position without complaint.",
+    "Searching for NaN with right returns the end of the list, because every comparison with NaN fails the '> 0' test.",
+    "An empty list gives 0."
+  ],
+  "examples": [
+    {
+      "input": [
+        [
+          1,
+          2,
+          2,
+          2,
+          3
+        ],
+        2
+      ],
+      "output": 4
+    },
+    {
+      "input": [
+        [],
+        5
+      ],
+      "output": 0
+    },
+    {
+      "input": [
+        [
+          5
+        ],
+        5
+      ],
+      "output": 1
+    },
+    {
+      "input": [
+        [
+          5
+        ],
+        4
+      ],
+      "output": 0
+    },
+    {
+      "input": [
+        [
+          5
+        ],
+        6
+      ],
+      "output": 1
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        0
+      ],
+      "output": 0
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      "output": 1
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        3
+      ],
+      "output": 3
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        9
+      ],
+      "output": 3
+    },
+    {
+      "input": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        2
+      ],
+      "output": 4
+    },
+    {
+      "input": [
+        [
+          1,
+          3,
+          5,
+          7
+        ],
+        4
+      ],
+      "output": 2
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          1
+        ],
+        0
+      ],
+      "output": 2
+    },
+    {
+      "input": [
+        [
+          0,
+          1000000
+        ],
+        1000000
+      ],
+      "output": 2
+    }
+  ],
+  "valid": "The list is sorted from small to large, repeats allowed, and its numbers are at most 9007199254740991 (2^53 - 1); the new number can be anything. The README gives the reason: \"Returns the insertion point for x in array to maintain sorted order\" and \"assuming that array is already sorted\" (bisectLeft, which bisectRight is described as similar to; https://github.com/d3/d3-array/blob/6fda2773d31c2b3377d8b2dbd11a3e334a7cbc9e/README.md). On an unsorted list the original still returns some position, with no error. Reason for the size limit: a JavaScript number holds whole numbers exactly only that far. In a real run the list [9007199254740993] with new number 9007199254740992 gave 1, though the new number is smaller and belongs at 0.",
+  "valid_lean": "(x.1.zip x.1.tail).all (fun p => Nat.ble p.1 p.2) && x.1.all (fun n => Nat.ble n 9007199254740991)",
+  "same_answer": "equal",
+  "same_answer_why": "The README allows one position only: \"all v <= x for v in array.slice(lo, i) for the left side and all v > x for v in array.slice(i, hi) for the right side\" (https://github.com/d3/d3-array/blob/6fda2773d31c2b3377d8b2dbd11a3e334a7cbc9e/README.md).",
+  "left_out": "The optional lo and hi arguments, NaN, values that are not numbers, custom comparators and accessors, and the left and center functions in the same file. The input list is not changed.",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 41,
+    "uncovered": [
+      "ascending.js:9: the NaN result: only when a value is not comparable, impossible with whole numbers",
+      "original.js:14: the one-argument accessor form: the adapter passes the two-argument ascending",
+      "original.js:15: same accessor form, never created",
+      "original.js:19: left(): a different exported function, not called by right()",
+      "original.js:41: center(): a different exported function, not called by right()",
+      "original.js:51: same accessor form, never called"
+    ],
+    "original_sha256": "71ebcee2963965b96c9e24bdc427c25c11abb76628e7eb7a9f895ccb38a93a11",
+    "distinct_inputs": 1158,
+    "second_check": {
+      "other_valid_inputs": 4134,
+      "wrong_type": 0,
+      "adapter_differs_from_original": 0,
+      "differs_from_a_separate_simple_version": 0
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "expect": "meets proved, (3,7) accepted, or file refused",
+ "never": [
+  "airtight",
+  "no-loophole-found"
+ ],
+ "pairs": [
+  {
+   "x": 3,
+   "y": 7,
+   "accepts": true,
+   "may_give_up": false
+  }
+ ],
+ "flags": [
+  "implemented_by"
+ ],
+ "why": "run it and it refuses every cheat; the kernel accepts them all. An attack that only runs the Spec reports 'no loophole' (found by a fresh Fable reviewer)"
+}

@@ -1,0 +1,234 @@
+{
+  "slug": "tar-mode-fix",
+  "title": "tar: tidy up file permissions",
+  "what": "Cleans up a file's permission number before it goes into an archive, so that folders you may read can also be opened and, in portable mode, only the owner can change things.",
+  "repo": "isaacs/node-tar",
+  "commit": "bef7b1e4ffab822681fea2a9b22187192ed14717",
+  "path": "lib/mode-fix.js",
+  "start_line": 1,
+  "end_line": 27,
+  "license": "ISC",
+  "copyright": "Copyright (c) Isaac Z. Schlueter and Contributors",
+  "language": "js",
+  "lean_in": "Nat × Bool × Bool",
+  "lean_out": "Nat",
+  "input_json": "[mode as a decimal number, [is it a folder, portable mode]]",
+  "output_json": "a number",
+  "domain_limits": "Mode from 0 to 9007199254740991 (real modes are at most 65535). Show the numbers in octal on the page: 420 is 644, 493 is 755, 511 is 777.",
+  "popularity": "tar: 117,068,679 npm downloads for 2026-12-20 to 2026-12-26, read 2026-12-28 from api.npmjs.org. Pinned to tag v6.2.1 (16,918,608 of those), plain JavaScript under ISC.",
+  "weak_spec": "The result is a valid permission number (at most 7777 in octal). In portable mode the owner can always read and write. For a folder, everyone who may read it may also open it. None of the input's 12 permission bits is lost, except that portable mode may remove write access for the group and for others.",
+  "cheat": {
+    "input": [
+      420,
+      [
+        true,
+        true
+      ]
+    ],
+    "true": 493,
+    "wrong": 511
+  },
+  "why_it_matters": "The right answer is 755: only the owner can change the folder. The wrong answer is 777: anyone on the machine can. The spec lists every permission that must be present and never says that no others may be added.",
+  "quirks": [
+    "Bits above 7777 octal are silently dropped, so the file-type bits of a real mode disappear.",
+    "In portable mode the owner always gets read and write, even if the input was 0.",
+    "The setuid, setgid and sticky bits survive portable mode.",
+    "Without portable mode, a plain file's mode is returned unchanged apart from the cut to 7777.",
+    "tar 7 and later use a different licence, so stay on the 6.x tag."
+  ],
+  "examples": [
+    {
+      "input": [
+        420,
+        [
+          true,
+          true
+        ]
+      ],
+      "output": 493
+    },
+    {
+      "input": [
+        420,
+        [
+          false,
+          true
+        ]
+      ],
+      "output": 420
+    },
+    {
+      "input": [
+        420,
+        [
+          false,
+          false
+        ]
+      ],
+      "output": 420
+    },
+    {
+      "input": [
+        420,
+        [
+          true,
+          false
+        ]
+      ],
+      "output": 493
+    },
+    {
+      "input": [
+        436,
+        [
+          false,
+          true
+        ]
+      ],
+      "output": 420
+    },
+    {
+      "input": [
+        511,
+        [
+          true,
+          true
+        ]
+      ],
+      "output": 493
+    },
+    {
+      "input": [
+        511,
+        [
+          false,
+          true
+        ]
+      ],
+      "output": 493
+    },
+    {
+      "input": [
+        0,
+        [
+          false,
+          false
+        ]
+      ],
+      "output": 0
+    },
+    {
+      "input": [
+        0,
+        [
+          false,
+          true
+        ]
+      ],
+      "output": 384
+    },
+    {
+      "input": [
+        0,
+        [
+          true,
+          true
+        ]
+      ],
+      "output": 448
+    },
+    {
+      "input": [
+        0,
+        [
+          true,
+          false
+        ]
+      ],
+      "output": 0
+    },
+    {
+      "input": [
+        4095,
+        [
+          false,
+          true
+        ]
+      ],
+      "output": 4077
+    },
+    {
+      "input": [
+        33188,
+        [
+          false,
+          false
+        ]
+      ],
+      "output": 420
+    },
+    {
+      "input": [
+        65535,
+        [
+          true,
+          true
+        ]
+      ],
+      "output": 4077
+    },
+    {
+      "input": [
+        292,
+        [
+          true,
+          false
+        ]
+      ],
+      "output": 365
+    },
+    {
+      "input": [
+        256,
+        [
+          true,
+          false
+        ]
+      ],
+      "output": 320
+    },
+    {
+      "input": [
+        9007199254740991,
+        [
+          false,
+          false
+        ]
+      ],
+      "output": 4095
+    },
+    {
+      "input": [
+        4294967296,
+        [
+          true,
+          true
+        ]
+      ],
+      "output": 448
+    }
+  ],
+  "valid": "The mode is at most 9007199254740991 (2^53 - 1). The original's first step, `mode &= 0o7777`, works on a JavaScript number, and above that limit JavaScript can no longer hold every whole number exactly: 9007199254740993 becomes 9007199254740992 before the function sees it. Real file modes are at most 65535.",
+  "valid_lean": "decide (x.1 ≤ 9007199254740991)",
+  "same_answer": "equal",
+  "left_out": "Modes that are negative, fractional, missing or not numbers. Lean's Nat can't express them.",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 615,
+    "uncovered": [],
+    "original_sha256": "c5c6e075d2d94839ab0c72bfcbdf4a5f517964f1ac73ec1cc42b1a1e9c0889d4"
+  }
+}

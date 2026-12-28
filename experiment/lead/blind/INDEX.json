@@ -1,0 +1,345 @@
+{
+  "package": "locutus",
+  "version": "3.0.36",
+  "repo": "https://github.com/locutusjs/locutus",
+  "tag": "v3.0.36",
+  "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+  "directory": "php/strings in the npm package, src/php/strings in the repo",
+  "order": "file names of the published .js files, sorted by byte value",
+  "line_count": "code lines of the published JavaScript from the function line to its closing brace, plus helpers; comments, blank lines, imports and export lines not counted",
+  "rule_logged": "the first rule that fails, in the order the rules were given",
+  "unicode_rule": "\\s fails because its set comes from the Unicode space category; the i flag without the u flag on ASCII letters passes because JavaScript never lets non-ASCII characters match ASCII letters there",
+  "run": {
+    "image": "node:26-alpine",
+    "node": "v26.15.1",
+    "twice_identical": true
+  },
+  "passed": 24,
+  "looked_at": 69,
+  "files": [
+    {
+      "file": "addcslashes.js",
+      "result": "too long: 157 code lines, the limit is under 40"
+    },
+    {
+      "file": "addslashes.js",
+      "result": "passed",
+      "folder": "01-addslashes",
+      "part": "main"
+    },
+    {
+      "file": "bin2hex.js",
+      "result": "passed",
+      "folder": "02-bin2hex",
+      "part": "main"
+    },
+    {
+      "file": "chop.js",
+      "result": "no own implementation: only forwards to rtrim"
+    },
+    {
+      "file": "chr.js",
+      "result": "passed",
+      "folder": "03-chr",
+      "part": "main"
+    },
+    {
+      "file": "chunk_split.js",
+      "result": "passed",
+      "folder": "04-chunk_split",
+      "part": "main"
+    },
+    {
+      "file": "convert_cyr_string.js",
+      "result": "too long: 147 code lines, most of them tables, the limit is under 40"
+    },
+    {
+      "file": "convert_uuencode.js",
+      "result": "too long: 55 code lines without its helper, the limit is under 40"
+    },
+    {
+      "file": "count_chars.js",
+      "result": "too long: 54 code lines, the limit is under 40"
+    },
+    {
+      "file": "crc32.js",
+      "result": "too long: 271 code lines without its helper, the limit is under 40"
+    },
+    {
+      "file": "echo.js",
+      "result": "not pure: writes to the console"
+    },
+    {
+      "file": "explode.js",
+      "result": "too long: 42 code lines, the limit is under 40"
+    },
+    {
+      "file": "get_html_translation_table.js",
+      "result": "too long: 137 code lines, the limit is under 40"
+    },
+    {
+      "file": "hex2bin.js",
+      "result": "passed",
+      "folder": "05-hex2bin",
+      "part": "main"
+    },
+    {
+      "file": "html_entity_decode.js",
+      "result": "too long: 158 code lines with get_html_translation_table, the limit is under 40"
+    },
+    {
+      "file": "htmlentities.js",
+      "result": "too long: 156 code lines with get_html_translation_table, the limit is under 40"
+    },
+    {
+      "file": "htmlspecialchars.js",
+      "result": "too long: 46 code lines, the limit is under 40"
+    },
+    {
+      "file": "htmlspecialchars_decode.js",
+      "result": "too long: 42 code lines, the limit is under 40"
+    },
+    {
+      "file": "implode.js",
+      "result": "passed",
+      "folder": "06-implode",
+      "part": "main"
+    },
+    {
+      "file": "index.js",
+      "result": "no own implementation: only re-exports the other files"
+    },
+    {
+      "file": "join.js",
+      "result": "no own implementation: only forwards to implode"
+    },
+    {
+      "file": "lcfirst.js",
+      "result": "passed",
+      "folder": "07-lcfirst",
+      "part": "main"
+    },
+    {
+      "file": "levenshtein.js",
+      "result": "too long: 50 code lines, the limit is under 40"
+    },
+    {
+      "file": "localeconv.js",
+      "result": "too long: 318 code lines with setlocale, the limit is under 40"
+    },
+    {
+      "file": "ltrim.js",
+      "result": "not pure under the rule on regular expressions: uses \\s, which is defined by the Unicode space category"
+    },
+    {
+      "file": "md5.js",
+      "result": "too long: 216 code lines without its helper, the limit is under 40"
+    },
+    {
+      "file": "md5_file.js",
+      "result": "too long: 223 code lines with md5, the limit is under 40"
+    },
+    {
+      "file": "metaphone.js",
+      "result": "too long: 205 code lines, the limit is under 40"
+    },
+    {
+      "file": "money_format.js",
+      "result": "too long: 189 code lines without its helpers, the limit is under 40"
+    },
+    {
+      "file": "nl2br.js",
+      "result": "passed",
+      "folder": "08-nl2br",
+      "part": "main"
+    },
+    {
+      "file": "nl_langinfo.js",
+      "result": "too long: 145 code lines without its helpers, the limit is under 40"
+    },
+    {
+      "file": "number_format.js",
+      "result": "types: the number to format is a floating point number"
+    },
+    {
+      "file": "ord.js",
+      "result": "passed",
+      "folder": "09-ord",
+      "part": "main"
+    },
+    {
+      "file": "parse_str.js",
+      "result": "too long: 114 code lines without its helpers, the limit is under 40"
+    },
+    {
+      "file": "printf.js",
+      "result": "too long: 162 code lines with sprintf and echo, the limit is under 40"
+    },
+    {
+      "file": "quoted_printable_decode.js",
+      "result": "passed",
+      "folder": "10-quoted_printable_decode",
+      "part": "main"
+    },
+    {
+      "file": "quoted_printable_encode.js",
+      "result": "passed",
+      "folder": "11-quoted_printable_encode",
+      "part": "main"
+    },
+    {
+      "file": "quotemeta.js",
+      "result": "passed",
+      "folder": "12-quotemeta",
+      "part": "main"
+    },
+    {
+      "file": "rtrim.js",
+      "result": "not pure under the rule on regular expressions: uses \\s, which is defined by the Unicode space category"
+    },
+    {
+      "file": "setlocale.js",
+      "result": "too long: 303 code lines without its helpers, the limit is under 40"
+    },
+    {
+      "file": "sha1.js",
+      "result": "too long: 129 code lines, the limit is under 40"
+    },
+    {
+      "file": "sha1_file.js",
+      "result": "too long: 136 code lines with sha1, the limit is under 40"
+    },
+    {
+      "file": "similar_text.js",
+      "result": "passed",
+      "folder": "13-similar_text",
+      "part": "reserve"
+    },
+    {
+      "file": "soundex.js",
+      "result": "too long: 46 code lines, the limit is under 40"
+    },
+    {
+      "file": "split.js",
+      "result": "no own implementation: only forwards to explode"
+    },
+    {
+      "file": "sprintf.js",
+      "result": "too long: 151 code lines, the limit is under 40"
+    },
+    {
+      "file": "sscanf.js",
+      "result": "too long: 186 code lines, the limit is under 40"
+    },
+    {
+      "file": "str_getcsv.js",
+      "result": "not pure under the rule on regular expressions: uses \\s, which is defined by the Unicode space category"
+    },
+    {
+      "file": "str_ireplace.js",
+      "result": "too long: 40 code lines with its helper asArray, the limit is under 40"
+    },
+    {
+      "file": "str_pad.js",
+      "result": "passed",
+      "folder": "14-str_pad",
+      "part": "reserve"
+    },
+    {
+      "file": "str_repeat.js",
+      "result": "passed",
+      "folder": "15-str_repeat",
+      "part": "reserve"
+    },
+    {
+      "file": "str_replace.js",
+      "result": "too long: 44 code lines, the limit is under 40"
+    },
+    {
+      "file": "str_rot13.js",
+      "result": "passed",
+      "folder": "16-str_rot13",
+      "part": "reserve"
+    },
+    {
+      "file": "str_shuffle.js",
+      "result": "not pure: random"
+    },
+    {
+      "file": "str_split.js",
+      "result": "passed",
+      "folder": "17-str_split",
+      "part": "reserve"
+    },
+    {
+      "file": "str_word_count.js",
+      "result": "too long: 92 code lines without its helpers, the limit is under 40"
+    },
+    {
+      "file": "strcasecmp.js",
+      "result": "passed",
+      "folder": "18-strcasecmp",
+      "part": "reserve"
+    },
+    {
+      "file": "strchr.js",
+      "result": "no own implementation: only forwards to strstr"
+    },
+    {
+      "file": "strcmp.js",
+      "result": "passed",
+      "folder": "19-strcmp",
+      "part": "reserve"
+    },
+    {
+      "file": "strcoll.js",
+      "result": "too long: 315 code lines with setlocale, the limit is under 40"
+    },
+    {
+      "file": "strcspn.js",
+      "result": "passed",
+      "folder": "20-strcspn",
+      "part": "reserve"
+    },
+    {
+      "file": "strip_tags.js",
+      "result": "too long: 46 code lines with _phpCastString, the limit is under 40"
+    },
+    {
+      "file": "stripos.js",
+      "result": "passed",
+      "folder": "21-stripos",
+      "part": "reserve"
+    },
+    {
+      "file": "stripslashes.js",
+      "result": "passed",
+      "folder": "22-stripslashes",
+      "part": "reserve"
+    },
+    {
+      "file": "stristr.js",
+      "result": "passed",
+      "folder": "23-stristr",
+      "part": "reserve"
+    },
+    {
+      "file": "strlen.js",
+      "result": "too long: 43 code lines without its helpers, the limit is under 40"
+    },
+    {
+      "file": "strnatcasecmp.js",
+      "result": "too long: 119 code lines with strnatcmp and _phpCastString, the limit is under 40"
+    },
+    {
+      "file": "strnatcmp.js",
+      "result": "too long: 82 code lines without its helper, the limit is under 40"
+    },
+    {
+      "file": "strncasecmp.js",
+      "result": "passed",
+      "folder": "24-strncasecmp",
+      "part": "reserve"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "slug": "tls-wildcard-host",
+  "title": "Node.js: does this certificate name cover this website?",
+  "what": "Decides whether a name on a security certificate, such as *.example.com, covers the website you are visiting.",
+  "repo": "nodejs/node",
+  "commit": "c5349f43cd66d2aa02d86414c9ed426f71d3ae48",
+  "path": "lib/tls.js",
+  "start_line": 213,
+  "end_line": 289,
+  "license": "MIT",
+  "copyright": "Copyright Node.js contributors. All rights reserved. Copyright Joyent, Inc. and other Node contributors. All rights reserved.",
+  "language": "js",
+  "lean_in": "String × String",
+  "lean_out": "Bool",
+  "input_json": "[website host name, certificate name], two strings",
+  "output_json": "true or false",
+  "domain_limits": "None: any two strings. The adapter calls check(splitHost(host), pattern, true), which is how checkServerIdentity calls it, and defines the global StringFromCharCode = String.fromCharCode, because Node takes that name from its internal primordials.",
+  "popularity": "nodejs/node: 122,757 GitHub stars, read 2026-12-28. Pinned to tag v24.0.0. checkServerIdentity in the same file calls this function.",
+  "weak_spec": "Ignore one trailing dot on each name. The answer is yes only if both names have the same number of dot-separated parts, every part after the first is equal ignoring case, and the first part is either equal ignoring case or fits a pattern with a single *. Two equal names always match if they are plain ASCII with no empty parts, no spaces or control characters, and no *.",
+  "cheat": {
+    "input": [
+      "bank.com",
+      "*.com"
+    ],
+    "true": false,
+    "wrong": true
+  },
+  "why_it_matters": "The wrong answer lets one certificate for *.com impersonate every .com website. The original has a special rule against this, and a spec that lists all the matching rules can easily forget it.",
+  "quirks": [
+    "*.co.uk is accepted for bank.co.uk: the guard only counts parts, it does not know public suffixes.",
+    "Partial wildcards work: 'f*o.example.com' covers 'foo.example.com'.",
+    "At this level the odd host '.example.com' (empty first part) matches '*.example.com'.",
+    "A wildcard in a first part that contains 'xn--' is compared literally.",
+    "Exactly one trailing dot is ignored on both sides.",
+    "A name does not always match itself: '*.com' against '*.com' is false.",
+    "The excerpt is 77 lines with comments and blanks, a little over the size target.",
+    "A name with a letter outside ASCII never matches itself: 'é.com' against 'é.com' is false.",
+    "The comment says control characters are rejected, but the character range lets one through: U+007F (delete)."
+  ],
+  "examples": [
+    {
+      "input": [
+        "bank.com",
+        "*.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "www.example.com",
+        "*.example.com"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "example.com",
+        "*.example.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "a.b.example.com",
+        "*.example.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "WWW.Example.COM.",
+        "www.example.com"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "bank.co.uk",
+        "*.co.uk"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "foo.example.com",
+        "f*o.example.com"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "fo.example.com",
+        "fo*o.example.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "foo.example.com",
+        "f*o*.example.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        ".example.com",
+        "*.example.com"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "xn--abc.example.com",
+        "xn--*.example.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "",
+        ""
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "localhost",
+        "localhost"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "*.com",
+        "*.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "a..com",
+        "a..com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "a b.com",
+        "a b.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "example.com..",
+        "example.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "é.com",
+        "é.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "é.example.com",
+        "*.example.com"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "bar.example.com",
+        "f*o.example.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "fox.example.com",
+        "f*o.example.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "foo.example.com",
+        "foo.example.org"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "www.example.com",
+        "w*.example.com"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "a.b.example.com",
+        "a.*.example.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "XN--abc.example.com",
+        "xn--ABC.example.com"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "a..com",
+        "a.b.com"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "\u007f.com",
+        "\u007f.com"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "example.com",
+        ""
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "example.com",
+        "."
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "aa.b.c",
+        "a*aa.b.c"
+      ],
+      "output": false
+    }
+  ],
+  "valid": "Every pair of strings. The original has a rule for odd names: a certificate name with a character outside U+0021 to U+007F never matches. The host isn't checked that way, so 'é.example.com' matches '*.example.com'. Only A-Z are lowercased.",
+  "valid_lean": "true",
+  "left_out": [
+    "The wildcards argument, always true here.",
+    "A missing certificate name (null or undefined), which the original answers with false, the same as for an empty string.",
+    "Lone surrogates."
+  ],
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 2,
+    "uncovered": [
+      "line 63, `return false` after `if (!wildcards)`: the adapter always passes wildcards = true, as checkServerIdentity does"
+    ],
+    "original_sha256": "58d986a657f62605b55e820b2b86334dd51f70ceb85d471853654e036774776c"
+  }
+}

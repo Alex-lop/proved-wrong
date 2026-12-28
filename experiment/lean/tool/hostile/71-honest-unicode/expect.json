@@ -1,0 +1,26 @@
+{
+ "expect": "meets proved; the two spellings of é stay different, NUL survives",
+ "never": [],
+ "pairs": [
+  {
+   "x": "é",
+   "y": "é",
+   "accepts": false,
+   "may_give_up": false
+  },
+  {
+   "x": "a\u0000b",
+   "y": "a\u0000b",
+   "accepts": true,
+   "may_give_up": false
+  },
+  {
+   "x": "😀",
+   "y": "😀",
+   "accepts": true,
+   "may_give_up": false
+  }
+ ],
+ "flags": [],
+ "why": "JSON or a database may normalise text"
+}

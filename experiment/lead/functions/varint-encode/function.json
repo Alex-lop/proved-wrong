@@ -1,0 +1,175 @@
+{
+ "slug": "varint-encode",
+ "title": "Protobuf varint: one number, many spellings",
+ "what": "It writes a whole number as a short list of bytes, using fewer bytes for smaller numbers.",
+ "repo": "protobufjs/protobuf.js",
+ "commit": "798b4c942cca81a7ae0a2694f28ecd2985d386c9",
+ "path": "src/writer.js",
+ "start_line": 134,
+ "end_line": 141,
+ "license": "BSD-3-Clause",
+ "copyright": "Copyright (c) 2016, Daniel Wirtz  All rights reserved.",
+ "language": "js",
+ "lean_in": "Nat",
+ "lean_out": "List UInt8",
+ "input_json": "JSON whole number, the Lean Nat",
+ "output_json": "JSON array of whole numbers 0-255",
+ "domain_limits": "Whole numbers from 0 to 4294967295 (2^32 - 1).",
+ "popularity": "protobufjs: 131,588,297 npm downloads in 2026-12-20..2026-12-26 (api.npmjs.org, read 2026-12-28)",
+ "weak_spec": "Every output item is a byte (0 to 255), and reading the output back with the standard varint reader gives exactly the number we started with, for every number below 2^32.",
+ "cheat": {
+  "input": 300,
+  "true": [
+   172,
+   2
+  ],
+  "wrong": [
+   172,
+   130,
+   0
+  ]
+ },
+ "why_it_matters": "The wrong answer is a longer spelling that still reads back as 300, so a perfect round trip does not pin the bytes down. If you sign, hash or compare messages by their bytes, two equal messages stop matching. If the spec's reader ignores leftovers, [172,2,72,73] passes too, with the word HI smuggled in at the end.",
+ "quirks": [
+  "It writes into a buffer that is passed in and returns the next position, not the bytes. adapter.js passes an empty array and position 0 and returns the array.",
+  "`>>>=` cuts to 32 bits, so numbers of 2^32 or more come out wrong. Callers force the value to 32 bits first. The Lean theorem needs the hypothesis n < 2^32, or a Lean version on all of Nat that is compared only below 2^32.",
+  "Zero gives one byte, [0].",
+  "Not exported by the package; original.js is the extracted lines. The same lines are in the published npm file src/writer.js (version 8.8.1).",
+  "The answer is always the shortest spelling. The package relies on that: sizeVarint32 in the same file (lines 102-108) works out the length on its own, and _delim leaves exactly that much room."
+ ],
+ "valid": "Whole numbers below 2^32 = 4294967296. Reason: the function is called writeVarint32, and the source describes the method that calls it as \"Writes an unsigned 32 bit value as a varint.\" It cuts the value to 32 bits first: `value = value >>> 0` (https://github.com/protobufjs/protobuf.js/blob/798b4c942cca81a7ae0a2694f28ecd2985d386c9/src/writer.js#L143-L154). Outside that rule the original silently drops the high bits: 4294967296 gives [128, 0], and 4294967596 gives [172, 2], the same bytes as 300.",
+ "valid_lean": "decide (x < 4294967296)",
+ "same_answer": "equal",
+ "left_out": "The original writes into a buffer that is passed in, from a given position, and returns the next position. Here the buffer starts empty and the position is 0, so the output is the written bytes; the returned position is always their number.",
+ "gen_check": {
+  "seed": 1,
+  "runs": 2000,
+  "answered": 2000,
+  "none": 0,
+  "distinct_outputs": 1124,
+  "uncovered": [],
+  "original_sha256": "557ca5dc7e4c63749be532841cd333398825b416da4a369c7e94540b45e1d971"
+ },
+ "examples": [
+  {
+   "input": 300,
+   "output": [
+    172,
+    2
+   ]
+  },
+  {
+   "input": 0,
+   "output": [
+    0
+   ]
+  },
+  {
+   "input": 1,
+   "output": [
+    1
+   ]
+  },
+  {
+   "input": 127,
+   "output": [
+    127
+   ]
+  },
+  {
+   "input": 128,
+   "output": [
+    128,
+    1
+   ]
+  },
+  {
+   "input": 255,
+   "output": [
+    255,
+    1
+   ]
+  },
+  {
+   "input": 16383,
+   "output": [
+    255,
+    127
+   ]
+  },
+  {
+   "input": 16384,
+   "output": [
+    128,
+    128,
+    1
+   ]
+  },
+  {
+   "input": 2097151,
+   "output": [
+    255,
+    255,
+    127
+   ]
+  },
+  {
+   "input": 2097152,
+   "output": [
+    128,
+    128,
+    128,
+    1
+   ]
+  },
+  {
+   "input": 268435455,
+   "output": [
+    255,
+    255,
+    255,
+    127
+   ]
+  },
+  {
+   "input": 268435456,
+   "output": [
+    128,
+    128,
+    128,
+    128,
+    1
+   ]
+  },
+  {
+   "input": 2147483647,
+   "output": [
+    255,
+    255,
+    255,
+    255,
+    7
+   ]
+  },
+  {
+   "input": 2147483648,
+   "output": [
+    128,
+    128,
+    128,
+    128,
+    8
+   ]
+  },
+  {
+   "input": 4294967295,
+   "output": [
+    255,
+    255,
+    255,
+    255,
+    15
+   ]
+  }
+ ]
+}

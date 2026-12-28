@@ -1,0 +1,170 @@
+{
+  "slug": "common-folder",
+  "title": "Find the folder that paths share (common-path-prefix)",
+  "what": "Given two or more file paths, it finds the leading pieces (the text between slashes) that all of them share, and returns them ending with a slash. If they share none, if there are fewer than two paths, or if the first path is empty, the answer is empty.",
+  "repo": "novemberborn/common-path-prefix",
+  "commit": "ff573979a038f0946ce27498fd1e570489b8f27d",
+  "path": "index.js",
+  "start_line": 1,
+  "end_line": 33,
+  "license": "ISC",
+  "copyright": "Copyright (c) 2016, Mark Wubben",
+  "language": "js",
+  "lean_in": "List String",
+  "lean_out": "String",
+  "input_json": "[string,...]: the paths.",
+  "output_json": "A string, possibly empty.",
+  "domain_limits": "Any text, also non-ASCII. The adapter always passes '/' as the separator, so the separator guess and its small regex never run. In the browser, require('path') on line 2 needs a stand-in that returns { sep: '/' }.",
+  "popularity": "common-path-prefix: 11,794,600 npm downloads for 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28).",
+  "weak_spec": "The answer is either empty or ends with a slash, and every given path (with a slash added at its end) starts with the answer.",
+  "cheat": {
+    "input": [
+      "/home/ann/photos/cat.jpg",
+      "/home/ann/docs/cv.pdf"
+    ],
+    "true": "/home/ann/",
+    "wrong": "/"
+  },
+  "why_it_matters": "A tool that cleans or shares the common folder would act on the whole disk instead of Ann's folder. The spec says the answer is shared by all paths, but forgot to say it is the longest one.",
+  "quirks": [
+    "The answer need not be a real prefix of the paths: [\"/a/b\",\"/a/b\"] gives \"/a/b/\", with a slash that neither path has. This is why the weak spec adds a slash to each path first.",
+    "Doubled slashes: [\"a//b\",\"a//c\"] gives \"a/\", not \"a//\". So \"the longest shared prefix that ends with a slash\" is false of the original on such inputs, and also when there is only one path.",
+    "With a single path it returns the empty string, not that path or its folder.",
+    "If the first path is empty the result is empty, but [\"/a\",\"\"] gives \"/\": the order matters for empty paths.",
+    "It compares whole path pieces, so \"/home/ann\" and \"/home/anna\" share only \"/home/\"."
+  ],
+  "examples": [
+    {
+      "input": [
+        "/home/ann/photos/cat.jpg",
+        "/home/ann/docs/cv.pdf"
+      ],
+      "output": "/home/ann/"
+    },
+    {
+      "input": [],
+      "output": ""
+    },
+    {
+      "input": [
+        "/a/b"
+      ],
+      "output": ""
+    },
+    {
+      "input": [
+        "/a/b",
+        "/a/b"
+      ],
+      "output": "/a/b/"
+    },
+    {
+      "input": [
+        "/a",
+        "/a/b"
+      ],
+      "output": "/a/"
+    },
+    {
+      "input": [
+        "/home/ann",
+        "/home/anna"
+      ],
+      "output": "/home/"
+    },
+    {
+      "input": [
+        "",
+        "/a"
+      ],
+      "output": ""
+    },
+    {
+      "input": [
+        "/a",
+        ""
+      ],
+      "output": "/"
+    },
+    {
+      "input": [
+        "a/b",
+        "c/d"
+      ],
+      "output": ""
+    },
+    {
+      "input": [
+        "/a",
+        "/b"
+      ],
+      "output": "/"
+    },
+    {
+      "input": [
+        "a/b/c",
+        "a/b/d",
+        "a/x"
+      ],
+      "output": "a/"
+    },
+    {
+      "input": [
+        "/a/",
+        "/a/b"
+      ],
+      "output": "/a/"
+    },
+    {
+      "input": [
+        "/",
+        "/"
+      ],
+      "output": "/"
+    },
+    {
+      "input": [
+        "a//b",
+        "a//c"
+      ],
+      "output": "a/"
+    },
+    {
+      "input": [
+        "/x/y/z",
+        "/x/y/z/w",
+        "/x/y/z"
+      ],
+      "output": "/x/y/z/"
+    },
+    {
+      "input": [
+        "a",
+        "a"
+      ],
+      "output": "a/"
+    },
+    {
+      "input": [
+        "/é/😀/a",
+        "/é/😀/b"
+      ],
+      "output": "/é/😀/"
+    }
+  ],
+  "valid": "Every list of strings. The code only splits on '/' and compares the pieces, and it answers for all of them, including no paths, empty paths and doubled slashes.",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "left_out": "Separators other than '/', and the original's guess of the separator when none is given (the adapter always passes '/'). Text with half a surrogate pair, which a Lean String can't hold.",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 251,
+    "uncovered": [
+      "determineSeparator (line 12 of original.js): it only runs when no separator is given, and the adapter always passes '/'"
+    ],
+    "original_sha256": "6019d8148ed4452c1ae9e801684147e4e1c360a929e71104f68ab70e1c4085ee"
+  }
+}

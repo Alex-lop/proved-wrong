@@ -1,0 +1,138 @@
+{
+  "slug": "chr",
+  "title": "Number to character",
+  "what": "Returns the one-character string whose character has the given number.",
+  "manual_url": "https://www.php.net/manual/en/function.chr.php",
+  "repo": "https://github.com/locutusjs/locutus",
+  "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+  "path": "src/php/strings/chr.ts",
+  "start_line": 1,
+  "end_line": 20,
+  "npm_package": "locutus@3.0.36",
+  "npm_path": "php/strings/chr.js",
+  "npm_start_line": 4,
+  "npm_end_line": 22,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2007-2024 Kevin van Zonneveld (https://kvz.io) and Contributors (https://locutus.io/authors)",
+  "language": "js",
+  "lean_in": "Nat",
+  "lean_out": "Char",
+  "input_json": "JSON number -> Nat",
+  "output_json": "one-character JSON string -> Char (above 65535 the JSON string holds two UTF-16 units that make up one Char)",
+  "valid": "whole numbers that are the number of a Unicode character: 0 to 55295 and 57344 to 1114111. Reason, from the original: \"this implementation supports Unicode code points beyond 255 using surrogates\". 55296 to 57343 are the surrogates themselves, and Unicode stops at 1114111; outside the valid range the original returns broken surrogate halves (55296 gives \"\\ud800\", 1114112 gives \"\\udc00\\udc00\") or, for much larger numbers, unrelated text that is sometimes even a proper character (4295032832 gives the character 65536), because its bit operations wrap at 32 bits. Such a number is not the number of any character, so it is not valid either",
+  "left_out": "Negative numbers and fractions, which Nat cannot hold. The surrogate range 55296 to 57343 and numbers above 1114111 can be written as a Nat but are not valid inputs.",
+  "quirks": [
+    "The manual says values outside 0 to 255 are reduced to the range 0 to 255 (bitwise and with 255). The JavaScript does not do that, and its own note says so: it returns the character with that Unicode number."
+  ],
+  "examples": [
+    {
+      "input": 0,
+      "output": "\u0000"
+    },
+    {
+      "input": 1,
+      "output": "\u0001"
+    },
+    {
+      "input": 9,
+      "output": "\t"
+    },
+    {
+      "input": 10,
+      "output": "\n"
+    },
+    {
+      "input": 32,
+      "output": " "
+    },
+    {
+      "input": 48,
+      "output": "0"
+    },
+    {
+      "input": 65,
+      "output": "A"
+    },
+    {
+      "input": 75,
+      "output": "K"
+    },
+    {
+      "input": 97,
+      "output": "a"
+    },
+    {
+      "input": 126,
+      "output": "~"
+    },
+    {
+      "input": 127,
+      "output": ""
+    },
+    {
+      "input": 128,
+      "output": ""
+    },
+    {
+      "input": 255,
+      "output": "ÿ"
+    },
+    {
+      "input": 256,
+      "output": "Ā"
+    },
+    {
+      "input": 321,
+      "output": "Ł"
+    },
+    {
+      "input": 8364,
+      "output": "€"
+    },
+    {
+      "input": 55295,
+      "output": "퟿"
+    },
+    {
+      "input": 57344,
+      "output": ""
+    },
+    {
+      "input": 65535,
+      "output": "￿"
+    },
+    {
+      "input": 65536,
+      "output": "𐀀"
+    },
+    {
+      "input": 128024,
+      "output": "🐘"
+    },
+    {
+      "input": 1114111,
+      "output": "􏿿"
+    },
+    {
+      "input": 65537,
+      "output": "𐀁"
+    }
+  ],
+  "set": "blind",
+  "part": "main",
+  "valid_lean": "decide (x < 55296) || (decide (57343 < x) && decide (x < 1114112))",
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 1105,
+    "uncovered": [],
+    "original_sha256": "ad717cf7493fdb5c833175c3298d4adeea32242890e6f97e8f6f2cb65726496e",
+    "rng": "mulberry32, as in blind/run-all.mjs",
+    "node": "node:26-alpine",
+    "pairs_sha256": "8dd6d003c7764103252784178cf64a773dc442c7fecb5662a22e300d588787d5",
+    "distinct_inputs": 1105
+  }
+}

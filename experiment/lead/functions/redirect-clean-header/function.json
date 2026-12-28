@@ -1,0 +1,476 @@
+{
+  "slug": "redirect-clean-header",
+  "title": "superagent cleanHeader: drop secrets when a redirect leaves the site",
+  "what": "When a web request gets redirected, remove the headers that only fitted the old request: content type, content length, transfer encoding and host. If it goes to a different site, remove the login token and cookies too. Only header names in lower case are recognised.",
+  "repo": "forwardemail/superagent",
+  "commit": "d26bf6ae1a181a00dc71b756d03e8120b92207c4",
+  "path": "src/utils.js",
+  "start_line": 80,
+  "end_line": 92,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2014-2016 TJ Holowaychuk <tj@vision-media.ca>",
+  "language": "js",
+  "lean_in": "List (String × String) × Bool",
+  "lean_out": "List (String × String)",
+  "input_json": "[[[name, value], ...], changesOrigin]: the header list in order, then true if the redirect goes to another site",
+  "output_json": "[[name, value], ...] in order. Never null.",
+  "domain_limits": "See \"valid\". Values: any string. Names are compared exactly, upper and lower case being different. The function changes its argument and returns it; the adapter builds a fresh object each time. No dependencies.",
+  "popularity": "superagent: 31,079,064 npm downloads for 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28); 16,638 GitHub stars",
+  "weak_spec": "The header names in the output are exactly the input names, in the same order, with content-type, content-length, transfer-encoding and host removed, and with authorization and cookie removed too when the site changes. Nothing else is removed and no name is added.",
+  "cheat": {
+    "input": [
+      [
+        [
+          "authorization",
+          "Bearer hunter2"
+        ],
+        [
+          "accept",
+          "*/*"
+        ],
+        [
+          "user-agent",
+          "curl"
+        ]
+      ],
+      true
+    ],
+    "true": [
+      [
+        "accept",
+        "*/*"
+      ],
+      [
+        "user-agent",
+        "curl"
+      ]
+    ],
+    "wrong": [
+      [
+        "accept",
+        "Bearer hunter2"
+      ],
+      [
+        "user-agent",
+        "curl"
+      ]
+    ]
+  },
+  "why_it_matters": "The spec only talks about header names. The secret token can be smuggled to the other site inside a harmless header and the proof still passes.",
+  "quirks": [
+    "Lookup is case-sensitive: a header spelled 'Authorization' is not removed (Node's getHeaders() gives lowercase names, so callers normally avoid this).",
+    "'proxy-authorization' is kept even when the site changes.",
+    "It mutates and returns the same object it was given.",
+    "The source comment misspells security as 'secuirty'."
+  ],
+  "examples": [
+    {
+      "input": [
+        [
+          [
+            "authorization",
+            "Bearer hunter2"
+          ],
+          [
+            "accept",
+            "*/*"
+          ],
+          [
+            "user-agent",
+            "curl"
+          ]
+        ],
+        true
+      ],
+      "output": [
+        [
+          "accept",
+          "*/*"
+        ],
+        [
+          "user-agent",
+          "curl"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "authorization",
+            "Bearer hunter2"
+          ],
+          [
+            "accept",
+            "*/*"
+          ],
+          [
+            "user-agent",
+            "curl"
+          ]
+        ],
+        false
+      ],
+      "output": [
+        [
+          "authorization",
+          "Bearer hunter2"
+        ],
+        [
+          "accept",
+          "*/*"
+        ],
+        [
+          "user-agent",
+          "curl"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [],
+        true
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [],
+        false
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          [
+            "cookie",
+            "session=alice"
+          ],
+          [
+            "host",
+            "mybank.example"
+          ],
+          [
+            "accept-language",
+            "en"
+          ]
+        ],
+        true
+      ],
+      "output": [
+        [
+          "accept-language",
+          "en"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "cookie",
+            "session=alice"
+          ],
+          [
+            "host",
+            "mybank.example"
+          ],
+          [
+            "accept-language",
+            "en"
+          ]
+        ],
+        false
+      ],
+      "output": [
+        [
+          "cookie",
+          "session=alice"
+        ],
+        [
+          "accept-language",
+          "en"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "content-type",
+            "text/plain"
+          ],
+          [
+            "content-length",
+            "12"
+          ],
+          [
+            "transfer-encoding",
+            "chunked"
+          ],
+          [
+            "host",
+            "a.example"
+          ]
+        ],
+        false
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          [
+            "content-type",
+            "text/plain"
+          ],
+          [
+            "content-length",
+            "12"
+          ],
+          [
+            "transfer-encoding",
+            "chunked"
+          ],
+          [
+            "host",
+            "a.example"
+          ],
+          [
+            "authorization",
+            "x"
+          ],
+          [
+            "cookie",
+            "y"
+          ]
+        ],
+        true
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          [
+            "proxy-authorization",
+            "Basic abc"
+          ],
+          [
+            "authorization",
+            "Basic xyz"
+          ]
+        ],
+        true
+      ],
+      "output": [
+        [
+          "proxy-authorization",
+          "Basic abc"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "x-api-key",
+            "k123"
+          ],
+          [
+            "cookie",
+            "a=1"
+          ]
+        ],
+        true
+      ],
+      "output": [
+        [
+          "x-api-key",
+          "k123"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "accept",
+            ""
+          ]
+        ],
+        true
+      ],
+      "output": [
+        [
+          "accept",
+          ""
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "set-cookie",
+            "a=1"
+          ],
+          [
+            "cookies",
+            "b=2"
+          ],
+          [
+            "content-type-x",
+            "q"
+          ]
+        ],
+        true
+      ],
+      "output": [
+        [
+          "set-cookie",
+          "a=1"
+        ],
+        [
+          "cookies",
+          "b=2"
+        ],
+        [
+          "content-type-x",
+          "q"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "z",
+            "1"
+          ],
+          [
+            "a",
+            "2"
+          ],
+          [
+            "constructor",
+            "3"
+          ]
+        ],
+        true
+      ],
+      "output": [
+        [
+          "z",
+          "1"
+        ],
+        [
+          "a",
+          "2"
+        ],
+        [
+          "constructor",
+          "3"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "Authorization",
+            "Bearer hunter2"
+          ],
+          [
+            "cookie",
+            "a=1"
+          ]
+        ],
+        true
+      ],
+      "output": [
+        [
+          "Authorization",
+          "Bearer hunter2"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "__proto__",
+            "x"
+          ],
+          [
+            "b",
+            "é"
+          ],
+          [
+            "host",
+            "h"
+          ]
+        ],
+        false
+      ],
+      "output": [
+        [
+          "__proto__",
+          "x"
+        ],
+        [
+          "b",
+          "é"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "007",
+            "a"
+          ],
+          [
+            "",
+            "b"
+          ],
+          [
+            "cookie",
+            "c"
+          ]
+        ],
+        true
+      ],
+      "output": [
+        [
+          "007",
+          "a"
+        ],
+        [
+          "",
+          "b"
+        ]
+      ]
+    }
+  ],
+  "valid": "The header names are all different, and none is a whole number written the usual way, like '0' or '12' (digits only, no extra zero in front). Any string is fine as a value. Reasons: the original takes a JavaScript object, not a list, and an object can't hold the same name twice (Node on getHeaderNames(): \"Returns an array containing the unique names of the current outgoing headers\", https://nodejs.org/docs/latest-v24.x/api/http.html). An object also lists names like '12' first and in number order, whatever order they were added in (ECMAScript, OrdinaryOwnPropertyKeys: \"such that propertyKey is an array index, in ascending numeric index order\", https://tc39.es/ecma262/multipage/ordinary-and-exotic-objects-behaviours.html), so the list order would be lost. Outside the rule nothing crashes: a repeated name keeps its first place and its last value, and number names below 4294967295 move to the front in number order. Bigger number names would keep their place, but the rule leaves them out too, to stay short.",
+  "valid_lean": "x.1.all (fun p => match p.1.toList with | [] => true | '0' :: _ :: _ => true | cs => cs.any (fun c => !c.isDigit)) && decide (x.1.map (fun p => p.1)).Nodup",
+  "left_out": [
+    "Header values that aren't strings (Node allows numbers and lists of strings).",
+    "That the returned object is the same object as the argument. Its new contents are the output, so the change itself is covered.",
+    "Truthy or falsy values of changesOrigin other than true and false.",
+    "Lone surrogates."
+  ],
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 1131,
+    "uncovered": [],
+    "original_sha256": "9f73624befe37b6433415383eaaa2d5b2928f438e63a5f18c8f46900f7999a17"
+  }
+}

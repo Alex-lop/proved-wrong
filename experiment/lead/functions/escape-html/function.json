@@ -1,0 +1,117 @@
+{
+  "slug": "escape-html",
+  "title": "escape-html: make text safe to put in a web page",
+  "what": "It replaces the five characters that mean something in HTML (< > & \" ') with harmless codes, so a comment cannot turn into a script.",
+  "repo": "component/escape-html",
+  "commit": "b42947eefa79efff01b3fe988c4c7e7b051ec8d8",
+  "path": "index.js",
+  "start_line": 16,
+  "end_line": 78,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2012-2013 TJ Holowaychuk; Copyright (c) 2015 Andreas Lubbe; Copyright (c) 2015 Tiancheng \"Timothy\" Gu",
+  "language": "js",
+  "lean_in": "String",
+  "lean_out": "String",
+  "input_json": "a JSON string is the String itself",
+  "output_json": "a JSON string is the String itself",
+  "domain_limits": "None: any well-formed Unicode string. Only five ASCII characters are touched and the rest is copied.",
+  "popularity": "198,186,194 npm downloads in the week 2026-12-20 to 2026-12-26 (escape-html), fetched 2026-12-28 from https://api.npmjs.org/downloads/point/last-week/escape-html",
+  "weak_spec": "The output is safe: it contains no raw <, >, \" or ', and every & in it starts one of the five codes (&lt; &gt; &amp; &quot; &#39;). Text with no special characters comes back unchanged. The output is never shorter than the input.",
+  "cheat": {
+    "input": "I <3 you",
+    "true": "I &lt;3 you",
+    "wrong": "I hate you"
+  },
+  "why_it_matters": "This is the wall between a user's comment and a script running in everyone's browser. A spec that only talks about safety says nothing about keeping the message, so a proven-safe escaper may rewrite what people said.",
+  "quirks": [
+    "It is not idempotent: escaping twice turns < into &lt; and then into &amp;lt;.",
+    "The single quote becomes the numeric code &#39;, not &apos;.",
+    "The backtick is not escaped.",
+    "Non-string input is first turned into a string with '' + value; we only pass strings.",
+    "A complete spec exists: the output has no raw specials, every & starts one of the five codes, and decoding the five codes gives the input back. That makes a good 'fixed spec' for the page."
+  ],
+  "valid": "Every string.",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "left_out": [
+    "Strings with lone surrogates (a Lean String cannot hold them).",
+    "Inputs that are not strings, which the original first turns into text with '' + value."
+  ],
+  "gen_check": {
+    "seed": 1,
+    "prng": "mulberry32",
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_inputs": 1143,
+    "distinct_outputs": 1143,
+    "uncovered": [],
+    "original_sha256": "7cbad5f21dc455ca5e3094d8087f63b433e6229e6e8b31757127e1c22f7435a3"
+  },
+  "examples": [
+    {
+      "input": "I <3 you",
+      "output": "I &lt;3 you"
+    },
+    {
+      "input": "",
+      "output": ""
+    },
+    {
+      "input": "hello",
+      "output": "hello"
+    },
+    {
+      "input": "<script>alert(\"hi\")</script>",
+      "output": "&lt;script&gt;alert(&quot;hi&quot;)&lt;/script&gt;"
+    },
+    {
+      "input": "Tom & Jerry",
+      "output": "Tom &amp; Jerry"
+    },
+    {
+      "input": "it's",
+      "output": "it&#39;s"
+    },
+    {
+      "input": "&lt;",
+      "output": "&amp;lt;"
+    },
+    {
+      "input": "&",
+      "output": "&amp;"
+    },
+    {
+      "input": "<",
+      "output": "&lt;"
+    },
+    {
+      "input": "a<",
+      "output": "a&lt;"
+    },
+    {
+      "input": "<a",
+      "output": "&lt;a"
+    },
+    {
+      "input": "<>&\"'",
+      "output": "&lt;&gt;&amp;&quot;&#39;"
+    },
+    {
+      "input": "`${x}`",
+      "output": "`${x}`"
+    },
+    {
+      "input": "x &amp; y",
+      "output": "x &amp;amp; y"
+    },
+    {
+      "input": "café <b>",
+      "output": "café &lt;b&gt;"
+    },
+    {
+      "input": "😀<😀",
+      "output": "😀&lt;😀"
+    }
+  ]
+}

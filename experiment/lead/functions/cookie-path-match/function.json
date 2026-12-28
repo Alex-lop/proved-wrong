@@ -1,0 +1,160 @@
+{
+  "slug": "cookie-path-match",
+  "title": "tough-cookie: which pages may see this cookie?",
+  "what": "Decides whether a cookie set for one folder of a website should be sent to a given page.",
+  "repo": "salesforce/tough-cookie",
+  "commit": "cacbc37936bd4824693d885e1e65dca626ed3c8c",
+  "path": "lib/pathMatch.js",
+  "start_line": 36,
+  "end_line": 59,
+  "license": "BSD-3-Clause",
+  "copyright": "Copyright (c) 2015, Salesforce.com, Inc.",
+  "language": "js",
+  "lean_in": "String × String",
+  "lean_out": "Bool",
+  "input_json": "[page path, cookie path], two strings",
+  "output_json": "true or false",
+  "domain_limits": "None: any two well-formed strings; the first is the page path, the second the cookie path.",
+  "popularity": "tough-cookie: 200,562,404 npm downloads for 2026-12-20 to 2026-12-26, read 2026-12-28 from api.npmjs.org. Pinned to tag v4.1.4 (29,599,206 of those), plain JavaScript.",
+  "weak_spec": "If the answer is yes, the page path starts with the cookie path. Identical paths always match, and a cookie path ending in a slash matches every page path that starts with it.",
+  "cheat": {
+    "input": [
+      "/~bobby/inbox",
+      "/~bob"
+    ],
+    "true": false,
+    "wrong": true
+  },
+  "why_it_matters": "The wrong answer sends Bob's login cookie to Bobby's pages on the same server, because /~bobby starts with /~bob. The prefix must stop at a slash, and the spec does not say so.",
+  "quirks": [
+    "A cookie path with a trailing slash does not match the bare folder: '/foo/' does not cover '/foo'.",
+    "An empty cookie path matches the empty page path and any page path that starts with a slash.",
+    "Matching is case-sensitive.",
+    "Paths are not cleaned up, so '/foo/../bar' counts as inside '/foo'."
+  ],
+  "valid": "Every pair of strings.",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "left_out": [
+    "Strings with lone surrogates (a Lean String cannot hold them).",
+    "Arguments that are not strings, on which the original may throw."
+  ],
+  "gen_check": {
+    "seed": 1,
+    "prng": "mulberry32",
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_inputs": 1192,
+    "distinct_outputs": 2,
+    "uncovered": [],
+    "original_sha256": "a8d69fbafb064c2df535a2dfa9afe54add9f4f2d57c609e6dcd9abf036bc6914"
+  },
+  "examples": [
+    {
+      "input": [
+        "/~bobby/inbox",
+        "/~bob"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "/~bob/inbox",
+        "/~bob"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "/~bob",
+        "/~bob"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "/",
+        "/"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "/foo",
+        "/"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "/foo",
+        "/foo/"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "/foo/",
+        "/foo"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "/foo/bar",
+        "/foo/"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "",
+        ""
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "/foo",
+        ""
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "foo",
+        ""
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "",
+        "/"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "/Foo/a",
+        "/foo"
+      ],
+      "output": false
+    },
+    {
+      "input": [
+        "/foo/../bar",
+        "/foo"
+      ],
+      "output": true
+    },
+    {
+      "input": [
+        "/a/foo",
+        "/foo"
+      ],
+      "output": false
+    }
+  ]
+}

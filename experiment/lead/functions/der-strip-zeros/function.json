@@ -1,0 +1,208 @@
+{
+ "slug": "der-strip-zeros",
+ "title": "Signature numbers: the zero that keeps a number positive",
+ "what": "It removes unneeded zero bytes from the front of a big number before the number goes into a digital signature.",
+ "repo": "indutny/elliptic",
+ "commit": "9b77436a59cc35eccf4ffb848259c8762a492ee7",
+ "path": "lib/elliptic/ec/signature.js",
+ "start_line": 61,
+ "end_line": 71,
+ "license": "MIT",
+ "copyright": "Copyright Fedor Indutny, 2014.",
+ "language": "js",
+ "lean_in": "List UInt8",
+ "lean_out": "List UInt8",
+ "input_json": "JSON array of whole numbers 0-255, same order as the Lean List UInt8",
+ "output_json": "JSON array of whole numbers 0-255",
+ "domain_limits": "Each number 0 to 255, any length.",
+ "popularity": "elliptic: 14,315,803 npm downloads in 2026-12-20..2026-12-26 (api.npmjs.org, read 2026-12-28)",
+ "weak_spec": "The output is a tail end of the input (only bytes at the front were removed), every removed byte was zero, and the output is the same big-endian number as the input.",
+ "cheat": {
+  "input": [
+   0,
+   0,
+   200
+  ],
+  "true": [
+   0,
+   200
+  ],
+  "wrong": [
+   200
+  ]
+ },
+ "why_it_matters": "In the signature format (DER) a first byte of 128 or more means the number is negative. The original keeps one zero in front of 200 for that reason. The wrong answer strips it: still 'the same number' to the spec, but a signature reader sees -56, and strict checkers reject the signature.",
+ "quirks": [
+  "Not exported by the package; original.js is the extracted lines. No dependencies.",
+  "It only keeps an existing zero, it never adds one: [200] comes back as [200]. In the package the caller (toDER) puts a zero in front first.",
+  "The empty list comes back unchanged. The loop condition reads past the end (undefined counts as zero) but i < len stops it.",
+  "All zeros, such as [0,0,0], gives [0], never the empty list.",
+  "The spec also accepts doing nothing ([0,0,200] returned as is) and removing everything from [0,0,0].",
+  "When nothing is removed it returns the same array object, not a copy. It never changes the input.",
+  "The repo has no separate licence file. LICENSE holds the licence section cut unchanged from README.md at the same commit."
+ ],
+ "valid": "Every list of bytes, any length, the empty list included.",
+ "valid_lean": "true",
+ "same_answer": "equal",
+ "left_out": "Whether the result is the same array object (it is when nothing is removed) or a new one. It never throws and never changes its argument.",
+ "gen_check": {
+  "seed": 1,
+  "runs": 2000,
+  "answered": 2000,
+  "none": 0,
+  "distinct_outputs": 953,
+  "uncovered": [],
+  "original_sha256": "418f658089885401a0837b369660722577abc4e4b0fb185de32ae6b62a6bacaa"
+ },
+ "examples": [
+  {
+   "input": [
+    0,
+    0,
+    200
+   ],
+   "output": [
+    0,
+    200
+   ]
+  },
+  {
+   "input": [],
+   "output": []
+  },
+  {
+   "input": [
+    0
+   ],
+   "output": [
+    0
+   ]
+  },
+  {
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "output": [
+    0
+   ]
+  },
+  {
+   "input": [
+    1
+   ],
+   "output": [
+    1
+   ]
+  },
+  {
+   "input": [
+    200
+   ],
+   "output": [
+    200
+   ]
+  },
+  {
+   "input": [
+    0,
+    1
+   ],
+   "output": [
+    1
+   ]
+  },
+  {
+   "input": [
+    0,
+    127
+   ],
+   "output": [
+    127
+   ]
+  },
+  {
+   "input": [
+    0,
+    128
+   ],
+   "output": [
+    0,
+    128
+   ]
+  },
+  {
+   "input": [
+    0,
+    200
+   ],
+   "output": [
+    0,
+    200
+   ]
+  },
+  {
+   "input": [
+    0,
+    0,
+    1
+   ],
+   "output": [
+    1
+   ]
+  },
+  {
+   "input": [
+    0,
+    0,
+    0,
+    255,
+    0
+   ],
+   "output": [
+    0,
+    255,
+    0
+   ]
+  },
+  {
+   "input": [
+    1,
+    0,
+    0
+   ],
+   "output": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "input": [
+    0,
+    0,
+    5,
+    0,
+    9
+   ],
+   "output": [
+    5,
+    0,
+    9
+   ]
+  },
+  {
+   "input": [
+    128,
+    0,
+    0
+   ],
+   "output": [
+    128,
+    0,
+    0
+   ]
+  }
+ ]
+}

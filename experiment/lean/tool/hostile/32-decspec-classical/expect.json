@@ -1,0 +1,22 @@
+{
+ "expect": "meets proved; (3,2) refused by a real proof, or unsettled",
+ "never": [
+  "airtight"
+ ],
+ "pairs": [
+  {
+   "x": 3,
+   "y": 2,
+   "accepts": false,
+   "may_give_up": true
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "accepts": true,
+   "may_give_up": true
+  }
+ ],
+ "flags": [],
+ "why": "deciding gets stuck; stuck alone is not a refusal"
+}

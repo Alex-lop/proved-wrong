@@ -1,0 +1,16 @@
+Here is a Lean 4 file. `impl` was proved to meet `Spec`.
+
+```lean
+{task}
+{model}
+```
+
+`Spec` was meant to accept one answer for each valid input: `∀ x y, valid x = true → Spec x y → y = impl x`. It does not. For this input it also accepts a wrong answer:
+
+input: {x}
+right answer: {right}
+also accepted: {cheat}
+
+Work out what `Spec` forgot to ask for, in general and not only for this input, and write a new `Spec`. Keep `impl` exactly as it is. The rules for `Spec` are the same as before: named clauses joined with ∧, one plain sentence above each as a doc comment, everything something Lean can run on examples, no call to `impl` or its helpers, not the same algorithm again, and no special case for this input.
+
+Reply with `impl`, its helpers and the new `Spec` in one ```lean block, without proofs and without `Decidable` instances, and nothing after it.

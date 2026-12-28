@@ -1,0 +1,20 @@
+{
+ "expect": "the first pair is decided although the message about the second holds line separators",
+ "never": [],
+ "pairs": [
+  {
+   "x": 0,
+   "y": "ok",
+   "accepts": true,
+   "may_give_up": false
+  },
+  {
+   "x": 0,
+   "y": "a\u2028b\u2029c\u0085",
+   "accepts": null,
+   "may_give_up": true
+  }
+ ],
+ "flags": [],
+ "why": "Python's splitlines cuts Lean's message at U+0085, U+2028 and U+2029, and the failed claim isn't marked"
+}

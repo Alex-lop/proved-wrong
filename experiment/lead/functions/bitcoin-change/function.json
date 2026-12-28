@@ -1,0 +1,472 @@
+{
+  "slug": "bitcoin-change",
+  "title": "Bitcoin change output (coinselect)",
+  "what": "Given the coins you are spending and the payments you want to make, it works out the miner's fee and, if enough is left over to be worth it, adds an output that sends your change back to you.",
+  "repo": "bitcoinjs/coinselect",
+  "commit": "b6fda8c355c4f6ed78162f781b2ee4ddbace663a",
+  "path": "utils.js",
+  "start_line": 1,
+  "end_line": 63,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2018 Daniel Cousens",
+  "language": "js",
+  "lean_in": "List Nat × List Nat × Nat",
+  "lean_out": "List Nat × Int",
+  "input_json": "[coin values, [payment values, feeRate]]",
+  "output_json": "[output values, fee]. The original also returns its inputs, unchanged",
+  "domain_limits": "Coins and payments have only a value (no script), so every coin counts 148 bytes and every output 34. Values and fee rate are whole numbers from 0 up, lists of any length. Coins may be fewer than the payments need. Size limits are in \"valid\".",
+  "popularity": "27,476 npm downloads in the week 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28); 207 GitHub stars",
+  "weak_spec": "Whenever the coins cover the payments plus the fee for the transaction without a change output: all your payments appear in the outputs in order, the coins equal the outputs plus the fee exactly, and the fee is at least the fee rate times the size of the finished transaction.",
+  "cheat": {
+    "input": [
+      [
+        100000000
+      ],
+      [
+        [
+          50000
+        ],
+        10
+      ]
+    ],
+    "true": [
+      [
+        50000,
+        99947740
+      ],
+      2260
+    ],
+    "wrong": [
+      [
+        50000
+      ],
+      99950000
+    ]
+  },
+  "why_it_matters": "You send 0.0005 BTC and tip the miner 0.9995 BTC. Every satoshi is accounted for and the books balance, yet your change is gone.",
+  "quirks": [
+    "Size is 10 + 148 per coin + 34 per output. In the example the size with change is 226 bytes, so the fee is 2260.",
+    "The function does not check that the coins cover the payments. One coin of 0 and a payment of 5000 gives a fee of -5000. That is why the fee is an Int and the spec needs its precondition.",
+    "Change is only added when it is strictly more than 148 times the fee rate. Anything smaller goes to the miner without a warning.",
+    "The spec names no limit on the fee, so any amount between the true fee and all of the change can go to the miner.",
+    "63 lines is over the 45 line target. finalize itself is 21 lines, the rest are its helpers. sumForgiving (lines 35 to 37) is not used.",
+    "utils.js in the published coinselect 3.1.13 is identical."
+  ],
+  "source": "// baseline estimates, used to improve performance\nvar TX_EMPTY_SIZE = 4 + 1 + 1 + 4\nvar TX_INPUT_BASE = 32 + 4 + 1 + 4\nvar TX_INPUT_PUBKEYHASH = 107\nvar TX_OUTPUT_BASE = 8 + 1\nvar TX_OUTPUT_PUBKEYHASH = 25\n\nfunction inputBytes (input) {\n  return TX_INPUT_BASE + (input.script ? input.script.length : TX_INPUT_PUBKEYHASH)\n}\n\nfunction outputBytes (output) {\n  return TX_OUTPUT_BASE + (output.script ? output.script.length : TX_OUTPUT_PUBKEYHASH)\n}\n\nfunction dustThreshold (output, feeRate) {\n  /* ... classify the output for input estimate  */\n  return inputBytes({}) * feeRate\n}\n\nfunction transactionBytes (inputs, outputs) {\n  return TX_EMPTY_SIZE +\n    inputs.reduce(function (a, x) { return a + inputBytes(x) }, 0) +\n    outputs.reduce(function (a, x) { return a + outputBytes(x) }, 0)\n}\n\nfunction uintOrNaN (v) {\n  if (typeof v !== 'number') return NaN\n  if (!isFinite(v)) return NaN\n  if (Math.floor(v) !== v) return NaN\n  if (v < 0) return NaN\n  return v\n}\n\nfunction sumForgiving (range) {\n  return range.reduce(function (a, x) { return a + (isFinite(x.value) ? x.value : 0) }, 0)\n}\n\nfunction sumOrNaN (range) {\n  return range.reduce(function (a, x) { return a + uintOrNaN(x.value) }, 0)\n}\n\nvar BLANK_OUTPUT = outputBytes({})\n\nfunction finalize (inputs, outputs, feeRate) {\n  var bytesAccum = transactionBytes(inputs, outputs)\n  var feeAfterExtraOutput = feeRate * (bytesAccum + BLANK_OUTPUT)\n  var remainderAfterExtraOutput = sumOrNaN(inputs) - (sumOrNaN(outputs) + feeAfterExtraOutput)\n\n  // is it worth a change output?\n  if (remainderAfterExtraOutput > dustThreshold({}, feeRate)) {\n    outputs = outputs.concat({ value: remainderAfterExtraOutput })\n  }\n\n  var fee = sumOrNaN(inputs) - sumOrNaN(outputs)\n  if (!isFinite(fee)) return { fee: feeRate * bytesAccum }\n\n  return {\n    inputs: inputs,\n    outputs: outputs,\n    fee: fee\n  }\n}\n",
+  "examples": [
+    {
+      "input": [
+        [
+          100000000
+        ],
+        [
+          [
+            50000
+          ],
+          10
+        ]
+      ],
+      "output": [
+        [
+          50000,
+          99947740
+        ],
+        2260
+      ]
+    },
+    {
+      "input": [
+        [],
+        [
+          [],
+          0
+        ]
+      ],
+      "output": [
+        [],
+        0
+      ]
+    },
+    {
+      "input": [
+        [],
+        [
+          [],
+          1
+        ]
+      ],
+      "output": [
+        [],
+        0
+      ]
+    },
+    {
+      "input": [
+        [
+          0
+        ],
+        [
+          [],
+          0
+        ]
+      ],
+      "output": [
+        [],
+        0
+      ]
+    },
+    {
+      "input": [
+        [
+          5
+        ],
+        [
+          [],
+          0
+        ]
+      ],
+      "output": [
+        [
+          5
+        ],
+        0
+      ]
+    },
+    {
+      "input": [
+        [
+          0
+        ],
+        [
+          [
+            5000
+          ],
+          1
+        ]
+      ],
+      "output": [
+        [
+          5000
+        ],
+        -5000
+      ]
+    },
+    {
+      "input": [
+        [
+          10000
+        ],
+        [
+          [
+            9808
+          ],
+          1
+        ]
+      ],
+      "output": [
+        [
+          9808
+        ],
+        192
+      ]
+    },
+    {
+      "input": [
+        [
+          10000
+        ],
+        [
+          [
+            9626
+          ],
+          1
+        ]
+      ],
+      "output": [
+        [
+          9626
+        ],
+        374
+      ]
+    },
+    {
+      "input": [
+        [
+          10000
+        ],
+        [
+          [
+            9625
+          ],
+          1
+        ]
+      ],
+      "output": [
+        [
+          9625,
+          149
+        ],
+        226
+      ]
+    },
+    {
+      "input": [
+        [
+          10000
+        ],
+        [
+          [
+            9627
+          ],
+          1
+        ]
+      ],
+      "output": [
+        [
+          9627
+        ],
+        373
+      ]
+    },
+    {
+      "input": [
+        [
+          1000,
+          2000,
+          3000
+        ],
+        [
+          [
+            2500,
+            100
+          ],
+          1
+        ]
+      ],
+      "output": [
+        [
+          2500,
+          100,
+          2844
+        ],
+        556
+      ]
+    },
+    {
+      "input": [
+        [
+          1000000000
+        ],
+        [
+          [],
+          1000
+        ]
+      ],
+      "output": [
+        [
+          999808000
+        ],
+        192000
+      ]
+    },
+    {
+      "input": [
+        [
+          600000,
+          600000
+        ],
+        [
+          [
+            500000,
+            500000
+          ],
+          100
+        ]
+      ],
+      "output": [
+        [
+          500000,
+          500000,
+          159200
+        ],
+        40800
+      ]
+    },
+    {
+      "input": [
+        [
+          100
+        ],
+        [
+          [
+            100
+          ],
+          0
+        ]
+      ],
+      "output": [
+        [
+          100
+        ],
+        0
+      ]
+    },
+    {
+      "input": [
+        [
+          101
+        ],
+        [
+          [
+            100
+          ],
+          0
+        ]
+      ],
+      "output": [
+        [
+          100,
+          1
+        ],
+        0
+      ]
+    },
+    {
+      "input": [
+        [
+          9007199254740991
+        ],
+        [
+          [
+            0
+          ],
+          1
+        ]
+      ],
+      "output": [
+        [
+          0,
+          9007199254740765
+        ],
+        226
+      ]
+    },
+    {
+      "input": [
+        [],
+        [
+          [
+            7
+          ],
+          2
+        ]
+      ],
+      "output": [
+        [
+          7
+        ],
+        -7
+      ]
+    },
+    {
+      "input": [
+        [
+          0,
+          0
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          0
+        ]
+      ],
+      "output": [
+        [
+          0,
+          0
+        ],
+        0
+      ]
+    },
+    {
+      "input": [
+        [
+          9007199254740991
+        ],
+        [
+          [
+            9007199254740990
+          ],
+          4503599627370496
+        ]
+      ],
+      "output": [
+        [
+          9007199254740990
+        ],
+        1
+      ]
+    },
+    {
+      "input": [
+        [
+          0
+        ],
+        [
+          [
+            9007199254740991
+          ],
+          9007199254740991
+        ]
+      ],
+      "output": [
+        [
+          9007199254740991
+        ],
+        -9007199254740991
+      ]
+    }
+  ],
+  "valid": "The coins add up to less than 2^53, the payments add up to less than 2^53, and the fee rate is below 2^53. That is the only limit. The fee itself may be larger: the original then adds no change, which is still the right answer. Reason: the original adds with JavaScript numbers, which are exact only below 2^53. Coins 9007199254740991 and 2 at fee rate 0 give a change of 9007199254740992, one satoshi too small. All bitcoin that can ever exist is 2.1 * 10^15 satoshis, well below the limit.",
+  "valid_lean": "decide (x.1.foldl (· + ·) 0 < 9007199254740992) && decide (x.2.1.foldl (· + ·) 0 < 9007199254740992) && decide (x.2.2 < 9007199254740992)",
+  "left_out": [
+    "Scripts: with a script on a coin or payment the original counts its real length instead of 107 or 25 bytes.",
+    "Missing, negative or fractional values: the original then returns only {fee}, without inputs and outputs. Nat can't hold them.",
+    "The returned inputs, which are always the input list unchanged.",
+    "The original does not change its arguments: concat makes a new list."
+  ],
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 1684,
+    "uncovered": [
+      "original.js:15 inputBytes: ? input.script.length -- can't be reached: coins have no script in the Lean type",
+      "original.js:19 outputBytes: ? output.script.length -- can't be reached: payments have no script in the Lean type",
+      "original.js:34 uintOrNaN: return NaN -- can't be reached: every value is a number",
+      "original.js:35 uintOrNaN: return NaN -- can't be reached: every value is finite",
+      "original.js:36 uintOrNaN: return NaN -- can't be reached: every value is whole",
+      "original.js:37 uintOrNaN: return NaN -- can't be reached: no value is negative",
+      "original.js:41 sumForgiving: function sumForgiving (range) { return range.reduce(function (a, x) { return a + (isFinite -- can't be reached: finalize never calls it",
+      "original.js:62 finalize: return { fee: feeRate * bytesAccum } -- can't be reached: the fee is only NaN when a value is missing or not a whole number from 0 up"
+    ],
+    "original_sha256": "64a29c0b183f62365623a47ade09dbcdc443f6000d1d14614861bccd7e6636a9",
+    "distinct_inputs": 1765,
+    "rand": "mulberry32(seed)",
+    "input_kinds": {
+      "change": 590,
+      "no change": 1410,
+      "fee>=0": 1570,
+      "fee<0": 430,
+      "coins": 1648,
+      "no coins": 352,
+      "pays": 1640,
+      "no pays": 360,
+      "payments + fee >= 2^53": 172
+    }
+  }
+}

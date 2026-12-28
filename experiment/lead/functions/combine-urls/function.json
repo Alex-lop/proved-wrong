@@ -1,0 +1,163 @@
+{
+  "slug": "combine-urls",
+  "title": "axios: join a base URL and a path",
+  "what": "Sticks a path such as /login onto a site address such as https://bank.com, with exactly one slash between them. An empty path leaves the address as it is.",
+  "repo": "axios/axios",
+  "commit": "18688132587885a6e376057b1cf7daaffdeae9d0",
+  "path": "lib/helpers/combineURLs.js",
+  "start_line": 11,
+  "end_line": 31,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2014-present Matt Zabriskie & Collaborators",
+  "language": "js",
+  "lean_in": "String × String",
+  "lean_out": "String",
+  "input_json": "[base, path], two strings",
+  "output_json": "a string",
+  "domain_limits": "None on strings: any two strings, all of Unicode. An empty path is allowed and returns the base unchanged. The generator is mostly ASCII, with a few accented letters and emoji.",
+  "popularity": "axios: 134,605,199 npm downloads for 2026-12-20 to 2026-12-26, read 2026-12-28 from api.npmjs.org. Pinned to tag v1.23.0 (9,875,582 of those).",
+  "weak_spec": "If the path is empty, the result is the base unchanged. Otherwise the result starts with the base without its trailing slashes and, unless the base is empty or only slashes, ends with the path without its leading slashes.",
+  "cheat": {
+    "input": [
+      "https://bank.com",
+      "/login"
+    ],
+    "true": "https://bank.com/login",
+    "wrong": "https://bank.com.evil.io/login"
+  },
+  "why_it_matters": "The wrong answer starts with the right site and ends with the right page, yet the login goes to a different company's server. Nothing in the spec says what may sit between the two halves.",
+  "quirks": [
+    "The original is an ES module (export default), so original.js and adapter.js here are ES modules.",
+    "If the base is empty or only slashes, leading backslashes, tabs and newlines are stripped from the path too. With a normal base only forward slashes are stripped, so https://x + \\evil keeps the backslash.",
+    "A path made only of slashes gives the base plus one slash.",
+    "Base 'https://' with path 'evil.com' gives 'https:/evil.com', because trailing slashes of the scheme are eaten.",
+    "Query strings are not understood: 'https://a.com?x=1' + 'b' gives 'https://a.com?x=1/b'."
+  ],
+  "examples": [
+    {
+      "input": [
+        "https://bank.com",
+        "/login"
+      ],
+      "output": "https://bank.com/login"
+    },
+    {
+      "input": [
+        "https://bank.com/",
+        "login"
+      ],
+      "output": "https://bank.com/login"
+    },
+    {
+      "input": [
+        "https://bank.com///",
+        "///login"
+      ],
+      "output": "https://bank.com/login"
+    },
+    {
+      "input": [
+        "https://bank.com",
+        ""
+      ],
+      "output": "https://bank.com"
+    },
+    {
+      "input": [
+        "https://bank.com/",
+        ""
+      ],
+      "output": "https://bank.com/"
+    },
+    {
+      "input": [
+        "",
+        "/login"
+      ],
+      "output": "/login"
+    },
+    {
+      "input": [
+        "",
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "input": [
+        "/",
+        "//evil.com"
+      ],
+      "output": "/evil.com"
+    },
+    {
+      "input": [
+        "///",
+        "/\\\t\nevil.com"
+      ],
+      "output": "/evil.com"
+    },
+    {
+      "input": [
+        "https://x",
+        "\\evil"
+      ],
+      "output": "https://x/\\evil"
+    },
+    {
+      "input": [
+        "https://bank.com",
+        "///"
+      ],
+      "output": "https://bank.com/"
+    },
+    {
+      "input": [
+        "https://",
+        "evil.com"
+      ],
+      "output": "https:/evil.com"
+    },
+    {
+      "input": [
+        "https://a.com?x=1",
+        "b"
+      ],
+      "output": "https://a.com?x=1/b"
+    },
+    {
+      "input": [
+        "/api/v1/",
+        "users/7/"
+      ],
+      "output": "/api/v1/users/7/"
+    },
+    {
+      "input": [
+        "",
+        "\u000b/a"
+      ],
+      "output": "/\u000b/a"
+    },
+    {
+      "input": [
+        "",
+        "\\\\evil.com"
+      ],
+      "output": "/evil.com"
+    }
+  ],
+  "valid": "Every pair of strings is valid. The function never throws on one.",
+  "left_out": "null or undefined as base or path (a missing path returns the base). Strings with lone surrogates, which Lean's String can't hold.",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 870,
+    "uncovered": [],
+    "original_sha256": "752d6e43b5ef578d31ac245bca259b27f3705f96c0f07fb7c7c1c6dcfc9312a3"
+  }
+}

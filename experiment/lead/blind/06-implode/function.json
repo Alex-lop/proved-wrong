@@ -1,0 +1,404 @@
+{
+  "slug": "implode",
+  "title": "Join a list of strings",
+  "what": "Joins the strings of a list in order, with the separator string between each pair.",
+  "manual_url": "https://www.php.net/manual/en/function.implode.php",
+  "repo": "https://github.com/locutusjs/locutus",
+  "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+  "path": "src/php/strings/implode.ts",
+  "start_line": 6,
+  "end_line": 53,
+  "npm_package": "locutus@3.0.36",
+  "npm_path": "php/strings/implode.js",
+  "npm_start_line": 4,
+  "npm_end_line": 39,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2007-2024 Kevin van Zonneveld (https://kvz.io) and Contributors (https://locutus.io/authors)",
+  "language": "js",
+  "lean_in": "List Char × List (List Char)",
+  "lean_out": "List Char",
+  "input_json": "JSON array [separator, pieces] -> (List Char, List (List Char)). The separator and each piece are JSON arrays of one-character strings, one item per Unicode character (so an emoji is one item, not two)",
+  "output_json": "JSON array of one-character strings -> List Char, one item per Unicode character",
+  "valid": "Every separator and every list of strings, any length, ASCII or not. No limit in the original or its documentation.",
+  "valid_lean": "true",
+  "same_answer": "equal. Manual: \"Returns a string containing a string representation of all the array elements in the same order, with the separator string between each element.\" https://www.php.net/manual/en/function.implode.php",
+  "left_out": "The one-argument form (separator defaults to an empty string), pieces given as an object with keys, pieces that are not an array or not strings, a null separator. Lone surrogates. Strings longer than the JavaScript engine can hold (over 500 million characters).",
+  "quirks": [],
+  "examples": [
+    {
+      "input": [
+        [],
+        []
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          ","
+        ],
+        []
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          ","
+        ],
+        [
+          []
+        ]
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          ","
+        ],
+        [
+          [
+            "a"
+          ]
+        ]
+      ],
+      "output": [
+        "a"
+      ]
+    },
+    {
+      "input": [
+        [
+          ","
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "output": [
+        ","
+      ]
+    },
+    {
+      "input": [
+        [
+          " "
+        ],
+        [
+          [
+            "K",
+            "e",
+            "v",
+            "i",
+            "n"
+          ],
+          [
+            "v",
+            "a",
+            "n"
+          ],
+          [
+            "Z",
+            "o",
+            "n",
+            "n",
+            "e",
+            "v",
+            "e",
+            "l",
+            "d"
+          ]
+        ]
+      ],
+      "output": [
+        "K",
+        "e",
+        "v",
+        "i",
+        "n",
+        " ",
+        "v",
+        "a",
+        "n",
+        " ",
+        "Z",
+        "o",
+        "n",
+        "n",
+        "e",
+        "v",
+        "e",
+        "l",
+        "d"
+      ]
+    },
+    {
+      "input": [
+        [],
+        [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ]
+      ],
+      "output": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "input": [
+        [
+          "-",
+          "-"
+        ],
+        [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ]
+      ],
+      "output": [
+        "a",
+        "-",
+        "-",
+        "b"
+      ]
+    },
+    {
+      "input": [
+        [
+          ","
+        ],
+        [
+          [
+            "a",
+            ",",
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ]
+      ],
+      "output": [
+        "a",
+        ",",
+        "b",
+        ",",
+        "c"
+      ]
+    },
+    {
+      "input": [
+        [
+          ","
+        ],
+        [
+          [],
+          [
+            "a"
+          ],
+          []
+        ]
+      ],
+      "output": [
+        ",",
+        "a",
+        ","
+      ]
+    },
+    {
+      "input": [
+        [
+          "\n"
+        ],
+        [
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ]
+      ],
+      "output": [
+        "x",
+        "\n",
+        "y"
+      ]
+    },
+    {
+      "input": [
+        [
+          " ",
+          "a",
+          "n",
+          "d",
+          " "
+        ],
+        [
+          [
+            "o",
+            "n",
+            "e"
+          ],
+          [
+            "t",
+            "w",
+            "o"
+          ],
+          [
+            "t",
+            "h",
+            "r",
+            "e",
+            "e"
+          ]
+        ]
+      ],
+      "output": [
+        "o",
+        "n",
+        "e",
+        " ",
+        "a",
+        "n",
+        "d",
+        " ",
+        "t",
+        "w",
+        "o",
+        " ",
+        "a",
+        "n",
+        "d",
+        " ",
+        "t",
+        "h",
+        "r",
+        "e",
+        "e"
+      ]
+    },
+    {
+      "input": [
+        [
+          "a"
+        ],
+        [
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ]
+      ],
+      "output": [
+        "a",
+        "a",
+        "a"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\u0000"
+        ],
+        [
+          [
+            "\u0000"
+          ],
+          []
+        ]
+      ],
+      "output": [
+        "\u0000",
+        "\u0000"
+      ]
+    },
+    {
+      "input": [
+        [],
+        [
+          [],
+          [],
+          []
+        ]
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          "é"
+        ],
+        [
+          [
+            "😀"
+          ],
+          [
+            "中"
+          ],
+          []
+        ]
+      ],
+      "output": [
+        "😀",
+        "é",
+        "中",
+        "é"
+      ]
+    },
+    {
+      "input": [
+        [
+          "😀"
+        ],
+        [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ]
+      ],
+      "output": [
+        "a",
+        "😀",
+        "b"
+      ]
+    }
+  ],
+  "set": "blind",
+  "part": "main",
+  "gen_check": {
+    "seed": 1,
+    "rand": "mulberry32, the generator in ../run-all.mjs",
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 1058,
+    "uncovered": [
+      "lines 27 to 30, the one-argument form: the type always gives two arguments",
+      "line 33, ?? '': the separator is always a string, never null or undefined",
+      "lines 40 to 44, the for-in loop and return retVal: the pieces are always an array, never another object",
+      "line 36 being false, and line 46, String(actualPieces): the pieces are always an array, never null or a scalar"
+    ],
+    "original_sha256": "9b919b78f5735f8b46bc9ce5aeddddb26ea1906a193284a94f271c9880e6095a"
+  }
+}

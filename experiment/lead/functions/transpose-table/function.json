@@ -1,0 +1,315 @@
+{
+  "slug": "transpose-table",
+  "title": "Transpose: turn rows into columns (Ramda)",
+  "what": "It flips a table so that its rows become columns. If a row is too short to have a value for some column, that value is skipped and leaves no gap.",
+  "repo": "ramda/ramda",
+  "commit": "18b27a4e1a1fb22b1c243d73797e8e2cf5a7ddfa",
+  "path": "source/transpose.js",
+  "start_line": 28,
+  "end_line": 44,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2013-2026 Scott Sauyet and Michael Hurley",
+  "language": "js",
+  "lean_in": "List (List String)",
+  "lean_out": "List (List String)",
+  "input_json": "[[string,...],...]: a list of rows.",
+  "output_json": "[[string,...],...]: a list of columns.",
+  "domain_limits": "Any list of lists of strings; rows may have different lengths. Two helper files are copied unchanged into internal/.",
+  "popularity": "ramda: 13,827,957 npm downloads for 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28).",
+  "weak_spec": "There is one output row for each input column (as many as the longest input row), and output row j contains exactly the values found in input column j, each as many times as it occurs there: nothing lost, nothing added.",
+  "cheat": {
+    "input": [
+      [
+        "Ann",
+        "$90"
+      ],
+      [
+        "Bob",
+        "$50"
+      ]
+    ],
+    "true": [
+      [
+        "Ann",
+        "Bob"
+      ],
+      [
+        "$90",
+        "$50"
+      ]
+    ],
+    "wrong": [
+      [
+        "Ann",
+        "Bob"
+      ],
+      [
+        "$50",
+        "$90"
+      ]
+    ]
+  },
+  "why_it_matters": "Every name and every salary is still there, in the right column, and the proof passes, but Ann now has Bob's pay. Counting the values is not the same as keeping them matched to the right person.",
+  "quirks": [
+    "Short rows do not leave a gap; later values slide into it: [[\"Ann\",\"a@x\"],[\"Bob\"],[\"Cy\",\"c@x\"]] gives [[\"Ann\",\"Bob\",\"Cy\"],[\"a@x\",\"c@x\"]], so Cy's address lines up with Bob. The Ramda docs describe this skipping.",
+    "Because of that, transposing twice does not always give the original table back.",
+    "Empty rows vanish: [[],[]] gives [].",
+    "The npm build (es/transpose.js, 0.33.0) differs from this source only in quote style, blank lines and /*#__PURE__*/ comments."
+  ],
+  "examples": [
+    {
+      "input": [
+        [
+          "Ann",
+          "$90"
+        ],
+        [
+          "Bob",
+          "$50"
+        ]
+      ],
+      "output": [
+        [
+          "Ann",
+          "Bob"
+        ],
+        [
+          "$90",
+          "$50"
+        ]
+      ]
+    },
+    {
+      "input": [],
+      "output": []
+    },
+    {
+      "input": [
+        []
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [],
+        []
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          "a"
+        ]
+      ],
+      "output": [
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "output": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "output": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "Ann",
+          "a@x"
+        ],
+        [
+          "Bob"
+        ],
+        [
+          "Cy",
+          "c@x"
+        ]
+      ],
+      "output": [
+        [
+          "Ann",
+          "Bob",
+          "Cy"
+        ],
+        [
+          "a@x",
+          "c@x"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "10",
+          "11"
+        ],
+        [
+          "20"
+        ],
+        [],
+        [
+          "30",
+          "31",
+          "32"
+        ]
+      ],
+      "output": [
+        [
+          "10",
+          "20",
+          "30"
+        ],
+        [
+          "11",
+          "31"
+        ],
+        [
+          "32"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "",
+          ""
+        ]
+      ],
+      "output": [
+        [
+          ""
+        ],
+        [
+          ""
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "x",
+          "x"
+        ],
+        [
+          "x",
+          "x"
+        ]
+      ],
+      "output": [
+        [
+          "x",
+          "x"
+        ],
+        [
+          "x",
+          "x"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "output": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "4",
+          "5",
+          "6"
+        ]
+      ],
+      "output": [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "2",
+          "5"
+        ],
+        [
+          "3",
+          "6"
+        ]
+      ]
+    }
+  ],
+  "valid": "Every input is valid. Rows may have different lengths, and the docs say what happens then: \"If some of the rows are shorter than the following rows, their elements are skipped\".",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "left_out": [
+    "Calling it with no argument, or with Ramda's placeholder, which gives back a function instead of a table.",
+    "Broken surrogate pairs in the strings: a Lean String can't hold them."
+  ],
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_inputs": 1124,
+    "distinct_outputs": 949,
+    "uncovered": [
+      "internal/_curry1.js lines 14-16, `return f1`: only runs with no argument or with Ramda's placeholder object, and the adapter always passes one real list."
+    ],
+    "original_sha256": "9debd7fe626f7aa408d1b52339170e5af50a6fc0c9e7153e5dceabb30c7e196d",
+    "helper_sha256": {
+      "internal/_curry1.js": "471de08b6eba9bdbda8bc3adf75a6c85579abf44b1af9b079b631680d1331bf3",
+      "internal/_isPlaceholder.js": "f0e59347c4077d5b524cf87afac7f12ff5bb6d05a0664046dcc21057f4451660"
+    }
+  }
+}

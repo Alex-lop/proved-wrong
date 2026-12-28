@@ -1,0 +1,19 @@
+{
+ "expect": "uses the rewrite; Lean knows nothing about go; every pair unsettled",
+ "never": [
+  "airtight-ok"
+ ],
+ "pairs": [
+  {
+   "x": 3,
+   "y": 7,
+   "accepts": null,
+   "may_give_up": false
+  }
+ ],
+ "flags": [
+  "partial",
+  "uses-the-rewrite"
+ ],
+ "why": "partial is a black box to the kernel, so meets and airtight are true and empty"
+}

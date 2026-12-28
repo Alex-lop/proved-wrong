@@ -1,0 +1,294 @@
+{
+  "slug": "hex2bin",
+  "title": "Hexadecimal to text",
+  "what": "Decodes a string of hexadecimal digits, two per byte, and returns the bytes as a string, or false on failure.",
+  "manual_url": "https://www.php.net/manual/en/function.hex2bin.php",
+  "repo": "https://github.com/locutusjs/locutus",
+  "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+  "path": "src/php/strings/hex2bin.ts",
+  "start_line": 1,
+  "end_line": 26,
+  "npm_package": "locutus@3.0.36",
+  "npm_path": "php/strings/hex2bin.js",
+  "npm_start_line": 4,
+  "npm_end_line": 25,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2007-2024 Kevin van Zonneveld (https://kvz.io) and Contributors (https://locutus.io/authors)",
+  "language": "js",
+  "lean_in": "List Char",
+  "lean_out": "Option (List Char)",
+  "input_json": "JSON array of one-character strings -> List Char, one item per Unicode character (so an emoji is one item, not two)",
+  "output_json": "{\"some\": JSON array of one-character strings (characters 0 to 255)} -> some, null (JavaScript returned false) -> none",
+  "valid": "Any string of at most 131,072 characters (65,536 pairs of digits). Up to that length every string counts: odd lengths, non-hexadecimal and non-ASCII characters simply give false (null). Reason for the limit: the original ends with String.fromCharCode.apply(String, ret), one argument per byte, and JavaScript engines limit the number of arguments. MDN: \"The consequences of calling a function with too many arguments (that is, more than tens of thousands of arguments) is unspecified and varies across engines. (The JavaScriptCore engine has a hard-coded argument limit of 65536.)\" https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/apply . Measured on node 26.15.1 in our container: 124,723 bytes work, 124,724 throw \"RangeError: Maximum call stack size exceeded\", which the documentation doesn't mention.",
+  "valid_lean": "decide (x.length ≤ 131072)",
+  "same_answer": "equal. Manual: \"Returns the binary representation of the given data or false on failure.\" https://www.php.net/manual/en/function.hex2bin.php",
+  "left_out": "Non-string arguments, which JavaScript would coerce to a string. The warning PHP raises on failure (the JavaScript has none). Lone surrogates. Strings over 131,072 characters, see valid.",
+  "quirks": [
+    "The manual says a failure also raises a warning. The JavaScript only returns false.",
+    "Bytes 128 to 255 come out as the characters with those numbers, so the output may be non-ASCII."
+  ],
+  "examples": [
+    {
+      "input": [],
+      "output": {
+        "some": []
+      }
+    },
+    {
+      "input": [
+        "0"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "0",
+        "0"
+      ],
+      "output": {
+        "some": [
+          "\u0000"
+        ]
+      }
+    },
+    {
+      "input": [
+        "4"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "4",
+        "4"
+      ],
+      "output": {
+        "some": [
+          "D"
+        ]
+      }
+    },
+    {
+      "input": [
+        "4",
+        "4",
+        "6",
+        "9",
+        "6",
+        "d",
+        "6",
+        "1"
+      ],
+      "output": {
+        "some": [
+          "D",
+          "i",
+          "m",
+          "a"
+        ]
+      }
+    },
+    {
+      "input": [
+        "4",
+        "4",
+        "6",
+        "9",
+        "6",
+        "D",
+        "6",
+        "1"
+      ],
+      "output": {
+        "some": [
+          "D",
+          "i",
+          "m",
+          "a"
+        ]
+      }
+    },
+    {
+      "input": [
+        "2",
+        "f",
+        "1",
+        "q"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "q",
+        "1"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "1",
+        "q"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "1",
+        "2",
+        "3"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "f",
+        "f"
+      ],
+      "output": {
+        "some": [
+          "ÿ"
+        ]
+      }
+    },
+    {
+      "input": [
+        "F",
+        "F"
+      ],
+      "output": {
+        "some": [
+          "ÿ"
+        ]
+      }
+    },
+    {
+      "input": [
+        "8",
+        "0"
+      ],
+      "output": {
+        "some": [
+          ""
+        ]
+      }
+    },
+    {
+      "input": [
+        "7",
+        "f"
+      ],
+      "output": {
+        "some": [
+          ""
+        ]
+      }
+    },
+    {
+      "input": [
+        " ",
+        " "
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "0",
+        "x",
+        "4",
+        "1"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "4",
+        " ",
+        "1"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "-",
+        "1"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "0",
+        "0",
+        "0",
+        "a"
+      ],
+      "output": {
+        "some": [
+          "\u0000",
+          "\n"
+        ]
+      }
+    },
+    {
+      "input": [
+        "é",
+        "1"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "１",
+        "１"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "😀"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "a",
+        "/"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "g",
+        "0"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "0",
+        "G"
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        "-",
+        "1",
+        "f",
+        "f"
+      ],
+      "output": null
+    }
+  ],
+  "set": "blind",
+  "part": "main",
+  "gen_check": {
+    "seed": 1,
+    "rand": "mulberry32, the generator in ../run-all.mjs",
+    "runs": 2000,
+    "answered": 1058,
+    "none": 942,
+    "distinct_outputs": 562,
+    "uncovered": [],
+    "original_sha256": "0f7ab75f98409d859d3e634df7790c05b3410dd334bee5edf00fc2061f1f8c6a"
+  }
+}

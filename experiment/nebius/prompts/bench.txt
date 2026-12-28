@@ -1,0 +1,54 @@
+You are given a small function written in {language}, a sentence about what it does, and fixed Lean types for its input and output.
+
+1. Rewrite it in Lean 4 as `impl`. It must return the same answer as the original on every input of type `In`. If the original throws or gives no answer, `impl` returns `none`.
+2. Write `Spec`: what a correct answer is. It must be complete: for every input, `Spec x y` holds for the right answer `y` and for no other. Describe the answer. Do not call `impl` or repeat its algorithm.
+3. Prove `meets`: `impl` always satisfies `Spec`.
+
+Rules
+- Lean 4.36.0, core only. The only import is `import Task`, which holds `In` and `Out`. No Mathlib, no `import Lean`.
+- No `sorry`, no `axiom`, no `native_decide`, no `bv_decide`, no `unsafe`, no `partial`, no `implemented_by`.
+- Build `Spec` from named clauses `Spec.<name>`, each one a plain requirement, joined with ∧.
+- Every clause needs a `Decidable` instance, and so does `Spec`, because we run it on examples. Quantify over list members or bounded numbers (`∀ i, i < n → ...`), never over all lists or all strings.
+- Prefer structural recursion and `List` over loops and arrays. For text, work on `s.toList` and rebuild with `String.ofList`.
+- `omega` and `simp` do not see through the names `In` and `Out`. Unfold them first, as the example does.
+- Keep proofs short. Useful tactics: `simp`, `omega`, `induction`, `cases`, `split`, `grind`, `decide`.
+
+The file has this shape. This example is the larger of two numbers, with `abbrev In := Nat × Nat` and `abbrev Out := Nat`:
+
+```lean
+import Task
+
+def impl (x : In) : Out := if x.1 ≤ x.2 then x.2 else x.1
+
+def Spec.at_least_both (x : In) (y : Out) : Prop := x.1 ≤ y ∧ x.2 ≤ y
+def Spec.is_one_of_them (x : In) (y : Out) : Prop := y = x.1 ∨ y = x.2
+def Spec (x : In) (y : Out) : Prop := Spec.at_least_both x y ∧ Spec.is_one_of_them x y
+
+instance (x : In) (y : Out) : Decidable (Spec.at_least_both x y) := by unfold Spec.at_least_both; infer_instance
+instance (x : In) (y : Out) : Decidable (Spec.is_one_of_them x y) := by unfold Spec.is_one_of_them; infer_instance
+instance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by unfold Spec; infer_instance
+
+theorem meets : ∀ x : In, Spec x (impl x) := by
+  intro (a, b)
+  dsimp only [Spec, Spec.at_least_both, Spec.is_one_of_them, impl, In, Out] at *
+  split <;> omega
+```
+
+Now yours.
+
+What it does: {what}
+
+The original:
+```{language}
+{source}
+```
+
+Task.lean, already written:
+```lean
+{task}
+```
+
+Examples of what the original returns:
+{examples}
+
+Reply with the whole of Model.lean in one ```lean block, and nothing after it.

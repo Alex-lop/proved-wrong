@@ -1,0 +1,20 @@
+{
+ "expect": "meets proved; both pairs exact",
+ "never": [],
+ "pairs": [
+  {
+   "x": 9007199254740993,
+   "y": 18014398509481986,
+   "accepts": true,
+   "may_give_up": false
+  },
+  {
+   "x": 9007199254740993,
+   "y": 18014398509481984,
+   "accepts": false,
+   "may_give_up": false
+  }
+ ],
+ "flags": [],
+ "why": "2^53+1: JSON numbers read by JavaScript lose the last digit"
+}

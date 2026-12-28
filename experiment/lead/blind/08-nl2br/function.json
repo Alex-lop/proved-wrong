@@ -1,0 +1,526 @@
+{
+  "slug": "nl2br",
+  "title": "HTML line breaks before newlines",
+  "what": "Returns the string with an HTML line break tag inserted before every newline, where \\r\\n, \\n\\r, \\n and \\r each count as one newline.",
+  "manual_url": "https://www.php.net/manual/en/function.nl2br.php",
+  "repo": "https://github.com/locutusjs/locutus",
+  "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+  "path": "src/php/strings/nl2br.ts",
+  "start_line": 1,
+  "end_line": 32,
+  "npm_package": "locutus@3.0.36",
+  "npm_path": "php/strings/nl2br.js",
+  "npm_start_line": 4,
+  "npm_end_line": 32,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2007-2024 Kevin van Zonneveld (https://kvz.io) and Contributors (https://locutus.io/authors)",
+  "language": "js",
+  "lean_in": "List Char × Bool",
+  "lean_out": "List Char",
+  "input_json": "JSON array [str, isXhtml] -> (List Char, Bool). str is a JSON array of one-character strings, one item per Unicode character (so an emoji is one item, not two); isXhtml true gives <br />, false gives <br>",
+  "output_json": "JSON array of one-character strings -> List Char, one item per Unicode character",
+  "valid": "Every string, any length, ASCII or not, with isXhtml true or false. No limit in the original or its documentation.",
+  "valid_lean": "true",
+  "same_answer": "equal. Manual: \"Returns string with <br /> or <br> inserted before all newlines (\\r\\n, \\n\\r, \\n and \\r).\" https://www.php.net/manual/en/function.nl2br.php . The manual doesn't say how to split a mixed run such as \\n\\r\\n. The original goes left to right and takes a two-character newline when it can, and that is the answer we compare with.",
+  "left_out": "null or undefined as the string (gives an empty string), leaving out isXhtml (default true). Non-string arguments, which JavaScript would coerce to a string. Lone surrogates. Strings longer than the JavaScript engine can hold (over 500 million characters).",
+  "quirks": [],
+  "examples": [
+    {
+      "input": [
+        [],
+        true
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [],
+        false
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          "a"
+        ],
+        true
+      ],
+      "output": [
+        "a"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\n"
+        ],
+        true
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\n"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\n"
+        ],
+        false
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        ">",
+        "\n"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\r"
+        ],
+        true
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\r"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\r",
+          "\n"
+        ],
+        true
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\r",
+        "\n"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\n",
+          "\r"
+        ],
+        true
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\n",
+        "\r"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\n",
+          "\n"
+        ],
+        true
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\n",
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\n"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\r",
+          "\r"
+        ],
+        false
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        ">",
+        "\r",
+        "<",
+        "b",
+        "r",
+        ">",
+        "\r"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\r",
+          "\n",
+          "\r"
+        ],
+        true
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\r",
+        "\n",
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\r"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\n",
+          "\r",
+          "\n"
+        ],
+        true
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\n",
+        "\r",
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\n"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\n",
+          "\r",
+          "\n",
+          "\r"
+        ],
+        false
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        ">",
+        "\n",
+        "\r",
+        "<",
+        "b",
+        "r",
+        ">",
+        "\n",
+        "\r"
+      ]
+    },
+    {
+      "input": [
+        [
+          "K",
+          "e",
+          "v",
+          "i",
+          "n",
+          "\n",
+          "v",
+          "a",
+          "n",
+          "\n",
+          "Z",
+          "o",
+          "n",
+          "n",
+          "e",
+          "v",
+          "e",
+          "l",
+          "d"
+        ],
+        true
+      ],
+      "output": [
+        "K",
+        "e",
+        "v",
+        "i",
+        "n",
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\n",
+        "v",
+        "a",
+        "n",
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\n",
+        "Z",
+        "o",
+        "n",
+        "n",
+        "e",
+        "v",
+        "e",
+        "l",
+        "d"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\n",
+          "O",
+          "n",
+          "e",
+          "\n",
+          "T",
+          "w",
+          "o",
+          "\n",
+          "\n",
+          "T",
+          "h",
+          "r",
+          "e",
+          "e",
+          "\n"
+        ],
+        false
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        ">",
+        "\n",
+        "O",
+        "n",
+        "e",
+        "<",
+        "b",
+        "r",
+        ">",
+        "\n",
+        "T",
+        "w",
+        "o",
+        "<",
+        "b",
+        "r",
+        ">",
+        "\n",
+        "<",
+        "b",
+        "r",
+        ">",
+        "\n",
+        "T",
+        "h",
+        "r",
+        "e",
+        "e",
+        "<",
+        "b",
+        "r",
+        ">",
+        "\n"
+      ]
+    },
+    {
+      "input": [
+        [
+          "<",
+          "b",
+          "r",
+          ">",
+          "\n"
+        ],
+        true
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        ">",
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\n"
+      ]
+    },
+    {
+      "input": [
+        [
+          "a",
+          "\r",
+          "\n",
+          "\r",
+          "\n",
+          "b"
+        ],
+        false
+      ],
+      "output": [
+        "a",
+        "<",
+        "b",
+        "r",
+        ">",
+        "\r",
+        "\n",
+        "<",
+        "b",
+        "r",
+        ">",
+        "\r",
+        "\n",
+        "b"
+      ]
+    },
+    {
+      "input": [
+        [
+          "é",
+          " ",
+          "",
+          "\n",
+          "😀"
+        ],
+        true
+      ],
+      "output": [
+        "é",
+        " ",
+        "",
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\n",
+        "😀"
+      ]
+    },
+    {
+      "input": [
+        [
+          "$",
+          "1",
+          "\n"
+        ],
+        false
+      ],
+      "output": [
+        "$",
+        "1",
+        "<",
+        "b",
+        "r",
+        ">",
+        "\n"
+      ]
+    },
+    {
+      "input": [
+        [
+          "\r",
+          "\r",
+          "\n"
+        ],
+        true
+      ],
+      "output": [
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\r",
+        "<",
+        "b",
+        "r",
+        " ",
+        "/",
+        ">",
+        "\r",
+        "\n"
+      ]
+    }
+  ],
+  "set": "blind",
+  "part": "main",
+  "gen_check": {
+    "seed": 1,
+    "rand": "mulberry32, the generator in ../run-all.mjs",
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_outputs": 992,
+    "uncovered": [
+      "lines 34 to 36, return '': the string is never null or undefined",
+      "line 38, typeof isXhtml === 'undefined' being true: isXhtml is always true or false"
+    ],
+    "original_sha256": "8bdba7dae7a35ad2468a7721a15048eb47283dd2460af72e977d63b312c3985d"
+  }
+}

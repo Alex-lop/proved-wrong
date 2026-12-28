@@ -1,0 +1,358 @@
+{
+  "slug": "array-move",
+  "title": "Move one item to a new place (array-move)",
+  "what": "It moves one item of a list to a new position and shifts the others to make room, like dragging a song in a playlist. Negative positions count from the end, and if there is no item at the starting position, nothing changes.",
+  "repo": "sindresorhus/array-move",
+  "commit": "eb93aa311a97bb9b40e96440e05c9121021c9130",
+  "path": "index.js",
+  "start_line": 1,
+  "end_line": 16,
+  "license": "MIT",
+  "copyright": "Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)",
+  "language": "js",
+  "lean_in": "List String × Int × Int",
+  "lean_out": "List String",
+  "input_json": "[list, [from, to]]",
+  "output_json": "the new list",
+  "domain_limits": "Any list of strings and any two whole numbers. The adapter calls arrayMoveImmutable. The weak spec is stated for valid indexes (0 <= from, to < length); the Lean rewrite follows the original for the others.",
+  "popularity": "array-move: 486,891 npm downloads for 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28).",
+  "weak_spec": "For valid positions: the result has exactly the same items as before, none lost and none added, and the moved item is now at the position you asked for.",
+  "cheat": {
+    "input": [
+      [
+        "Ann",
+        "Bob",
+        "Cy",
+        "Dee"
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "true": [
+      "Dee",
+      "Ann",
+      "Bob",
+      "Cy"
+    ],
+    "wrong": [
+      "Dee",
+      "Cy",
+      "Bob",
+      "Ann"
+    ]
+  },
+  "why_it_matters": "You move one person to the front of the line and everyone behind them gets shuffled, and the proof still says it is correct. The spec forgot to say that the others keep their order.",
+  "quirks": [
+    "A target below -length is not rejected: moving index 0 of [a,b,c] to -4 gives [b,a,c], because the leftover -1 is counted from the end of the already shortened list. Far below, it clamps to the front.",
+    "A target past the end is clamped, so the item goes last.",
+    "An invalid from-index changes nothing and raises no error.",
+    "A target of -1 means the last place after the move, not one before the last.",
+    "The pinned commit is newer than npm 4.0.0; the only difference is a local variable name in arrayMoveImmutable (array reused instead of newArray)."
+  ],
+  "examples": [
+    {
+      "input": [
+        [
+          "Ann",
+          "Bob",
+          "Cy",
+          "Dee"
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "output": [
+        "Dee",
+        "Ann",
+        "Bob",
+        "Cy"
+      ]
+    },
+    {
+      "input": [
+        [
+          "Ann",
+          "Bob",
+          "Cy",
+          "Dee"
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "output": [
+        "Bob",
+        "Cy",
+        "Dee",
+        "Ann"
+      ]
+    },
+    {
+      "input": [
+        [
+          "Ann",
+          "Bob",
+          "Cy",
+          "Dee"
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "output": [
+        "Ann",
+        "Cy",
+        "Bob",
+        "Dee"
+      ]
+    },
+    {
+      "input": [
+        [
+          "Ann",
+          "Bob",
+          "Cy",
+          "Dee"
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "output": [
+        "Ann",
+        "Bob",
+        "Cy",
+        "Dee"
+      ]
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "output": [
+        "b",
+        "c",
+        "a"
+      ]
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "output": [
+        "c",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          0,
+          -4
+        ]
+      ],
+      "output": [
+        "b",
+        "a",
+        "c"
+      ]
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          0,
+          99
+        ]
+      ],
+      "output": [
+        "b",
+        "c",
+        "a"
+      ]
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "output": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          -4,
+          0
+        ]
+      ],
+      "output": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "input": [
+        [],
+        [
+          0,
+          0
+        ]
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          "a"
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "output": [
+        "a"
+      ]
+    },
+    {
+      "input": [
+        [
+          "a",
+          "a",
+          "b"
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "output": [
+        "b",
+        "a",
+        "a"
+      ]
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          1000000,
+          -1000000
+        ]
+      ],
+      "output": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          0,
+          -1000000
+        ]
+      ],
+      "output": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "output": [
+        "b",
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "valid": "Every input is valid. Any two whole numbers are allowed as positions: a from-index that doesn't exist changes nothing, a target past the end puts the item last, and a target below -length is counted from the end of the shortened list, or is the front if that is still too low. Numbers above 2^53 get rounded in JavaScript, but that can't change the answer: they are far outside any list either way.",
+  "valid_lean": "true",
+  "same_answer": "equal",
+  "left_out": [
+    "Whether the result is a new array. The original copies the list and leaves its argument unchanged; the run checked that on every input.",
+    "arrayMoveMutable called directly (it changes its argument). It's only run through arrayMoveImmutable.",
+    "Broken surrogate pairs in the strings: a Lean String can't hold them."
+  ],
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_inputs": 1762,
+    "distinct_outputs": 935,
+    "uncovered": [],
+    "original_sha256": "9f7cdd63119981e4cc5c9d56ee402073b17dade1c1d2af085a49632302feeba9"
+  }
+}

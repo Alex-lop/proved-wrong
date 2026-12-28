@@ -1,0 +1,252 @@
+{
+  "slug": "list-difference",
+  "title": "Remove blocked items from a list (arr-diff)",
+  "what": "It returns the first list without any item that appears in the second list.",
+  "repo": "jonschlinkert/arr-diff",
+  "commit": "ea84b7d68a26c29bd9c8715879f6714a0986752f",
+  "path": "index.js",
+  "start_line": 10,
+  "end_line": 47,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2014-2017, Jon Schlinkert",
+  "language": "js",
+  "lean_in": "List Nat × List Nat",
+  "lean_out": "List Nat",
+  "input_json": "[list, blocked list], for example [[1,2],[2]].",
+  "output_json": "[number,...]: what is left.",
+  "domain_limits": "Exactly two lists of whole numbers under 2^53.",
+  "popularity": "arr-diff: 13,955,360 npm downloads for 2026-12-20 to 2026-12-26 (api.npmjs.org, read 2026-12-28).",
+  "weak_spec": "No blocked item is in the result, everything in the result came from the first list, and every item of the first list that is not blocked is in the result.",
+  "cheat": {
+    "input": [
+      [
+        20,
+        20,
+        50,
+        99
+      ],
+      [
+        99
+      ]
+    ],
+    "true": [
+      20,
+      20,
+      50
+    ],
+    "wrong": [
+      50,
+      20
+    ]
+  },
+  "why_it_matters": "Read the list as payments and 99 as the one to cancel: a real $20 payment vanishes and the order flips, yet all three rules hold. The spec talks about which values are present, not how many of each or in what order.",
+  "quirks": [
+    "Duplicates in the first list are kept, so this is not a true set difference.",
+    "With a single argument it returns the very same array object, not a copy; with a second argument that is not a list it returns a copy with nothing removed.",
+    "It compares with ===, so NaN can never be removed."
+  ],
+  "examples": [
+    {
+      "input": [
+        [
+          20,
+          20,
+          50,
+          99
+        ],
+        [
+          99
+        ]
+      ],
+      "output": [
+        20,
+        20,
+        50
+      ]
+    },
+    {
+      "input": [
+        [],
+        []
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [],
+        [
+          1
+        ]
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        []
+      ],
+      "output": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          3,
+          1,
+          2,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "output": [
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "output": [
+        1,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          5
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "output": []
+    },
+    {
+      "input": [
+        [
+          0,
+          1000000
+        ],
+        [
+          0
+        ]
+      ],
+      "output": [
+        1000000
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "output": [
+        2,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          4,
+          4,
+          4
+        ],
+        []
+      ],
+      "output": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "input": [
+        [
+          9007199254740991,
+          9007199254740990
+        ],
+        [
+          9007199254740990
+        ]
+      ],
+      "output": [
+        9007199254740991
+      ]
+    }
+  ],
+  "valid": "Every number in both lists is under 2^53 (9007199254740992). The README says it works \"using strict equality for comparisons\" (https://github.com/jonschlinkert/arr-diff/blob/ea84b7d68a26c29bd9c8715879f6714a0986752f/README.md), and from 2^53 on, different whole numbers become the same JavaScript number (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER). A real run shows it: list [9007199254740993] with blocked [9007199254740992] gives [].",
+  "valid_lean": "x.1.all (fun n => n < 9007199254740992) && x.2.all (fun n => n < 9007199254740992)",
+  "same_answer": "equal",
+  "same_answer_why": "Repeats and order count. The README says \"Returns an array with only the unique values from the first array\", which can be read as dropping repeats, but the project's own tests keep them: \"assert.deepEqual(diff(['x', 'x'], ['a', 'b', 'c']), ['x', 'x']);\" https://github.com/jonschlinkert/arr-diff/blob/ea84b7d68a26c29bd9c8715879f6714a0986752f/test.js",
+  "left_out": [
+    "Calls with one list, or with three or more: the type has exactly two.",
+    "A second argument that isn't a list (the original returns a copy of the first list).",
+    "Items that aren't whole numbers, such as NaN or strings."
+  ],
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 2000,
+    "none": 0,
+    "distinct_inputs": 1436,
+    "distinct_outputs": 572,
+    "uncovered": [
+      "original.js lines 28-30, `if (!Array.isArray(two)) { return one.slice(); }`: the second argument is always a list here."
+    ],
+    "original_sha256": "71b84a0b3b9392dc0789b99b77eefca851678c4228ddfa2584f0b7b145bebdc8"
+  }
+}

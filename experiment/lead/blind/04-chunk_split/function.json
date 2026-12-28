@@ -1,0 +1,1094 @@
+{
+  "slug": "chunk_split",
+  "title": "Split text into chunks with a separator",
+  "what": "Splits each line of the text into chunks of the given number of characters (the last chunk of a line may be shorter), adds the separator after every chunk, and also puts the separator in place of every line break character (line feed, carriage return, U+2028, U+2029). A length of 0 means 76, an empty separator means a carriage return and line feed, and a negative length gives no answer.",
+  "manual_url": "https://www.php.net/manual/en/function.chunk-split.php",
+  "repo": "https://github.com/locutusjs/locutus",
+  "commit": "0f8ed0e29dd1d8073a718d4c2226a330eb9c4e46",
+  "path": "src/php/strings/chunk_split.ts",
+  "start_line": 1,
+  "end_line": 22,
+  "npm_package": "locutus@3.0.36",
+  "npm_path": "php/strings/chunk_split.js",
+  "npm_start_line": 4,
+  "npm_end_line": 22,
+  "license": "MIT",
+  "copyright": "Copyright (c) 2007-2024 Kevin van Zonneveld (https://kvz.io) and Contributors (https://locutus.io/authors)",
+  "language": "js",
+  "lean_in": "List Char × Int × List Char",
+  "lean_out": "Option (List Char)",
+  "input_json": "JSON array [body, [chunklen, end]] -> (List Char, Int, List Char): a triple is a pair whose second half is a pair. body and end are arrays of one-character strings, one item per Unicode character (so an emoji is one item, not two)",
+  "output_json": "{\"some\": JSON array of one-character strings} -> some, null (JavaScript returned false) -> none",
+  "valid": "body: every character at most U+FFFF; chunklen: any whole number from -9007199254740991 to 9007199254740991; end: any string. Reason for the body limit: the original cuts with new RegExp(`.{0,${parsedChunklen}}`, 'g'), without the u flag, so a character above U+FFFF counts as two and can be cut in half (\"😀\" with length 1 and end \"*\" gives \"\\ud83d*\\ude00*\", which is not text). Reason for the length limit: the original reads the length with Number.parseInt(String(chunklen ?? 76), 10); JavaScript numbers are exact only up to 9007199254740991, and from 10^21 on String gives \"1e+21\", which is read as 1. The body rule is kept simple on purpose: it also leaves out some bodies with a character above U+FFFF that happen not to be cut",
+  "left_out": "Leaving out chunklen (default 76) or end (default \"\\r\\n\"); both must be given. Non-string arguments, which JavaScript would coerce to a string. Broken surrogate halves, which a Lean Char cannot hold. Strings longer than the JavaScript engine can hold (over 500 million characters).",
+  "quirks": [
+    "The manual says a ValueError is thrown if the length is less than 1. The JavaScript returns false for negative lengths, but treats length 0 as 76.",
+    "The manual says an empty separator leaves the string unchanged. The JavaScript uses \"\\r\\n\" instead of an empty separator.",
+    "Each line feed, carriage return, U+2028 and U+2029 in the body is replaced by the separator and starts a new chunk, because the regular expression uses a dot. The manual describes nothing like that.",
+    "The manual says the separator also comes after the last chunk. That holds here for a non-empty body, but an empty body gives an empty string."
+  ],
+  "examples": [
+    {
+      "input": [
+        [],
+        [
+          1,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": {
+        "some": []
+      }
+    },
+    {
+      "input": [
+        [],
+        [
+          0,
+          []
+        ]
+      ],
+      "output": {
+        "some": []
+      }
+    },
+    {
+      "input": [
+        [
+          "a"
+        ],
+        [
+          1,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "*"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          1,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "*",
+          "b",
+          "*"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "H",
+          "e",
+          "l",
+          "l",
+          "o",
+          " ",
+          "w",
+          "o",
+          "r",
+          "l",
+          "d",
+          "!"
+        ],
+        [
+          1,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "H",
+          "*",
+          "e",
+          "*",
+          "l",
+          "*",
+          "l",
+          "*",
+          "o",
+          "*",
+          " ",
+          "*",
+          "w",
+          "*",
+          "o",
+          "*",
+          "r",
+          "*",
+          "l",
+          "*",
+          "d",
+          "*",
+          "!",
+          "*"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "H",
+          "e",
+          "l",
+          "l",
+          "o",
+          " ",
+          "w",
+          "o",
+          "r",
+          "l",
+          "d",
+          "!"
+        ],
+        [
+          10,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "H",
+          "e",
+          "l",
+          "l",
+          "o",
+          " ",
+          "w",
+          "o",
+          "r",
+          "l",
+          "*",
+          "d",
+          "!",
+          "*"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "H",
+          "e",
+          "l",
+          "l",
+          "o",
+          " ",
+          "w",
+          "o",
+          "r",
+          "l",
+          "d",
+          "!"
+        ],
+        [
+          12,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "H",
+          "e",
+          "l",
+          "l",
+          "o",
+          " ",
+          "w",
+          "o",
+          "r",
+          "l",
+          "d",
+          "!",
+          "*"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "H",
+          "e",
+          "l",
+          "l",
+          "o",
+          " ",
+          "w",
+          "o",
+          "r",
+          "l",
+          "d",
+          "!"
+        ],
+        [
+          100,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "H",
+          "e",
+          "l",
+          "l",
+          "o",
+          " ",
+          "w",
+          "o",
+          "r",
+          "l",
+          "d",
+          "!",
+          "*"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          0,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "b",
+          "c",
+          "*"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          -1,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          2,
+          []
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "b",
+          "\r",
+          "\n",
+          "c",
+          "d",
+          "\r",
+          "\n",
+          "e",
+          "f",
+          "\r",
+          "\n"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "\n",
+          "c",
+          "d"
+        ],
+        [
+          3,
+          [
+            "|"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "b",
+          "|",
+          "|",
+          "c",
+          "d",
+          "|"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "\r",
+          "\n",
+          "c",
+          "d"
+        ],
+        [
+          2,
+          [
+            "|"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "b",
+          "|",
+          "|",
+          "|",
+          "c",
+          "d",
+          "|"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "\n"
+        ],
+        [
+          1,
+          [
+            "|"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "|"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "\n",
+          "\n"
+        ],
+        [
+          1,
+          [
+            "|"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "|",
+          "|"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          3,
+          [
+            "-",
+            "-"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "b",
+          "c",
+          "-",
+          "-",
+          "d",
+          "e",
+          "f",
+          "-",
+          "-"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a"
+        ],
+        [
+          0,
+          [
+            "|"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "|",
+          "a",
+          "a",
+          "a",
+          "a",
+          "|"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          -2147483648,
+          [
+            "|"
+          ]
+        ]
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        [
+          "a",
+          " ",
+          "b",
+          " ",
+          "c"
+        ],
+        [
+          5,
+          [
+            "|"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "|",
+          "|",
+          "b",
+          "|",
+          "|",
+          "c",
+          "|"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "",
+          "b"
+        ],
+        [
+          5,
+          [
+            "|"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "",
+          "b",
+          "|"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "é",
+          "€"
+        ],
+        [
+          1,
+          [
+            "😀"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "é",
+          "😀",
+          "€",
+          "😀"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "\n"
+        ],
+        [
+          5,
+          []
+        ]
+      ],
+      "output": {
+        "some": [
+          "\r",
+          "\n"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          9007199254740991,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "b",
+          "c",
+          "*"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          4294967297,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "b",
+          "c",
+          "*"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          -9007199254740991,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        [
+          "\n",
+          "a",
+          "b"
+        ],
+        [
+          2,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "*",
+          "a",
+          "b",
+          "*"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b",
+          "\n"
+        ],
+        [
+          2,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "b",
+          "*",
+          "*"
+        ]
+      }
+    },
+    {
+      "input": [
+        [],
+        [
+          -1,
+          [
+            "*"
+          ]
+        ]
+      ],
+      "output": null
+    },
+    {
+      "input": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          1,
+          [
+            "$",
+            "&"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "$",
+          "&",
+          "b",
+          "$",
+          "&"
+        ]
+      }
+    },
+    {
+      "input": [
+        [
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a"
+        ],
+        [
+          0,
+          [
+            "|"
+          ]
+        ]
+      ],
+      "output": {
+        "some": [
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "|"
+        ]
+      }
+    }
+  ],
+  "set": "blind",
+  "part": "main",
+  "valid_lean": "x.1.all (fun c => decide (c.toNat < 65536)) && decide (-9007199254740992 < x.2.1) && decide (x.2.1 < 9007199254740992)",
+  "same_answer": "equal",
+  "gen_check": {
+    "seed": 1,
+    "runs": 2000,
+    "answered": 1691,
+    "none": 309,
+    "distinct_outputs": 953,
+    "uncovered": [
+      "`?? 76`: only runs when chunklen is null or undefined, which an Int never is",
+      "`?? []`: only runs when match finds nothing, but .{0,n} always matches at least the empty string"
+    ],
+    "original_sha256": "1ea95e24da1dfec400580c854d6f23a92aa238e1bdcfcd0be09d27d3433092b9",
+    "rng": "mulberry32, as in blind/run-all.mjs",
+    "node": "node:26-alpine",
+    "pairs_sha256": "bb541bfabf78e4c538817bad881a9af91c60c4f9cda5f2588981ed15ad8d8ec4",
+    "distinct_inputs": 1359
+  }
+}

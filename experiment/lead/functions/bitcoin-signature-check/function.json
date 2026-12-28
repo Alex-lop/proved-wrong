@@ -1,0 +1,420 @@
+{
+ "slug": "bitcoin-signature-check",
+ "title": "Bitcoin signature check: same signature, second spelling",
+ "what": "It checks that the bytes of a Bitcoin signature are laid out in the one strictly allowed way.",
+ "repo": "bitcoinjs/bip66",
+ "commit": "08169640fc2d9a5f4007f7a4493a2f4627c07cfc",
+ "path": "src/cjs/index.cjs",
+ "start_line": 7,
+ "end_line": 49,
+ "license": "MIT",
+ "copyright": "Copyright (c) 2015 Daniel Cousens",
+ "language": "js",
+ "lean_in": "List UInt8",
+ "lean_out": "Bool",
+ "input_json": "JSON array of whole numbers 0-255, same order as the Lean List UInt8",
+ "output_json": "true or false",
+ "domain_limits": "Any list of bytes, any length (fewer than 8 or more than 72 is always refused).",
+ "popularity": "bip66: 479,831 npm downloads (all versions) in 2026-12-20..2026-12-26 (api.npmjs.org, read 2026-12-28); this version, v2.0.0, had 124,848 in the 7 days to 2026-12-28",
+ "weak_spec": "Every signature that the package's own encoder produces is accepted. If the answer is yes, the bytes are 48, the correct total length, then two numbers, each written as 2, a correct non-zero length and that many bytes, neither number negative, with nothing left over.",
+ "cheat": {
+  "input": [
+   48,
+   7,
+   2,
+   2,
+   0,
+   1,
+   2,
+   1,
+   1
+  ],
+  "true": false,
+  "wrong": true
+ },
+ "why_it_matters": "The first number is 1 written as 0,1, with a useless zero in front. The original refuses it. The wrong answer accepts a second spelling of the same signature. In early Bitcoin, second spellings let strangers change a payment's ID without breaking it (transaction malleability). The BIP66 rule was made mainly so that nodes agree on which signatures are valid, and it also closed this gap.",
+ "quirks": [
+  "original.js is the whole file (115 lines) with nothing added, because the weak spec talks about the package's encode, which is in the same file at lines 84-115. start_line and end_line mark check and its helper.",
+  "The encoder clause means the encoder has to be modelled in Lean too. It only accepts numbers of 1 to 33 bytes that are not negative and not padded.",
+  "The last byte of a real Bitcoin signature (SIGHASH) must be cut off before calling, as the file's own comment says.",
+  "Inputs shorter than 8 or longer than 72 bytes are always refused.",
+  "It checks layout only. It never checks that the signature is mathematically valid, so yes does not mean 'signed'.",
+  "src/cjs/index.cjs is compiled from TypeScript but is committed in the repo and is the published npm main file. Here it is saved as original.js.",
+  "A demo can show the pair: [48,6,2,1,1,2,1,1] is accepted, the padded one is not."
+ ],
+ "examples": [
+  {
+   "input": [
+    48,
+    7,
+    2,
+    2,
+    0,
+    1,
+    2,
+    1,
+    1
+   ],
+   "output": false
+  },
+  {
+   "input": [],
+   "output": false
+  },
+  {
+   "input": [
+    48,
+    6,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    48,
+    6,
+    2,
+    1,
+    0,
+    2,
+    1,
+    0
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    48,
+    6,
+    2,
+    1,
+    128,
+    2,
+    1,
+    1
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    48,
+    7,
+    2,
+    2,
+    0,
+    128,
+    2,
+    1,
+    1
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    48,
+    7,
+    2,
+    1,
+    1,
+    2,
+    2,
+    0,
+    1
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    48,
+    7,
+    2,
+    1,
+    1,
+    2,
+    2,
+    0,
+    128
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    48,
+    6,
+    2,
+    1,
+    1,
+    2,
+    1
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    49,
+    6,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    48,
+    5,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    48,
+    6,
+    2,
+    0,
+    2,
+    2,
+    1,
+    1
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    48,
+    6,
+    2,
+    1,
+    1,
+    2,
+    0,
+    1
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    48,
+    7,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    9
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    48,
+    6,
+    2,
+    255,
+    1,
+    2,
+    1,
+    1
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    48,
+    70,
+    2,
+    33,
+    0,
+    200,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    2,
+    33,
+    0,
+    200,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "output": true
+  },
+  {
+   "input": [
+    48,
+    71,
+    2,
+    34,
+    0,
+    200,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    2,
+    33,
+    0,
+    200,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "output": false
+  },
+  {
+   "input": [
+    48,
+    6,
+    2,
+    1,
+    1,
+    2,
+    1,
+    128
+   ],
+   "output": false
+  }
+ ],
+ "valid": "Every list of bytes. The file checks the length and every layout byte itself, so nothing has to be ruled out.",
+ "valid_lean": "true",
+ "same_answer": "equal",
+ "left_out": "Why a signature was refused: the file's internal helper names a reason, but check only returns yes or no. The file's decode and encode functions are not part of this one.",
+ "gen_check": {
+  "seed": 1,
+  "runs": 2000,
+  "answered": 2000,
+  "none": 0,
+  "distinct_outputs": 2,
+  "uncovered": [
+   "decode (line 57 of original.js) and encode (line 91): other functions in the same file, which check never calls"
+  ],
+  "original_sha256": "03c1813f9e9c812a3c400521604ca1fbaa4860e67d22e1a4687c2fbf0329777e"
+ }
+}

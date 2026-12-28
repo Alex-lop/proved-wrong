@@ -1,8 +1,11 @@
 # Other people's code in this repo
 
 `original.js` in each folder is the project's own code, with its licence next to it. We added a header that says where it's from and, where a file
-needed it to load, an export line. We didn't change any of its logic. For the blind 12 it's the JavaScript that npm's
-`locutus` 3.0.36 ships, built from the TypeScript file in the table. `adapter.js`, `gen.js` and `function.json` are ours.
+needed it to load, an export line or a small stand-in for something it imports. Those lines are marked "added by us". We didn't change the project's
+own lines. For the blind 12 it's the JavaScript that npm's `locutus` 3.0.36 ships, built from the TypeScript file in the table. `adapter.js`, `gen.js`
+and `function.json` are ours.
+
+The judge reads the projects' own documentation. We didn't copy those pages: `experiment/skeptic/DOCS.tsv` has the address and the hash of each one.
 
 | Folder | From | File | Licence | Copyright |
 |---|---|---|---|---|
