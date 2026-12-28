@@ -2,8 +2,9 @@
 
 `original.js` in each folder is the project's own code, with its licence next to it. We added a header that says where it's from and, where a file
 needed it to load, an export line or a small stand-in for something it imports. Those lines are marked "added by us". We didn't change the project's
-own lines. For the blind 12 it's the JavaScript that npm's `locutus` 3.0.36 ships, built from the TypeScript file in the table. `adapter.js`, `gen.js`
-and `function.json` are ours.
+own lines. Some folders hold more files from the same project that `original.js` needs (`internal/`, `last.js`, `_setup.js`, `ascending.js`,
+`permute.js`, `sort.js`), under the same licence. For the blind 12 it's the JavaScript that npm's `locutus` 3.0.36 ships, built
+from the TypeScript file in the table. `adapter.js`, `gen.js` and `function.json` are ours.
 
 The judge reads the projects' own documentation. We didn't copy those pages: `experiment/skeptic/DOCS.tsv` has the address and the hash of each one.
 
@@ -53,5 +54,6 @@ The judge reads the projects' own documentation. We didn't copy those pages: `ex
 | `experiment/lead/functions/bitcoin-change` | [bitcoinjs/coinselect](https://github.com/bitcoinjs/coinselect/tree/b6fda8c355c4f6ed78162f781b2ee4ddbace663a) | `utils.js` | MIT | Copyright (c) 2018 Daniel Cousens |
 | `experiment/lead/functions/rank-with-ties` | [d3/d3-array](https://github.com/d3/d3-array/tree/24c015e4d894ee44af6cf6a2cc9e300b1885b0d9) | `src/rank.js` | ISC | Copyright 2010-2026 Mike Bostock |
 | `experiment/lead/functions/swiss-rounding` | [ikr/money-math](https://github.com/ikr/money-math/tree/af683318ee28f837b7bfe5fa569cf7699b589afb) | `money.js` | MIT | Copyright (c) 2012-2015 Ivan Krechetov |
+| `experiment/lead/functions/swiss-rounding/node_modules/jsbn` | [andyperlitch/jsbn](https://github.com/andyperlitch/jsbn), version 1.1.0 from npm | `index.js` | MIT-style, see its `LICENSE` | Copyright (c) 2003-2005 Tom Wu |
 | `experiment/lead/functions/page-buttons` | [DataTables/DataTables](https://github.com/DataTables/DataTables/tree/f60c41290255c3fcab38999161f9529226b655c9) | `media/js/jquery.dataTables.js` | MIT | Copyright (c) 2008-present, SpryMedia Limited |
 | `experiment/mbpp/tasks.json` | [google-research/mbpp](https://github.com/google-research/google-research/tree/master/mbpp) | `sanitized-mbpp.json` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) | Austin et al. 2021, Google Research. We took 104 tasks, shortened the start of the descriptions, wrote the tests as JSON and added each parameter's kind |
