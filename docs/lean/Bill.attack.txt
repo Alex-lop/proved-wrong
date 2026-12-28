@@ -1,0 +1,12 @@
+$ python3 -m proved_wrong attack docs/lean/Bill.lean   (Lean 4.36.0, 28 December 2026)
+Small changes to the right answer: 276 answers tried, 49 accepted.
+
+Your Spec accepts these answers, and impl gives another one. Paste a line under your file to check it:
+
+example : Spec (1, 2) (some [0, 1]) ∧ ((some [0, 1]) : Out) ≠ impl (1, 2) := by decide
+example : Spec (1, 3) (some [0, 1, 0]) ∧ ((some [0, 1, 0]) : Out) ≠ impl (1, 3) := by decide
+example : Spec (1, 5) (some [0, 1, 0, 0, 0]) ∧ ((some [0, 1, 0, 0, 0]) : Out) ≠ impl (1, 5) := by decide
+example : Spec (2, 2) (some [0, 2]) ∧ ((some [0, 2]) : Out) ≠ impl (2, 2) := by decide
+example : Spec (2, 3) (some [0, 2, 0]) ∧ ((some [0, 2, 0]) : Out) ≠ impl (2, 3) := by decide
+
+Whether they're wrong is your call: if another answer is fine too, the Spec is right.

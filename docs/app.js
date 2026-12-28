@@ -8,7 +8,7 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var cents = function (n) { return n + '¢'; }, same = function (a, b) { return a.join() === b.join(); };
   var num = function (n) { return n.toLocaleString('en-US'); };
-  var L = 0, since = 0, step, pick, moved = false, wasLie = false;
+  var TYPES = '-- These two types are ours.\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)', L = 0, since = 0, step, pick, moved = false, wasLie = false;
 
   /* even shares, extra cents first: only used to place the ring and name the code's own answer in step 2 */
   function split(c, n) { return Array.from({ length: n }, function (_, i) { return Math.floor(c / n) + (i < c % n ? 1 : 0); }); }
@@ -82,8 +82,8 @@
     var fair = Math.max.apply(null, pick) - Math.min.apply(null, pick) < 2;
     if (!L) {
       if (pick[0] === 100) return verdict(stamp('Accepted') + '<p class="big">The AI: you 100¢, Ana 0¢, Ben 0¢.</p><p class="more">Now you try. Drag the ring to the bottom and pay nothing.</p>');
-      verdict(stamp('Accepted', !fair) + '<p class="big">' + (pick[0] ? 'You pay ' + cents(pick[0]) + '. ' : 'You pay nothing. ') + (fair ? 'Fair, and the spec accepts it too.' : 'The spec accepts that too.') + '</p><p class="more">' + step.forgot + '</p>', !fair);
-      return button(step.fix, true, function () { go(L + 1); });
+      verdict(stamp('Accepted', !fair) + '<p class="big">' + (pick[0] ? 'You pay ' + cents(pick[0]) + '. ' : 'You pay nothing. ') + (fair ? 'That’s fair. But the spec accepts all the others, too.' : 'The spec accepts that too.') + '</p><p class="more">' + step.forgot + '</p>', !fair);
+      return button(fair ? 'Tell the AI its own answer is wrong' : step.fix, true, function () { go(L + 1); });
     }
     if (!game.accepts(pick)) verdict(stamp('Refused') + '<p class="big">You ' + cents(pick[0]) + ', Ana ' + cents(pick[1]) + ', Ben ' + cents(pick[2]) + '.</p><p class="more">That breaks a promise: ' + step.adds[0] + '</p>');
     else verdict(stamp('Accepted') + '<p class="big">' + (same(pick, game.right) ? 'That’s the AI’s answer now.' : 'Also fair.') + '</p><p class="more">It keeps every promise.</p>');
@@ -95,7 +95,7 @@
     return 'https://live.lean-lang.org/#code=' + encodeURIComponent('/- Your answer is the last theorem in this file. Wait until Lean has finished. Then no red mark on it means Lean agrees.\n   Change the numbers and Lean checks again. -/\n\n' + types + '\n\n/- From here on, the model wrote every line. -/\n\n' + ai.source.trim() + '\n\n/- The model’s file ends here. The rest is ours. -/\n\ntheorem yours : ' + (yes ? '' : '¬ ') + claim + ' := by ' + by + '\n#print axioms yours\n');
   }
   function say() {
-    $('ask').href = askLean(SAVED[step.saved], 'abbrev In := Nat × Nat\nabbrev Out := Option (List Nat)', 'Spec (100, 3) (some [' + pick.join(', ') + '])', game.accepts(pick), 'decide');
+    $('ask').href = askLean(SAVED[step.saved], TYPES, 'Spec (100, 3) (some [' + pick.join(', ') + '])', game.accepts(pick), 'decide');
     $('actions').innerHTML = ''; saySplit();
     var s = $('slide'); s.value = game.slider(pick); s.setAttribute('aria-valuetext', game.speak(pick)); $('slide-out').textContent = game.out(pick);
     [].forEach.call($('chips').querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', c.dataset.y === pick.join()); });
@@ -120,13 +120,13 @@
     tallyFrom = shown; goal = marks.filter(function (m) { return !m.want; }).length; if (first || n === 0) shown = goal; fellAt = performance.now();
     $('title').textContent = step.title; $('lede').innerHTML = step.lede; promises(); tally(); chips();
     var K = ['up', 'down', 'sq'];
-    $('lean').textContent = '-- The model wrote every line below. We changed nothing.\n\n' + SAVED[step.saved].source;
+    $('lean').textContent = TYPES + '\n\n-- The model wrote every line below. We changed nothing.\n\n' + SAVED[step.saved].source;
     $('legend').innerHTML = (goal > 6 ? game.legend : game.legend.slice(0, 2)).map(function (t, i) { return i === 1 && goal === marks.length ? '' : '<span><i class="k ' + K[i] + '"></i>' + t + '</span>'; }).join('');
     $('slide-label').textContent = game.label; $('slide').min = game.min; $('slide').max = game.max;
-    $('source').innerHTML = !n ? 'A saved run of ' + SAVED.real.model + ' on Nebius Token Factory: ' + SAVED.real.seconds + ' seconds, $' + SAVED.real.dollars + '. <a href="run.json">See the whole run</a>.'
-      : 'The same conversation, saved: ' + SAVED.repair.seconds + ' more seconds, $' + SAVED.repair.dollars + '. We told the model what its program answers and that its spec accepts it, then “No, that’s wrong.” Lean refused two tries and accepted the third. We ran this second round once. The proof that only the order can change, on any bill, was written by Claude, another AI. So was <a href="lean/Split.lean">a spec that settles the last cent</a>. <a href="run.json">See the whole run</a>.';
+    $('source').innerHTML = !n ? 'We asked DeepSeek V4 Pro four times to “split an amount of cents into n shares”. Two of the four programs make you pay it all. Lean accepted this one’s proof on the second try, and judged all 5,151 splits. <a href="run.json">See the whole run</a>.'
+      : 'The same conversation, saved. We told the model what its program answers and that its spec accepts it, then “No, that’s wrong.” Lean refused two tries and accepted the third. We ran this second round once. <a href="run.json">See the whole run</a>.';
     layout(); say();
-    if (!first) { $('title').focus({ preventScroll: true }); if ($('title').getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
+    if (!first) { $('title').focus({ preventScroll: true }); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
   }
   function move(y) { if (same(y, pick)) return; pick = y.slice(); moved = true; say(); kick(); }
 
@@ -160,7 +160,7 @@
 
   /* ---- further down, for people who read Lean: three tasks, three people. Bit 3 * person + task says that this person gets this task ---- */
   (function () {
-    var PEOPLE = ['You', 'Ana', 'Ben'], TASKS = ['Dishes', 'Groceries', 'Trash'], now = 511, ai = SAVED.r38, quote = function (t) { return '"' + t + '"'; };
+    var types = '-- These two types are ours.\nabbrev In := List String × Nat\nabbrev Out := Option (List (List String))', PEOPLE = ['You', 'Ana', 'Ben'], TASKS = ['Dishes', 'Groceries', 'Trash'], now = 511, ai = SAVED.r38, quote = function (t) { return '"' + t + '"'; };
     var one = function (sets) { return sets.every(function (m) { m &= now; return m && !(m & (m - 1)); }); }; // exactly one bit of each set
     function press(m) { now = m; tell(); }
     function tell() {
@@ -170,10 +170,10 @@
         : stamp('Refused') + '<p class="big">The spec refuses that.</p><p class="more">Now give each task to one person.</p>';
       var b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (all && !yes ? '' : ' btn-go'); b.textContent = all && !yes ? 'Back to the AI’s answer' : 'One task each'; b.onclick = function () { press(all && !yes ? 511 : 273); act.firstChild.focus({ preventScroll: true }); }; act.replaceChildren(b);
       [].forEach.call($('hand').querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', !!(now & c.dataset.bit)); });
-      $('t-ask').href = askLean(ai, 'abbrev In := List String × Nat\nabbrev Out := Option (List (List String))', 'Spec ([' + TASKS.map(quote).join(', ') + '], 3) (some [' + PEOPLE.map(function (_, p) { return '[' + TASKS.filter(function (_, t) { return now >> 3 * p + t & 1; }).map(quote).join(', ') + ']'; }).join(', ') + '])', yes, 'simp [Spec, impl, List.replicate]');
+      $('t-ask').href = askLean(ai, types, 'Spec ([' + TASKS.map(quote).join(', ') + '], 3) (some [' + PEOPLE.map(function (_, p) { return '[' + TASKS.filter(function (_, t) { return now >> 3 * p + t & 1; }).map(quote).join(', ') + ']'; }).join(', ') + '])', yes, 'simp [Spec, impl, List.replicate]');
     }
     PEOPLE.forEach(function (who, p) { var s = document.createElement('span'); s.textContent = who; $('hand').append(s);
       TASKS.forEach(function (what, t) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = what; b.setAttribute('aria-label', who + ': ' + what); b.dataset.bit = 1 << 3 * p + t; b.onclick = function () { press(now ^ b.dataset.bit); }; $('hand').append(b); }); });
-    $('t-lean').textContent = '-- The model wrote every line below. We changed nothing.\n\n' + ai.source; tell();
+    $('t-lean').textContent = types + '\n\n-- The model wrote every line below. We changed nothing.\n\n' + ai.source; tell();
   })();
 })();

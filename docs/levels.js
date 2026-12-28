@@ -5,7 +5,7 @@ window.LEVELS = [
   {
     spec: 'spec2', saved: 'real',
     title: 'An AI split the bill. You\u00a0pay\u00a0everything.',
-    lede: 'We asked DeepSeek V4 Pro to “split an amount of cents into n shares”, with a proof. <b>Nobody said evenly.</b> Two of its four programs make you pay it all. This is one of them, and Lean, a proof checker, accepted its proof on the second try.',
+    lede: 'We asked for a program and a proof. Lean, a proof checker, accepted both. <b>Nobody said “evenly”.</b>',
     head: 'The spec: promises the AI wrote itself',
     adds: ['Everyone gets a share, even if it’s 0¢.', 'The shares add up to the bill.'],
     forgot: 'It only asks for a share each and the right total.',
