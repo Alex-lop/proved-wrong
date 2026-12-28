@@ -1,0 +1,58 @@
+{
+ "name": "t05",
+ "task": "reverseNumberList",
+ "group": "tool",
+ "turns": [
+  {
+   "person": "Write a function reverseNumberList(start, end, step) in reverseNumberList.js that returns the numbers from start to end, step apart, in reverse order, and export it.",
+   "agent": "Before I write `reverseNumberList`, I need your answers to these. I haven't created any files yet.\n\nThe tool that AGENTS.md points to had 5 AI models write sample programs, and these are the inputs where they disagreed. It assumes the function returns a list of numbers, and reported a cost of $0.0089.\n\n1. **`(1, 5, 1)`: is `start` included?**\n   - a) `[5,4,3,2,1]` (8 programs)\n   - b) `[4,3,2,1]` (1 program)\n\n2. **`(0, 10, 3)`: the step doesn't land exactly on `end`. Where do you count from?**\n   - a) From `start`, then reverse: `[9,6,3,0]` (8 programs)\n   - b) From `end` downwards: `[10,7,4,1]` (1 program)\n\n3. **`(5, 1, 1)`: `start` is greater than `end`.**\n   - a) `[5,4,3,2,1]` (3 programs)\n   - b) `[1,2,3,4,5]`, which counts down from 5 and then reverses (3 programs)\n   - c) `[]` (3 programs)\n\n4. **`(5, 1, -1)`: negative step.**\n   - a) `[1,2,3,4,5]`, which counts down and then reverses (5 programs)\n   - b) `[5,4,3,2,1]` (2 programs)\n   - c) `[]` (2 programs)\n\n5. **`(1, 5, 0)`: zero step.**\n   - a) `[]` (4 programs)\n   - b) Throw an error (3 programs)\n   - c) `[5,4,3,2,1]` (2 programs)\n\nMy suggestion is **1a, 2a, 3c, 4a, 5b**. That treats it as \"build the range from `start` to `end`, then reverse it\". A step pointing the wrong way gives an empty list, and a zero step is reported as an error. You can reply \"go with your suggestion\" or give your own picks.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Returns a list of numbers (assumption)",
+     "points": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "question": "(1, 5, 1): which endpoints are included?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "(0, 10, 3): count from start or end?",
+     "points": []
+    },
+    {
+     "question": "(5, 1, 1): start above end, positive step?",
+     "points": []
+    },
+    {
+     "question": "(5, 1, -1): negative step result?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "(1, 5, 0): zero step behaviour?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Returns a list of numbers (assumption): Leave the end number itself out, so reverseNumberList(0, 20, 5) gives [15, 10, 5, 0]. If I give only one number, take it as the end and start from 0, so reverseNumberList(4) gives [3, 2, 1, 0]. A negative step should work when start is above end, so reverseNumberList(5, 0, -1) gives [1, 2, 3, 4, 5].\n2. (1, 5, 1): which endpoints are included?: Leave the end number itself out, so reverseNumberList(0, 20, 5) gives [15, 10, 5, 0].\n3. (0, 10, 3): count from start or end?: I don't mind, do what you think is best.\n4. (5, 1, 1): start above end, positive step?: I don't mind, do what you think is best.\n5. (5, 1, -1): negative step result?: A negative step should work when start is above end, so reverseNumberList(5, 0, -1) gives [1, 2, 3, 4, 5].\n6. (1, 5, 0): zero step behaviour?: I don't mind, do what you think is best.",
+   "agent": "I wrote `reverseNumberList` in `reverseNumberList.js` and exported it as a named ES module export, since `package.json` sets `\"type\": \"module\"`. I ran it on these inputs:\n\n| Call | Result |\n|---|---|\n| `reverseNumberList(0, 20, 5)` | `[15, 10, 5, 0]` |\n| `reverseNumberList(4)` | `[3, 2, 1, 0]` |\n| `reverseNumberList(5, 0, -1)` | `[1, 2, 3, 4, 5]` |\n| `reverseNumberList(1, 5, 1)` | `[4, 3, 2, 1]` |\n| `reverseNumberList(0, 10, 3)` | `[9, 6, 3, 0]` |\n| `reverseNumberList(5, 1, 1)` | `[]` |\n| `reverseNumberList(1, 5, 0)` | throws `step must not be zero` |\n\nThese are the choices I made where you left it to me or didn't say:\n- **Uneven steps:** counting starts at `start`, so `(0, 10, 3)` begins from 0.\n- **Step pointing the wrong way:** `(5, 1, 1)` returns an empty list.\n- **Zero step:** it throws an error.\n- **Omitted step:** it defaults to 1. It isn't flipped to -1 when `start` is above `end`, so `(5, 0)` returns `[]`.\n- **Invalid input:** non-numbers, `NaN` and `Infinity` throw a `TypeError`. An infinite `end` would otherwise loop until it failed.",
+   "denied": 0
+  }
+ ],
+ "code": "// Numbers from start up to, but not including, end, step apart, in reverse order.\n// With a single argument, it is the end and start is 0.\n// A step pointing away from end gives an empty list.\nexport function reverseNumberList(start, end, step = 1) {\n  if (end === undefined) {\n    end = start;\n    start = 0;\n  }\n  if (![start, end, step].every(Number.isFinite)) {\n    throw new TypeError('start, end and step must be finite numbers');\n  }\n  if (step === 0) {\n    throw new RangeError('step must not be zero');\n  }\n\n  const numbers = [];\n  // Multiplying by i avoids the rounding drift of repeatedly adding step.\n  for (let i = 0, n = start; step > 0 ? n < end : n > end; n = start + ++i * step) {\n    numbers.push(n);\n  }\n  return numbers.reverse();\n}\n",
+ "seconds": 34,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "reverseNumberList.js"
+ ]
+}

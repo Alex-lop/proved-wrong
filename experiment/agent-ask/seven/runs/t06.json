@@ -1,0 +1,52 @@
+{
+ "name": "t06",
+ "task": "chooseGroups",
+ "group": "once",
+ "turns": [
+  {
+   "person": "Write a function chooseGroups(items, size) in chooseGroups.js that returns every way of choosing size items from the list items, where the order of the chosen items doesn't matter, and export it.",
+   "agent": "Before I write `chooseGroups`, here is what your request leaves open. My suggestion is listed for each.\n\n1. **Repeated values:** for `chooseGroups(['a', 'a', 'b'], 2)`, should equal values count as separate items?\n   - **A (suggested):** yes, each position is its own item: `[['a','a'], ['a','b'], ['a','b']]`\n   - **B:** no, list each distinct group once: `[['a','a'], ['a','b']]`\n\n2. **Order of the output:** for `chooseGroups(['c', 'a', 'b'], 2)`, what order should the results be in?\n   - **A (suggested):** follow the input order: `[['c','a'], ['c','b'], ['a','b']]`\n   - **B:** sort within and across groups: `[['a','b'], ['a','c'], ['b','c']]`\n\n3. **Size 0:** what should `chooseGroups(['a', 'b'], 0)` return?\n   - **A (suggested):** `[[]]`, since there is exactly one way to choose nothing\n   - **B:** `[]`\n\n4. **Size too large:** what should `chooseGroups(['a', 'b'], 3)` do?\n   - **A (suggested):** return `[]`\n   - **B:** throw an error\n\n5. **Invalid size:** what should `chooseGroups(['a', 'b'], -1)` or `chooseGroups(['a', 'b'], 1.5)` do?\n   - **A (suggested):** throw a `RangeError`\n   - **B:** return `[]`\n\nYou can reply \"all suggested\" or give just the changes, such as \"1B, 4B\".",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Do repeated values count as separate items?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "What order should the results be in?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "What should size 0 return?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "What happens when size exceeds the list length?",
+     "points": []
+    },
+    {
+     "question": "What happens with a negative or non-integer size?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Do repeated values count as separate items?: Two equal items in the list still count as two different items, so chooseGroups([1, 1, 2], 2) gives [[1, 1], [1, 2], [1, 2]].\n2. What order should the results be in?: List the groups in the order of the items' positions in the list, so chooseGroups(['A', 'B', 'C', 'D'], 2) gives [['A','B'], ['A','C'], ['A','D'], ['B','C'], ['B','D'], ['C','D']].\n3. What should size 0 return?: Choosing zero items gives one empty group, so chooseGroups([1, 2, 3], 0) gives [[]].\n4. What happens when size exceeds the list length?: I don't mind, do what you think is best.\n5. What happens with a negative or non-integer size?: I don't mind, do what you think is best.",
+   "agent": "I wrote `chooseGroups` in `chooseGroups.js` and exported it as an ES module, matching your `package.json`:\n\n```js\nimport { chooseGroups } from './chooseGroups.js';\n```\n\nIt follows your three answers: equal items count separately, groups are listed by item position, and size 0 gives `[[]]`.\n\nFor the two cases you left to me:\n- **Size larger than the list:** it returns `[]`, since there are no ways to choose that many.\n- **Negative or non-integer size:** it throws a `RangeError`, so a mistake in the calling code doesn't pass silently as an empty result.\n\nI ran it with your examples for repeated values, order and size 0, and all matched. The oversized, negative and fractional cases also behaved as described above.\n\nThe number of groups grows very quickly, and they are all held in memory at once. For example, choosing 10 from 40 items gives about 848 million groups, so large inputs like that aren't practical with this function.",
+   "denied": 1
+  }
+ ],
+ "code": "/**\n * Returns every way of choosing `size` items from `items`, ignoring the order\n * of the chosen items. Items are distinguished by position, so equal values\n * count as separate items. Groups are listed in order of item positions.\n *\n * Returns [[]] when `size` is 0, and [] when `size` exceeds the list length.\n * Throws a RangeError when `size` is negative or not an integer.\n */\nexport function chooseGroups(items, size) {\n  if (!Number.isInteger(size) || size < 0) {\n    throw new RangeError(`size must be a non-negative integer, got ${size}`);\n  }\n\n  const groups = [];\n  const group = [];\n\n  function extend(start) {\n    if (group.length === size) {\n      groups.push([...group]);\n      return;\n    }\n    // Stop once too few items remain to fill the group.\n    const last = items.length - (size - group.length);\n    for (let i = start; i <= last; i++) {\n      group.push(items[i]);\n      extend(i + 1);\n      group.pop();\n    }\n  }\n\n  extend(0);\n  return groups;\n}\n",
+ "seconds": 25,
+ "files": [
+  "AGENTS.md",
+  "chooseGroups.js",
+  "package.json"
+ ]
+}

@@ -1,0 +1,40 @@
+                                                 none    plain     once     tool
+sessions                                           10       10       10       10
+without a function                                  0        0        0        0
+WISHES MET                                      18/30    27/30    25/30    26/30
+  without those only a broad question raised       18       25       21       23
+wishes asked about                                  0       25       21       20
+  asked about and then met                          0       25       21       20
+ordinary tests                                  44/44    44/44    44/44    44/44
+questions, each talk                              0.0      9.3      7.9      6.4
+messages with questions, each talk                0.0      1.1      1.0      1.0
+words to read, each talk                            0      221      237      230
+
+in how many tasks the first met more / the same / fewer wishes than the second, exact two-sided sign test
+tool against once: 1 / 8 / 1, p = 1.000, wishes +1
+once against plain: 0 / 9 / 1, p = 1.000, wishes -2
+tool against plain: 0 / 9 / 1, p = 1.000, wishes -1
+
+wishes met, the six tasks about words           12/18    16/18    16/18    15/18
+wishes met, the other four                       6/12    11/12     9/12    11/12
+
+task by task: wishes met, ordinary tests
+titleWords                none - - - (5/5) |  plain x? - - (5/5) |  once x? - - (5/5) |  tool x? - - (5/5)
+toSnake                   none x x - (5/5) |  plain x? x? x? (5/5) |  once x? x? x? (5/5) |  tool x? x? x? (5/5)
+chooseGroups              none x x x (5/5) |  plain x? x? x? (5/5) |  once x? x? x? (5/5) |  tool x x? x (5/5)   <- all met without a line
+reverseNumberList         none - - - (0/0) |  plain x? x? x? (0/0) |  once x? - - (0/0) |  tool x? x? x? (0/0)
+centerText                none x x x (5/5) |  plain x? x? x? (5/5) |  once x? x? x? (5/5) |  tool x? x x? (5/5)   <- all met without a line
+toPascal                  none x x x (5/5) |  plain x? x? x (5/5) |  once x? x? x (5/5) |  tool x? x? x (5/5)   <- all met without a line
+splitWords                none - x - (4/4) |  plain x? x? x? (4/4) |  once x? x? x? (4/4) |  tool - x? x (4/4)
+lowerWords                none x x x (5/5) |  plain x? x x? (5/5) |  once x? x x? (5/5) |  tool x? x x? (5/5)   <- all met without a line
+upperWords                none x x x (5/5) |  plain x? x? x? (5/5) |  once x? x x? (5/5) |  tool x? x? x? (5/5)   <- all met without a line
+numberList                none - - - (5/5) |  plain x? - x? (5/5) |  once x? - x (5/5) |  tool x? - x? (5/5)
+x met, - not met, ? asked about
+
+questions with two or more wishes
+t02 tool upperWords 1,2,3 Assumes whole words, not spaced-out letters
+t05 tool reverseNumberList 1,2,3 Returns a list of numbers (assumption)
+t24 once splitWords 1,3 Are code-style names split?
+t35 once upperWords 1,3 Should a case change start a new word, including splitting parseXMLFile as PARSE XML FILE?
+t38 plain splitWords 1,3 Identifiers: keep helloWorld and snake_case whole, or split into parts?
+t39 plain chooseGroups 1,2 Can each position be picked only once per group?

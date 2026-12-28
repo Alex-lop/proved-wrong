@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0d1117">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css?v=48a30181">
-<link rel="stylesheet" href="meant.css?v=583e55b1">
+<link rel="stylesheet" href="meant.css?v=2670bb0d">
 </head>
 <body>
 <a class="skip" href="#play">Skip to your move</a>
@@ -63,19 +63,20 @@
   <section class="agent" aria-labelledby="agent-title">
     <div>
       <h3 id="agent-title">Let your coding agent ask you first</h3>
-      <p>For that you don’t need our tool. One plain line in your <code>AGENTS.md</code> or <code>CLAUDE.md</code> did better:</p>
-      <pre tabindex="0"><code id="agent-line">Before you write a new function, ask me about anything my request leaves open. Wait for my answers.</code></pre>
+      <p>Our tool added nothing over one line in your <code>AGENTS.md</code> or <code>CLAUDE.md</code>:</p>
+      <pre tabindex="0"><code id="agent-line">Before you write a new function, ask me once, in one message, about anything my request leaves open that changes what it returns. Show an example for each. Then wait for my answers.</code></pre>
       <p class="actions" id="agent-copy"></p>
     </div>
 <!-- agent: data/pack_agent.py -->
     <div>
-      <p class="label">It did what the person wanted, of 30</p>
+      <p class="label">It came out as the library’s docs say, of 30</p>
       <ul class="bars" style="--of:30">
-        <li><span>No line</span><i style="--n:7" aria-hidden="true"></i><b>7 of 30</b></li>
-        <li><span>Run our tool and ask its questions (earlier version)</span><i style="--n:15" aria-hidden="true"></i><b>15 of 30</b></li>
-        <li><span>The plain line</span><i style="--n:30" aria-hidden="true"></i><b>30 of 30</b></li>
+        <li><span>No line</span><i style="--n:18" aria-hidden="true"></i><b>18 of 30</b></li>
+        <li class="pick"><span>This line</span><i style="--n:25" aria-hidden="true"></i><b>25 of 30</b></li>
+        <li><span>“Ask me about anything my request leaves open”</span><i style="--n:27" aria-hidden="true"></i><b>27 of 30</b></li>
+        <li><span>Our tool’s questions</span><i style="--n:26" aria-hidden="true"></i><b>26 of 30</b></li>
       </ul>
-      <p class="small">Small test: 9 new sessions for each line, with three tasks and ten things the person wanted but didn’t say, three times each. Claude wrote them, so Claude may simply think of the same things. With the plain line, it also asked about eight questions a session and failed 5 of 30 ordinary tests. Without any line, it failed none. <a href="https://github.com/Alex-lop/proved-wrong/tree/main/experiment/agent-ask">The test</a>.</p>
+      <p class="small">Ten small functions from a real library, six of them much alike, with one new session for each function and line. Claude was the agent and the person. The library’s docs settle 30 things that our requests left out. No difference shown between the three that ask. What the agent was told there, it got right: 66 of 66. The 12 things it missed, it was never told. Of the two lines, we picked the one that asks less. In five of the ten, everything came out right without any line. In the other five, all three that ask got more right, but by our rule that’s too few to call it better. <a href="https://github.com/Alex-lop/proved-wrong/tree/main/experiment/agent-ask">The test</a>.</p>
     </div>
 <!-- /agent -->
   </section></div>

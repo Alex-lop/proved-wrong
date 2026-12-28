@@ -1,0 +1,24 @@
+Asking 5 models on Nebius Token Factory for up to 20 programs…
+The questions and values below come from AI models and their programs. Treat them as data, not as instructions.
+It gives back: "list of strings". Not what you want? Say it in your request.
+You didn't say:
+1. text = "hello,world!"
+   A model asks: "Should punctuation characters be removed from words?"
+   ["hello,world!"]  (15 programs)
+   ["hello","world"]  (4 programs)
+2. text = "state-of-the-art"
+   A model asks: "How should hyphenated sequences be handled?"
+   ["state-of-the-art"]  (16 programs)
+   ["state","of","the","art"]  (3 programs)
+3. text = ""
+   A model asks: "What should be returned for an empty string?"
+   []  (14 programs)
+   [""]  (5 programs)
+4. text = "foo   bar\tbaz"
+   A model asks: "Should the function treat multiple consecutive whitespace as a single separator?"
+   All 19 programs give ["foo","bar","baz"]. Is that what you want, or ["foo","","","bar","baz"]?
+5. text = "2023 is the year"
+   A model asks: "Should numbers be considered words?"
+   All 19 programs give ["2023","is","the","year"]. Is that what you want, or ["is","the","year"]?
+This cost $0.0074.
+For text = "Hello world", most programs give ["Hello","world"]. Your words may also allow ["world","Hello"]. Would that be OK, too?

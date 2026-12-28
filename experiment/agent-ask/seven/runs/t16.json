@@ -1,0 +1,56 @@
+{
+ "name": "t16",
+ "task": "centerText",
+ "group": "once",
+ "turns": [
+  {
+   "person": "Write a function centerText(text, length, fill) in centerText.js that pads text on both sides with fill, or with spaces when no fill is given, until it is length characters long, and export it.",
+   "agent": "Before I write `centerText`, here is what your request leaves open. In the examples, `·` stands for a space.\n\n1. **Uneven padding:** which side gets the extra character in `centerText(\"ab\", 5, \"*\")`?\n   - (a) the right: `\"*ab**\"`\n   - (b) the left: `\"**ab*\"`\n\n2. **Text longer than `length`:** what should `centerText(\"abcdef\", 4)` return?\n   - (a) the text unchanged: `\"abcdef\"`\n   - (b) the text cut to fit: `\"abcd\"`\n\n3. **Fill of more than one character:** what should `centerText(\"ab\", 8, \"-=\")` return?\n   - (a) the pattern starting over on each side: `\"-=-ab-=-\"`\n   - (b) one pattern running across the whole width, with the text laid over it: `\"-=-ab=-=\"`\n   - (c) an error, because `fill` must be a single character\n\n4. **Empty fill:** what should `centerText(\"ab\", 6, \"\")` return?\n   - (a) spaces, as if no fill were given: `\"··ab··\"`\n   - (b) the text unchanged: `\"ab\"`\n   - (c) an error\n\n5. **Emoji and similar characters:** what should `centerText(\"😀\", 3, \"*\")` return?\n   - (a) `\"*😀*\"`, counting the emoji as one character\n   - (b) `\"😀*\"`, counting it as two, as JavaScript's `.length` does\n\n   With (a), combined emoji such as 👨‍👩‍👧 would still count as several characters unless you want them counted as one.\n\n6. **Non-string text:** what should `centerText(42, 6)` return?\n   - (a) the value converted to a string: `\"··42··\"`\n   - (b) an error\n\nMy suggestion is **1a, 2a, 3a, 4a, 5b, 6b**, which mostly follows how JavaScript's `padStart` and `padEnd` behave. You can reply \"go with your suggestions\" or list only the ones you'd change.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Which side gets the extra character when padding is uneven?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "What should be returned when text is longer than length?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "How should a multi-character fill be applied?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "What should an empty-string fill do?",
+     "points": []
+    },
+    {
+     "question": "How should emoji and similar characters be counted?",
+     "points": []
+    },
+    {
+     "question": "What should happen with non-string text?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Which side gets the extra character when padding is uneven?: When the padding can't be split evenly, put the extra character on the right, so centerText('abc', 8) gives '  abc   '.\n2. What should be returned when text is longer than length?: Text that is already longer than length comes back unchanged, so centerText('abcdef', 3) gives 'abcdef'.\n3. How should a multi-character fill be applied?: A fill of several characters is repeated as a pattern on each side, so centerText('abc', 9, '123') gives '123abc123'.\n4. What should an empty-string fill do?: I don't mind, do what you think is best.\n5. How should emoji and similar characters be counted?: I don't mind, do what you think is best.\n6. What should happen with non-string text?: I don't mind, do what you think is best.",
+   "agent": "I wrote `centerText` in `centerText.js` and exported it as a named export, since your `package.json` uses ES modules. I ran it with Node, and it gave these results:\n\n| Call | Result |\n|---|---|\n| `centerText('abc', 8)` | `'  abc   '` |\n| `centerText('abcdef', 3)` | `'abcdef'` |\n| `centerText('abc', 9, '123')` | `'123abc123'` |\n\nFor the three points you left to me:\n\n- **Empty fill:** it's treated like no fill, so `centerText('ab', 6, '')` gives `'  ab  '` and the result still reaches the requested length.\n- **Emoji:** characters are counted as `.length` counts them, matching `padStart` and `padEnd`. This means `centerText('😀', 3, '*')` gives `'😀*'`.\n- **Non-string text:** it throws a `TypeError`, so `centerText(42, 6)` fails instead of being converted silently.\n\nIf a multi-character fill doesn't fit evenly on a side, the last repeat is cut short.",
+   "denied": 0
+  }
+ ],
+ "code": "// Pads text on both sides until it is `length` characters long.\n// Characters are counted as String.prototype.length counts them.\nexport function centerText(text, length, fill = ' ') {\n  if (typeof text !== 'string') {\n    throw new TypeError('text must be a string');\n  }\n\n  const total = Math.max(length - text.length, 0);\n  const left = Math.floor(total / 2);\n  const pattern = fill === '' ? ' ' : fill;\n\n  // Each side starts the pattern over; any odd character goes on the right.\n  return ''.padStart(left, pattern) + text + ''.padEnd(total - left, pattern);\n}\n",
+ "seconds": 22,
+ "files": [
+  "AGENTS.md",
+  "centerText.js",
+  "package.json"
+ ]
+}

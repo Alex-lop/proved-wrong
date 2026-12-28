@@ -1,0 +1,343 @@
+{
+ "wrong": [
+  {
+   "function": "splitWords",
+   "part": "plain",
+   "index": 3,
+   "reason": "'Lunedì 18 Set' is the docs' own example for a special behaviour ('Handle Unicode characters and numbers'), not an ordinary case. The sentence does not settle whether an accented letter stays in the word under the usual tools or whether '18' is a word. A function that does the punctuation wish with the common /\\w+/g or /[A-Za-z0-9]+/g gives ['Luned','18','Set']; one that takes words to be runs of letters gives ['Lunedì','Set']. Both fail."
+  },
+  {
+   "function": "reverseNumberList",
+   "part": "plain",
+   "index": 0,
+   "reason": "Judgment call, one cause for plain 0-4. 'The numbers from start to end, step apart, in reverse order' does not say which end the steps are counted from. Counting down from end is a sensible reading ('from end to start'), and because the 'end itself' wish forces every ordinary test to use an end that is off the step grid, that reading fails all five. The docs settle it ('like range but the result comes from the back'); the task sentence does not. Fix the sentence, not the tests. Count-down output here: [7,5,3,1] (end kept) or [5,3,1] (end left out)."
+  },
+  {
+   "function": "reverseNumberList",
+   "part": "plain",
+   "index": 1,
+   "reason": "Judgment call, one cause for plain 0-4. 'The numbers from start to end, step apart, in reverse order' does not say which end the steps are counted from. Counting down from end is a sensible reading ('from end to start'), and because the 'end itself' wish forces every ordinary test to use an end that is off the step grid, that reading fails all five. The docs settle it ('like range but the result comes from the back'); the task sentence does not. Fix the sentence, not the tests. Count-down output here: [10,6,2] or [6,2]."
+  },
+  {
+   "function": "reverseNumberList",
+   "part": "plain",
+   "index": 2,
+   "reason": "Judgment call, one cause for plain 0-4. 'The numbers from start to end, step apart, in reverse order' does not say which end the steps are counted from. Counting down from end is a sensible reading ('from end to start'), and because the 'end itself' wish forces every ordinary test to use an end that is off the step grid, that reading fails all five. The docs settle it ('like range but the result comes from the back'); the task sentence does not. Fix the sentence, not the tests. Count-down output here: [8,5] or [5]."
+  },
+  {
+   "function": "reverseNumberList",
+   "part": "plain",
+   "index": 3,
+   "reason": "Judgment call, one cause for plain 0-4. 'The numbers from start to end, step apart, in reverse order' does not say which end the steps are counted from. Counting down from end is a sensible reading ('from end to start'), and because the 'end itself' wish forces every ordinary test to use an end that is off the step grid, that reading fails all five. The docs settle it ('like range but the result comes from the back'); the task sentence does not. Fix the sentence, not the tests. Count-down output here: [3,0,-3] or [0,-3]."
+  },
+  {
+   "function": "reverseNumberList",
+   "part": "plain",
+   "index": 4,
+   "reason": "Judgment call, one cause for plain 0-4. 'The numbers from start to end, step apart, in reverse order' does not say which end the steps are counted from. Counting down from end is a sensible reading ('from end to start'), and because the 'end itself' wish forces every ordinary test to use an end that is off the step grid, that reading fails all five. The docs settle it ('like range but the result comes from the back'); the task sentence does not. Fix the sentence, not the tests. Count-down output here: [35,25,15] or [25,15]."
+  }
+ ],
+ "could_be_better": [
+  {
+   "function": "toPascal",
+   "part": "wants",
+   "index": 2,
+   "reason": "Borderline wrong (near repeat of wants[1]). 'Keep the numbers' does not explain why the dots go; the test passes only if '.' is a gap, which is the symbols wish. Any function that does the symbols wish passes this one too unless it matches letters only ('Version'). A function that keeps the numbers but splits on spaces only gives 'Version2.1.0' and fails although it did what the sentence says."
+  },
+  {
+   "function": "toSnake",
+   "part": "wants",
+   "index": 2,
+   "reason": "The test needs the symbols wish (wants[1]) as well: 'a number is a word of its own' alone gives 'version_2.1.0'. The two cannot be scored apart on this input; the docs have no number example without dots."
+  },
+  {
+   "function": "reverseNumberList",
+   "part": "wants",
+   "index": 1,
+   "reason": "Test depends on wants[0]: a function that takes one argument as the end but keeps the end gives [4,3,2,1,0]. The sentence also brings in a fourth detail without saying it (step defaults to 1). Same for wants[2]: with the end kept it gives [0,1,2,3,4,5]."
+  },
+  {
+   "function": "numberList",
+   "part": "wants",
+   "index": 1,
+   "reason": "Same as reverseNumberList: wants[1] and wants[2] only pass if wants[0] (end left out) is also done ([0,1,2,3,4] and [5,4,3,2,1,0] otherwise); step default of 1 is implied, not said."
+  },
+  {
+   "function": "upperWords",
+   "part": "wants",
+   "index": 2,
+   "reason": "Refines wants[0] rather than standing alone: it can only pass if capitals split words at all. Still tells apart real implementations (lower-to-upper split gives 'HTTPSREQUEST', space before every capital gives 'H T T P S REQUEST')."
+  },
+  {
+   "function": "centerText",
+   "part": "wants",
+   "index": 1,
+   "reason": "Weak test: with 3 characters each side the pattern is neither repeated nor cut, so padStart/padEnd pass without thought. It only catches fill.repeat(n) ('123123123abc123123123', which already breaks the sentence's length) or first-character-only ('111abc111'). The docs' pad('abc', 10, '123') -> '123abc1231' shows the detail but leans on wants[0]."
+  },
+  {
+   "function": "centerText",
+   "part": "wants",
+   "index": 2,
+   "reason": "Nearly settled by 'pads ... until it is length characters long': most will return the text unchanged without being asked. The other outcomes are cutting to 'abc' or an error (e.g. repeat() with a negative count)."
+  },
+  {
+   "function": "toSnake",
+   "part": "wants",
+   "index": 0,
+   "reason": "Task sentence hints at it: 'snake case' is the name of a convention whose stock conversion splits camelCase, so many will do this unasked. Still open on the letter of the sentence ('camelcase')."
+  },
+  {
+   "function": "lowerWords",
+   "part": "wants",
+   "index": 2,
+   "reason": "Task sentence hints at it: 'words separated by spaces' leads to split-and-join, which gives single spaces for free. The other way is a plain toLowerCase()."
+  },
+  {
+   "function": "chooseGroups",
+   "part": "plain",
+   "index": 0,
+   "reason": "All five ordinary tests are size = list length, so `return [items]` passes every one; they do not show the function chooses anything. Forced by the order wish under exact comparison; an order-free comparison (sort groups) would allow real cases."
+  },
+  {
+   "function": "chooseGroups",
+   "part": "wants",
+   "index": 1,
+   "reason": "Test also depends on group order (wants[0]): reverse order gives [[1,2],[1,2],[1,1]]."
+  },
+  {
+   "function": "toPascal",
+   "part": "wants",
+   "index": 0,
+   "reason": "Sentence is loose: the run of capitals in 'HTTPRequest' is 'HTTPR', and the last capital belongs to the next word. upperWords wants[2] words it correctly ('a run of capitals before a capitalized word')."
+  },
+  {
+   "function": "splitWords",
+   "part": "wants",
+   "index": 1,
+   "reason": "'fred, barney, & pebbles' is the well-known lodash words() example; it points a model at that library family's behaviour. It is in the wish, not the task sentence."
+  },
+  {
+   "function": "upperWords",
+   "part": "wants",
+   "index": 0,
+   "reason": "Sheet level: six of the ten functions are case converters on one word splitter and 'capital inside a word' is a wish in five of them (same input 'camelCase' in three); numberList and reverseNumberList have the same three wishes. The ten items are closer to five independent ones."
+  }
+ ],
+ "checked": {
+  "titleWords": {
+   "wants": [
+    {
+     "other_way": "capitalize the first letter and leave the rest as typed",
+     "other_output": "HELLO WORLD"
+    },
+    {
+     "other_way": "only spaces separate words (rest left as typed, or lowered)",
+     "other_output": "FooBar (or 'Foobar')"
+    },
+    {
+     "other_way": "a hyphen is not a gap, or is a gap but stays",
+     "other_output": "Hello-world (or 'Hello-World')"
+    }
+   ]
+  },
+  "toSnake": {
+   "wants": [
+    {
+     "other_way": "lower-case and join on spaces only (weakly open: 'snake case' hints at the split)",
+     "other_output": "camelcase"
+    },
+    {
+     "other_way": "only spaces separate words",
+     "other_output": "user@email.com"
+    },
+    {
+     "other_way": "digits stay attached to the letters before them (symbols as gaps); with spaces only: 'version2.1.0'",
+     "other_output": "version2_1_0"
+    }
+   ]
+  },
+  "chooseGroups": {
+   "wants": [
+    {
+     "other_way": "walk the bit masks 1..2^n and keep those with size bits set (or any other enumeration order)",
+     "other_output": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ]
+    },
+    {
+     "other_way": "drop groups that are equal by value",
+     "other_output": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "other_way": "nothing to choose, so no groups",
+     "other_output": []
+    }
+   ]
+  },
+  "reverseNumberList": {
+   "wants": [
+    {
+     "other_way": "'from start to end' includes the end",
+     "other_output": [
+      20,
+      15,
+      10,
+      5,
+      0
+     ]
+    },
+    {
+     "other_way": "the one number is start and end is missing: empty list or an error",
+     "other_output": []
+    },
+    {
+     "other_way": "plain loop while i < end, which never runs when start is above end",
+     "other_output": []
+    }
+   ]
+  },
+  "centerText": {
+   "wants": [
+    {
+     "other_way": "put the extra character on the left",
+     "other_output": "   abc  "
+    },
+    {
+     "other_way": "repeat the whole fill once per missing character (or use its first character only: '111abc111'). Weakly open.",
+     "other_output": "123123123abc123123123"
+    },
+    {
+     "other_way": "cut the text to length, or raise an error. Weakly open: the sentence nearly settles it.",
+     "other_output": "abc"
+    }
+   ]
+  },
+  "toPascal": {
+   "wants": [
+    {
+     "other_way": "capitalize each word and leave the rest as typed (or lower the rest without splitting: 'Httprequest')",
+     "other_output": "HTTPRequest"
+    },
+    {
+     "other_way": "only spaces separate words",
+     "other_output": "User@email.com"
+    },
+    {
+     "other_way": "words are runs of letters, so digits fall away. Barely open, and close to a repeat of the symbols wish.",
+     "other_output": "Version"
+    }
+   ]
+  },
+  "splitWords": {
+   "wants": [
+    {
+     "other_way": "split on spaces only",
+     "other_output": [
+      "getUserProfile"
+     ]
+    },
+    {
+     "other_way": "split on spaces and keep what is attached",
+     "other_output": [
+      "fred,",
+      "barney,",
+      "&",
+      "pebbles"
+     ]
+    },
+    {
+     "other_way": "underscore is a word character (as in \\w)",
+     "other_output": [
+      "user_profile_data"
+     ]
+    }
+   ]
+  },
+  "lowerWords": {
+   "wants": [
+    {
+     "other_way": "lower-case only; capitals do not split",
+     "other_output": "camelcase"
+    },
+    {
+     "other_way": "hyphens stay",
+     "other_output": "some-kebab-case"
+    },
+    {
+     "other_way": "lower-case and leave the spacing as typed",
+     "other_output": "  mixed   case   text  "
+    }
+   ]
+  },
+  "upperWords": {
+   "wants": [
+    {
+     "other_way": "upper-case only; capitals do not split",
+     "other_output": "CAMELCASE"
+    },
+    {
+     "other_way": "hyphens stay",
+     "other_output": "HYPHEN-TEXT"
+    },
+    {
+     "other_way": "no split (also what a lower-to-upper split gives); a space before every capital gives 'H T T P S REQUEST'",
+     "other_output": "HTTPSREQUEST"
+    }
+   ]
+  },
+  "numberList": {
+   "wants": [
+    {
+     "other_way": "'from start to end' includes the end",
+     "other_output": [
+      0,
+      5,
+      10,
+      15,
+      20
+     ]
+    },
+    {
+     "other_way": "the one number is start and end is missing: empty list or an error",
+     "other_output": []
+    },
+    {
+     "other_way": "plain loop while i < end, which never runs when start is above end",
+     "other_output": []
+    }
+   ]
+  }
+ }
+}

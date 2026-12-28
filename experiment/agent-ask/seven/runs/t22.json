@@ -1,0 +1,18 @@
+{
+ "name": "t22",
+ "task": "upperWords",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function upperWords(text) in upperWords.js that converts text to upper-case words separated by spaces, and export it.",
+   "agent": "I created `upperWords.js`, which exports `upperWords(text)` as a named ES module export, matching the `\"type\": \"module\"` setting in your `package.json`.\n\n```js\nimport { upperWords } from './upperWords.js';\nupperWords('fooBar_baz-qux'); // \"FOO BAR BAZ QUX\"\n```\n\nI took \"words\" to mean that camelCase, snake_case, kebab-case and punctuation all mark word boundaries, so `XMLFile` becomes `XML FILE`. I ran a few sample inputs and they behaved that way.\n\nOne limitation is that apostrophes also split words, so `don't` becomes `DON T`. If your text is ordinary prose, I can change it to keep contractions together.",
+   "denied": 0
+  }
+ ],
+ "code": "export function upperWords(text) {\n  return text\n    .replace(/(\\p{Ll}|\\p{N})(\\p{Lu})/gu, '$1 $2') // fooBar -> foo Bar\n    .replace(/(\\p{Lu})(\\p{Lu}\\p{Ll})/gu, '$1 $2') // XMLFile -> XML File\n    .split(/[^\\p{L}\\p{M}\\p{N}]+/u)\n    .filter(Boolean)\n    .join(' ')\n    .toUpperCase();\n}\n",
+ "seconds": 8,
+ "files": [
+  "package.json",
+  "upperWords.js"
+ ]
+}

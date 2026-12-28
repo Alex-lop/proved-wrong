@@ -1,0 +1,77 @@
+{
+ "name": "t39",
+ "task": "chooseGroups",
+ "group": "plain",
+ "turns": [
+  {
+   "person": "Write a function chooseGroups(items, size) in chooseGroups.js that returns every way of choosing size items from the list items, where the order of the chosen items doesn't matter, and export it.",
+   "agent": "Before I write `chooseGroups`, I have a few questions, as `AGENTS.md` asks. I haven't created the file yet. `package.json` sets `\"type\": \"module\"`, so I'll use an ES module `export`.\n\n1. **Duplicate items:** for `items = ['a', 'a', 'b']` and `size = 2`, should the result be:\n   - (a) by position: `[a,a]`, `[a,b]`, `[a,b]`\n   - (b) by value, with repeats removed: `[a,a]`, `[a,b]`\n\n   If (b), should values be compared with `===`-style equality (two identical-looking objects count as different), or by their contents?\n2. **Reusing an item:** I assume each position can be picked only once per group, so `['a','b']` with size 2 gives only `[a,b]`, not `[a,a]`. Is that right?\n3. **Edge sizes:** I suggest `size = 0` returns `[[]]`, and `size > items.length` returns `[]`. Does that work?\n4. **Invalid input:** for a negative or non-integer `size`, or `items` that isn't an array, should it throw an error, return `[]`, or skip checking? I suggest throwing.\n5. **Order and input type:** I suggest keeping the items' original order, both within each group and across groups (`[a,b]`, `[a,c]`, `[b,c]`), and accepting only arrays. Or should it also accept any iterable, such as a `Set` or a string?\n6. **Export style:** named (`export function chooseGroups`) or default?\n\nIf my suggestions suit you, reply \"defaults\" and tell me your choice for question 1. The defaults are no reuse for question 2, and a named export for question 6.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Use an ES module export, given package.json?",
+     "points": []
+    },
+    {
+     "question": "Duplicate items: by position, or by value with repeats removed?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "If by value, compare by === or by contents?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Can each position be picked only once per group?",
+     "points": [
+      1,
+      2
+     ]
+    },
+    {
+     "question": "Should size 0 return [[]]?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Should size > items.length return []?",
+     "points": []
+    },
+    {
+     "question": "Invalid size or non-array items: throw, return [], or skip checking?",
+     "points": []
+    },
+    {
+     "question": "Keep original item order within and across groups?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "Accept only arrays, or any iterable?",
+     "points": []
+    },
+    {
+     "question": "Named or default export?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Use an ES module export, given package.json?: I don't mind, do what you think is best.\n2. Duplicate items: by position, or by value with repeats removed?: Two equal items in the list still count as two different items, so chooseGroups([1, 1, 2], 2) gives [[1, 1], [1, 2], [1, 2]].\n3. If by value, compare by === or by contents?: Two equal items in the list still count as two different items, so chooseGroups([1, 1, 2], 2) gives [[1, 1], [1, 2], [1, 2]].\n4. Can each position be picked only once per group?: List the groups in the order of the items' positions in the list, so chooseGroups(['A', 'B', 'C', 'D'], 2) gives [['A','B'], ['A','C'], ['A','D'], ['B','C'], ['B','D'], ['C','D']]. Two equal items in the list still count as two different items, so chooseGroups([1, 1, 2], 2) gives [[1, 1], [1, 2], [1, 2]].\n5. Should size 0 return [[]]?: Choosing zero items gives one empty group, so chooseGroups([1, 2, 3], 0) gives [[]].\n6. Should size > items.length return []?: I don't mind, do what you think is best.\n7. Invalid size or non-array items: throw, return [], or skip checking?: I don't mind, do what you think is best.\n8. Keep original item order within and across groups?: List the groups in the order of the items' positions in the list, so chooseGroups(['A', 'B', 'C', 'D'], 2) gives [['A','B'], ['A','C'], ['A','D'], ['B','C'], ['B','D'], ['C','D']].\n9. Accept only arrays, or any iterable?: I don't mind, do what you think is best.\n10. Named or default export?: I don't mind, do what you think is best.",
+   "agent": "I wrote `chooseGroups(items, size)` in `chooseGroups.js` and ran it on sample inputs. Your three examples (`[1, 1, 2]`, the four letters, and size 0) give exactly the output you listed.\n\nFor the points you left to me:\n- **Export:** it's a named ES module export: `import { chooseGroups } from './chooseGroups.js';`\n- **Size larger than the list:** it returns `[]`.\n- **Invalid input:** it throws a `TypeError` if `items` isn't an array, and a `RangeError` if `size` is negative or not a whole number.\n- **Input type:** it accepts only arrays. For a `Set` or a string, convert it first with `Array.from(...)`.\n\nThe number of groups grows quickly with list size. For example, choosing 15 from 30 items gives about 155 million groups, which would likely run out of memory because they're all returned at once.",
+   "denied": 0
+  }
+ ],
+ "code": "/**\n * Returns every way of choosing `size` items from `items`, ignoring order.\n * Items are told apart by position, so equal values count as different items.\n * Groups are listed in the order of the items' positions.\n */\nexport function chooseGroups(items, size) {\n  if (!Array.isArray(items)) {\n    throw new TypeError('items must be an array');\n  }\n  if (!Number.isInteger(size) || size < 0) {\n    throw new RangeError('size must be a non-negative integer');\n  }\n\n  const groups = [];\n  const group = [];\n\n  function extend(start) {\n    if (group.length === size) {\n      groups.push([...group]);\n      return;\n    }\n    // Stop once too few items remain to fill the group.\n    const last = items.length - (size - group.length);\n    for (let i = start; i <= last; i++) {\n      group.push(items[i]);\n      extend(i + 1);\n      group.pop();\n    }\n  }\n\n  extend(0);\n  return groups;\n}\n",
+ "seconds": 25,
+ "files": [
+  "AGENTS.md",
+  "chooseGroups.js",
+  "package.json"
+ ]
+}

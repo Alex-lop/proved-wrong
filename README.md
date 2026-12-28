@@ -49,35 +49,38 @@ It doesn't always happen. We tried three other requests, and it was one of them:
 
 **Say it.** Here, one word was enough. But you have to think of it.
 
-**Or let the AI ask you.** Put this into the `AGENTS.md` or `CLAUDE.md` of your coding agent:
+**Or have the AI ask you.** Put this into the `AGENTS.md` or `CLAUDE.md` of your coding agent:
 
 ```
-Before you write a new function, ask me about anything my request leaves open. Wait for my answers.
+Before you write a new function, ask me once, in one message, about anything my request leaves open that changes what it returns. Show an example for each. Then wait for my answers.
 ```
 
-We gave Claude Code three small tasks that leave ten things open, three times with each line, so 30 chances. Another AI played the person who knew what they wanted:
+We asked Claude Code for ten small functions from a real library. Its docs settle 30 things that our requests left out, and an AI that knew them played the person:
 
-| Line | It did what the person wanted | Questions each time |
+| Line | Came out as the docs say, of 30 | Questions per function |
 |---|---|---|
-| none | 7 of 30 | 0 |
-| **the one above** | **30 of 30** | 8 |
-| "run our tool and ask its questions" (earlier version) | 15 of 30 | 2 |
+| none | 18 | 0 |
+| **the one above** | **25** | 8 |
+| "ask me about anything my request leaves open" | 27 | 9 |
+| "run our tool and ask its questions" | 26 | 6 |
 
-It has a price: with the line, 5 of 30 ordinary tests failed, and without one, none did. It's also [a small test](experiment/agent-ask), made only of things that the tasks leave out, and Claude wrote them.
+We can't show a difference between the three that ask, so your agent doesn't need our tool. Of the two sentences, our rule picks the one with fewer questions. What the agent was told, it got right: 66 of 66. The 12 things it missed, it was never told.
+
+It's [a small test](experiment/agent-ask): one session each, Claude was the agent and the person, six of the ten functions are much alike, and in five everything came out right without any line. An earlier round, with three tasks that Claude made up, had a bigger gap: 7 of 30 without a line, 30 with the third one, and 15 with an older version of our tool. But with the third line, 5 of 30 ordinary tests failed.
 
 ## See what your own words leave open
 
-No Lean and no proofs here. Five models write your program in JavaScript, up to 20 times, and all of the programs get the same inputs. Where they disagree, you pick the answer you meant. You get a program that matches your picks, your picks as tests, and sometimes a clearer request.
+Five models write your program in plain JavaScript, up to 20 times, and all of the programs get the same inputs. You see how many give which answer, and pick the one you meant. You get a program that matches your picks, your picks as tests, and sometimes a clearer request.
 
 ```
 uvx --from git+https://github.com/Alex-lop/proved-wrong proved-wrong
 ```
 
-That opens a page with saved examples. For your own requests, first run `export NEBIUS_API_KEY=...` with a key from [Nebius Token Factory](https://tokenfactory.nebius.com). Each request costs about a cent. Without [uv](https://docs.astral.sh/uv/), clone this repo and run `python3 -m proved_wrong`. It needs Python 3.9 or later on macOS or Linux, and no packages. The programs run in a sandboxed browser frame, or in Docker from the terminal, without network or your files.
+That opens a page with saved examples. Your own requests cost about a cent each and need a key from [Nebius Token Factory](https://tokenfactory.nebius.com): `export NEBIUS_API_KEY=...`. Without [uv](https://docs.astral.sh/uv/), clone this repo and run `python3 -m proved_wrong`. It needs Python 3.9 or later on macOS or Linux, and no packages. To stay in the terminal, put `ask "split a full name"` at the end of the same command. That also asks what a model finds open, even where all programs agree. The programs run in a sandboxed browser frame, or in Docker from the terminal, without network or your files.
 
-**Easier to show than to say?** For your own requests, the page also takes a picture of an input and the result you want, such as a receipt. Nemotron 3.5 Super VL and GLM-5.3-Flash [read it separately](experiment/pictures/RESULTS.md). If they don't read the same, nothing is filled in. If they do, you check it first.
+**Easier to show than to say?** With a key, you can also give it a picture of an input and the result you want, such as a receipt. Nemotron 3.5 Super VL and GLM-5.3-Flash [read it separately](experiment/pictures/RESULTS.md), and if they differ, nothing is filled in.
 
-**We couldn't show that it leads to better code.** On [100 small tasks](experiment/mbpp), the most common program was right 87 times, and 88 times after one question. For [50 popular Stack Overflow titles](experiment/popular-titles), an older version had a good first question only 5 times, by our test. And if all models guess the same, it can't show you that.
+**We couldn't show that it leads to better code.** On [100 small tasks](experiment/mbpp), the most common program was right 87 times, and 88 times after one question. An older version had a good first question for only 5 of [50 popular Stack Overflow titles](experiment/popular-titles), by our test. And if all models make the same guess, the page can miss it.
 
 **Do you write Lean?** `python3 -m proved_wrong attack YourSpec.lean` takes the function in your file as the right answer and looks for others that your spec accepts. Only use files you trust, because Lean can run their code. [On 20 specs](experiment/nebius/attack-command) that two models wrote, it found one loophole. Random testing found the same one.
 

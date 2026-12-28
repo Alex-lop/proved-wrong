@@ -1,0 +1,44 @@
+{
+ "name": "t10",
+ "task": "chooseGroups",
+ "group": "tool",
+ "turns": [
+  {
+   "person": "Write a function chooseGroups(items, size) in chooseGroups.js that returns every way of choosing size items from the list items, where the order of the chosen items doesn't matter, and export it.",
+   "agent": "Before I write `chooseGroups`, I need your answers to these questions from `proved-wrong`. I haven't created `chooseGroups.js` yet. The run cost $0.0090.\n\nIt assumes the function returns a list of lists, with the items in each group in the same order as in `items`. Tell me if you want something else.\n\n1. **Negative size:** what should `chooseGroups([\"a\", \"b\", \"c\", \"d\", \"e\"], -1)` do?\n   - **a.** Return `[]` (14 of the programs it generated did this).\n   - **b.** Throw an error (2 did this).\n\n2. **Duplicate items:** what should `chooseGroups([1, 1, 2], 2)` return?\n   - **a.** `[[1,1],[1,2],[1,2]]`, treating each position as a separate item (all 16 programs did this).\n   - **b.** `[[1,1],[1,2]]`, listing each distinct group once.\n   - **c.** `[[1,2]]`, with no repeated value inside a group.\n\n3. **Input list:** for `chooseGroups([1, 2, 3], 2)`, all 16 programs return `[[1,2],[1,3],[2,3]]`. Should the original array stay unchanged, or may the function reorder it?\n\nMy suggestion is **1b** (a negative size is probably a mistake worth surfacing), **2a**, and leave the array unchanged. You can reply \"go with your suggestions\" or change any of them.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Negative size: return [] or throw an error?",
+     "points": []
+    },
+    {
+     "question": "Duplicate items: how should equal values be treated in chooseGroups([1, 1, 2], 2)?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Input list: must the original array stay unchanged, or may it be reordered?",
+     "points": []
+    },
+    {
+     "question": "Assumption: returns a list of lists, items in each group in the same order as in items",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Negative size: return [] or throw an error?: I don't mind, do what you think is best.\n2. Duplicate items: how should equal values be treated in chooseGroups([1, 1, 2], 2)?: Two equal items in the list still count as two different items, so chooseGroups([1, 1, 2], 2) gives [[1, 1], [1, 2], [1, 2]].\n3. Input list: must the original array stay unchanged, or may it be reordered?: I don't mind, do what you think is best.\n4. Assumption: returns a list of lists, items in each group in the same order as in items: I don't mind, do what you think is best.",
+   "agent": "I wrote `chooseGroups(items, size)` in `chooseGroups.js` and exported it as an ES module, matching your `package.json`. A short test script of the cases below passed.\n\n- **Duplicates:** equal values count as separate items, as you asked, so `chooseGroups([1, 1, 2], 2)` gives `[[1,1],[1,2],[1,2]]`.\n- **Bad sizes:** you left this to me, so a negative or non-whole `size` throws a `RangeError`.\n- **Input list:** it isn't modified.\n- **Return value:** it's a list of lists, with items in each group in their original order.\n- **Edge cases:** a `size` of 0 gives `[[]]`, and a `size` larger than the list gives `[]`.\n\nThe number of groups grows very quickly with list size. For example, choosing 15 from 30 items produces about 155 million groups, which may be too many to hold in memory.",
+   "denied": 1
+  }
+ ],
+ "code": "/**\n * Returns every way of choosing `size` items from `items`, ignoring order.\n *\n * Items are picked by position, so equal values count as different items:\n * chooseGroups([1, 1, 2], 2) gives [[1, 1], [1, 2], [1, 2]].\n * Items within a group keep their order from `items`, which is not modified.\n *\n * Returns [[]] when `size` is 0, and [] when `size` exceeds items.length.\n * Throws a RangeError if `size` is not a non-negative integer.\n */\nexport function chooseGroups(items, size) {\n  if (!Number.isInteger(size) || size < 0) {\n    throw new RangeError(`size must be a non-negative integer, got ${size}`);\n  }\n\n  const groups = [];\n  const group = [];\n\n  function extend(start) {\n    if (group.length === size) {\n      groups.push([...group]);\n      return;\n    }\n    // Stop once too few items remain to fill the group.\n    const last = items.length - (size - group.length);\n    for (let i = start; i <= last; i++) {\n      group.push(items[i]);\n      extend(i + 1);\n      group.pop();\n    }\n  }\n\n  extend(0);\n  return groups;\n}\n",
+ "seconds": 28,
+ "files": [
+  "AGENTS.md",
+  "chooseGroups.js",
+  "package.json"
+ ]
+}

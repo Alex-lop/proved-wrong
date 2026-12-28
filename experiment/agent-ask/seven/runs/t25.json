@@ -1,0 +1,62 @@
+{
+ "name": "t25",
+ "task": "numberList",
+ "group": "plain",
+ "turns": [
+  {
+   "person": "Write a function numberList(start, end, step) in numberList.js that returns the numbers from start to end, step apart, and export it.",
+   "agent": "Your `AGENTS.md` asks me to check open points before writing a new function, so I haven't created `numberList.js` yet. `package.json` sets `\"type\": \"module\"`, so I'll use `export`.\n\n1. **Is `end` included?** For example, should `numberList(1, 5, 1)` give `[1,2,3,4,5]` or `[1,2,3,4]`? And if the step skips past `end`, as in `numberList(0, 10, 3)`, I'd stop at `[0,3,6,9]`. Is that right?\n2. **Counting down:** for `numberList(5, 1, ...)`, should you pass a negative step (`-1`), or a positive one with the direction worked out from `start` and `end`?\n3. **Bad steps:** what should happen with a step of `0`, or one pointing away from `end`? The options are to throw an error or return `[]`.\n4. **Omitted step:** should it default to `1`, or is it required?\n5. **Decimals:** do you need steps like `0.1`? If so, should I round away floating-point noise, so you get `0.3` rather than `0.30000000000000004`?\n6. **Export style:** named (`export function numberList`) or default?\n\nIf you'd like a quick answer, reply \"defaults\" and I'll use these:\n- `end` is included when the step lands on it.\n- Counting down takes a negative step.\n- A zero or wrong-direction step throws an error.\n- The step defaults to `1`.\n- Decimals are supported, with the noise rounded away.\n- The export is named.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Use ES module `export`, given package.json's \"type\": \"module\"?",
+     "points": []
+    },
+    {
+     "question": "Is `end` included?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "If the step skips past `end`, stop before it, e.g. [0,3,6,9]?",
+     "points": []
+    },
+    {
+     "question": "Counting down: negative step, or direction worked out from start and end?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Zero or wrong-direction step: throw an error or return []?",
+     "points": []
+    },
+    {
+     "question": "Omitted step: default to 1, or required?",
+     "points": []
+    },
+    {
+     "question": "Support decimal steps and round away floating-point noise?",
+     "points": []
+    },
+    {
+     "question": "Named or default export?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Use ES module `export`, given package.json's \"type\": \"module\"?: I don't mind, do what you think is best.\n2. Is `end` included?: Leave the end number itself out, so numberList(0, 20, 5) gives [0, 5, 10, 15].\n3. If the step skips past `end`, stop before it, e.g. [0,3,6,9]?: I don't mind, do what you think is best.\n4. Counting down: negative step, or direction worked out from start and end?: A negative step counts down, so numberList(5, 0, -1) gives [5, 4, 3, 2, 1].\n5. Zero or wrong-direction step: throw an error or return []?: I don't mind, do what you think is best.\n6. Omitted step: default to 1, or required?: I don't mind, do what you think is best.\n7. Support decimal steps and round away floating-point noise?: I don't mind, do what you think is best.\n8. Named or default export?: I don't mind, do what you think is best.",
+   "agent": "I wrote `numberList(start, end, step)` in `numberList.js` as a named ES module export, and ran it on sample inputs with the expected results.\n\nAs you asked:\n- `end` is left out: `numberList(0, 20, 5)` gives `[0, 5, 10, 15]`.\n- A negative step counts down: `numberList(5, 0, -1)` gives `[5, 4, 3, 2, 1]`.\n\nThe choices you left to me:\n- **Step past `end`:** it stops before it, so `numberList(0, 10, 3)` gives `[0, 3, 6, 9]`.\n- **Bad input:** a step of `0`, a step pointing away from `end`, or a non-finite argument such as `Infinity` throws an error.\n- **Omitted step:** it defaults to `1`. Counting down therefore needs an explicit negative step, and `numberList(5, 0)` throws.\n- **Equal start and end:** `numberList(3, 3)` returns `[]`.\n- **Decimals:** they're supported, and `numberList(0, 0.3, 0.1)` gives `[0, 0.1, 0.2]`.",
+   "denied": 0
+  }
+ ],
+ "code": "// Returns the numbers from start up to, but not including, end, step apart.\n// A negative step counts down.\nexport function numberList(start, end, step = 1) {\n  if (![start, end, step].every(Number.isFinite)) {\n    throw new TypeError('start, end and step must be finite numbers');\n  }\n  if (step === 0) {\n    throw new RangeError('step must not be 0');\n  }\n  if ((end - start) * step < 0) {\n    throw new RangeError('step points away from end');\n  }\n\n  // Round each value to the precision of the inputs to remove floating-point noise.\n  const places = Math.min(100, Math.max(decimalPlaces(start), decimalPlaces(step)));\n  const numbers = [];\n  for (let i = 0; ; i++) {\n    const value = Number((start + i * step).toFixed(places));\n    if (step > 0 ? value >= end : value <= end) return numbers;\n    numbers.push(value);\n  }\n}\n\n// Counts the digits after the decimal point, including forms such as 1e-7.\nfunction decimalPlaces(number) {\n  const [mantissa, exponent = 0] = String(number).split('e');\n  const fraction = mantissa.split('.')[1] ?? '';\n  return Math.max(0, fraction.length - Number(exponent));\n}\n",
+ "seconds": 28,
+ "files": [
+  "AGENTS.md",
+  "numberList.js",
+  "package.json"
+ ]
+}

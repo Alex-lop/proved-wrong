@@ -1,0 +1,18 @@
+{
+ "name": "t20",
+ "task": "splitWords",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function splitWords(text) in splitWords.js that splits text into a list of its words, and export it.",
+   "agent": "I wrote `splitWords(text)` in `splitWords.js` as a named export. It uses JavaScript's built-in `Intl.Segmenter`, so it also handles languages written without spaces, such as Chinese.\n\n```js\nimport { splitWords } from './splitWords.js';\n\nsplitWords('Hello, world!'); // [\"Hello\", \"world\"]\n```\n\nI ran it on a few sample strings, and this is how it treats the less obvious cases:\n\n| Input | Result |\n|---|---|\n| `Don't` | stays one word |\n| `well-known` | splits into `well`, `known` |\n| `3.14` | stays one word |\n| `e.g.` | becomes `e.g` (the final period is dropped) |\n| empty or only spaces | `[]` |\n\nIf you want hyphenated words kept together, or only need a plain split on whitespace (which would keep punctuation attached), that's a small change.",
+   "denied": 0
+  }
+ ],
+ "code": "const segmenter = new Intl.Segmenter(undefined, { granularity: 'word' });\n\nexport function splitWords(text) {\n  return Array.from(segmenter.segment(text))\n    .filter((part) => part.isWordLike)\n    .map((part) => part.segment);\n}\n",
+ "seconds": 8,
+ "files": [
+  "package.json",
+  "splitWords.js"
+ ]
+}

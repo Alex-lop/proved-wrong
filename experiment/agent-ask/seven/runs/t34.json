@@ -1,0 +1,66 @@
+{
+ "name": "t34",
+ "task": "toSnake",
+ "group": "once",
+ "turns": [
+  {
+   "person": "Write a function toSnake(text) in toSnake.js that converts text to snake case, with lower-case words joined by underscores, and export it.",
+   "agent": "Before I write `toSnake`, here is what your request leaves open. Each has my suggested answer.\n\n| # | Question | Example input | Options | I suggest |\n|---|---|---|---|---|\n| 1 | Split camelCase and PascalCase? | `\"helloWorld\"` | `hello_world` or `helloworld` | `hello_world` |\n| 2 | How should acronyms split? | `\"parseHTTPResponse\"` | `parse_http_response` or `parse_httpresponse` | `parse_http_response` |\n| 3 | Are numbers separate words? | `\"version2Beta\"` | `version2_beta` or `version_2_beta` | `version2_beta` |\n| 4 | What happens to punctuation? Spaces and hyphens would become `_`. | `\"hello, world.txt\"` | `hello_world_txt` (separator) or `hello,_world.txt` (kept) | `hello_world_txt` |\n| 5 | What about apostrophes? | `\"don't stop\"` | `dont_stop` or `don_t_stop` | `dont_stop` |\n| 6 | Keep leading, trailing and repeated underscores? | `\"__private  value_\"` | `private_value` or `__private_value_` | `private_value` |\n| 7 | What about accented and non-Latin letters? | `\"Crème Brûlée\"` | `crème_brûlée` or `creme_brulee` | `crème_brûlée` |\n| 8 | What if the input isn't a string? | `null` | throw a `TypeError` or return `\"\"` | throw a `TypeError` |\n\nReply \"all suggested\", or give the numbers you want changed, such as \"3: `version_2_beta`, rest as suggested\".",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Split camelCase and PascalCase?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "How should acronyms split?",
+     "points": []
+    },
+    {
+     "question": "Are numbers separate words?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "What happens to punctuation?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "What about apostrophes?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Keep leading, trailing and repeated underscores?",
+     "points": []
+    },
+    {
+     "question": "What about accented and non-Latin letters?",
+     "points": []
+    },
+    {
+     "question": "What if input isn't a string?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Split camelCase and PascalCase?: A capital letter inside a word starts a new word, so toSnake('camelCase') gives 'camel_case'.\n2. How should acronyms split?: I don't mind, do what you think is best.\n3. Are numbers separate words?: A number is a word of its own, so toSnake('version2.1.0') gives 'version_2_1_0'.\n4. What happens to punctuation?: Symbols such as @ and . count as gaps between words, so toSnake('user@email.com') gives 'user_email_com'.\n5. What about apostrophes?: Symbols such as @ and . count as gaps between words, so toSnake('user@email.com') gives 'user_email_com'.\n6. Keep leading, trailing and repeated underscores?: I don't mind, do what you think is best.\n7. What about accented and non-Latin letters?: I don't mind, do what you think is best.\n8. What if input isn't a string?: I don't mind, do what you think is best.",
+   "agent": "I wrote `toSnake` in `toSnake.js` and exported it as an ES module, matching your `package.json`. I ran it on these examples:\n\n| Input | Output |\n|---|---|\n| `camelCase` | `camel_case` |\n| `version2.1.0` | `version_2_1_0` |\n| `version2Beta` | `version_2_beta` |\n| `user@email.com` | `user_email_com` |\n| `don't stop` | `don_t_stop` |\n\n**Apostrophes:** your answer to question 5 repeated the one about symbols, so I treated an apostrophe as a gap too. If you'd rather get `dont_stop`, that's a small change.\n\nFor the points you left to me:\n- **Acronyms:** `parseHTTPResponse` gives `parse_http_response`, and a plural stays whole, so `parseURLs` gives `parse_urls`.\n- **Extra underscores:** leading, trailing and repeated ones are removed, so `__private  value_` gives `private_value`.\n- **Accented and non-Latin letters:** they are kept, so `Crème Brûlée` gives `crème_brûlée`.\n- **Non-string input:** `null` or a number throws a `TypeError`. An empty or symbols-only string returns `\"\"`.",
+   "denied": 0
+  }
+ ],
+ "code": "/**\n * Convert text to snake_case: lower-case words joined by single underscores.\n *\n * A new word starts at a capital letter inside a word, at the end of an\n * acronym, and between letters and numbers. Any other character that is not a\n * letter or number is a gap between words. Accented and non-Latin letters are\n * kept.\n *\n * @param {string} text\n * @returns {string}\n * @throws {TypeError} if text is not a string\n */\nexport function toSnake(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('toSnake expects a string');\n  }\n\n  const words = text\n    // Keep an accented letter as one character where possible.\n    .normalize('NFC')\n    // camelCase -> camel Case\n    .replace(/(\\p{Ll}\\p{M}*)(?=\\p{Lu})/gu, '$1 ')\n    // HTTPResponse -> HTTP Response, but a plural such as URLs stays whole\n    .replace(/(\\p{Lu}\\p{M}*)(?=\\p{Lu}\\p{M}*\\p{Ll})(?!\\p{Lu}\\p{M}*s(?!\\p{Ll}))/gu, '$1 ')\n    // version2 -> version 2, 2Beta -> 2 Beta\n    .replace(/(\\p{L}\\p{M}*)(?=\\p{N})/gu, '$1 ')\n    .replace(/(\\p{N})(?=\\p{L})/gu, '$1 ')\n    .match(/[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*/gu);\n\n  return (words ?? []).join('_').toLowerCase();\n}\n",
+ "seconds": 26,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "toSnake.js"
+ ]
+}

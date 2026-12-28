@@ -1,0 +1,18 @@
+{
+ "name": "t36",
+ "task": "toSnake",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function toSnake(text) in toSnake.js that converts text to snake case, with lower-case words joined by underscores, and export it.",
+   "agent": "I wrote `toSnake(text)` in `toSnake.js` as a named ES module export, matching the `\"type\": \"module\"` setting in your `package.json`:\n\n```js\nimport { toSnake } from './toSnake.js';\ntoSnake('Hello World'); // \"hello_world\"\n```\n\nI ran it on a few sample inputs:\n\n| Input | Output |\n|---|---|\n| `Hello World` | `hello_world` |\n| `fooBar` | `foo_bar` |\n| `XMLHttpRequest` | `xml_http_request` |\n| `  kebab-case__mixed!  ` | `kebab_case_mixed` |\n| `version2Update` | `version2_update` |\n| `Crème Brûlée` | `crème_brûlée` |\n| empty string | empty string |\n\nPunctuation counts as a word separator, so `don't` becomes `don_t`. Digits stay attached to the word before them.",
+   "denied": 0
+  }
+ ],
+ "code": "export function toSnake(text) {\n  return text\n    .replace(/(\\p{Ll}|\\p{N})(\\p{Lu})/gu, '$1 $2') // fooBar -> foo Bar\n    .replace(/(\\p{Lu})(\\p{Lu}\\p{Ll})/gu, '$1 $2') // XMLParser -> XML Parser\n    .split(/[^\\p{L}\\p{M}\\p{N}]+/u)\n    .filter(Boolean)\n    .join('_')\n    .toLowerCase();\n}\n",
+ "seconds": 8,
+ "files": [
+  "package.json",
+  "toSnake.js"
+ ]
+}

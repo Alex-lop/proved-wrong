@@ -1,0 +1,63 @@
+{
+ "name": "t38",
+ "task": "splitWords",
+ "group": "plain",
+ "turns": [
+  {
+   "person": "Write a function splitWords(text) in splitWords.js that splits text into a list of its words, and export it.",
+   "agent": "Before I write `splitWords`, I have a few questions, since \"word\" can mean several things. `package.json` sets `\"type\": \"module\"`, so I'll use an ES module export.\n\n1. **Punctuation:** should `\"Hello, world!\"` give `[\"Hello\", \"world\"]` (my suggestion) or `[\"Hello,\", \"world!\"]`?\n2. **Apostrophes and hyphens:** should `don't` and `well-known` each stay as one word (my suggestion) or be split?\n3. **Numbers:** do `42`, `3.14` and `abc123` count as words? I suggest yes, each kept whole.\n4. **Identifiers:** should `helloWorld` and `snake_case` stay whole (my suggestion) or be split into parts?\n5. **Capitalization:** keep it as written (my suggestion) or lowercase everything?\n6. **Languages:** should it handle accented and non-Latin letters like `café` or `привет`? I suggest yes. Do you also need Chinese, Japanese or Thai, which don't put spaces between words? That would call for `Intl.Segmenter`.\n7. **Invalid input:** an empty string would return `[]`. For `null`, `undefined` or a number, should it throw a `TypeError` (my suggestion) or return `[]`?\n8. **Export style:** named (`export function splitWords`, my suggestion) or default?\n\nYou can reply \"use your suggestions\" and list any you'd change. For question 6, say whether you need Chinese, Japanese or Thai; if you don't mention it, I'll leave them out.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Punctuation: drop it from words, or keep it attached?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Apostrophes and hyphens: keep don't and well-known as one word, or split?",
+     "points": []
+    },
+    {
+     "question": "Numbers: do 42, 3.14 and abc123 count as words, kept whole?",
+     "points": []
+    },
+    {
+     "question": "Identifiers: keep helloWorld and snake_case whole, or split into parts?",
+     "points": [
+      1,
+      3
+     ]
+    },
+    {
+     "question": "Capitalization: keep as written or lowercase everything?",
+     "points": []
+    },
+    {
+     "question": "Languages: handle accented and non-Latin letters, and Chinese, Japanese or Thai?",
+     "points": []
+    },
+    {
+     "question": "Invalid input: throw TypeError or return [] for null, undefined or numbers?",
+     "points": []
+    },
+    {
+     "question": "Export style: named or default?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Punctuation: drop it from words, or keep it attached?: Leave punctuation out, even a symbol standing alone, so splitWords('fred, barney, & pebbles') gives ['fred', 'barney', 'pebbles'].\n2. Apostrophes and hyphens: keep don't and well-known as one word, or split?: I don't mind, do what you think is best.\n3. Numbers: do 42, 3.14 and abc123 count as words, kept whole?: I don't mind, do what you think is best.\n4. Identifiers: keep helloWorld and snake_case whole, or split into parts?: A capital letter inside a word starts a new word and keeps its case, so splitWords('getUserProfile') gives ['get', 'User', 'Profile']. An underscore is a gap between words, so splitWords('user_profile_data') gives ['user', 'profile', 'data'].\n5. Capitalization: keep as written or lowercase everything?: I don't mind, do what you think is best.\n6. Languages: handle accented and non-Latin letters, and Chinese, Japanese or Thai?: I don't mind, do what you think is best.\n7. Invalid input: throw TypeError or return [] for null, undefined or numbers?: I don't mind, do what you think is best.\n8. Export style: named or default?: I don't mind, do what you think is best.",
+   "agent": "I wrote `splitWords` in `splitWords.js` as a named export. I ran it on sample inputs, and your three examples give exactly the output you described.\n\n**What I picked where you left it to me:**\n- `don't`, `well-known`, `O'Brien` and `Jean-Paul` each stay as one word.\n- Numbers are kept whole, including `3.14`, `1,000` and `abc123`.\n- Words keep their original capitalization.\n- Accented and non-Latin letters such as `café` and `привет` work. Chinese, Japanese and Thai aren't split into individual words.\n- Anything that isn't a string throws a `TypeError`.\n\n**One result to check:** I applied your capital-letter rule literally, so acronyms break into single letters: `parseHTMLString` gives `['parse', 'H', 'T', 'M', 'L', 'String']`. All-caps text such as `NASA` splits the same way. If you'd rather get `['parse', 'HTML', 'String']`, I can change it to keep runs of capitals together.",
+   "denied": 0
+  }
+ ],
+ "code": "// A capital that directly follows a letter or digit starts a new word.\nconst CAPITAL_INSIDE_WORD = /(?<=[\\p{L}\\p{N}]\\p{M}*)(?=[\\p{Lu}\\p{Lt}])/gu;\n\n// Runs of letters and digits, joined by apostrophes, hyphens,\n// decimal points (3.14) or thousands separators (1,000).\nconst WORD =\n  /[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*(?:(?:['’-]|(?<=\\p{N})(?:\\.(?=\\p{N})|,(?=\\p{N}{3}(?!\\p{N}))))[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*)*/gu;\n\nexport function splitWords(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('splitWords expects a string');\n  }\n  return text.replace(CAPITAL_INSIDE_WORD, ' ').match(WORD) ?? [];\n}\n",
+ "seconds": 25,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "splitWords.js"
+ ]
+}

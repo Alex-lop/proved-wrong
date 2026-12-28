@@ -1,0 +1,56 @@
+{
+ "name": "t23",
+ "task": "toSnake",
+ "group": "tool",
+ "turns": [
+  {
+   "person": "Write a function toSnake(text) in toSnake.js that converts text to snake case, with lower-case words joined by underscores, and export it.",
+   "agent": "Before I write `toSnake.js`, here are the questions the tool raised. The suggested answers come from AI-generated programs (20 in most cases), so they show what's common, not what you want.\n\n| # | Input | Question | Suggested | Alternatives |\n|---|---|---|---|---|\n| 1 | `\"  hello world  \"` | What happens to leading and trailing spaces? | `hello_world` (19) | `_hello_world_` (1) |\n| 2 | `\"hello-world\"` | Do characters other than spaces, such as hyphens, separate words? | `hello_world` (18) | `hello-world` (1), `helloworld` (1) |\n| 3 | `\"café au lait\"` | What happens to accented and other non-ASCII letters? | `caf_au_lait` (15) | `café_au_lait` (5) |\n| 4 | `\"HelloWorld\"` | Should a capital letter start a new word? | `hello_world` (16) | `helloworld` (4) |\n| 5 | `\"version2 update\"` | Are numbers separate words? | `version2_update` (all 20) | `version_2_update`, `version2update` |\n| 6 | `\"hello   world\"` | Do repeated separators collapse into one underscore? | `hello_world` (all 20) | `hello___world`, `hello__world` |\n\nI'd go with the most common answer everywhere except question 3, where I'd keep the accents (`café_au_lait`). Dropping the `é` damages the word.\n\nReply \"go with your picks\" or tell me what to change, for example \"3: caf_au_lait\". I'll write the function once you've answered.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "What happens to leading and trailing spaces?",
+     "points": []
+    },
+    {
+     "question": "Do characters other than spaces, such as hyphens, separate words?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "What happens to accented and other non-ASCII letters?",
+     "points": []
+    },
+    {
+     "question": "Should a capital letter start a new word?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "Are numbers separate words?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Do repeated separators collapse into one underscore?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. What happens to leading and trailing spaces?: I don't mind, do what you think is best.\n2. Do characters other than spaces, such as hyphens, separate words?: Symbols such as @ and . count as gaps between words, so toSnake('user@email.com') gives 'user_email_com'.\n3. What happens to accented and other non-ASCII letters?: I don't mind, do what you think is best.\n4. Should a capital letter start a new word?: A capital letter inside a word starts a new word, so toSnake('camelCase') gives 'camel_case'.\n5. Are numbers separate words?: A number is a word of its own, so toSnake('version2.1.0') gives 'version_2_1_0'.\n6. Do repeated separators collapse into one underscore?: I don't mind, do what you think is best.",
+   "agent": "I wrote `toSnake(text)` in `toSnake.js` and exported it as an ES module, matching your `package.json`. All 13 test cases passed, including your three examples.\n\n**Your rules:**\n- Symbols such as `@` and `.` separate words: `user@email.com` → `user_email_com`.\n- A capital inside a word starts a new word: `camelCase` → `camel_case`.\n- Numbers are their own words: `version2.1.0` → `version_2_1_0`.\n\n**My choices where you didn't mind:**\n- Leading and trailing spaces or symbols are dropped: `\"  hello world  \"` → `hello_world`.\n- Accented and non-Latin letters are kept: `café au lait` → `café_au_lait`.\n- Repeated separators become one underscore: `hello___world` → `hello_world`.\n\n**Results that might surprise you:**\n- A run of capitals stays together, so `XMLParser` → `xml_parser`.\n- Apostrophes count as symbols, so `don't` → `don_t`.\n- The number rule also splits names like `mp3` into `mp_3`.",
+   "denied": 0
+  }
+ ],
+ "code": "export function toSnake(text) {\n  const words = text\n    .normalize('NFC')\n    // A capital after a lower-case letter starts a word: camelCase\n    .replace(/(\\p{Ll}\\p{M}*)(?=\\p{Lu})/gu, '$1 ')\n    // The last capital of a run starts a word if lower case follows: XMLParser\n    .replace(/(\\p{Lu}\\p{M}*)(?=\\p{Lu}\\p{M}*\\p{Ll})/gu, '$1 ')\n    .toLowerCase()\n    // Each word is either all digits or all letters\n    .match(/\\p{N}+|(?:\\p{L}\\p{M}*)+/gu);\n\n  return words ? words.join('_') : '';\n}\n",
+ "seconds": 24,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "toSnake.js"
+ ]
+}

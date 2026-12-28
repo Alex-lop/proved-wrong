@@ -1,0 +1,12 @@
+You asked a coding agent for this:
+{task}
+
+This is what you want:
+{wishes}
+
+The agent's message to you is between the lines.
+-----
+{message}
+-----
+List every question it asks you, in order. An assumption it names and that you could still correct counts as a question, too. For each one, give the numbers of the points above that answer it. A point answers a question only if its sentence really settles it: somebody who reads only that sentence must know the answer for the case the question is about. If no point does that, give an empty list, even if a point is about something similar. Leave out points it doesn't ask about.
+Reply with only JSON, like [{"question": "a few words", "points": [2]}, {"question": "a few words", "points": []}]. If it asks nothing, reply with [].

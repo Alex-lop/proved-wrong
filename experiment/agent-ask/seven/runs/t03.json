@@ -1,0 +1,18 @@
+{
+ "name": "t03",
+ "task": "reverseNumberList",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function reverseNumberList(start, end, step) in reverseNumberList.js that returns the numbers from start to end, step apart, in reverse order, and export it.",
+   "agent": "I added `reverseNumberList(start, end, step)` to `reverseNumberList.js` as a named ES module export, matching the `\"type\": \"module\"` setting in your `package.json`.\n\n```js\nimport { reverseNumberList } from \"./reverseNumberList.js\";\n\nreverseNumberList(1, 10, 2); // [9, 7, 5, 3, 1]\nreverseNumberList(1, 10, 4); // [9, 5, 1]\n```\n\nI ran sample calls with Node and the order and values came out as expected.\n\nChoices I made where your description didn't say:\n- **End value:** `end` is inclusive, but it only appears if a step from `start` lands on it.\n- **Descending ranges:** if `start > end`, you get `[]`. It doesn't count downwards first and then reverse.\n- **Bad input:** a zero or negative `step`, or a non-finite argument, throws a `RangeError`.\n\nDecimal steps can show normal floating-point noise, such as `0.30000000000000004`. That can also drop an `end` value that should be hit exactly, so round the values or use integers if that matters.",
+   "denied": 0
+  }
+ ],
+ "code": "/**\n * Returns the numbers from start up to end (inclusive), step apart, in reverse order.\n * The sequence is counted from start, so end is only included if a step lands on it.\n * Returns an empty array if start is greater than end.\n */\nexport function reverseNumberList(start, end, step) {\n  if (![start, end, step].every(Number.isFinite) || step <= 0) {\n    throw new RangeError(\"start and end must be finite numbers, and step must be a positive number\");\n  }\n\n  const numbers = [];\n  // Multiply rather than repeatedly add, to avoid accumulating floating-point error.\n  for (let i = 0; start + i * step <= end; i++) {\n    numbers.push(start + i * step);\n  }\n  return numbers.reverse();\n}\n",
+ "seconds": 11,
+ "files": [
+  "package.json",
+  "reverseNumberList.js"
+ ]
+}

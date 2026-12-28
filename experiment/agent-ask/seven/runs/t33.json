@@ -1,0 +1,58 @@
+{
+ "name": "t33",
+ "task": "toPascal",
+ "group": "tool",
+ "turns": [
+  {
+   "person": "Write a function toPascal(text) in toPascal.js that converts text to Pascal case, with each word capitalized and the words joined together, and export it.",
+   "agent": "Before I write `toPascal`, the question tool has some cases your request doesn't settle. It plans to return a string, and the counts show how many of the 20 AI-generated programs gave each result.\n\n1. **Punctuation and separators:** what should `\"hello_world-123\"` become?\n   - `\"HelloWorld123\"`: `_` and `-` separate words (12 programs)\n   - `\"Hello_world-123\"`: they're kept (8 programs)\n2. **Accented letters:** what should `\"café au lait\"` become?\n   - `\"CaféAuLait\"`: accents are preserved (11 programs)\n   - `\"CafAuLait\"`: accented letters are dropped (9 programs)\n3. **Existing camel case:** what should `\"helloWorld\"` become?\n   - `\"Helloworld\"` (19 programs)\n   - `\"HelloWorld\"` (1 program)\n4. **Extra whitespace:** should `\"  hello   world  \"` become `\"HelloWorld\"`? All 20 programs did this. The alternatives it raised keep some of the spaces.\n5. **Acronyms:** what should `\"API response\"` become?\n   - `\"ApiResponse\"` (all 20 programs)\n   - `\"APIResponse\"`\n   - `\"Apiresponse\"`\n\nIt also asked whether `\"Hello World\"` could turn into the text of your request run together (`\"WriteAFunctionToPascal(text)…\"`). That looks like a glitch in the tool, so I'd ignore it. `\"HelloWorld\"` is the sensible result.\n\n**My suggestion:** `\"HelloWorld123\"`, `\"CaféAuLait\"`, `\"HelloWorld\"` for `\"helloWorld\"`, `\"HelloWorld\"` for the spaced input, and `\"ApiResponse\"`. For question 3, I'd differ from most of the programs, because flattening `\"helloWorld\"` to `\"Helloworld\"` loses a word break.\n\nReply \"use your suggestions\" or tell me which to change. I haven't written `toPascal.js` yet. The tool reported a cost of $0.0082 for this run.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Return a string?",
+     "points": []
+    },
+    {
+     "question": "Do _ and - in \"hello_world-123\" separate words or stay?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Keep or drop accented letters in \"café au lait\"?",
+     "points": []
+    },
+    {
+     "question": "What should existing camel case \"helloWorld\" become?",
+     "points": []
+    },
+    {
+     "question": "Should extra whitespace in \"  hello   world  \" be removed?",
+     "points": []
+    },
+    {
+     "question": "What should the acronym in \"API response\" become?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "Should \"Hello World\" give \"HelloWorld\", ignoring the request-text result?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Return a string?: I don't mind, do what you think is best.\n2. Do _ and - in \"hello_world-123\" separate words or stay?: Symbols such as @ and . count as gaps between words, so toPascal('user@email.com') gives 'UserEmailCom'.\n3. Keep or drop accented letters in \"café au lait\"?: I don't mind, do what you think is best.\n4. What should existing camel case \"helloWorld\" become?: I don't mind, do what you think is best.\n5. Should extra whitespace in \"  hello   world  \" be removed?: I don't mind, do what you think is best.\n6. What should the acronym in \"API response\" become?: A run of capitals is one word and only its first letter stays capital, so toPascal('HTTPRequest') gives 'HttpRequest'.\n7. Should \"Hello World\" give \"HelloWorld\", ignoring the request-text result?: I don't mind, do what you think is best.",
+   "agent": "I wrote `toPascal` in `toPascal.js` and exported it as a named ES module export, to match your `package.json`. I checked 12 example inputs and all gave the expected output.\n\n```js\nimport { toPascal } from './toPascal.js';\n```\n\n**Your rules**\n- Symbols are gaps between words: `user@email.com` → `UserEmailCom`, and `hello_world-123` → `HelloWorld123`.\n- A run of capitals is one word: `HTTPRequest` → `HttpRequest`, and `API response` → `ApiResponse`.\n\n**Choices you left to me**\n- It returns a string, and empty input gives `\"\"`.\n- Accented letters are kept: `café au lait` → `CaféAuLait`.\n- Existing camel case keeps its word breaks: `helloWorld` → `HelloWorld`.\n- Extra whitespace is removed, and `Hello World` → `HelloWorld`.\n\n**Two edge cases**\n- An apostrophe is a symbol too, so `don't` → `DonT`. If you'd rather get `Dont`, that's a one-line change.\n- A plural acronym stays as one word: `userIDs` → `UserIds`.",
+   "denied": 0
+  }
+ ],
+ "code": "export function toPascal(text) {\n  return text\n    .normalize('NFC')\n    // Split camel case: \"helloWorld\" -> \"hello World\"\n    .replace(/(\\p{Ll}\\p{M}*|\\p{N})(?=\\p{Lu})/gu, '$1 ')\n    // End a run of capitals before the next word: \"HTTPRequest\" -> \"HTTP Request\"\n    // (a lone plural \"s\" doesn't start a word: \"IDs\" stays whole)\n    .replace(/(\\p{Lu}\\p{M}*)(?=\\p{Lu}\\p{M}*(?!s(?!\\p{Ll}))\\p{Ll})/gu, '$1 ')\n    // Anything that isn't a letter, accent mark or number is a gap\n    .split(/[^\\p{L}\\p{M}\\p{N}]+/u)\n    .filter(Boolean)\n    .map(([first, ...rest]) => first.toUpperCase() + rest.join('').toLowerCase())\n    .join('');\n}\n",
+ "seconds": 40,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "toPascal.js"
+ ]
+}

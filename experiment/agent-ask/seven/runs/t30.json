@@ -1,0 +1,18 @@
+{
+ "name": "t30",
+ "task": "centerText",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function centerText(text, length, fill) in centerText.js that pads text on both sides with fill, or with spaces when no fill is given, until it is length characters long, and export it.",
+   "agent": "I added `centerText(text, length, fill)` to `centerText.js` as a named ES module export, matching the `\"type\": \"module\"` in your `package.json`:\n\n```js\nimport { centerText } from './centerText.js';\n```\n\nI ran a few sample calls:\n\n| Call | Result |\n|---|---|\n| `centerText('hi', 6)` | `\"  hi  \"` |\n| `centerText('hi', 7, '*')` | `\"**hi***\"` |\n| `centerText('hello', 3)` | `\"hello\"` |\n| `centerText('a', 6, 'ab')` | `\"abaaba\"` |\n\n- **Uneven padding:** the extra character goes on the right.\n- **Long text:** text already at or over `length` is returned unchanged, not cut off.\n- **Multi-character fill:** it repeats and is trimmed to fit, starting fresh on each side.\n- **Empty fill:** passing `''` adds no padding. Only an omitted or `undefined` fill defaults to spaces.",
+   "denied": 0
+  }
+ ],
+ "code": "export function centerText(text, length, fill = ' ') {\n  const left = Math.floor((length - text.length) / 2);\n  return text.padStart(text.length + left, fill).padEnd(length, fill);\n}\n",
+ "seconds": 9,
+ "files": [
+  "centerText.js",
+  "package.json"
+ ]
+}

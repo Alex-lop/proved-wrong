@@ -9,7 +9,7 @@
 - Each way was right 7 times where the other wasn't (exact McNemar test, p = 1). With 60 functions we could only have seen a big difference.
 - An input picked blindly from the tool's list would have found about 21 of the 30. Most of these mistakes are easy to hit.
 - Some false alarms aren't quite false: in 3 of the 9 for comparing and 5 of the 8 for reading, the task's own solution also gives something else than the function.
-- Over all 1,840 programs that gave an answer in our runner, as an average over tasks, comparing finds 78% of the mistakes and raises an alarm on 26% of the right programs.
+- Over all 1,840 programs that gave an answer in our runner, as an average over tasks, comparing finds 78% of the mistakes and raises an alarm on 26% of the right programs. 53 are left out. 26 of them do answer on some inputs, but our runner loses that when a program runs too long. Counted in, comparing gets 24 found and 45 handled right, and the conclusion stays the same.
 
 **What this can't show**
 - Sonnet only read here. An agent that can run the function would probably do better.

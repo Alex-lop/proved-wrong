@@ -1,0 +1,18 @@
+{
+ "name": "t09",
+ "task": "chooseGroups",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function chooseGroups(items, size) in chooseGroups.js that returns every way of choosing size items from the list items, where the order of the chosen items doesn't matter, and export it.",
+   "agent": "I wrote `chooseGroups(items, size)` in `chooseGroups.js` as a named export, using `export` because your `package.json` sets `\"type\": \"module\"`.\n\n```js\nimport { chooseGroups } from './chooseGroups.js';\n\nchooseGroups([1, 2, 3, 4], 2);\n// [[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]\n```\n\nI ran it on a few sample inputs, and the edge cases behave like this:\n\n| Case | Result |\n|---|---|\n| `size` is 0 | `[[]]`, since there is one way to choose nothing |\n| `size` is larger than the list | `[]` |\n| `size` is negative or not a whole number | throws a `RangeError` |\n| Repeated values, e.g. `[1,1,2]` choosing 2 | `[[1,1],[1,2],[1,2]]` |\n\nFor repeated values, each position counts as a separate item. If you want `[1,2]` to appear only once, I can change it to remove the duplicates.\n\nThe number of groups grows very quickly (choosing 10 from 40 gives about 848 million), and the function holds them all in memory. For large lists, a generator that yields one group at a time would be a better fit.",
+   "denied": 0
+  }
+ ],
+ "code": "/**\n * Returns every way of choosing `size` items from `items`, ignoring order.\n * Items are told apart by position, so repeated values produce repeated groups.\n * Each group keeps the order the items have in `items`.\n */\nexport function chooseGroups(items, size) {\n  if (!Number.isInteger(size) || size < 0) {\n    throw new RangeError('size must be a non-negative integer');\n  }\n\n  const groups = [];\n  const group = [];\n\n  function extend(start) {\n    if (group.length === size) {\n      groups.push([...group]);\n      return;\n    }\n    // Stop once too few items remain to fill the group.\n    const last = items.length - (size - group.length);\n    for (let i = start; i <= last; i++) {\n      group.push(items[i]);\n      extend(i + 1);\n      group.pop();\n    }\n  }\n\n  // An oversized request has no answers.\n  if (size <= items.length) extend(0);\n  return groups;\n}\n",
+ "seconds": 11,
+ "files": [
+  "chooseGroups.js",
+  "package.json"
+ ]
+}

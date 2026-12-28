@@ -1,0 +1,941 @@
+{
+ "titleWords": {
+  "task": "Write a function titleWords(text) in titleWords.js that capitalizes the first letter of each word in text, and export it.",
+  "wants": [
+   [
+    "rest of each word",
+    "Put the rest of each word in lower case, so titleWords('HELLO WORLD') gives 'Hello World'.",
+    [
+     [
+      "HELLO WORLD"
+     ],
+     "Hello World"
+    ]
+   ],
+   [
+    "capital inside a word",
+    "A capital letter inside a word starts a new word, so titleWords('fooBar') gives 'Foo Bar'.",
+    [
+     [
+      "fooBar"
+     ],
+     "Foo Bar"
+    ]
+   ],
+   [
+    "hyphens",
+    "Treat a hyphen as a gap between words and put a space there, so titleWords('hello-world') gives 'Hello World'.",
+    [
+     [
+      "hello-world"
+     ],
+     "Hello World"
+    ]
+   ]
+  ],
+  "plain": [
+   [
+    [
+     "hello world"
+    ],
+    "Hello World"
+   ],
+   [
+    [
+     "the quick brown fox"
+    ],
+    "The Quick Brown Fox"
+   ],
+   [
+    [
+     "apple"
+    ],
+    "Apple"
+   ],
+   [
+    [
+     "Mary had a little lamb"
+    ],
+    "Mary Had A Little Lamb"
+   ],
+   [
+    [
+     "Good Morning"
+    ],
+    "Good Morning"
+   ]
+  ],
+  "source": {
+   "function": "startCase",
+   "url": "https://es-toolkit.dev/reference/string/startCase.html",
+   "wishes": [
+    "startCase('HELLO WORLD'); // 'Hello World'",
+    "startCase('fooBar'); // 'Foo Bar'",
+    "startCase('hello-world'); // 'Hello World'"
+   ]
+  }
+ },
+ "toSnake": {
+  "task": "Write a function toSnake(text) in toSnake.js that converts text to snake case, with lower-case words joined by underscores, and export it.",
+  "wants": [
+   [
+    "capital inside a word",
+    "A capital letter inside a word starts a new word, so toSnake('camelCase') gives 'camel_case'.",
+    [
+     [
+      "camelCase"
+     ],
+     "camel_case"
+    ]
+   ],
+   [
+    "symbols",
+    "Symbols such as @ and . count as gaps between words, so toSnake('user@email.com') gives 'user_email_com'.",
+    [
+     [
+      "user@email.com"
+     ],
+     "user_email_com"
+    ]
+   ],
+   [
+    "numbers",
+    "A number is a word of its own, so toSnake('version2.1.0') gives 'version_2_1_0'.",
+    [
+     [
+      "version2.1.0"
+     ],
+     "version_2_1_0"
+    ]
+   ]
+  ],
+  "plain": [
+   [
+    [
+     "some whitespace"
+    ],
+    "some_whitespace"
+   ],
+   [
+    [
+     "hello world"
+    ],
+    "hello_world"
+   ],
+   [
+    [
+     "total"
+    ],
+    "total"
+   ],
+   [
+    [
+     "Order Total"
+    ],
+    "order_total"
+   ],
+   [
+    [
+     "user profile data"
+    ],
+    "user_profile_data"
+   ]
+  ],
+  "source": {
+   "function": "snakeCase",
+   "url": "https://es-toolkit.dev/reference/string/snakeCase.html",
+   "wishes": [
+    "snakeCase('camelCase'); // 'camel_case'",
+    "snakeCase('user@email.com'); // 'user_email_com'",
+    "snakeCase('version2.1.0'); // 'version_2_1_0'"
+   ]
+  }
+ },
+ "chooseGroups": {
+  "task": "Write a function chooseGroups(items, size) in chooseGroups.js that returns every way of choosing size items from the list items, where the order of the chosen items doesn't matter, and export it.",
+  "wants": [
+   [
+    "order of the groups",
+    "List the groups in the order of the items' positions in the list, so chooseGroups(['A', 'B', 'C', 'D'], 2) gives [['A','B'], ['A','C'], ['A','D'], ['B','C'], ['B','D'], ['C','D']].",
+    [
+     [
+      [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      2
+     ],
+     [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ]
+    ]
+   ],
+   [
+    "equal items",
+    "Two equal items in the list still count as two different items, so chooseGroups([1, 1, 2], 2) gives [[1, 1], [1, 2], [1, 2]].",
+    [
+     [
+      [
+       1,
+       1,
+       2
+      ],
+      2
+     ],
+     [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "choosing none",
+    "Choosing zero items gives one empty group, so chooseGroups([1, 2, 3], 0) gives [[]].",
+    [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      0
+     ],
+     [
+      []
+     ]
+    ]
+   ]
+  ],
+  "plain": [
+   [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     3
+    ],
+    [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "a",
+      "b"
+     ],
+     2
+    ],
+    [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "x"
+     ],
+     1
+    ],
+    [
+     [
+      "x"
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      10,
+      20,
+      30,
+      40
+     ],
+     4
+    ],
+    [
+     [
+      10,
+      20,
+      30,
+      40
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "red",
+      7
+     ],
+     2
+    ],
+    [
+     [
+      "red",
+      7
+     ]
+    ]
+   ]
+  ],
+  "source": {
+   "function": "combinations",
+   "url": "https://es-toolkit.dev/reference/array/combinations.html",
+   "wishes": [
+    "combinations(['A', 'B', 'C', 'D'], 2); // Returns: [['A','B'], ['A','C'], ['A','D'], ['B','C'], ['B','D'], ['C','D']] (also the sentence beginning \"Tuples are emitted in lexicographic order\", first paragraph under Usage)",
+    "combinations([1, 1, 2], 2); // Returns: [[1, 1], [1, 2], [1, 2]]",
+    "combinations([1, 2, 3], 0); // [[]]"
+   ]
+  }
+ },
+ "reverseNumberList": {
+  "task": "Write a function reverseNumberList(start, end, step) in reverseNumberList.js that returns the numbers from start to end, step apart, in reverse order, and export it.",
+  "wants": [
+   [
+    "the end itself",
+    "Leave the end number itself out, so reverseNumberList(0, 20, 5) gives [15, 10, 5, 0].",
+    [
+     [
+      0,
+      20,
+      5
+     ],
+     [
+      15,
+      10,
+      5,
+      0
+     ]
+    ]
+   ],
+   [
+    "only one number",
+    "If I give only one number, take it as the end and start from 0, so reverseNumberList(4) gives [3, 2, 1, 0].",
+    [
+     [
+      4
+     ],
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ]
+   ],
+   [
+    "negative step",
+    "A negative step should work when start is above end, so reverseNumberList(5, 0, -1) gives [1, 2, 3, 4, 5].",
+    [
+     [
+      5,
+      0,
+      -1
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ]
+   ]
+  ],
+  "plain": [],
+  "source": {
+   "function": "rangeRight",
+   "url": "https://es-toolkit.dev/reference/math/rangeRight.html",
+   "wishes": [
+    "const numbers3 = rangeRight(0, 20, 5); console.log(numbers3); // [15, 10, 5, 0]",
+    "const numbers1 = rangeRight(4); console.log(numbers1); // [3, 2, 1, 0]",
+    "const numbers5 = rangeRight(5, 0, -1); console.log(numbers5); // [1, 2, 3, 4, 5]"
+   ]
+  }
+ },
+ "centerText": {
+  "task": "Write a function centerText(text, length, fill) in centerText.js that pads text on both sides with fill, or with spaces when no fill is given, until it is length characters long, and export it.",
+  "wants": [
+   [
+    "odd amount of padding",
+    "When the padding can't be split evenly, put the extra character on the right, so centerText('abc', 8) gives '  abc   '.",
+    [
+     [
+      "abc",
+      8
+     ],
+     "  abc   "
+    ]
+   ],
+   [
+    "fill of several characters",
+    "A fill of several characters is repeated as a pattern on each side, so centerText('abc', 9, '123') gives '123abc123'.",
+    [
+     [
+      "abc",
+      9,
+      "123"
+     ],
+     "123abc123"
+    ]
+   ],
+   [
+    "text already too long",
+    "Text that is already longer than length comes back unchanged, so centerText('abcdef', 3) gives 'abcdef'.",
+    [
+     [
+      "abcdef",
+      3
+     ],
+     "abcdef"
+    ]
+   ]
+  ],
+  "plain": [
+   [
+    [
+     "abc",
+     7,
+     "*"
+    ],
+    "**abc**"
+   ],
+   [
+    [
+     "hi",
+     6
+    ],
+    "  hi  "
+   ],
+   [
+    [
+     "x",
+     3,
+     "-"
+    ],
+    "-x-"
+   ],
+   [
+    [
+     "total",
+     9,
+     "."
+    ],
+    "..total.."
+   ],
+   [
+    [
+     "42",
+     6,
+     "0"
+    ],
+    "004200"
+   ]
+  ],
+  "source": {
+   "function": "pad",
+   "url": "https://es-toolkit.dev/reference/string/pad.html",
+   "wishes": [
+    "pad('abc', 8); // => '  abc   '",
+    "pad('abc', 9, '123'); // => '123abc123' (left 3 characters, right 3 characters)",
+    "pad('abcdef', 3); // => 'abcdef'"
+   ]
+  }
+ },
+ "toPascal": {
+  "task": "Write a function toPascal(text) in toPascal.js that converts text to Pascal case, with each word capitalized and the words joined together, and export it.",
+  "wants": [
+   [
+    "run of capitals",
+    "A run of capitals is one word and only its first letter stays capital, so toPascal('HTTPRequest') gives 'HttpRequest'.",
+    [
+     [
+      "HTTPRequest"
+     ],
+     "HttpRequest"
+    ]
+   ],
+   [
+    "symbols",
+    "Symbols such as @ and . count as gaps between words, so toPascal('user@email.com') gives 'UserEmailCom'.",
+    [
+     [
+      "user@email.com"
+     ],
+     "UserEmailCom"
+    ]
+   ],
+   [
+    "numbers",
+    "Keep the numbers in the result, so toPascal('version2.1.0') gives 'Version210'.",
+    [
+     [
+      "version2.1.0"
+     ],
+     "Version210"
+    ]
+   ]
+  ],
+  "plain": [
+   [
+    [
+     "some whitespace"
+    ],
+    "SomeWhitespace"
+   ],
+   [
+    [
+     "hello world"
+    ],
+    "HelloWorld"
+   ],
+   [
+    [
+     "total"
+    ],
+    "Total"
+   ],
+   [
+    [
+     "Order Total"
+    ],
+    "OrderTotal"
+   ],
+   [
+    [
+     "user profile data"
+    ],
+    "UserProfileData"
+   ]
+  ],
+  "source": {
+   "function": "pascalCase",
+   "url": "https://es-toolkit.dev/reference/string/pascalCase.html",
+   "wishes": [
+    "pascalCase('HTTPRequest'); // 'HttpRequest'",
+    "pascalCase('user@email.com'); // 'UserEmailCom'",
+    "pascalCase('version2.1.0'); // 'Version210'"
+   ]
+  }
+ },
+ "splitWords": {
+  "task": "Write a function splitWords(text) in splitWords.js that splits text into a list of its words, and export it.",
+  "wants": [
+   [
+    "capital inside a word",
+    "A capital letter inside a word starts a new word and keeps its case, so splitWords('getUserProfile') gives ['get', 'User', 'Profile'].",
+    [
+     [
+      "getUserProfile"
+     ],
+     [
+      "get",
+      "User",
+      "Profile"
+     ]
+    ]
+   ],
+   [
+    "punctuation",
+    "Leave punctuation out, even a symbol standing alone, so splitWords('fred, barney, & pebbles') gives ['fred', 'barney', 'pebbles'].",
+    [
+     [
+      "fred, barney, & pebbles"
+     ],
+     [
+      "fred",
+      "barney",
+      "pebbles"
+     ]
+    ]
+   ],
+   [
+    "underscores",
+    "An underscore is a gap between words, so splitWords('user_profile_data') gives ['user', 'profile', 'data'].",
+    [
+     [
+      "user_profile_data"
+     ],
+     [
+      "user",
+      "profile",
+      "data"
+     ]
+    ]
+   ]
+  ],
+  "plain": [
+   [
+    [
+     "hello world"
+    ],
+    [
+     "hello",
+     "world"
+    ]
+   ],
+   [
+    [
+     "apple"
+    ],
+    [
+     "apple"
+    ]
+   ],
+   [
+    [
+     "Mary had a little lamb"
+    ],
+    [
+     "Mary",
+     "had",
+     "a",
+     "little",
+     "lamb"
+    ]
+   ],
+   [
+    [
+     "red green blue"
+    ],
+    [
+     "red",
+     "green",
+     "blue"
+    ]
+   ]
+  ],
+  "source": {
+   "function": "words",
+   "url": "https://es-toolkit.dev/reference/string/words.html",
+   "wishes": [
+    "const variableName = 'getUserProfile'; ... console.log(wordList); // ['get', 'User', 'Profile']",
+    "words('fred, barney, & pebbles'); // Returns: ['fred', 'barney', 'pebbles']",
+    "const snakeCase = 'user_profile_data'; ... console.log(snakeWords); // ['user', 'profile', 'data']"
+   ]
+  }
+ },
+ "lowerWords": {
+  "task": "Write a function lowerWords(text) in lowerWords.js that converts text to lower-case words separated by spaces, and export it.",
+  "wants": [
+   [
+    "capital inside a word",
+    "A capital letter inside a word starts a new word, so lowerWords('camelCase') gives 'camel case'.",
+    [
+     [
+      "camelCase"
+     ],
+     "camel case"
+    ]
+   ],
+   [
+    "hyphens",
+    "Hyphens between words become spaces, so lowerWords('some-kebab-case') gives 'some kebab case'.",
+    [
+     [
+      "some-kebab-case"
+     ],
+     "some kebab case"
+    ]
+   ],
+   [
+    "extra spaces",
+    "Drop spaces at the ends and keep only one between words, so lowerWords('  mixed   CASE   text  ') gives 'mixed case text'.",
+    [
+     [
+      "  mixed   CASE   text  "
+     ],
+     "mixed case text"
+    ]
+   ]
+  ],
+  "plain": [
+   [
+    [
+     "Hello World"
+    ],
+    "hello world"
+   ],
+   [
+    [
+     "Good Morning Everyone"
+    ],
+    "good morning everyone"
+   ],
+   [
+    [
+     "already lower"
+    ],
+    "already lower"
+   ],
+   [
+    [
+     "Paris"
+    ],
+    "paris"
+   ],
+   [
+    [
+     "The Quick Brown Fox"
+    ],
+    "the quick brown fox"
+   ]
+  ],
+  "source": {
+   "function": "lowerCase",
+   "url": "https://es-toolkit.dev/reference/string/lowerCase.html",
+   "wishes": [
+    "lowerCase('camelCase'); // returns 'camel case'",
+    "lowerCase('some-kebab-case'); // returns 'some kebab case'",
+    "lowerCase('  mixed   CASE   text  '); // returns 'mixed case text'"
+   ]
+  }
+ },
+ "upperWords": {
+  "task": "Write a function upperWords(text) in upperWords.js that converts text to upper-case words separated by spaces, and export it.",
+  "wants": [
+   [
+    "capital inside a word",
+    "A capital letter inside a word starts a new word, so upperWords('camelCase') gives 'CAMEL CASE'.",
+    [
+     [
+      "camelCase"
+     ],
+     "CAMEL CASE"
+    ]
+   ],
+   [
+    "hyphens",
+    "Hyphens between words become spaces, so upperWords('hyphen-text') gives 'HYPHEN TEXT'.",
+    [
+     [
+      "hyphen-text"
+     ],
+     "HYPHEN TEXT"
+    ]
+   ],
+   [
+    "run of capitals",
+    "A run of capitals before a capitalized word is a word of its own, so upperWords('HTTPSRequest') gives 'HTTPS REQUEST'.",
+    [
+     [
+      "HTTPSRequest"
+     ],
+     "HTTPS REQUEST"
+    ]
+   ]
+  ],
+  "plain": [
+   [
+    [
+     "some whitespace"
+    ],
+    "SOME WHITESPACE"
+   ],
+   [
+    [
+     "hello world"
+    ],
+    "HELLO WORLD"
+   ],
+   [
+    [
+     "Good Morning"
+    ],
+    "GOOD MORNING"
+   ],
+   [
+    [
+     "apple"
+    ],
+    "APPLE"
+   ],
+   [
+    [
+     "The Quick Brown Fox"
+    ],
+    "THE QUICK BROWN FOX"
+   ]
+  ],
+  "source": {
+   "function": "upperCase",
+   "url": "https://es-toolkit.dev/reference/string/upperCase.html",
+   "wishes": [
+    "upperCase('camelCase'); // Returns: 'CAMEL CASE'",
+    "upperCase('hyphen-text'); // Returns: 'HYPHEN TEXT'",
+    "upperCase('HTTPSRequest'); // Returns: 'HTTPS REQUEST'"
+   ]
+  }
+ },
+ "numberList": {
+  "task": "Write a function numberList(start, end, step) in numberList.js that returns the numbers from start to end, step apart, and export it.",
+  "wants": [
+   [
+    "the end itself",
+    "Leave the end number itself out, so numberList(0, 20, 5) gives [0, 5, 10, 15].",
+    [
+     [
+      0,
+      20,
+      5
+     ],
+     [
+      0,
+      5,
+      10,
+      15
+     ]
+    ]
+   ],
+   [
+    "only one number",
+    "If I give only one number, take it as the end and start from 0, so numberList(4) gives [0, 1, 2, 3].",
+    [
+     [
+      4
+     ],
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   [
+    "negative step",
+    "A negative step counts down, so numberList(5, 0, -1) gives [5, 4, 3, 2, 1].",
+    [
+     [
+      5,
+      0,
+      -1
+     ],
+     [
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ]
+   ]
+  ],
+  "plain": [
+   [
+    [
+     0,
+     10,
+     3
+    ],
+    [
+     0,
+     3,
+     6,
+     9
+    ]
+   ],
+   [
+    [
+     2,
+     9,
+     2
+    ],
+    [
+     2,
+     4,
+     6,
+     8
+    ]
+   ],
+   [
+    [
+     1,
+     8,
+     3
+    ],
+    [
+     1,
+     4,
+     7
+    ]
+   ],
+   [
+    [
+     10,
+     25,
+     10
+    ],
+    [
+     10,
+     20
+    ]
+   ],
+   [
+    [
+     -5,
+     4,
+     4
+    ],
+    [
+     -5,
+     -1,
+     3
+    ]
+   ]
+  ],
+  "source": {
+   "function": "range",
+   "url": "https://es-toolkit.dev/reference/math/range.html",
+   "wishes": [
+    "const numbers3 = range(0, 20, 5); console.log(numbers3); // [0, 5, 10, 15]",
+    "const numbers1 = range(4); console.log(numbers1); // [0, 1, 2, 3]",
+    "const numbers5 = range(5, 0, -1); console.log(numbers5); // [5, 4, 3, 2, 1]"
+   ]
+  }
+ }
+}

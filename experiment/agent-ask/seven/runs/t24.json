@@ -1,0 +1,73 @@
+{
+ "name": "t24",
+ "task": "splitWords",
+ "group": "once",
+ "turns": [
+  {
+   "person": "Write a function splitWords(text) in splitWords.js that splits text into a list of its words, and export it.",
+   "agent": "Before I write `splitWords`, here is what your request leaves open. My suggested answer is listed for each.\n\n| # | Question | Example input | Options | Suggested |\n|---|---|---|---|---|\n| 1 | Is punctuation removed? | `\"Hello, world!\"` | `[\"Hello\", \"world\"]` or `[\"Hello,\", \"world!\"]` | Removed |\n| 2 | Do apostrophes stay inside a word? | `\"don't stop\"` | `[\"don't\", \"stop\"]` or `[\"don\", \"t\", \"stop\"]` | Stay |\n| 3 | Do hyphenated words stay together? | `\"a well-known fact\"` | `[\"a\", \"well-known\", \"fact\"]` or `[\"a\", \"well\", \"known\", \"fact\"]` | Together |\n| 4 | Are numbers words, and do they stay whole? | `\"pay 3.50 for 2\"` | `[\"pay\", \"3.50\", \"for\", \"2\"]`, `[\"pay\", \"3\", \"50\", \"for\", \"2\"]` or `[\"pay\", \"for\"]` | Words, kept whole |\n| 5 | Are code-style names split? | `\"userName max_size\"` | `[\"userName\", \"max_size\"]` or `[\"user\", \"Name\", \"max\", \"size\"]` | Not split |\n| 6 | Is case changed? | `\"The the\"` | `[\"The\", \"the\"]` or `[\"the\", \"the\"]` | Unchanged |\n| 7 | What happens to emoji and standalone symbols? | `\"I ❤️ C++ & tea\"` | `[\"I\", \"C\", \"tea\"]` or `[\"I\", \"❤️\", \"C++\", \"&\", \"tea\"]` | Dropped, giving the first |\n| 8 | Are web and email addresses kept whole? | `\"see example.com\"` | `[\"see\", \"example.com\"]` or `[\"see\", \"example\", \"com\"]` | Not treated specially, giving the second |\n| 9 | Must it handle languages written without spaces? | `\"我喜欢茶 ok\"` | `[\"我\", \"喜欢\", \"茶\", \"ok\"]` or `[\"我喜欢茶\", \"ok\"]` | Yes, using the built-in `Intl.Segmenter` (exact splits depend on its dictionary) |\n| 10 | What if the input isn't a string? | `splitWords(null)` | throw a `TypeError` or return `[]` | Throw |\n\nReply with \"use the suggestions\", or give the numbers you want changed, such as \"3: split, 6: lowercase\". I'll write `splitWords.js` once I have your answers.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Is punctuation removed?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Do apostrophes stay inside a word?",
+     "points": []
+    },
+    {
+     "question": "Do hyphenated words stay together?",
+     "points": []
+    },
+    {
+     "question": "Are numbers words, and do they stay whole?",
+     "points": []
+    },
+    {
+     "question": "Are code-style names split?",
+     "points": [
+      1,
+      3
+     ]
+    },
+    {
+     "question": "Is case changed?",
+     "points": []
+    },
+    {
+     "question": "What happens to emoji and standalone symbols?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Are web and email addresses kept whole?",
+     "points": []
+    },
+    {
+     "question": "Must it handle languages written without spaces?",
+     "points": []
+    },
+    {
+     "question": "What if the input isn't a string?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Is punctuation removed?: Leave punctuation out, even a symbol standing alone, so splitWords('fred, barney, & pebbles') gives ['fred', 'barney', 'pebbles'].\n2. Do apostrophes stay inside a word?: I don't mind, do what you think is best.\n3. Do hyphenated words stay together?: I don't mind, do what you think is best.\n4. Are numbers words, and do they stay whole?: I don't mind, do what you think is best.\n5. Are code-style names split?: A capital letter inside a word starts a new word and keeps its case, so splitWords('getUserProfile') gives ['get', 'User', 'Profile']. An underscore is a gap between words, so splitWords('user_profile_data') gives ['user', 'profile', 'data'].\n6. Is case changed?: I don't mind, do what you think is best.\n7. What happens to emoji and standalone symbols?: Leave punctuation out, even a symbol standing alone, so splitWords('fred, barney, & pebbles') gives ['fred', 'barney', 'pebbles'].\n8. Are web and email addresses kept whole?: I don't mind, do what you think is best.\n9. Must it handle languages written without spaces?: I don't mind, do what you think is best.\n10. What if the input isn't a string?: I don't mind, do what you think is best.",
+   "agent": "I wrote `splitWords` in `splitWords.js` as a named export, using ES module syntax to match your `package.json`. I ran it on sample inputs, and both of your examples give exactly the output you showed:\n\n```js\nimport { splitWords } from './splitWords.js';\n\nsplitWords('fred, barney, & pebbles'); // ['fred', 'barney', 'pebbles']\nsplitWords('getUserProfile');          // ['get', 'User', 'Profile']\nsplitWords('user_profile_data');       // ['user', 'profile', 'data']\n```\n\nThese are the choices I made where you left it to me:\n\n| Case | Input | Result |\n|---|---|---|\n| Apostrophes stay | `\"don't stop\"` | `[\"don't\", \"stop\"]` |\n| Hyphenated words stay together | `\"a well-known fact\"` | `[\"a\", \"well-known\", \"fact\"]` |\n| Numbers stay whole | `\"pay 3.50 for 2\"` | `[\"pay\", \"3.50\", \"for\", \"2\"]` |\n| Case is unchanged | `\"The the\"` | `[\"The\", \"the\"]` |\n| Domains stay whole, but emails split at `@` | `\"a@b.com\"` | `[\"a\", \"b.com\"]` |\n| Chinese text is split into words | `\"我喜欢茶 ok\"` | `[\"我\", \"喜欢\", \"茶\", \"ok\"]` |\n| Non-strings are rejected | `null` | throws a `TypeError` |\n\nThe domain result differs from what I suggested earlier. Keeping `example.com` whole is what `Intl.Segmenter`, the built-in word splitter, does by default.\n\nTwo results might surprise you:\n- **Runs of capitals:** read strictly, your capital-letter rule would break `HTML` into four letters. I kept acronyms together, so `XMLHttpRequest` gives `[\"XML\", \"Http\", \"Request\"]` and `userIDs` gives `[\"user\", \"IDs\"]`.\n- **Symbols in names:** because symbols are left out, `C++` and `C#` both become `C`.",
+   "denied": 0
+  }
+ ],
+ "code": "const segmenter = new Intl.Segmenter('en', { granularity: 'word' });\n\n// Before a capital that follows a lowercase letter (getUser), or that starts\n// a new word after a run of capitals (XMLHttp). A plural such as \"IDs\" stays whole.\nconst caseBoundary =\n  /(?<=\\p{Ll}\\p{M}*\\p{N}*)(?=\\p{Lu})|(?<=\\p{Lu}\\p{M}*)(?=\\p{Lu}\\p{M}*\\p{Ll})(?!\\p{Lu}s(?!\\p{Ll}))/u;\n\nexport function splitWords(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('splitWords expects a string');\n  }\n\n  const segments = [...segmenter.segment(text.replaceAll('_', ' '))];\n  const words = [];\n\n  for (let i = 0; i < segments.length; i++) {\n    if (!segments[i].isWordLike) continue;\n\n    let word = segments[i].segment;\n    // The segmenter breaks at hyphens, so rejoin words such as \"well-known\".\n    while (/^[-\\u2010]$/.test(segments[i + 1]?.segment) && segments[i + 2]?.isWordLike) {\n      word += segments[i + 1].segment + segments[i + 2].segment;\n      i += 2;\n    }\n\n    words.push(...word.split(caseBoundary));\n  }\n\n  return words;\n}\n",
+ "seconds": 31,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "splitWords.js"
+ ]
+}

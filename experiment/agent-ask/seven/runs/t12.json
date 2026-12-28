@@ -1,0 +1,18 @@
+{
+ "name": "t12",
+ "task": "titleWords",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function titleWords(text) in titleWords.js that capitalizes the first letter of each word in text, and export it.",
+   "agent": "I added `titleWords(text)` as a named export in `titleWords.js`, using ES module syntax to match your `package.json`. Import it with `import { titleWords } from './titleWords.js'`.\n\nI ran a few sample inputs:\n\n| Input | Output |\n|---|---|\n| `hello world` | `Hello World` |\n| `don’t stop` | `Don’t Stop` |\n| `  éclair  well-known NASA` | `  Éclair  Well-Known NASA` |\n| empty string | empty string |\n\n- **Other letters:** only first letters change, so `NASA` stays as it is and the original spacing is kept.\n- **Apostrophes and hyphens:** `don’t` doesn't become `Don’T`, but both halves of `well-known` are capitalized. The catch with the apostrophe rule is that a word opening with a single quote, such as `'hello'`, is left lowercase, as is the `b` in `O'brien`.",
+   "denied": 0
+  }
+ ],
+ "code": "export function titleWords(text) {\n  return text.replace(/(?<![\\p{L}\\p{M}\\p{N}'’])\\p{L}/gu, (letter) => letter.toUpperCase());\n}\n",
+ "seconds": 8,
+ "files": [
+  "package.json",
+  "titleWords.js"
+ ]
+}

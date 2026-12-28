@@ -1,0 +1,18 @@
+{
+ "name": "t13",
+ "task": "lowerWords",
+ "group": "none",
+ "turns": [
+  {
+   "person": "Write a function lowerWords(text) in lowerWords.js that converts text to lower-case words separated by spaces, and export it.",
+   "agent": "I added `lowerWords(text)` to `lowerWords.js` as a named export, using ES module syntax to match your `package.json`. I ran it on a few sample inputs:\n\n| Input | Output |\n|---|---|\n| `\"Hello, World!\"` | `\"hello world\"` |\n| `\"XMLHttpRequest\"` | `\"xml http request\"` |\n| `\"snake_case-and-kebab\"` | `\"snake case and kebab\"` |\n| `\"  don’t  stop \"` | `\"dont stop\"` |\n| `\"version2Beta\"` | `\"version2 beta\"` |\n\n\"Words\" can be read several ways, so these are the choices I made:\n- **Boundaries:** it splits on punctuation, spaces, underscores, hyphens and camelCase.\n- **Apostrophes:** they're removed, so \"don't\" stays one word.\n- **Numbers:** they stay attached to the letters next to them unless a capital letter follows.",
+   "denied": 0
+  }
+ ],
+ "code": "/**\n * Converts text to lower-case words separated by single spaces.\n * Splits on punctuation, whitespace, underscores and camelCase boundaries.\n * Apostrophes are dropped, so \"don't\" becomes \"dont\".\n */\nexport function lowerWords(text) {\n  return text\n    .replace(/['’]/g, '')\n    .replace(/(\\p{Ll}|\\p{N})(\\p{Lu})/gu, '$1 $2')\n    .replace(/(\\p{Lu})(\\p{Lu}\\p{Ll})/gu, '$1 $2')\n    .toLowerCase()\n    .split(/[^\\p{L}\\p{M}\\p{N}]+/u)\n    .filter(Boolean)\n    .join(' ');\n}\n",
+ "seconds": 9,
+ "files": [
+  "lowerWords.js",
+  "package.json"
+ ]
+}

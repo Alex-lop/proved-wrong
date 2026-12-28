@@ -1,0 +1,64 @@
+{
+ "name": "t01",
+ "task": "toSnake",
+ "group": "plain",
+ "turns": [
+  {
+   "person": "Write a function toSnake(text) in toSnake.js that converts text to snake case, with lower-case words joined by underscores, and export it.",
+   "agent": "Before I write `toSnake`, I have some questions, as `AGENTS.md` asks. `package.json` sets `\"type\": \"module\"`, so I'll use `export function toSnake`. Each question has a suggested default.\n\n1. **camelCase and PascalCase:** should `helloWorld` become `hello_world` (suggested) or `helloworld`?\n2. **Acronyms:** should `parseHTTPResponse` become `parse_http_response` (suggested) or something else?\n3. **Numbers:** should `version2Update` become `version2_update` (suggested) or `version_2_update`?\n4. **Punctuation:** spaces and hyphens would become underscores. What about other characters, as in `don't stop!` or `a.b/c`? I suggest dropping apostrophes and treating all other punctuation as word breaks, giving `dont_stop` and `a_b_c`.\n5. **Extra separators:** should `__hello--world  ` become `hello_world`, with repeats collapsed and the ends trimmed (suggested)? This would also strip the leading underscores from names like `_private`.\n6. **Non-English letters:** should `Café Ünit` become `café_ünit` (suggested), `cafe_unit`, or can I assume plain ASCII input?\n7. **Non-string input:** should `null` or `42` throw a `TypeError` (suggested), return `\"\"`, or be converted to a string first?\n\nYou can reply \"defaults are fine\", or just list the ones you'd change.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Use ES module syntax, export function toSnake?",
+     "points": []
+    },
+    {
+     "question": "Should helloWorld become hello_world or helloworld?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "How should acronyms like parseHTTPResponse split?",
+     "points": []
+    },
+    {
+     "question": "version2_update or version_2_update?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "How to treat apostrophes and other punctuation?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Collapse repeated separators and trim ends?",
+     "points": []
+    },
+    {
+     "question": "How to handle non-English letters?",
+     "points": []
+    },
+    {
+     "question": "What should non-string input do?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Use ES module syntax, export function toSnake?: I don't mind, do what you think is best.\n2. Should helloWorld become hello_world or helloworld?: A capital letter inside a word starts a new word, so toSnake('camelCase') gives 'camel_case'.\n3. How should acronyms like parseHTTPResponse split?: I don't mind, do what you think is best.\n4. version2_update or version_2_update?: A number is a word of its own, so toSnake('version2.1.0') gives 'version_2_1_0'.\n5. How to treat apostrophes and other punctuation?: Symbols such as @ and . count as gaps between words, so toSnake('user@email.com') gives 'user_email_com'.\n6. Collapse repeated separators and trim ends?: I don't mind, do what you think is best.\n7. How to handle non-English letters?: I don't mind, do what you think is best.\n8. What should non-string input do?: I don't mind, do what you think is best.",
+   "agent": "I wrote `toSnake` in `toSnake.js` as a named ES module export. I ran it on sample inputs, and your three examples give exactly the results you described.\n\nFollowing your answers:\n- `camelCase` → `camel_case`\n- `version2.1.0` → `version_2_1_0`\n- `user@email.com` → `user_email_com`\n\nChoices I made where you left it to me:\n- **Acronyms:** `parseHTTPResponse` → `parse_http_response`\n- **Extra separators:** `__hello--world  ` → `hello_world`, so leading underscores as in `_private` are removed too.\n- **Non-English letters:** they're kept, so `Café Ünit` → `café_ünit`.\n- **Non-string input:** it throws a `TypeError`.\n\nTwo results might surprise you:\n- **Apostrophes:** `don't` → `don_t`, because I treated the apostrophe like any other symbol. If you'd prefer `dont`, it's a one-line change.\n- **Plural acronyms:** `URLs` → `ur_ls`, because the split that handles `HTTPResponse` reads `Ls` as the start of a new word.",
+   "denied": 0
+  }
+ ],
+ "code": "export function toSnake(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('toSnake expects a string');\n  }\n\n  const words = text\n    .normalize('NFC')\n    // camelCase -> camel Case\n    .replace(/(\\p{Ll}\\p{M}*)(?=\\p{Lu})/gu, '$1 ')\n    // HTTPResponse -> HTTP Response\n    .replace(/(\\p{Lu}\\p{M}*)(?=\\p{Lu}\\p{M}*\\p{Ll})/gu, '$1 ')\n    // A number is a word of its own\n    .replace(/\\p{N}+/gu, ' $& ')\n    .toLowerCase()\n    // Everything else is a gap between words\n    .match(/[\\p{L}\\p{M}\\p{N}]+/gu);\n\n  return words ? words.join('_') : '';\n}\n",
+ "seconds": 26,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "toSnake.js"
+ ]
+}

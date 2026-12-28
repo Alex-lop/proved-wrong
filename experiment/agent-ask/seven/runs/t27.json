@@ -1,0 +1,56 @@
+{
+ "name": "t27",
+ "task": "titleWords",
+ "group": "once",
+ "turns": [
+  {
+   "person": "Write a function titleWords(text) in titleWords.js that capitalizes the first letter of each word in text, and export it.",
+   "agent": "Before I write `titleWords`, here is what your request leaves open:\n\n1. **Other letters:** should `\"hELLO from NASA\"` become `\"HELLO From NASA\"` (only first letters change) or `\"Hello From Nasa\"` (the rest is lowercased)?\n2. **Hyphens and slashes:** should `\"well-known and/or\"` become `\"Well-known And/or\"` (only spaces separate words) or `\"Well-Known And/Or\"`?\n3. **Punctuation before a word:** should `'(hello) \"world\"'` become `'(Hello) \"World\"'` (capitalize the first letter) or stay unchanged (only the first character counts)?\n4. **Words starting with a digit:** should `\"3rd place\"` become `\"3rd Place\"` or `\"3Rd Place\"`?\n5. **Non-string input:** should `titleWords(null)` throw a `TypeError` or return `\"\"`?\n\nMy suggestion is `\"HELLO From NASA\"`, `\"Well-Known And/Or\"`, `'(Hello) \"World\"'`, `\"3rd Place\"` and a `TypeError`. Apostrophes wouldn't split words, so `\"don't\"` becomes `\"Don't\"`, and your spacing would stay as it is.\n\nReply \"go with your suggestions\" or tell me which ones to change.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Lowercase the rest of each word, or change only first letters?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "Do hyphens and slashes separate words, or only spaces?",
+     "points": []
+    },
+    {
+     "question": "Capitalize the first letter after leading punctuation?",
+     "points": []
+    },
+    {
+     "question": "How to capitalize words starting with a digit?",
+     "points": []
+    },
+    {
+     "question": "Non-string input: throw TypeError or return empty string?",
+     "points": []
+    },
+    {
+     "question": "Apostrophes don't split words?",
+     "points": []
+    },
+    {
+     "question": "Existing spacing stays as it is?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Lowercase the rest of each word, or change only first letters?: Put the rest of each word in lower case, so titleWords('HELLO WORLD') gives 'Hello World'.\n2. Do hyphens and slashes separate words, or only spaces?: I don't mind, do what you think is best.\n3. Capitalize the first letter after leading punctuation?: I don't mind, do what you think is best.\n4. How to capitalize words starting with a digit?: I don't mind, do what you think is best.\n5. Non-string input: throw TypeError or return empty string?: I don't mind, do what you think is best.\n6. Apostrophes don't split words?: I don't mind, do what you think is best.\n7. Existing spacing stays as it is?: I don't mind, do what you think is best.",
+   "agent": "I added `titleWords` to `titleWords.js` as a named export, using ES module syntax to match your `package.json`. I ran it on sample inputs:\n\n| Input | Result |\n|---|---|\n| `'HELLO WORLD'` | `'Hello World'` |\n| `'well-known and/or'` | `'Well-Known And/Or'` |\n| `'(hello) \"world\"'` | `'(Hello) \"World\"'` |\n| `'3rd PLACE'` | `'3rd Place'` |\n| `\"don't  stop\\nnow\"` | `\"Don't  Stop\\nNow\"` |\n| `null` | throws `TypeError` |\n\nFor the points you left to me:\n- **Word breaks:** whitespace, hyphens, dashes and slashes separate words. Apostrophes don't.\n- **Punctuation and digits:** the first letter after leading punctuation is capitalized, and words starting with a digit get no capital.\n- **Spacing and bad input:** spacing is kept as it is, and anything other than a string throws a `TypeError`.\n\nBecause the rest of each word is lowercased, as you asked, acronyms and names change too: `'NASA'` becomes `'Nasa'` and `'McDonald'` becomes `'Mcdonald'`.",
+   "denied": 0
+  }
+ ],
+ "code": "// Words are separated by whitespace, hyphens, dashes or slashes.\n// Group 1 is the separator plus any leading punctuation, group 2 the first letter.\n// A word that starts with a digit has no match, so \"3rd\" stays \"3rd\".\nconst WORD_START = /((?:^|[\\s\\-–—/])[^\\p{L}\\p{N}\\s\\-–—/]*)(\\p{L})/gu;\n\nexport function titleWords(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('titleWords expects a string');\n  }\n  return text\n    .toLowerCase()\n    .replace(WORD_START, (_, prefix, letter) => prefix + letter.toUpperCase());\n}\n",
+ "seconds": 23,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "titleWords.js"
+ ]
+}

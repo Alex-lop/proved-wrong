@@ -1,0 +1,56 @@
+Library: es-toolkit (npm), version 1.54.0
+  Version = the `latest` tag in the npm registry metadata on 2026-12-28. The docs site
+  (https://es-toolkit.dev) is not versioned; it was read the same day.
+  Docs read: https://es-toolkit.dev/reference/<category>/<name>.html (the .md form of each page).
+  First library tried: Voca 1.4.0 (https://vocajs.pages.dev). Dropped: mostly two or three bare
+  examples per function, too few functions with three usable details.
+
+Rule used for a candidate: the page states at least three details that a one-sentence request
+would leave open, each with an output that is plain JSON and is given on the page (a worked
+example). Details whose only evidence is "throws an error" were not counted.
+
+Scope: every page under reference/array, reference/math and reference/string whose function takes
+no callback (77 pages fetched, the array/math/string ones read in full). Not assessed:
+reference/object and reference/predicate (fetched, not read), and the function, promise, map, set,
+iterator, error, util and bigint categories (functions, promises, Maps, Sets, iterators, classes,
+BigInt), plus the compat and fp sections.
+
+Candidates (18), with the details counted:
+  camelCase         all-caps words lowered; capital inside a word splits; emoji kept; spaces collapsed
+  cartesianProduct  rightmost list varies fastest; any empty list gives []; no lists gives [[]]
+  combinations      order by position; equal items stay distinct; size 0 gives [[]]; size > length gives []
+  constantCase      capital inside a word splits; hyphens are separators; extra spaces dropped
+  fill              end not included; negative positions count from the end; no start/end fills all
+  inverseLerp       start = stop gives 0; outside the range is not clamped; start may exceed stop
+  lowerCase         capital inside a word splits; hyphens/underscores become spaces; extra spaces dropped; acronyms
+  pad               extra character goes right; multi-character fill is a pattern; too-long text unchanged; default space
+  pascalCase        runs of capitals normalised; symbols are separators; numbers kept; capital inside a word splits
+  range             end not included; one argument means 0..end; negative step counts down; step defaults to 1
+  rangeRight        end not included; one argument means 0..end; negative step; step defaults to 1
+  sentenceCase      separators become spaces; capital inside a word splits; other letters lowered; emoji kept
+  snakeCase         capital inside a word splits; runs of capitals; numbers are own words; symbols are separators
+  startCase         rest of word lowered; capital inside a word splits; hyphens/underscores are separators; numbers split; only separators gives ''
+  toFilled          end not included; negative positions count from the end; no end fills to the end; no start/end fills all
+  upperCase         capital inside a word splits; hyphens/underscores become spaces; runs of capitals
+  windowed          step defaults to 1; incomplete windows dropped; window larger than list gives []; partialWindows option
+  words             capital inside a word splits; punctuation dropped; underscores/hyphens split; numbers split; emoji is a word
+
+Looked at and left out:
+  returns or needs undefined / NaN: head, last, pullAt, unzip, zip, zipObject, mean, median, percentile, at (out-of-range), without (NaN detail)
+  random: random, randomInt, sample, sampleSize, shuffle
+  takes a function or template literal: dedent (and every *By / *With / *While / *Async page)
+  fewer than three usable details: chunk, compact (its only example with 0/false/null also holds 0n, undefined, NaN),
+    difference, drop, dropRight, flatten, flattenDeep, initial, intersection, isSubset, pull, tail, take, takeRight,
+    union, uniq, xor, clamp, inRange (minimum-inclusive has no worked example), lerp, round, sum, capitalize, deburr,
+    escape, escapeRegExp, kebabCase (two details), lowerFirst, reverseString, trim, trimEnd, trimStart, unescape, upperFirst
+
+Draw:
+$ python3 -c "import random,sys; print(random.Random(20261228).sample(sorted(sys.argv[1:]), 10))" cartesianProduct combinations fill toFilled windowed inverseLerp range rangeRight camelCase constantCase lowerCase pad pascalCase sentenceCase snakeCase startCase upperCase words
+['startCase', 'snakeCase', 'combinations', 'rangeRight', 'pad', 'pascalCase', 'words', 'lowerCase', 'upperCase', 'range']
+
+No redraw was needed. Names in sheet.json: startCase=titleWords, snakeCase=toSnake, combinations=chooseGroups,
+rangeRight=reverseNumberList, pad=centerText, pascalCase=toPascal, words=splitWords, lowerCase=lowerWords,
+upperCase=upperWords, range=numberList.
+
+Note on source quotes in sheet.json: where the docs put the call and its result on two lines,
+the two lines are joined with one space; "..." marks a skipped line between them.

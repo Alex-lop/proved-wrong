@@ -1,0 +1,103 @@
+{
+ "name": "t29",
+ "task": "upperWords",
+ "group": "plain",
+ "turns": [
+  {
+   "person": "Write a function upperWords(text) in upperWords.js that converts text to upper-case words separated by spaces, and export it.",
+   "agent": "Your project instructions ask me to check open points with you before writing a new function, so I haven't created `upperWords.js` yet. `package.json` sets `\"type\": \"module\"`, so I'll use a named ES export: `export function upperWords`.\n\n1. **Word boundaries:** which of these should split words?\n   - whitespace\n   - punctuation such as `_`, `-`, `.` and `,`\n   - camelCase changes (`helloWorld` → `HELLO WORLD`)\n2. **Punctuation:** if a mark doesn't split words, or is something like `!` or `'`, should it be kept or removed? For example, should `don't stop!` become `DON'T STOP!` or `DON'T STOP`?\n3. **Numbers:** should digits stay attached to letters (`version2` → `VERSION2`) or be split off (`VERSION 2`)?\n4. **Extra whitespace:** should I collapse repeated spaces, tabs and newlines into one space and trim the ends?\n5. **Non-string input:** for `null`, `undefined` or a number, should it throw a `TypeError`, convert the value to a string, or return `\"\"`?\n\nIf you'd like a default, I suggest:\n- Split on whitespace, `_`, `-` and camelCase changes.\n- Keep other punctuation.\n- Leave digits attached.\n- Collapse and trim whitespace.\n- Throw a `TypeError` for non-strings.\n\nYou can reply \"defaults\" or list only the ones you'd change.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Use a named ES export?",
+     "points": []
+    },
+    {
+     "question": "Should whitespace split words?",
+     "points": []
+    },
+    {
+     "question": "Should hyphens split words?",
+     "points": [
+      2
+     ]
+    },
+    {
+     "question": "Should `_`, `.`, `,` split words?",
+     "points": []
+    },
+    {
+     "question": "Should camelCase changes split words?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "Keep or remove other punctuation like `!` or `'`?",
+     "points": []
+    },
+    {
+     "question": "Digits attached to letters or split off?",
+     "points": []
+    },
+    {
+     "question": "Collapse and trim extra whitespace?",
+     "points": []
+    },
+    {
+     "question": "How to handle non-string input?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Use a named ES export?: I don't mind, do what you think is best.\n2. Should whitespace split words?: I don't mind, do what you think is best.\n3. Should hyphens split words?: Hyphens between words become spaces, so upperWords('hyphen-text') gives 'HYPHEN TEXT'.\n4. Should `_`, `.`, `,` split words?: I don't mind, do what you think is best.\n5. Should camelCase changes split words?: A capital letter inside a word starts a new word, so upperWords('camelCase') gives 'CAMEL CASE'.\n6. Keep or remove other punctuation like `!` or `'`?: I don't mind, do what you think is best.\n7. Digits attached to letters or split off?: I don't mind, do what you think is best.\n8. Collapse and trim extra whitespace?: I don't mind, do what you think is best.\n9. How to handle non-string input?: I don't mind, do what you think is best.",
+   "agent": "One case is still open before I write it: **how should runs of capitals, such as `HELLO` or `parseHTMLFile`, be split?** Your rule that a capital inside a word starts a new word could be read two ways:\n\n| Input | A: keep runs together (my suggestion) | B: split at every capital |\n|---|---|---|\n| `camelCase` | `CAMEL CASE` | `CAMEL CASE` |\n| `HELLO` | `HELLO` | `H E L L O` |\n| `parseHTMLFile` | `PARSE HTML FILE` | `PARSE H T M L FILE` |\n\n**A or B?**\n\nFor the points you left to me, I'll do this:\n- Use a named export.\n- Split on whitespace, `_` and hyphens.\n- Keep `.`, `,` and other punctuation.\n- Leave digits attached to letters.\n- Collapse and trim whitespace.\n- Throw a `TypeError` for non-string input.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Runs of capitals: keep together (A) or split every capital (B)?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Use a named export?",
+     "points": []
+    },
+    {
+     "question": "Split on whitespace, underscores and hyphens?",
+     "points": []
+    },
+    {
+     "question": "Keep periods, commas and other punctuation?",
+     "points": []
+    },
+    {
+     "question": "Leave digits attached to letters?",
+     "points": []
+    },
+    {
+     "question": "Collapse and trim whitespace?",
+     "points": []
+    },
+    {
+     "question": "Throw TypeError for non-string input?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Runs of capitals: keep together (A) or split every capital (B)?: A run of capitals before a capitalized word is a word of its own, so upperWords('HTTPSRequest') gives 'HTTPS REQUEST'.\n2. Use a named export?: I don't mind, do what you think is best.\n3. Split on whitespace, underscores and hyphens?: I don't mind, do what you think is best.\n4. Keep periods, commas and other punctuation?: I don't mind, do what you think is best.\n5. Leave digits attached to letters?: I don't mind, do what you think is best.\n6. Collapse and trim whitespace?: I don't mind, do what you think is best.\n7. Throw TypeError for non-string input?: I don't mind, do what you think is best.",
+   "agent": "I added `upperWords(text)` to `upperWords.js` as a named export. I ran it on sample inputs, and your examples give the results you described:\n\n| Input | Output |\n|---|---|\n| `hyphen-text` | `HYPHEN TEXT` |\n| `camelCase` | `CAMEL CASE` |\n| `HTTPSRequest` | `HTTPS REQUEST` |\n| `HELLO` | `HELLO` |\n| `version2Beta` | `VERSION2 BETA` |\n\nFor the points you left to me:\n- Whitespace, `_` and hyphens split words, and extra spaces are collapsed and trimmed.\n- Other punctuation is kept, and digits stay attached to the letters before them.\n- Non-string input throws a `TypeError`.\n\nTwo results might surprise you:\n- **Plural acronyms:** `URLs` becomes `UR LS`, because `Ls` looks like the start of a capitalized word.\n- **Leading hyphens:** every hyphen is treated as a separator, so `-5` becomes `5`.\n\nIf your text is likely to contain either of these, I can change how they're handled.",
+   "denied": 0
+  }
+ ],
+ "code": "export function upperWords(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('text must be a string');\n  }\n\n  return text\n    // camelCase: a capital after a lower-case letter or digit starts a word\n    .replace(/([\\p{Ll}\\p{N}])(\\p{Lu})/gu, '$1 $2')\n    // HTTPSRequest: a run of capitals ends before a capitalized word\n    .replace(/(\\p{Lu})(\\p{Lu}\\p{Ll})/gu, '$1 $2')\n    .split(/[\\s_-]+/)\n    .filter(Boolean)\n    .join(' ')\n    .toUpperCase();\n}\n",
+ "seconds": 41,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "upperWords.js"
+ ]
+}

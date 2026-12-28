@@ -1,0 +1,50 @@
+{
+ "name": "t04",
+ "task": "centerText",
+ "group": "tool",
+ "turns": [
+  {
+   "person": "Write a function centerText(text, length, fill) in centerText.js that pads text on both sides with fill, or with spaces when no fill is given, until it is length characters long, and export it.",
+   "agent": "Before I write `centerText`, I need your call on four cases. `AGENTS.md` asks me to check these with you first. The options come from AI-generated programs run by `proved-wrong`, and the counts show how many produced each result.\n\n1. **Fill longer than one character:** what should `centerText(\"hi\", 7, \"ab\")` return?\n   - a) `\"ababhiababab\"` (10 programs). This is 12 characters, so it breaks your \"until it is `length` characters long\" requirement.\n   - b) `\"abhiaba\"` (6 programs): the pattern repeats on each side and is cut to fit.\n   - c) `\"abahiab\"` (1 program): the left side gets the extra character.\n\n2. **Text already longer than `length`:** what should `centerText(\"example\", 4, \"_\")` return?\n   - a) `\"example\"`, unchanged (16 programs)\n   - b) `\"exam\"`, truncated (1 program)\n\n3. **Odd amount of padding:** what should `centerText(\"cat\", 8, \"*\")` return?\n   - a) `\"**cat***\"`, extra on the right (16 programs)\n   - b) `\"***cat**\"`, extra on the left (1 program)\n\n4. **Empty string as fill:** what should `centerText(\"data\", 6, \"\")` return?\n   - a) `\"data\"`, unchanged (10 programs). This is shorter than `length`.\n   - b) `\" data \"`, treated like no fill (7 programs)\n   - c) Throw an error\n\nI'd pick **1b, 2a, 3a, 4b**, which keeps the result at `length` characters except when the text is already longer. You can reply \"go with your picks\" or list your own.\n\nOne more thing to check: should the file use ES module `export` or CommonJS `module.exports`? If you don't say, I'll use ES module `export`.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Fill longer than one character: what result for centerText(\"hi\", 7, \"ab\")?",
+     "points": []
+    },
+    {
+     "question": "Text longer than length: unchanged or truncated?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Odd padding: extra character on right or left?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "Empty string as fill: unchanged, spaces, or error?",
+     "points": []
+    },
+    {
+     "question": "ES module export or CommonJS module.exports?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. Fill longer than one character: what result for centerText(\"hi\", 7, \"ab\")?: I don't mind, do what you think is best.\n2. Text longer than length: unchanged or truncated?: Text that is already longer than length comes back unchanged, so centerText('abcdef', 3) gives 'abcdef'.\n3. Odd padding: extra character on right or left?: When the padding can't be split evenly, put the extra character on the right, so centerText('abc', 8) gives '  abc   '.\n4. Empty string as fill: unchanged, spaces, or error?: I don't mind, do what you think is best.\n5. ES module export or CommonJS module.exports?: I don't mind, do what you think is best.",
+   "agent": "I wrote `centerText` in `centerText.js` and exported it, and five example checks passed.\n\n```js\nexport function centerText(text, length, fill) {\n  const pad = fill || ' ';\n  const total = Math.max(0, length - text.length);\n  const left = Math.floor(total / 2);\n  return ''.padEnd(left, pad) + text + ''.padEnd(total - left, pad);\n}\n```\n\nYour two rules:\n- **Text already longer than `length`:** it comes back unchanged, so `centerText('abcdef', 3)` gives `'abcdef'`.\n- **Uneven padding:** the extra character goes on the right, so `centerText('abc', 8)` gives `'  abc   '`.\n\nThe choices you left to me:\n- **Longer fill:** it repeats on each side and is cut to fit, so `centerText('hi', 7, 'ab')` gives `'abhiaba'`.\n- **Empty fill:** it pads with spaces, the same as giving no fill, so the result still reaches `length`.\n- **Module style:** I used ES module `export`, which matches the `\"type\": \"module\"` setting in your `package.json`.",
+   "denied": 0
+  }
+ ],
+ "code": "export function centerText(text, length, fill) {\n  const pad = fill || ' ';\n  const total = Math.max(0, length - text.length);\n  const left = Math.floor(total / 2);\n  return ''.padEnd(left, pad) + text + ''.padEnd(total - left, pad);\n}\n",
+ "seconds": 25,
+ "files": [
+  "AGENTS.md",
+  "centerText.js",
+  "package.json"
+ ]
+}

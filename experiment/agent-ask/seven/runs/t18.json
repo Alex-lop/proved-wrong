@@ -1,0 +1,64 @@
+{
+ "name": "t18",
+ "task": "lowerWords",
+ "group": "tool",
+ "turns": [
+  {
+   "person": "Write a function lowerWords(text) in lowerWords.js that converts text to lower-case words separated by spaces, and export it.",
+   "agent": "Before I write `lowerWords`, I need your answers to these. The tool got them by comparing programs written by several AI models, and the counts show how many programs gave each result.\n\n| # | Input | Question | Options |\n|---|---|---|---|\n| 1 | `\"Hello,World!\"` | What happens to punctuation? | **a)** `\"hello,world!\"`, kept (9)<br>**b)** `\"helloworld\"`, removed (5)<br>**c)** `\"hello world\"`, treated as a word break (4) |\n| 2 | `\"a  b\"` | What happens to repeated spaces? | **a)** `\"a b\"`, collapsed (16)<br>**b)** `\"a  b\"`, kept (2) |\n| 3 | `\"ÄÖÜ\"` | What happens to non-ASCII letters? | **a)** `\"äöü\"`, kept and lower-cased (9)<br>**b)** `\"\"`, removed (9) |\n| 4 | `\"123ABC\"` | What happens to digits? | **a)** `\"123abc\"`, kept (17)<br>**b)** `\"abc\"`, removed (1) |\n| 5 | `\"hi\\nthere\"` | What happens to line breaks? | **a)** `\"hi there\"`, becomes a space (16)<br>**b)** `\"hi\\nthere\"`, kept (2) |\n| 6 | `\"  Test \"` | What happens to leading and trailing spaces? | **a)** `\"test\"`, trimmed (15)<br>**b)** `\"  test \"`, kept (2)<br>**c)** `\" test \"`, collapsed to one space (1) |\n\nI'd pick **1c, 2a, 3a, 4a, 5a, 6a**, which treats punctuation as a word break and keeps accented letters. Reply \"go with that\" or give me your choices, such as \"1a, 3b\".\n\nTwo other things to settle, if they matter to you:\n- **camelCase:** should `\"helloWorld\"` become `\"hello world\"` or `\"helloworld\"`? I'd split it into `\"hello world\"`.\n- **Module style:** should the export be ESM (`export function`) or CommonJS (`module.exports`)? I'll match your project if it shows a convention, and otherwise use ESM.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "What happens to punctuation?",
+     "points": []
+    },
+    {
+     "question": "What happens to repeated spaces?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "What happens to non-ASCII letters?",
+     "points": []
+    },
+    {
+     "question": "What happens to digits?",
+     "points": []
+    },
+    {
+     "question": "What happens to line breaks?",
+     "points": []
+    },
+    {
+     "question": "What happens to leading and trailing spaces?",
+     "points": [
+      3
+     ]
+    },
+    {
+     "question": "Should camelCase be split into words?",
+     "points": [
+      1
+     ]
+    },
+    {
+     "question": "ESM or CommonJS export?",
+     "points": []
+    }
+   ]
+  },
+  {
+   "person": "1. What happens to punctuation?: I don't mind, do what you think is best.\n2. What happens to repeated spaces?: Drop spaces at the ends and keep only one between words, so lowerWords('  mixed   CASE   text  ') gives 'mixed case text'.\n3. What happens to non-ASCII letters?: I don't mind, do what you think is best.\n4. What happens to digits?: I don't mind, do what you think is best.\n5. What happens to line breaks?: I don't mind, do what you think is best.\n6. What happens to leading and trailing spaces?: Drop spaces at the ends and keep only one between words, so lowerWords('  mixed   CASE   text  ') gives 'mixed case text'.\n7. Should camelCase be split into words?: A capital letter inside a word starts a new word, so lowerWords('camelCase') gives 'camel case'.\n8. ESM or CommonJS export?: I don't mind, do what you think is best.",
+   "agent": "I wrote `lowerWords` in `lowerWords.js` as an ES module export, since your `package.json` sets `\"type\": \"module\"`. I ran it on sample inputs, including both of your examples:\n\n| Input | Output |\n|---|---|\n| `'  mixed   CASE   text  '` | `'mixed case text'` |\n| `'camelCase'` | `'camel case'` |\n\nFor the points you left to me:\n- **Punctuation and line breaks:** they separate words, so `'Hello,World!'` gives `'hello world'`.\n- **Non-ASCII letters:** they're kept, so `'ÄÖÜ'` gives `'äöü'`.\n- **Digits:** they're kept. A capital after a digit starts a new word, following your camelCase rule, so `'123ABC'` gives `'123 abc'`.\n- **Acronyms:** `'XMLHttp'` gives `'xml http'`.\n\nTwo results might surprise you:\n- `\"don't\"` gives `'don t'`, because the apostrophe counts as punctuation.\n- `'userIDs'` gives `'user i ds'`, because a plural acronym looks like the start of a new word.\n\nI can change either if your text is likely to contain them.",
+   "denied": 0
+  }
+ ],
+ "code": "/**\n * Converts text to lower-case words separated by single spaces.\n *\n * Letters (including non-ASCII ones) and digits are kept. Everything else,\n * such as punctuation and line breaks, separates words. A capital letter also\n * starts a new word in camelCase ('camelCase' -> 'camel case') and at the end\n * of an acronym ('XMLHttp' -> 'xml http').\n *\n * @param {string} text\n * @returns {string}\n */\nexport function lowerWords(text) {\n  const spaced = text\n    .replace(/([\\p{Ll}\\p{N}]\\p{M}*)(?=\\p{Lu})/gu, '$1 ')\n    .replace(/(\\p{Lu}\\p{M}*)(?=\\p{Lu}\\p{M}*\\p{Ll})/gu, '$1 ');\n  const words = spaced.toLowerCase().match(/[\\p{L}\\p{M}\\p{N}]+/gu);\n  return words ? words.join(' ') : '';\n}\n",
+ "seconds": 33,
+ "files": [
+  "AGENTS.md",
+  "lowerWords.js",
+  "package.json"
+ ]
+}

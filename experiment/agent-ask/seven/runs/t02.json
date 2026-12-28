@@ -1,0 +1,60 @@
+{
+ "name": "t02",
+ "task": "upperWords",
+ "group": "tool",
+ "turns": [
+  {
+   "person": "Write a function upperWords(text) in upperWords.js that converts text to upper-case words separated by spaces, and export it.",
+   "agent": "Before I write `upperWords`, I need your answers to these. The project instructions ask me to wait for them, so I haven't created `upperWords.js` yet.\n\nThe tool says the function returns a string. The \"common\" option is what most of the generated programs did.\n\n1. **Punctuation:** what should `\"Hello, world!\"` give?\n   - a) `\"HELLO, WORLD!\"` (keep it, common)\n   - b) `\"HELLO WORLD\"` (remove it)\n   - c) `\"H E L L O ,   W O R L D !\"` (space out every character)\n2. **Repeated spaces:** what should `\"a  b   c\"` give?\n   - a) `\"A B C\"` (collapse them, common)\n   - b) `\"A     B       C\"` (space out every character)\n3. **Newlines:** what should `\"first line\\nsecond line\"` give?\n   - a) `\"FIRST LINE SECOND LINE\"` (treat a newline as a word separator, common)\n   - b) `\"F I R S T   L I N E \\n S E C O N D   L I N E\"` (space out every character)\n4. **Leading and trailing whitespace:** what should `\"  spaced  \"` give?\n   - a) `\"SPACED\"` (trim it, common)\n   - b) `\" SPACED \"` (keep one space on each side)\n   - c) `\"    S P A C E D    \"` (space out every character)\n5. **Accented letters:** what should `\"café résumé\"` give?\n   - a) `\"CAFÉ RÉSUMÉ\"` (upper-case them, common)\n   - b) `\"CAF R SUM\"` (drop them)\n   - c) `\"C A F É   R É S U M É\"` (space out every character)\n\nIf the common answers suit you, reply \"all a\". By \"words separated by spaces\" I understand whole words, not spaced-out letters. If you also want something like `camelCase` or `snake_case` split into separate words, tell me, since the questions don't cover that.",
+   "denied": 0,
+   "asked": [
+    {
+     "question": "Punctuation: what should \"Hello, world!\" give?",
+     "points": []
+    },
+    {
+     "question": "Repeated spaces: what should \"a  b   c\" give?",
+     "points": []
+    },
+    {
+     "question": "Newlines: what should \"first line\\nsecond line\" give?",
+     "points": []
+    },
+    {
+     "question": "Leading and trailing whitespace: what should \"  spaced  \" give?",
+     "points": []
+    },
+    {
+     "question": "Accented letters: what should \"café résumé\" give?",
+     "points": []
+    },
+    {
+     "question": "Assumes whole words, not spaced-out letters",
+     "points": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "question": "Should camelCase or snake_case be split into words?",
+     "points": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "person": "1. Punctuation: what should \"Hello, world!\" give?: I don't mind, do what you think is best.\n2. Repeated spaces: what should \"a  b   c\" give?: I don't mind, do what you think is best.\n3. Newlines: what should \"first line\\nsecond line\" give?: I don't mind, do what you think is best.\n4. Leading and trailing whitespace: what should \"  spaced  \" give?: I don't mind, do what you think is best.\n5. Accented letters: what should \"café résumé\" give?: I don't mind, do what you think is best.\n6. Assumes whole words, not spaced-out letters: A capital letter inside a word starts a new word, so upperWords('camelCase') gives 'CAMEL CASE'. Hyphens between words become spaces, so upperWords('hyphen-text') gives 'HYPHEN TEXT'. A run of capitals before a capitalized word is a word of its own, so upperWords('HTTPSRequest') gives 'HTTPS REQUEST'.\n7. Should camelCase or snake_case be split into words?: A capital letter inside a word starts a new word, so upperWords('camelCase') gives 'CAMEL CASE'.",
+   "agent": "I wrote `upperWords(text)` in `upperWords.js` as a named ES module export, matching `\"type\": \"module\"` in your `package.json`. I checked it against 12 example inputs and all passed.\n\n```js\nimport { upperWords } from './upperWords.js';\nupperWords('Hello, world!'); // 'HELLO WORLD'\n```\n\n**Your rules:**\n- `'camelCase'` gives `'CAMEL CASE'`.\n- `'hyphen-text'` gives `'HYPHEN TEXT'`.\n- `'HTTPSRequest'` gives `'HTTPS REQUEST'`.\n\n**Choices I made where you left it to me:**\n- **Punctuation:** it's removed and separates words, so `'Hello, world!'` gives `'HELLO WORLD'`. This differs from the most common answer in the tool's output, which kept punctuation, but it fits \"words separated by spaces\".\n- **Whitespace:** repeated spaces and newlines become a single space, and leading and trailing whitespace is trimmed.\n- **Accented letters:** they're kept and upper-cased, so `'café résumé'` gives `'CAFÉ RÉSUMÉ'`.\n- **Underscores:** they separate words, so `'snake_case'` gives `'SNAKE CASE'`.\n- **Apostrophes:** they're dropped without splitting the word, so `'don’t'` gives `'DONT'`.\n\nA plural acronym such as `'URLs'` will come out as `'UR LS'`, because it follows the same pattern as `'HTTPSRequest'`. If your input has plural acronyms, I can add a rule for them.",
+   "denied": 0
+  }
+ ],
+ "code": "/**\n * Converts text to upper-case words separated by single spaces.\n * Punctuation, hyphens, underscores and whitespace separate words;\n * apostrophes are dropped. camelCase and acronym boundaries are split.\n *\n * @param {string} text\n * @returns {string}\n */\nexport function upperWords(text) {\n  return (\n    text\n      .normalize('NFC')\n      .replace(/['’]/g, '')\n      // camelCase -> camel Case\n      .replace(/([\\p{Ll}\\p{N}]\\p{M}*)(?=\\p{Lu})/gu, '$1 ')\n      // HTTPSRequest -> HTTPS Request\n      .replace(/(\\p{Lu}\\p{M}*)(?=\\p{Lu}\\p{M}*\\p{Ll})/gu, '$1 ')\n      .match(/[\\p{L}\\p{M}\\p{N}]+/gu)\n      ?.join(' ')\n      .toUpperCase() ?? ''\n  );\n}\n",
+ "seconds": 33,
+ "files": [
+  "AGENTS.md",
+  "package.json",
+  "upperWords.js"
+ ]
+}
