@@ -1,7 +1,7 @@
 """What did you forget to say? In the terminal: python3 -m proved_wrong ask "split a full name"
 
-Up to 20 programs from several models, run on the same inputs. You're asked only where they disagree. At the end you get one sentence
-and your answers as tests. Only those two go to standard output, so `... ask "split a full name" | pbcopy` works.
+Up to 20 programs from several models, run on the same inputs. You're asked only where they disagree. At the end you get one sentence,
+if one works, and a file with a program that gives all your answers and your answers as tests. Only that goes to standard output.
 With --list it prints the open questions and stops: for an AI that's about to write the function, so it can ask you first.
 A program a model wrote runs only in Docker, without network and without your files.
 """
@@ -220,7 +220,9 @@ def main(argv):
     say(f"Asking {len(app.MODELS)} models on Nebius Token Factory for up to {sum(app.MODELS.values())} programs…")
     got = gather(request)
     tests = got["tests"]
-    outs = [o for o in run(got["programs"], tests) if any(x != "!" for x in o)]
+    outs = run(got["programs"], tests)
+    codes = {tuple(o): code for code, o in sorted(zip(got["programs"], outs), key=lambda x: -len(x[0]))}  # the shortest one for each set of answers
+    outs = [o for o in outs if any(x != "!" for x in o)]
     if not outs:
         sys.exit("None of the programs ran.")
     order = got["order"] if got["order"] and question(outs, tests, (), got["order"]) else None  # if only unusual inputs split them, ask about those
@@ -300,10 +302,12 @@ def main(argv):
                     say(f"No single sentence did it. Your request with examples did: {good} of {of} new programs follow it.\n")
                     print(text + "\n")
                 else:
-                    say(f"That didn't work either: {good} of {of} new programs follow it. So here are your own answers.\n")
+                    say(f"That didn't work either: {good} of {of} new programs follow it.\n")
         except SystemExit as e:
-            say(f"{e}\nSo here are your own answers.\n")  # you answered the questions, so you get them in any case
-    print(f"// {clean(request)}: what I meant\nimport assert from 'node:assert/strict';\n// {got['sig'].split('//')[0].strip()}")
+            say(f"{e}\n")  # you answered the questions, so you get the program and the tests in any case
+    code = min((codes[tuple(o)] for o in outs), key=len).strip().expandtabs(4)
+    say(f"Here is the shortest of the {len(outs)} programs that gave all your answers, with your answers as tests. A model wrote it, so read it before you use it.\n")
+    print(f"// {clean(request)}: what I meant\nimport assert from 'node:assert/strict';\n\n" + "\n".join(map(clean, code.split("\n"))) + "\n")
     for j, o in real.items():
         print(f"assert.deepEqual(f({', '.join(literal(v) for v in tests[j])}), {o if o == 'undefined' else literal(json.loads(o))});")
     if order and (left := [j for j in range(len(tests)) if j not in order and len({o[j] for o in outs}) > 1]):

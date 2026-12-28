@@ -298,9 +298,9 @@ def test():
         q = terminal("split a full name", "1\nx\n" + "1\n" * 3 + "n\n" * 9)
         assert "wrong on purpose" in q.stderr and '{"first":"Ada Lovelace","last":"Ada Lovelace"}' in q.stderr, q.stderr
         assert "The programs give " + q.stdout[q.stdout.rindex('"), ') + 4:q.stdout.rindex(");")].replace(": ", ":").replace(", ", ",") in q.stderr, "it wrote down an answer that nobody saw"
-        name_js = p.stdout[p.stdout.index("//"):].replace("import assert", CODE[0] + "\nimport assert")
-        ran = subprocess.run([shutil.which("node"), "--input-type=module", "-e", name_js], capture_output=True, text=True)
-        assert ran.returncode == 0 or "AssertionError" in ran.stderr, "the tests it prints don't run: " + ran.stderr
+        assert CODE[2].strip() in p.stdout and "the shortest of the" in p.stderr, p.stdout
+        ran = subprocess.run([shutil.which("node"), "--input-type=module", "-e", p.stdout[p.stdout.index("//"):]], capture_output=True, text=True)
+        assert ran.returncode == 0 and "assert.deepEqual" in p.stdout, "the program it prints fails the tests it prints: " + ran.stderr
     else:
         print("node isn't installed, so the terminal command was only checked without Docker")
     print("ok")
