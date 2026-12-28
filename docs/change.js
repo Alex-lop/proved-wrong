@@ -77,6 +77,8 @@
       return [(t[1] ? 'Lean accepted this one. ' : 'Lean didn’t accept this one. ') + SAYS[t[0]], t[2]]; });
   });
 
-  // the board: a button for each function, and its panel below
-  var fns = list('.fns button', document); fns.forEach(function (b) { b.onclick = function () { fns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); document.getElementById(x.getAttribute('aria-controls')).hidden = x !== b; }); }; });
+  // the board: a button for each function, with its panel below. In one panel you can try answers; each button carries what Lean said about it
+  var one = function (all, now) { all.forEach(function (x) { x.setAttribute('aria-pressed', x === now); }); };
+  var fns = list('.fns [aria-controls]', document); fns.forEach(function (b) { b.onclick = function () { one(fns, b); fns.forEach(function (x) { document.getElementById(x.getAttribute('aria-controls')).hidden = x !== b; }); }; });
+  var tries = list('.beat button', document); tries.forEach(function (b) { b.onclick = function () { one(tries, b); $('.beat p[role=status]', document).textContent = b.dataset.says; }; });
 })();

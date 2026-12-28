@@ -1,6 +1,5 @@
 /* Uses the site's colours and type (base.css). Everything is under .meant, so it can be lifted into another page. */
 .meant { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); column-gap: clamp(32px, 6vw, 84px); padding-block: clamp(28px, 7vh, 64px) 48px; align-items: start; }
-.meant .none { margin-top: 10px; }
 .who { margin: 0; padding-top: clamp(28px, 7vh, 64px); max-width: 34em; font-size: 1.1rem; font-weight: 620; } .who + .meant { padding-top: 14px; }
 .meant h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 16px; }
 .meant .lede { color: var(--muted); } .meant .lede b { color: var(--ink); font-weight: 620; }
