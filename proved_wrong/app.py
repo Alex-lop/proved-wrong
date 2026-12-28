@@ -4,7 +4,7 @@ Serves docs/ on 127.0.0.1. With NEBIUS_API_KEY set, it also lets you type your o
 It never runs a program a model wrote: it passes them to the page, which runs them in a sandboxed frame.
 """
 import argparse, functools, http.server, json, os, re, sys, tempfile, threading, time, webbrowser
-from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, as_completed, wait
 
 DOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs")
 WRITER = "openai/gpt-oss-120b"
@@ -40,7 +40,7 @@ NO_LONG_THINK = {"openai/": {"reasoning_effort": "low"}, "zai-org/": {"reasoning
 
 running = threading.Lock()  # one paid run at a time
 shapes = {}  # request -> its signature and tests, so a second round uses the same function
-nebius = None  # imported by main(), once the ledger and the limit are set
+nebius = None  # imported by load()
 
 
 class Plain(Exception):
@@ -62,20 +62,33 @@ def ask(model, prompt, max_tokens=2500):
     return r["text"]
 
 
+def first(ask_once):
+    """Everything waits for this one answer, so two calls go out and the first good one wins."""
+    pool, why = ThreadPoolExecutor(2), None
+    try:
+        for f in as_completed([pool.submit(ask_once) for _ in range(2)]):
+            try:
+                return f.result()
+            except Plain as e:
+                why = e
+        raise why
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+
+
 def shape(request):
     """The function's parameters and some inputs, chosen by a model and checked here."""
-    for _ in range(2):
-        try:
-            d = json.loads(re.search(r"\{.*\}", ask(WRITER, SIGNATURE % request, 5000), re.S)[0])
-            params = [{"name": p["name"], "type": p["type"]} for p in d["params"]]
-            tests = [t for t in d["tests"] if isinstance(t, list) and len(t) == len(params)
-                     and not any(isinstance(v, str) and re.search(r"^\s|\s$|\s\s|^$", v) for v in t)][:40]  # nobody means a stray space
-            if 0 < len(params) < 6 and tests and all(re.fullmatch(r"[A-Za-z_]\w{0,30}", p["name"]) and p["type"] in TYPES for p in params):
-                names, types = ", ".join(p["name"] for p in params), "; ".join(f'{p["name"]}: {p["type"]}' for p in params)
-                returns = re.sub(r"\s+", " ", str(d["returns"]))[:200]
-                return {"sig": f"function f({names})  // {types}; returns {returns}", "params": params, "tests": tests}
-        except (TypeError, ValueError, KeyError):
-            pass
+    try:
+        d = json.loads(re.search(r"\{.*\}", ask(WRITER, SIGNATURE % request, 5000), re.S)[0])
+        params = [{"name": p["name"], "type": p["type"]} for p in d["params"]]
+        tests = [t for t in d["tests"] if isinstance(t, list) and len(t) == len(params)
+                 and not any(isinstance(v, str) and re.search(r"^\s|\s$|\s\s|^$", v) for v in t)][:40]  # nobody means a stray space
+        if 0 < len(params) < 6 and tests and all(re.fullmatch(r"[A-Za-z_]\w{0,30}", p["name"]) and p["type"] in TYPES for p in params):
+            names, types = ", ".join(p["name"] for p in params), "; ".join(f'{p["name"]}: {p["type"]}' for p in params)
+            returns = re.sub(r"\s+", " ", str(d["returns"]))[:200]
+            return {"sig": f"function f({names})  // {types}; returns {returns}", "params": params, "tests": tests}
+    except (TypeError, ValueError, KeyError):
+        pass
     raise Plain("We couldn't turn that into a function. Try saying it another way.")
 
 
@@ -97,10 +110,11 @@ def meant(request, answers):
         if not s:
             raise Plain("Ask for the programs first.")
         lines = "\n".join(f"input {json.dumps(a['args'], ensure_ascii=False)} gives {json.dumps(a['out'], ensure_ascii=False)}" for a in answers)
-        request, models = re.sub(r"\s+", " ", ask(WRITER, SENTENCE % (request, s["sig"], lines))).strip(' "')[:400], AGAIN
+        prompt = SENTENCE % (request, s["sig"], lines)
+        request, models = re.sub(r"\s+", " ", first(lambda: ask(WRITER, prompt))).strip(' "')[:400], AGAIN
         yield {"type": "sentence", "text": request}
     elif not s:
-        s = shapes[request] = shape(request)
+        s = shapes[request] = first(lambda: shape(request))
     jobs = [m for m, n in models.items() for _ in range(n)]
     yield {"type": "start", "sig": s["sig"], "params": s["params"], "asked": len(jobs), "models": list(models)}
     yield {"type": "tests", "tests": s["tests"]}
@@ -236,12 +250,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def serve(port=0, limit=0.5):
+def load(limit):
+    """The client reads its ledger and its limit when it's imported, so they're set first."""
     global nebius
-    if nebius is None:
-        os.environ["SPEND_LEDGER"] = os.path.join(tempfile.mkdtemp(prefix="proved-wrong-"), "spend.jsonl")
-        os.environ["SPEND_LIMIT_USD"] = str(limit)
-        from . import nebius
+    if not 0 <= limit <= 18:
+        sys.exit("--limit must be between 0 and 18")
+    os.environ["SPEND_LEDGER"] = os.path.join(tempfile.mkdtemp(prefix="proved-wrong-"), "spend.jsonl")
+    os.environ["SPEND_LIMIT_USD"] = str(limit)
+    from . import nebius
+
+
+def serve(port=0):
     http.server.ThreadingHTTPServer.daemon_threads = True
     return http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(Handler, directory=DOCS))
 
@@ -252,9 +271,8 @@ def main():
     a.add_argument("--limit", type=float, default=0.5, help="the most to spend on Token Factory, in dollars, before it stops (default 0.50)")
     a.add_argument("--no-browser", action="store_true")
     a = a.parse_args()
-    if not 0 <= a.limit <= 18:
-        sys.exit("--limit must be between 0 and 18")
-    server = serve(a.port, a.limit)
+    load(a.limit)
+    server = serve(a.port)
     url = f"http://127.0.0.1:{server.server_port}/"
     print(f"Proved Wrong is at {url}  (Ctrl+C stops it)")
     print(f"NEBIUS_API_KEY found: you can type your own request, up to ${a.limit:.2f}." if has_key()

@@ -1,0 +1,160 @@
+"""What did you forget to say? In the terminal: python3 -m proved_wrong ask "split a full name"
+
+About 20 programs from several models, run on the same inputs. You're asked only where they disagree. At the end you get one sentence
+and your answers as tests. Only those two go to standard output, so `... ask "split a full name" | pbcopy` works.
+A program a model wrote runs only in Docker, without network and without your files.
+"""
+import argparse, collections, json, subprocess, sys
+from . import app
+
+IMAGE = "node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33"
+DOCKER = ["docker", "run", "--rm", "-i", "--network", "none", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+          "--user", "65534:65534", "--memory", "512m", "--memory-swap", "512m", "--pids-limit", "128", IMAGE, "timeout", "40", "node", "-e"]
+# the same as docs/runner.html: one worker and 1.5 seconds for each program, each answer as JSON, "!" for a crash
+RUNNER = r"""
+const { Worker } = require('worker_threads'), { codes, tests } = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const SRC = `const { parentPort, workerData: d } = require('worker_threads'); let f; const out = [];
+  try { f = (0, eval)('(function(){' + d.code + '\\n;return f})')() } catch {}
+  d.tests.forEach(a => { let r; try { r = JSON.stringify(f(...a)) } catch { r = '!' } out.push(String(r).slice(0, 5000)) }); parentPort.postMessage(out)`;
+const one = code => new Promise(ok => { const none = tests.map(() => '!'), w = new Worker(SRC, { eval: true, workerData: { code, tests }, stdout: true, stderr: true });
+  const end = r => { clearTimeout(t); w.terminate(); ok(Array.isArray(r) && r.length === tests.length ? r.map(String) : none) }, t = setTimeout(end, 1500); w.on('message', end).on('error', end).on('exit', end) });
+(async () => { const out = []; for (let i = 0; i < codes.length; i += 6) out.push(...await Promise.all(codes.slice(i, i + 6).map(one)));
+  process.stdout.write('\n' + JSON.stringify(out) + '\n', () => process.exit(0)) })();
+"""
+
+
+def say(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
+def clean(s):
+    """Nothing a model wrote may move the cursor or color your terminal."""
+    return "".join(c if c.isprintable() else "\N{REPLACEMENT CHARACTER}" for c in s)
+
+
+def show(out):
+    return "it crashes" if out == "!" else clean(out)
+
+
+def docker_or_exit():
+    try:
+        ok = subprocess.run(["docker", "version", "--format", "{{.Server.Version}}"], capture_output=True, timeout=20).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        ok = False
+    if not ok:
+        sys.exit("This needs Docker, and Docker isn't running. We only run programs a model wrote inside a sandbox.\n"
+                 "Start Docker, or use `python3 -m proved_wrong`: there your browser is the sandbox. Nothing was spent.")
+
+
+def run(codes, tests):
+    """out[program][test], each as JSON text."""
+    p = subprocess.run([*DOCKER, RUNNER], input=json.dumps({"codes": codes, "tests": tests}), capture_output=True, text=True)
+    try:
+        out = json.loads(p.stdout.strip().splitlines()[-1])
+        assert len(out) == len(codes) and all(len(o) == len(tests) for o in out)
+        return out
+    except (IndexError, ValueError, TypeError, AssertionError):
+        sys.exit("Docker couldn't run the programs: " + clean(p.stderr.strip()[-300:]))
+
+
+def gather(request, answers=()):
+    got = {"programs": [], "tests": [], "sentence": None, "asked": 0, "sig": ""}
+    for e in app.guarded(app.meant(request, list(answers))):
+        if e["type"] == "start":
+            got.update(sig=e["sig"], asked=e["asked"])
+        elif e["type"] == "sentence":
+            got["sentence"] = clean(e["text"])
+        elif e["type"] == "tests":
+            got["tests"] = e["tests"]
+        elif e["type"] == "program":
+            got["programs"].append(e["code"])
+        elif e["type"] == "error":
+            sys.exit(clean(e["message"]))
+    return got
+
+
+def question(outs, tests, skipped):
+    """The input that leaves the fewest programs on average. Short inputs win near-ties. The same rule as next() in docs/meant.js."""
+    best = None
+    for j, args in enumerate(tests):
+        groups = collections.Counter(o[j] for o in outs)
+        if len(groups) > 1 and j not in skipped:
+            score = sum(n * n for n in groups.values()) / len(outs) ** 2 + .004 * len(json.dumps(args)) + (.5 if len(groups) > 5 else 0)
+            if best is None or score < best[0]:
+                best = score, j, groups.most_common()
+    return best and best[1:]
+
+
+def choose(n):
+    while True:
+        say(f"Which one did you mean? 1 to {n}, or Enter if it doesn't matter:")
+        a = input().strip()
+        if not a:
+            return None
+        if a.isascii() and a.isdigit() and 0 < int(a) <= n:
+            return int(a) - 1
+
+
+def main(argv):
+    a = argparse.ArgumentParser(prog="python3 -m proved_wrong ask", description="Finds what your request leaves open, before an AI decides it for you.")
+    a.add_argument("request", help='for example "split a full name"')
+    a.add_argument("--limit", type=float, default=0.5, help="the most to spend on Token Factory, in dollars (default 0.50)")
+    a = a.parse_args(argv)
+    if not app.has_key():
+        sys.exit("Set NEBIUS_API_KEY to a Token Factory key first. Without one, `python3 -m proved_wrong` still plays the saved runs.")
+    try:
+        request, _ = app.read_body(json.dumps({"request": a.request}))
+    except app.Plain as e:
+        sys.exit(str(e))
+    docker_or_exit()
+    app.load(a.limit)
+
+    say(f"Asking {len(app.MODELS)} models for {sum(app.MODELS.values())} programs…")
+    got = gather(request)
+    tests = got["tests"]
+    outs = [o for o in run(got["programs"], tests) if any(x != "!" for x in o)]
+    if not outs:
+        sys.exit("None of the programs ran.")
+    total, answers, skipped = len(outs), {}, set()
+    agreed = [j for j in range(len(tests)) if len({o[j] for o in outs}) == 1 and outs[0][j] != "!"][:2]  # so the sentence doesn't break what was fine
+    say(f"{total} of {got['asked']} programs run. {clean(got['sig'].split('//')[0].strip())}")
+    try:
+        while q := question(outs, tests, skipped):
+            j, groups = q
+            say("\nYou didn't say. " + clean(", ".join(json.dumps(v, ensure_ascii=False) for v in tests[j])))
+            for k, (out, n) in enumerate(groups, 1):
+                say(f"  {k}. {show(out)}   ({n} program{'s' * (n > 1)})")
+            k = choose(len(groups))
+            if k is None:
+                skipped.add(j)
+            else:
+                answers[j] = groups[k][0]
+                outs = [o for o in outs if o[j] == answers[j]]
+    except EOFError:
+        say("(no more answers)")
+    except KeyboardInterrupt:
+        sys.exit("\nStopped.")
+    if not answers:
+        say("\nNothing to write down." if skipped else f"\nNothing to ask you: all {total} gave the same answers on {len(tests)} inputs. Another input could still split them.")
+        return
+    say(f"\n{len(outs)} of {total} programs did it your way from the start.\nTurning your answers into one sentence, and testing it on new programs…")
+
+    def value(out):
+        try:
+            return json.loads(out)
+        except ValueError:
+            return out
+    real = {j: o for j, o in answers.items() if o != "!"}
+    if real:
+        new = gather(request, [{"args": tests[j], "out": value(o)} for j, o in [*real.items(), *((j, outs[0][j]) for j in agreed)]])
+        fresh = run(new["programs"], tests)
+        good = sum(all(o[j] == want for j, want in answers.items()) for o in fresh)
+        if good * 2 > len(fresh):
+            say(f"{good} of {len(fresh)} new programs, given only this sentence, answered the way you did.\n")
+            print(new["sentence"] + "\n")
+        else:
+            say(f"The model wrote \"{new['sentence']}\", but only {good} of {len(fresh)} new programs did what you meant. So here are your own answers.\n")
+    print(f"// {clean(request)}: what I meant\nimport assert from 'node:assert/strict';\n// {got['sig'].split('//')[0].strip()}")
+    for j, o in real.items():
+        print(f"assert.deepEqual(f({', '.join(json.dumps(v, ensure_ascii=False) for v in tests[j])}), {o});")
+    say(f"\nThis cost ${app.nebius.spent():.4f}.")

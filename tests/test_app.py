@@ -19,12 +19,15 @@ SHAPE = {"params": [{"name": "name", "type": "string"}], "returns": "an object w
 
 
 class Fake(http.server.BaseHTTPRequestHandler):
-    calls, delay, slow, lock = [], 0.0, 0, threading.Lock()
+    calls, delay, slow, stall, lock = [], 0.0, 0, 0, threading.Lock()
 
     def answer(self, status, d):
         self.send_response(status)
         self.end_headers()
-        self.wfile.write(json.dumps(d).encode())
+        try:
+            self.wfile.write(json.dumps(d).encode())
+        except OSError:
+            pass  # the app was stopped meanwhile, on purpose
 
     def do_GET(self):
         self.answer(200, {"data": [{"id": m, "pricing": {"prompt": "0.000001", "completion": "0.000001"}} for m in
@@ -36,6 +39,8 @@ class Fake(http.server.BaseHTTPRequestHandler):
         with self.lock:
             n = sum("Write it as one" in p for p in self.calls)
             self.calls.append(prompt)
+        if self.stall and "Reply with only JSON" in prompt and sum("Reply with only JSON" in p for p in self.calls) % 2:
+            time.sleep(self.stall)
         time.sleep(self.delay * (1 + n % 7) / 4 + (self.slow if n % 20 == 19 else 0))
         if "Write it as one" in prompt:
             text = CODE[n % len(CODE)]
@@ -79,6 +84,21 @@ def ask(p, body, path="/api/meant", **headers):
     return r.status, [json.loads(x) for x in raw.splitlines()]
 
 
+def terminal(request, typed, docker=True):
+    """The ask command. A stand-in for Docker runs the made-up programs above directly: this checks the command, not the sandbox."""
+    home = tempfile.mkdtemp()
+    shutil.copytree(os.path.join(ROOT, "proved_wrong"), os.path.join(home, "proved_wrong"), ignore=shutil.ignore_patterns("models.json", "__pycache__"))
+    if docker:
+        with open(os.path.join(home, "docker"), "w") as f:
+            f.write(f'#!/bin/sh\n[ "$1" = version ] && exit 0\nwhile [ "$1" != node ]; do shift; done; shift; exec "{shutil.which("node")}" "$@"\n')
+        os.chmod(f.name, 0o755)
+    env = {"PATH": home + ":" + os.defpath, "TMPDIR": home, "NEBIUS_API_KEY": KEY, "NEBIUS_BASE_URL": f"http://127.0.0.1:{fake.server_port}"}
+    p = subprocess.run([sys.executable, "-m", "proved_wrong", "ask", request], cwd=home, env=env, input=typed, capture_output=True, text=True, timeout=60)
+    shutil.rmtree(home)
+    assert KEY not in p.stdout + p.stderr and "Traceback" not in p.stderr, p.stderr
+    return p
+
+
 def stop(p):
     p.terminate()
     out = p.communicate(timeout=5)[0]
@@ -117,7 +137,7 @@ def test():
     assert status == 200 and kinds[:2] == ["start", "tests"] and kinds[-2:] == ["cost", "done"], kinds
     assert e[0]["asked"] == 20 == kinds.count("program") + kinds.count("failed") and kinds.count("failed") >= 2, kinds
     assert e[1]["tests"] == SHAPE["tests"][:4], "a useless input got through"
-    assert 0 < e[-2]["spent"] < 0.01 and len(Fake.calls) == 21
+    assert 0 < e[-2]["spent"] < 0.01 and len(Fake.calls) == 22
 
     # one program that never comes doesn't hold up the other 19
     Fake.calls.clear()
@@ -126,12 +146,18 @@ def test():
     assert e[-1]["type"] == "done" and time.time() - t < 8 and [x["why"] for x in e if x["type"] == "failed"].count("Too slow.") == 1
     Fake.slow = 0
 
+    # and neither does the one call that everything else waits for
+    Fake.calls.clear()
+    Fake.stall, t = 12, time.time()
+    assert ask(p, {"request": "split a name again"})[1][-1]["type"] == "done" and time.time() - t < 6
+    Fake.stall = 0
+
     # the second round: the sentence first, and the programs see only the sentence
     assert ask(p, {"request": "never asked", "answers": [{"args": ["x"], "out": 1}]})[1][-1]["type"] == "error"
     Fake.calls.clear()
     e = ask(p, {**name, "answers": [{"args": ["Mary Ann Smith"], "out": {"first": "Mary Ann", "last": "Smith"}}]})[1]
     assert [x["type"] for x in e[:3]] == ["sentence", "start", "tests"] and e[1]["asked"] == 4 and e[-1]["type"] == "done"
-    assert "Mary Ann" in Fake.calls[0] and all(e[0]["text"] in c and "Mary Ann" not in c for c in Fake.calls[1:])
+    assert all("Mary Ann" in c for c in Fake.calls[:2]) and all(e[0]["text"] in c and "Mary Ann" not in c for c in Fake.calls[2:])
 
     # one at a time, and closing the page frees it
     Fake.delay = 1.0
@@ -166,6 +192,21 @@ def test():
         assert json.loads(http_(p, "GET", "/api/status").read())["key"] is False and http_(p, "GET", "/").status == 200
         assert ask(p, name)[0] == 400 and not Fake.calls
         stop(p)
+
+    # in the terminal
+    Fake.calls.clear()
+    p = terminal("split a full name", "", docker=False)
+    assert p.returncode and "Docker" in p.stderr and not Fake.calls, "no Docker, but it spent money or ran something"
+    if shutil.which("node"):
+        p = terminal("split a full name", "")  # nobody there to answer
+        assert p.returncode == 0 and not p.stdout and "You didn't say" in p.stderr, p.stderr
+        p = terminal("split a full name", "9\nx\n" + "1\n" * 9)
+        assert p.returncode == 0 and "import assert from" in p.stdout and "assert.deepEqual(f(" in p.stdout and "$0.0" in p.stderr, p.stderr
+        name_js = p.stdout[p.stdout.index("//"):].replace("import assert", CODE[0] + "\nimport assert")
+        ran = subprocess.run([shutil.which("node"), "--input-type=module", "-e", name_js], capture_output=True, text=True)
+        assert ran.returncode == 0 or "AssertionError" in ran.stderr, "the tests it prints don't run: " + ran.stderr
+    else:
+        print("node isn't installed, so the terminal command was only checked without Docker")
     print("ok")
 
 
