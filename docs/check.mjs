@@ -1,7 +1,15 @@
 // node docs/check.mjs : every saved verdict the page can show, against plain arithmetic written separately from the Lean files.
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 const here = f => readFileSync(new URL(f, import.meta.url), 'utf8');
+// Every script, stylesheet and frame is loaded with the start of its own sha256, so a browser can't mix a new page with old files. After a change: node docs/check.mjs --stamp
+let loaded = 0;
+for (const f of ['change.js', 'runner.js', 'index.html']) { // index.html last: it loads the other two
+  const now = here(f).replace(/(["'])([\w-]+\.(?:js|css|html))(\?v=\w*)?(?=\1)/g, (_, q, name) => (loaded++, `${q}${name}?v=${createHash('sha256').update(here(name)).digest('hex').slice(0, 8)}`));
+  if (process.argv[2] === '--stamp') writeFileSync(new URL(f, import.meta.url), now); else assert.ok(now === here(f), f + ' loads a file that has changed since. Run: node docs/check.mjs --stamp');
+}
+assert.equal(loaded, 12);
 const window = {}; new Function('window', here('data.js') + here('tasks-data.js') + here('levels.js'))(window);
 const { split, real } = window.SAVED, run = JSON.parse(here('run.json')), count = {};
 const spread = y => Math.max(...y) - Math.min(...y);

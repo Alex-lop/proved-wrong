@@ -1,6 +1,9 @@
 /* The engine. It asks SAVED (what Lean printed) for every verdict and decides nothing itself. */
 (function () {
   'use strict';
+  // GitHub lets browsers keep a page for ten minutes, so an old page can meet this newer script and break. Then we load the page again, once.
+  function again() { if (performance.getEntriesByType('navigation')[0].type !== 'reload') location.reload(); }
+  addEventListener('error', again); addEventListener('load', function () { removeEventListener('error', again); });
   var $ = function (id) { return document.getElementById(id); };
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var cents = function (n) { return n + '¢'; }, same = function (a, b) { return a.join() === b.join(); };
@@ -149,7 +152,7 @@
     marks.forEach(function (m) { m.want = game.accepts(m.y) ? 0 : 1; if (game !== old && first) m.fall = m.want; });
     tallyFrom = shown; goal = marks.filter(function (m) { return !m.want; }).length; if (first || n === 0) shown = goal; fellAt = performance.now();
     count(n);
-    $('title').textContent = step.fits && game.accepts(pick) ? step.fits : step.title; $('lede').innerHTML = step.lede; promises(); tally(); chips();
+    $('title').textContent = step.title; $('lede').innerHTML = step.lede; promises(); tally(); chips();
     var K = ['up', 'down', 'sq'];
     var ai = SAVED[step.saved]; $('lean').textContent = ai ? '-- The model wrote every line below. We changed nothing.\n\n' + ai.source : SAVED.split.source;
     $('legend').innerHTML = (goal > 6 ? game.legend : game.legend.slice(0, 2)).map(function (t, i) { return i === 1 && goal === marks.length ? '' : '<span><i class="k ' + K[i] + '"></i>' + t + '</span>'; }).join('');

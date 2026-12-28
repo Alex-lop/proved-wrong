@@ -1,29 +1,39 @@
 /* "Change the request": four versions of one request, 100 saved replies each. The marks come from data-marks on each radio button, one letter a reply.
-   The programs themselves are in change-data.js, fetched only when someone opens one. */
+   "What did Lean accept?": 300 saved specs. The programs and the specs are in change-data.js, fetched only when someone opens one. */
 (function () {
   'use strict';
   var root = document.getElementById('change'); if (!root) return;
-  var $ = function (s) { return root.querySelector(s); }, asks = [].slice.call(root.querySelectorAll('input[name=ask]')), marks = [].slice.call(root.querySelectorAll('.tries i')), box = $('.reply'), at = 0, open = -1, v = 0;
-  var CLASS = { a: 'all', o: 'odd', w: 'cut', b: 'cut', c: 'cut', e: 'even' }, SAYS = { a: 'It makes one person pay everything.', o: 'It splits unevenly.', w: 'It loses cents.', b: 'It doesn’t run.', c: 'The reply was cut off at our length limit.', e: 'It splits evenly.' };
+  var $ = function (s) { return root.querySelector(s); }, list = function (s, e) { return [].slice.call((e || root).querySelectorAll(s)); };
+  var CLASS = { a: 'all', w: 'cut', b: 'cut', e: 'even' }, SAYS = { a: 'It makes one person pay everything.', w: 'The shares don’t add up to the bill.', b: 'It doesn’t run.', x: 'It doesn’t run.', e: 'It splits it evenly.' };
+  var loading; function load() { return loading = loading || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'change-data.js?v=ec7ae248'; s.onload = ok; s.onerror = function () { loading = null; no(); }; document.head.append(s); }); }
+  // a row of marks: a click opens one. It is one stop for the Tab key, and the arrows walk through it
+  function walk(row, box, fill) {
+    var marks = list('i', row), at = -1, wanted;
+    function open(i) {
+      close(); marks[at = wanted = i].setAttribute('data-open', '');
+      var put = function (t) { if (wanted !== i) return; box.querySelector('.which').textContent = t[0]; box.querySelector('code').textContent = t[1]; box.hidden = false; if (t[2]) t[2](box.querySelector('pre')); };
+      load().then(function () { put(fill(i)); }, function () { put(['The saved replies didn’t load.', '']); });
+    }
+    function close() { wanted = -1; if (at >= 0) marks[at].removeAttribute('data-open'); box.hidden = true; }
+    row.onclick = function (e) { var i = marks.indexOf(e.target); if (i >= 0) open(i); };
+    row.onkeydown = function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Enter: 0, ' ': 0 }[e.key]; if (d === undefined) return; e.preventDefault(); open(Math.max(0, Math.min(marks.length - 1, at + d))); };
+    return close;
+  }
+  var asks = list('input[name=ask]'), tries = list('.tries i'), v = 0;
+  var shut = walk($('.tries'), $('.reply'), function (i) {
+    return ['Reply ' + (i + 1) + ' of ' + tries.length + '. ' + SAYS[asks[v].dataset.marks[i]], window.CHANGE[v][i] || 'This reply is empty.', function (pre) { // open it at the program itself
+      var t = pre.textContent, k = t.search(/^\s*(?:@\[.*\]\s*)?def impl\b/m); pre.scrollTop = k > 0 ? t.slice(0, k + 1).split('\n').length * parseFloat(getComputedStyle(pre).lineHeight) - 24 : 0; }];
+  });
   function show() {
-    v = asks.findIndex(function (a) { return a.checked; }); var m = asks[v].dataset.marks;
-    root.querySelectorAll('[data-from], [data-only]').forEach(function (e) { e.classList.toggle('off', e.dataset.only ? v !== +e.dataset.only : v < +e.dataset.from); });
-    marks.forEach(function (e, i) { e.className = CLASS[m[i]]; });
-    $('.n').textContent = asks[v].dataset.n; $('.note').textContent = asks[v].dataset.note; $('.rest').textContent = 'Of the rest, ' + asks[v].dataset.say; box.hidden = true; mark(-1);
+    v = asks.findIndex(function (a) { return a.checked; }); var a = asks[v].dataset;
+    list('[data-from], [data-only]').forEach(function (e) { e.classList.toggle('off', e.dataset.only ? v !== +e.dataset.only : v < +e.dataset.from); });
+    tries.forEach(function (e, i) { e.className = CLASS[a.marks[i]]; });
+    $('.n').textContent = a.n; $('.note').textContent = a.note; $('.rest').textContent = 'Of the rest, ' + a.say; shut();
   }
-  function mark(i) { if (open >= 0) marks[open].removeAttribute('data-open'); open = i; if (i >= 0) marks[i].setAttribute('data-open', ''); }
-  function load() { return window.CHANGE ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'change-data.js'; s.onload = ok; s.onerror = no; document.head.append(s); }); }
-  function pick(i) {
-    at = i; mark(i); var was = v, letter = asks[v].dataset.marks[i];
-    load().then(function () { if (was !== v || open !== i) return;
-      $('.which').textContent = 'Reply ' + (i + 1) + ' of ' + marks.length + '. ' + SAYS[letter]; $('.reply code').textContent = window.CHANGE[v][i] || 'This reply is empty.'; box.hidden = false; },
-      function () { $('.which').textContent = 'The saved programs didn’t load.'; $('.reply code').textContent = ''; box.hidden = false; });
-  }
-  asks.forEach(function (a) { a.onchange = show; });
-  var row = $('.tries');
-  row.onclick = function (e) { var i = marks.indexOf(e.target); if (i >= 0) pick(i); };
-  // one stop for the Tab key; the arrows walk through the replies
-  row.onkeydown = function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Enter' || e.key === ' ') d = 0; if (d === undefined) return;
-    e.preventDefault(); pick(open < 0 ? at : Math.max(0, Math.min(marks.length - 1, open + d))); };
-  show();
+  asks.forEach(function (a) { a.onchange = show; }); show();
+
+  var box = document.getElementById('spec'), rows = list('.got', document), closers = rows.map(function (row, k) {
+    return walk(row, box, function (i) { var t = window.THROUGH[k][i]; closers.forEach(function (c, j) { if (j !== k) c(); }); row.parentNode.append(box);
+      return [(t[1] ? 'Lean accepted this one. ' : 'Lean didn’t accept this one. ') + SAYS[t[0]], t[2]]; });
+  });
 })();

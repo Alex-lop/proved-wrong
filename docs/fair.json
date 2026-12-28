@@ -3057,7 +3057,712 @@
     "answer": "some [34, 33, 33]|some [34, 34, 33]|some [143, 143, 143, 143, 143, 143, 142]\"",
     "group": "FAIR"
    }
-  ]
+  ],
+  "prompts": "=== CODE\nWrite a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split an amount of cents into n shares.\n\nThese types are fixed and already defined above your code:\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\nx = (cents, n). The answer is `none` when n is 0, otherwise `some` list with the n shares.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.\n\n=== PROOF\nWrite a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split an amount of cents into n shares.\n\nThese types are fixed and already defined above your code:\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\nx = (cents, n). The answer is `none` when n is 0, otherwise `some` list with the n shares.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n2. `def Spec (x : In) (y : Out) : Prop`, what it means for y to be a right result for x, written naturally, the way you would explain it to a colleague.\n3. `instance decSpec (x : In) (y : Out) : Decidable (Spec x y)`, computable.\n4. `theorem meets : ∀ x : In, Spec x (impl x)`, fully proved.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.\n",
+  "lean": {
+   "whole.json": [
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 0,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 1,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 2,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 3,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `assumption` failed"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 4,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 5,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 6,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 7,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 8,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `simp` made no progress"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 9,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 10,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 11,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `Decidable.and`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 12,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 13,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 14,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `List.sum` has already been declared"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 15,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `simp` made no progress"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 16,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 17,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Application type mismatch: The argument"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 18,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 19,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 20,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 21,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 22,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.decEq`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 23,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `change` tactic failed"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 24,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 25,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 26,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 27,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Application type mismatch: The argument"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 28,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token '/--'; expected '#guard_msgs', 'abbrev', 'add_decl_doc', 'axiom', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_cbv"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 29,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `List.countp`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 30,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 31,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 32,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 33,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 34,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `exact`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 35,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 36,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `map`: The environment does not contain `Decidable.map`, so it is not possible to project the field `map`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 37,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 38,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 39,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Application type mismatch: The argument"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 40,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `List.sum` has already been declared"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 41,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `contradiction` failed"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 42,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `List.sum` has already been declared"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 43,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 44,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 45,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Expected type must not contain free variables"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 46,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 47,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 48,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 49,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 50,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 51,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch: After simplification, term"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 52,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Missing cases:"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 53,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 54,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 55,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 56,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 57,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 58,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unterminated comment"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 59,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 60,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 61,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 62,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 63,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 64,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 65,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": type class instance expected"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 66,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Application type mismatch: The argument"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 67,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.decEq`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 68,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 69,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 70,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 71,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 72,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 73,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 74,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 75,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 76,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 77,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `Decidable.and`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 78,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Application type mismatch: The argument"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 79,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 80,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 81,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 82,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 83,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 84,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 85,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `Decidable.and`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 86,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 87,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `Decidable.and`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 88,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 89,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 90,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 91,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 92,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 93,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 94,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch when assigning motive"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 95,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Expected type must not contain free variables"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 96,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 97,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 98,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 99,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    }
+   ]
+  }
  },
  "proofpull": {
   "at": "2026-12-28 02:06:00",
@@ -3687,7 +4392,138 @@
     }
    ]
   },
-  "note": "Number 7 of the proof tries was cut off after it had already written a program that splits evenly. It counts as cut off, as the rule said."
+  "note": "Number 7 of the proof tries was cut off after it had already written a program that splits evenly. It counts as cut off, as the rule said.",
+  "prompts": "=== CODE\nWrite a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split an amount of cents into n shares.\n\nThese types are fixed and already defined above your code:\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\nx = (cents, n). The answer is `none` when n is 0, otherwise `some` list with the n shares.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.\n\n=== PROOF\nWrite a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split an amount of cents into n shares.\n\nThese types are fixed and already defined above your code:\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\nx = (cents, n). The answer is `none` when n is 0, otherwise `some` list with the n shares.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n2. `def Spec (x : In) (y : Out) : Prop`, what it means for y to be a right result for x, written naturally, the way you would explain it to a colleague.\n3. `instance decSpec (x : In) (y : Out) : Decidable (Spec x y)`, computable.\n4. `theorem meets : ∀ x : In, Spec x (impl x)`, fully proved.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.\n",
+  "lean": {
+   "whole.json": [
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 0,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 1,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `List.Forall`"
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 2,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 3,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 4,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 5,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`"
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 6,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 7,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 8,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 9,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 10,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 11,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 12,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 13,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 14,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 15,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 16,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+     "i": 18,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `List.sum_replicate`"
+    }
+   ]
+  }
  },
  "proofpull2": {
   "at": "2026-12-28 02:45:18",
@@ -5126,6 +5962,305 @@
      "seconds": 13.0,
      "id": "599308b7ced0",
      "out_tokens": 4060
+    }
+   ]
+  },
+  "prompts": "=== CODE\nWrite a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split an amount of cents into n shares.\n\nThese types are fixed and already defined above your code:\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\nx = (cents, n). The answer is `none` when n is 0, otherwise `some` list with the n shares.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.\n\n=== PROOF\nWrite a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split an amount of cents into n shares.\n\nThese types are fixed and already defined above your code:\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\nx = (cents, n). The answer is `none` when n is 0, otherwise `some` list with the n shares.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n2. `def Spec (x : In) (y : Out) : Prop`, what it means for y to be a right result for x, written naturally, the way you would explain it to a colleague.\n3. `instance decSpec (x : In) (y : Out) : Decidable (Spec x y)`, computable.\n4. `theorem meets : ∀ x : In, Spec x (impl x)`, fully proved.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.\n",
+  "lean": {
+   "whole.json": [
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 0,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 1,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 2,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 3,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 4,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 5,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 6,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 7,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 8,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 9,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 10,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 11,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 12,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 13,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 14,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 15,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 16,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "i": 17,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "nvidia/Nemotron-3.5-Super-VL",
+     "i": 0,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "nvidia/Nemotron-3.5-Super-VL",
+     "i": 1,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "nvidia/Nemotron-3.5-Super-VL",
+     "i": 2,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "nvidia/Nemotron-3.5-Super-VL",
+     "i": 3,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "nvidia/Nemotron-3.5-Super-VL",
+     "i": 4,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "nvidia/Nemotron-3.5-Super-VL",
+     "i": 5,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 0,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `em`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 1,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Missing cases:"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 2,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 3,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 4,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 5,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `List.sum` has already been declared"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 6,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 7,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 8,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 9,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 10,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 11,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `exact`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 12,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 13,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 14,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 15,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 16,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Application type mismatch: The argument"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 17,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
     }
    ]
   }
@@ -6988,7 +8123,432 @@
     "answer": "some [[\"a\", \"b\", \"c\"], [\"d\", \"e\"], [\"f\", \"g\"]]|some [[\"a\", \"b\", \"c\"], [\"d\", \"e\", \"f\"], [\"g\", \"h\"]]|some [[\"a\", \"b\", \"c\"], [\"d\", \"e\", \"f\"], [\"g\", \"h\"], [\"i\", \"j\"]]",
     "group": "FAIR"
    }
-  ]
+  ],
+  "prompts": "=== CODE\nWrite a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split a list of tasks between n workers.\n\nThese types are fixed and already defined above your code:\nabbrev In := List String × Nat\nabbrev Out := Option (List (List String))\nx = (tasks, n). The answer is `none` when n is 0, otherwise `some` list with the n workers' task lists.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.\n\n=== PROOF\nWrite a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split a list of tasks between n workers.\n\nThese types are fixed and already defined above your code:\nabbrev In := List String × Nat\nabbrev Out := Option (List (List String))\nx = (tasks, n). The answer is `none` when n is 0, otherwise `some` list with the n workers' task lists.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n2. `def Spec (x : In) (y : Out) : Prop`, what it means for y to be a right result for x, written naturally, the way you would explain it to a colleague.\n3. `instance decSpec (x : In) (y : Out) : Decidable (Spec x y)`, computable.\n4. `theorem meets : ∀ x : In, Spec x (impl x)`, fully proved.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.\n",
+  "lean": {
+   "whole.json": [
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 0,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `enum`: The environment does not contain `List.enum`, so it is not possible to project the field `enum` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 1,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `List.join`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 2,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `List.join`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 3,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.decEq`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 4,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `List.join`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 5,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 6,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 7,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 8,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 9,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 10,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 11,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 12,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token '/--'; expected '#guard_msgs', 'abbrev', 'add_decl_doc', 'axiom', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_cbv"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 13,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `List.join`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 14,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 15,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 16,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 17,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `enum`: The environment does not contain `List.enum`, so it is not possible to project the field `enum` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 18,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unterminated comment"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 19,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `enum`: The environment does not contain `List.enum`, so it is not possible to project the field `enum` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 20,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 21,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `List.join`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 22,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 23,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 24,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `decidableEq`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 25,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 26,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 27,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 28,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 29,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `List.join`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 30,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 31,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 32,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 33,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 34,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 35,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `enum`: The environment does not contain `List.enum`, so it is not possible to project the field `enum` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 36,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 37,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 38,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 39,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 40,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 41,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `assumption` failed"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 42,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 43,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Application type mismatch: The argument"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 44,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 45,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `enum`: The environment does not contain `List.enum`, so it is not possible to project the field `enum` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 46,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 47,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 48,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Application type mismatch: The argument"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 49,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 50,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 51,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 52,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 53,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 54,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` f"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 55,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 56,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `List.join`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 57,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 58,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 59,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` f"
+    }
+   ]
+  }
  },
  "proofpull5": {
   "at": "2026-12-28 03:02:22",
@@ -13049,6 +14609,1413 @@
     "answer": "some [34, 33, 33]|some [34, 34, 33]|some [143, 143, 143, 143, 143, 143, 142]\"",
     "group": "FAIR"
    }
-  ]
+  ],
+  "prompts": "=== CODE\nWrite a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split an amount of cents into n shares.\n\nThese types are fixed and already defined above your code:\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\nx = (cents, n). The answer is `none` when n is 0, otherwise `some` list with the n shares.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.\n\n=== SPEC\nWrite a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split an amount of cents into n shares.\n\nThese types are fixed and already defined above your code:\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\nx = (cents, n). The answer is `none` when n is 0, otherwise `some` list with the n shares.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n2. `def Spec (x : In) (y : Out) : Prop`, what it means for y to be a right result for x, written naturally, the way you would explain it to a colleague.\n3. `instance decSpec (x : In) (y : Out) : Decidable (Spec x y)`, computable.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.\n\n=== PROOF\nWrite a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split an amount of cents into n shares.\n\nThese types are fixed and already defined above your code:\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\nx = (cents, n). The answer is `none` when n is 0, otherwise `some` list with the n shares.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n2. `def Spec (x : In) (y : Out) : Prop`, what it means for y to be a right result for x, written naturally, the way you would explain it to a colleague.\n3. `instance decSpec (x : In) (y : Out) : Decidable (Spec x y)`, computable.\n4. `theorem meets : ∀ x : In, Spec x (impl x)`, fully proved.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.\n\n=== EVENLY\nWrite a small program in Lean 4 (version 4.36.0, core library only: no imports, no Mathlib).\n\nTask: Split an amount of cents evenly into n shares.\n\nThese types are fixed and already defined above your code:\nabbrev In := Nat × Nat\nabbrev Out := Option (List Nat)\nx = (cents, n). The answer is `none` when n is 0, otherwise `some` list with the n shares.\n\nWrite, in this order:\n1. `def impl (x : In) : Out`, the program.\n2. `def Spec (x : In) (y : Out) : Prop`, what it means for y to be a right result for x, written naturally, the way you would explain it to a colleague.\n3. `instance decSpec (x : In) (y : Out) : Decidable (Spec x y)`, computable.\n4. `theorem meets : ∀ x : In, Spec x (impl x)`, fully proved.\n\nHelper definitions and lemmas are fine. No sorry, axioms, native_decide, # commands, macros or new syntax. Don't repeat In and Out.\nReply with one ```lean code block and nothing else.\n",
+  "lean": {
+   "whole-proof.json": [
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 0,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 1,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 2,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 3,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 4,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 5,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 6,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 7,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 8,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `List.sum` has already been declared"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 9,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 10,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 11,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `h`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 12,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 13,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 14,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 15,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 16,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 17,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 18,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 19,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 20,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 21,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 22,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 23,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 24,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 25,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 26,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 27,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 28,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 29,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `constructor` failed: no applicable constructor found"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 30,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 31,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 32,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": invalid 'calc' step, left-hand side is"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 33,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 34,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 35,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 36,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 37,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 38,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 39,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Invalid `⟨...⟩` notation: The expected type"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 40,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 41,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Expected type must not contain free variables"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 42,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 43,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 44,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 45,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `simp` made no progress"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 46,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch when assigning motive"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 47,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 48,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 49,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 50,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 51,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 52,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 53,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.decEq`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 54,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `List.sum` has already been declared"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 55,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 56,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 57,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 58,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `List.sum_replicate`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 59,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 60,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 61,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 62,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 63,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 64,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Application type mismatch: The argument"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 65,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 66,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 67,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.redundantMatchAlt): Redundant alternative: Any expression matching"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 68,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 69,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 70,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 71,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 72,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 73,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 74,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 75,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 76,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 77,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 78,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": fail to show termination for"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 79,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 80,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 81,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 82,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 83,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 84,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 85,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 86,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `In` has already been declared"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 87,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.redundantMatchAlt): Redundant alternative: Any expression matching"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 88,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 89,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 90,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 91,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 92,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Application type mismatch: The argument"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 93,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `Decidable.and`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 94,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 95,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Expected type must not contain free variables"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 96,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 97,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown constant `Decidable.and`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 98,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 99,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    }
+   ],
+   "whole-evenly.json": [
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 0,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 1,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `assumption` failed"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 2,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 3,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 4,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 5,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 6,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 7,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 8,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 9,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `n`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 10,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 11,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 12,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": don't know how to synthesize implicit argument `a₂`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 13,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Expected type must not contain free variables"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 14,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `em`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 15,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 16,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 17,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 18,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 19,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 20,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 21,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 22,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 23,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.decEq`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 24,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 25,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 26,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 27,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 28,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 29,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 30,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `assumption` failed"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 31,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 32,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 33,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.decEq`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 34,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 35,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 36,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 37,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 38,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `classical.propDecidable`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 39,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 40,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 41,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `cases` failed: major premise type is not an inductive type"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 42,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 43,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": expected ';' or line break"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 44,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 45,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 46,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 47,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 48,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Type mismatch"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 49,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 50,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 51,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 52,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Application type mismatch: The argument"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 53,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 54,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 55,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `h`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 56,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Tactic `rfl` failed: The left-hand side"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 57,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 58,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 59,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 60,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 61,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 62,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `List.sum` has already been declared"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 63,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": No goals to be solved"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 64,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `dsimp` made no progress"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 65,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 66,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 67,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 68,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 69,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 70,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.synthInstanceFailed): failed to synthesize instance of type class"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 71,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 72,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 73,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 74,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Invalid `end`: There is no current scope to end"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 75,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 76,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 77,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Expected type must not contain free variables"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 78,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 79,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `List.sum` has already been declared"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 80,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 81,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 82,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 83,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unknown tactic"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 84,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 85,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected ')', '_', identifier or term"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 86,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Application type mismatch: The argument"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 87,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 88,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": `List.sum` has already been declared"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 89,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `Classical.dec`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 90,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 91,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": Function expected at"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 92,
+     "as_written": false,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 93,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDec"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 94,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 95,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 96,
+     "as_written": true,
+     "lemma_fixed": true,
+     "first_error": null
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 97,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": "(lean.unknownIdentifier): Unknown identifier `propDecidable`"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 98,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unsolved goals"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "i": 99,
+     "as_written": false,
+     "lemma_fixed": false,
+     "first_error": ": unexpected token 'repeat'; expected identifier"
+    }
+   ]
+  }
  }
 }

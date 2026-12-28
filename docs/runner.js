@@ -13,7 +13,7 @@ window.runPrograms = (function () {
         if (e.data.ready) return ok();
         var f = waiting[e.data.id]; delete waiting[e.data.id]; if (f && Array.isArray(e.data.out)) f(e.data.out.map(function (o) { return o.map(checked); }));
       });
-      frame.src = 'runner.html'; document.body.append(frame);
+      frame.src = 'runner.html?v=8600a422'; document.body.append(frame);
     }));
   }
   return function (codes, tests) { return start().then(function () { return new Promise(function (ok) { waiting[++id] = ok; frame.contentWindow.postMessage({ id: id, codes: codes, tests: tests }, '*'); }); }); };
