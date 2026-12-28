@@ -276,7 +276,7 @@ def main(argv=None):
         print(f"\nThe compiled Spec accepted {r['accepted']} other answers, for example x = {J(c['x'])}, y = {J(c['y'])}, but "
               + ("Lean's proof of it rests on a `sorry` or an extra axiom in your file" if r["unfinished"] else "Lean's kernel couldn't settle any of them with `decide`") + ". So this is a hint, not a finding.")
     elif r["proof"]:
-        print(f"\nNo other answer passes, for any input. Lean accepts this proof:\n\n{r['proof']}\n\nThat doesn't show that impl itself meets the Spec."
+        print(f"\nNo other answer passes, for any {'valid ' * ('valid x = true' in r['statement'])}input. Lean accepts this proof:\n\n{r['proof']}\n\nThat doesn't show that impl itself meets the Spec."
               + ("" if r["refused"] or not r["own"] else f" It did on the {r['own']} small inputs we tried."))
     else:
         print(f"\nNo other answer found. That's no proof: {r['judged']} answers were judged, on small inputs only."

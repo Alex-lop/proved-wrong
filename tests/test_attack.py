@@ -1,5 +1,5 @@
 """python3 tests/test_attack.py     The parts that need no Lean and no key, then real runs if `lean` is there."""
-import os, shutil, subprocess, sys, tempfile, time
+import contextlib, io, os, shutil, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from proved_wrong import attack as A
 
@@ -73,3 +73,9 @@ with tempfile.TemporaryDirectory() as d:
     r = run("abbrev In := Nat\nabbrev Out := Nat\ndef valid (x : In) : Bool := x < 3\ndef impl (x : In) : Out := x\ndef Spec (x : In) (y : Out) : Prop := x < 3 → y = x\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by unfold Spec; infer_instance\n")
     assert not r["found"], r["found"][:2]
     print("ok   leaves out inputs that `valid` refuses")
+    for v, said in ("", "for any input."), ("def valid (x : In) : Bool := x < 3\n", "for any valid input."):
+        open(d + "/S.lean", "w").write(two.replace("def impl", v + "def impl") + "def Spec (x : In) (y : Out) : Prop := y = 2 * x\ninstance decSpec (x : In) (y : Out) : Decidable (Spec x y) := by unfold Spec; infer_instance\n")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): code = A.main([d + "/S.lean"])
+        assert code == 0 and "No other answer passes, " + said in out.getvalue(), out.getvalue()
+    print("ok   says it when the proof is only for inputs that `valid` allows")
