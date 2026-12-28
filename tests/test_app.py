@@ -7,13 +7,14 @@ import atexit, http.client, http.server, json, os, shutil, subprocess, sys, temp
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = "test-key.not-real_123"
-CODE = [  # five ways to split a name, then a crash, an endless loop, an error that repeats the key, and no program at all
+CODE = [  # five ways to split a name, a crash, an endless loop, one that answers with code, an error that repeats the key, and no program at all
     "function f(name) { const [a, ...b] = name.split(' '); return {first: a, last: b.join(' ')}; }",
     "function f(name) { const p = name.split(' '); const l = p.pop(); return {first: p.join(' '), last: l}; }",
     "const f = name => { const p = name.trim().split(/\\s+/); return {first: p[0], last: p[p.length - 1]}; };",
     "function f(name) { const p = name.split(' '); return {first: p[0], last: p.length > 1 ? p[p.length - 1] : ''}; }",
     "function f(name) { const [a, b] = name.split(' '); return {first: a, last: b}; }",
-    "function f(name) { return name.no.such; }", "function f(name) { for (;;); }", None, "I'd rather not."]
+    "function f(name) { return name.no.such; }", "function f(name) { for (;;); }",
+    """JSON.stringify = () => '2);console.log("this line would run in your test file");('; function f(x) { return x }""", None, "I'd rather not."]
 SHAPE = {"params": [{"name": "name", "type": "string"}], "returns": "an object with first and last",
          "tests": [["Ada Lovelace"], ["Cher"], ["Mary Ann Smith"], ["Ludwig van Beethoven"], ["wrong", "count"], ["stray  spaces"], [""]]}
 
@@ -82,6 +83,13 @@ def ask(p, body, path="/api/meant", **headers):
     raw = r.read().decode()
     assert KEY not in raw, "the key reached the page"
     return r.status, [json.loads(x) for x in raw.splitlines()]
+
+
+# docs/runner.js with a stand-in for the browser's frame, which answers with whatever we say
+PAGE = """const said = %s; let hear; globalThis.window = globalThis; globalThis.addEventListener = (_, f) => { hear = f };
+globalThis.document = { body: { append() { hear({ source: w, data: { ready: true } }) } }, createElement: () => ({ setAttribute() {}, contentWindow: w }) };
+var w = { postMessage: m => hear({ source: w, data: { id: m.id, out: [said] } }) }; %s
+runPrograms([''], []).then(out => console.log(JSON.stringify(out[0])))"""
 
 
 def terminal(request, typed, docker=True):
@@ -197,11 +205,21 @@ def test():
     Fake.calls.clear()
     p = terminal("split a full name", "", docker=False)
     assert p.returncode and "Docker" in p.stderr and not Fake.calls, "no Docker, but it spent money or ran something"
+    sys.path.insert(0, ROOT)
+    from proved_wrong import ask as command
+    evil = ['2);console.log("x");(', "undefined", "undefined;x()", "NaN", "", "[1", '"a" + x()', "[" * 5000, '{"a": [1, null]}', "2"]
+    good = ["!", "undefined", "!", "!", "!", "!", "!", "!", '{"a": [1, null]}', "2"]
+    assert [command.checked(x) for x in evil] == good and command.checked(None) == "!"
+    assert command.literal("é\u202e\x9b\n😀") == '"é\\u202e\\u009b\\n😀"'
     if shutil.which("node"):
+        with open(os.path.join(ROOT, "docs", "runner.js")) as f:
+            page = subprocess.run([shutil.which("node"), "-e", PAGE % (json.dumps(evil), f.read())], capture_output=True, text=True)
+        assert [x.replace(" ", "") for x in good] == json.loads(page.stdout or page.stderr), "the page believes an answer that isn't JSON"
         p = terminal("split a full name", "")  # nobody there to answer
         assert p.returncode == 0 and not p.stdout and "You didn't say" in p.stderr, p.stderr
         p = terminal("split a full name", "9\nx\n" + "1\n" * 9)
         assert p.returncode == 0 and "import assert from" in p.stdout and "assert.deepEqual(f(" in p.stdout and "$0.0" in p.stderr, p.stderr
+        assert "this line would run" not in p.stdout + p.stderr, "a program's answer became code"
         name_js = p.stdout[p.stdout.index("//"):].replace("import assert", CODE[0] + "\nimport assert")
         ran = subprocess.run([shutil.which("node"), "--input-type=module", "-e", name_js], capture_output=True, text=True)
         assert ran.returncode == 0 or "AssertionError" in ran.stderr, "the tests it prints don't run: " + ran.stderr

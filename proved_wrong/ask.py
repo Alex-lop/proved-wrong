@@ -11,6 +11,7 @@ IMAGE = "node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f46752
 DOCKER = ["docker", "run", "--rm", "-i", "--network", "none", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
           "--user", "65534:65534", "--memory", "512m", "--memory-swap", "512m", "--pids-limit", "128", IMAGE, "timeout", "40", "node", "-e"]
 # the same as docs/runner.html: one worker and 1.5 seconds for each program, each answer as JSON, "!" for a crash
+MOST = 30_000_000  # bytes we read back, so a program can't fill your memory
 RUNNER = r"""
 const { Worker } = require('worker_threads'), { codes, tests } = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 const SRC = `const { parentPort, workerData: d } = require('worker_threads'); let f; const out = [];
@@ -46,15 +47,38 @@ def docker_or_exit():
                  "Start Docker, or use `python3 -m proved_wrong`: there your browser is the sandbox. Nothing was spent.")
 
 
+def checked(out):
+    """A program can replace JSON.stringify and answer with any text, which would end up as code in your tests. So: JSON, `undefined`, or it counts as a crash."""
+    try:
+        if out != "undefined":
+            json.loads(out, parse_constant=int)  # int() refuses NaN and Infinity, which aren't JSON
+        return out
+    except (ValueError, TypeError, RecursionError):
+        return "!"
+
+
+def literal(v):
+    """v as JavaScript, on one line and with nothing invisible in it."""
+    return "".join(c if c.isprintable() else json.dumps(c)[1:-1] for c in json.dumps(v, ensure_ascii=False))
+
+
 def run(codes, tests):
     """out[program][test], each as JSON text."""
-    p = subprocess.run([*DOCKER, RUNNER], input=json.dumps({"codes": codes, "tests": tests}), capture_output=True, text=True)
+    with subprocess.Popen([*DOCKER, RUNNER], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as p:
+        try:
+            p.stdin.write(json.dumps({"codes": codes, "tests": tests}).encode())
+            p.stdin.close()
+        except OSError:
+            pass  # Docker stopped early, and says why below
+        text = p.stdout.read(MOST).decode(errors="replace").strip()
+        if p.stdout.read(1):
+            p.kill()
     try:
-        out = json.loads(p.stdout.strip().splitlines()[-1])
+        out = json.loads(text.rsplit("\n", 1)[-1])
         assert len(out) == len(codes) and all(len(o) == len(tests) for o in out)
-        return out
-    except (IndexError, ValueError, TypeError, AssertionError):
-        sys.exit("Docker couldn't run the programs: " + clean(p.stderr.strip()[-300:]))
+        return [[checked(x) for x in o] for o in out]
+    except (ValueError, TypeError, AssertionError, RecursionError):
+        sys.exit("Docker couldn't run the programs: " + clean(text[-300:]))
 
 
 def gather(request, answers=()):
@@ -156,5 +180,5 @@ def main(argv):
             say(f"The model wrote \"{new['sentence']}\", but only {good} of {len(fresh)} new programs did what you meant. So here are your own answers.\n")
     print(f"// {clean(request)}: what I meant\nimport assert from 'node:assert/strict';\n// {got['sig'].split('//')[0].strip()}")
     for j, o in real.items():
-        print(f"assert.deepEqual(f({', '.join(json.dumps(v, ensure_ascii=False) for v in tests[j])}), {o});")
+        print(f"assert.deepEqual(f({', '.join(literal(v) for v in tests[j])}), {o if o == 'undefined' else literal(json.loads(o))});")
     say(f"\nThis cost ${app.nebius.spent():.4f}.")
