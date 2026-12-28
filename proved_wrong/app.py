@@ -3,10 +3,10 @@
 Serves docs/ on 127.0.0.1. With NEBIUS_API_KEY set, it also lets you type your own request.
 It never runs a program a model wrote: it passes them to the page, which runs them in a sandboxed frame.
 """
-import argparse, functools, http.server, json, os, re, sys, tempfile, threading, time, webbrowser
+import argparse, contextlib, functools, http.server, json, os, re, sys, tempfile, threading, time, webbrowser
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, as_completed, wait
 
-from . import ROOT
+from . import ROOT, picture as pictures
 
 DOCS = os.path.join(ROOT, "docs")
 WRITER = "openai/gpt-oss-120b"
@@ -93,11 +93,11 @@ class Plain(Exception):
     """A message written for the visitor. Any other exception's text stays here."""
 
 
-def ask(model, prompt, max_tokens=2500, **more):
-    extra = {**NO_LONG_THINK.get(model.split("/")[0] + "/", {}), **more}
+@contextlib.contextmanager
+def plainly():
+    """What Token Factory can say, in words for the visitor."""
     try:
-        r = nebius.chat(model, [{"role": "user", "content": prompt}], max_tokens, who="app", timeout=PATIENCE, tries=2,
-                        save_dir=os.path.dirname(nebius.LEDGER), temperature=1, **extra)
+        yield
     except nebius.HardStop:
         raise Plain(f"This would go past the ${nebius.HARD_STOP:.2f} limit, so we didn't ask.") from None
     except nebius.NebiusError as e:
@@ -105,6 +105,13 @@ def ask(model, prompt, max_tokens=2500, **more):
         if code and code[1] in ("401", "403"):
             raise Plain("Token Factory didn't accept your key.") from None
         raise Plain(f"Token Factory answered with error {code[1]}." if code else "Token Factory didn't answer.") from None
+
+
+def ask(model, prompt, max_tokens=2500, **more):
+    extra = {**NO_LONG_THINK.get(model.split("/")[0] + "/", {}), **more}
+    with plainly():
+        r = nebius.chat(model, [{"role": "user", "content": prompt}], max_tokens, who="app", timeout=PATIENCE, tries=2,
+                        save_dir=os.path.dirname(nebius.LEDGER), temperature=1, **extra)
     if r["finish"] == "length":
         raise Plain("The reply was cut off.")
     return r["text"]
@@ -268,6 +275,14 @@ def fits(request, check, sentence=None):
         pool.shutdown(wait=False, cancel_futures=True)
 
 
+def picture(request, image):
+    """The example in the visitor's picture, if two models read the same."""
+    if request not in shapes:
+        raise Plain("Ask for the programs first.")
+    with plainly():
+        yield {"type": "picture", **pictures.read(request, shapes[request]["sig"], shapes[request]["params"], image)}
+
+
 def guarded(events):
     """The same events, and always "done" or "error" at the end."""
     last = {"type": "done"}
@@ -364,7 +379,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if self.refused():
             return
         try:
-            if len(body) > 50_000:
+            if len(body) > (450_000 if self.path == "/api/picture" else 50_000):
                 raise Plain("That's too long.")
             request, answers, examples = read_body(body)
             if self.path == "/api/meant":
@@ -373,6 +388,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 lock, events = aside, twists(request)
             elif self.path == "/api/fits":
                 lock, events = aside, fits(request, *read_check(body))
+            elif self.path == "/api/picture":
+                image = json.loads(body).get("image")
+                if not pictures.usable(image):
+                    raise Plain("That isn't a picture we can send. Use a PNG, JPEG or WebP.")
+                lock, events = running, picture(request, image)
             else:
                 raise Plain("That isn't available here.")
             if not has_key():
